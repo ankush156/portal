@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Portal - Practice</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/home/home.css" />
+  <style>
+    .practice-btn-wrapper {
+      margin-top: 24px;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .start-practice-btn {
+      background-color: #2ebd66;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 12px 24px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .start-practice-btn:hover {
+      opacity: 0.9;
+    }
+    .start-practice-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right: 8px;">
+          <path d="M12 3L1 9L12 15L21 10.09V17H23V9L12 3ZM12 12.8L3.4 8.1L12 3.4L20.6 8.1L12 12.8Z" fill="#2EBD66"/>
+        </svg>
+        Test Portal
+      </div>
+      
+      <div class="sidebar-section-title">LEARN</div>
+      <nav class="sidebar-nav">
+        <a href="/" class="nav-item">
+          <span class="nav-icon">&#8962;</span> Home
+        </a>
+        <a href="/bookmarks" class="nav-item">
+          <span class="nav-icon">&#128278;</span> Bookmarks
+        </a>
+      </nav>
+
+      <div class="sidebar-section-title">TESTS</div>
+      <nav class="sidebar-nav">
+        <a href="/revision" class="nav-item">
+          <span class="nav-icon">&#8635;</span> Revision
+        </a>
+        <a href="/attempted" class="nav-item">
+          <span class="nav-icon">&#10003;</span> Attempted tests
+        </a>
+        <a href="#" class="nav-item">
+          <span class="nav-icon">&#128197;</span> Previous year
+        </a>
+        <a href="/practice" class="nav-item active">
+          <span class="nav-icon">&#128214;</span> Practice
+        </a>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+
+      <nav class="sidebar-nav bottom-nav">
+        <a href="#" class="nav-item">
+          <span class="nav-icon">&#9881;</span> Settings
+        </a>
+        <a href="#" class="nav-item">
+          <span class="nav-icon">&#63;</span> Support
+        </a>
+      </nav>
+      
+      <button class="start-quiz-btn">Start Quiz</button>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main">
+      <div class="topbar">
+        <div class="topbar-left">
+          <select class="exam-goal-select">
+            <option>Exam goal: SSC CGL</option>
+          </select>
+          <div class="search-wrap">
+            <span class="search-icon">&#128269;</span>
+            <input type="text" placeholder="Search tests and subjects" class="search-input" />
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span class="topbar-icon">&#128276;</span>
+          <div class="avatar">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+              <path d="M12 12C14.21 12 16 10.21 16 8C16 5.79 14.21 4 12 4C9.79 4 8 5.79 8 8C8 10.21 9.79 12 12 12ZM12 14C9.33 14 4 15.34 4 18V20H20V18C20 15.34 14.67 14 12 14Z"></path>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-box">
+        <div class="page-header">
+          <h1>Practice Mode</h1>
+          <p style="color:#718096; margin-top: 8px;">Continuous practice sessions. Results are tracked separately from tests.</p>
+        </div>
+
+        <section class="generator-card">
+          <div class="generator-grid" style="grid-template-columns: repeat(4, 1fr);">
+            <div class="field">
+              <label for="subject">Subject</label>
+              <select id="subject"></select>
+            </div>
+            <div class="field">
+              <label for="sub-subject">Sub subject</label>
+              <select id="sub-subject"></select>
+            </div>
+            <div class="field">
+              <label for="topic">Topic</label>
+              <select id="topic"></select>
+            </div>
+            <div class="field">
+              <label for="sub-topic">Sub topic</label>
+              <select id="sub-topic"></select>
+            </div>
+          </div>
+          
+          <div class="practice-btn-wrapper">
+            <button id="start-practice-btn" class="start-practice-btn">Start Practice (25 Qs)</button>
+          </div>
+        </section>
+
+        <!-- RECENT PRACTICE SESSIONS -->
+        <section class="recent-sessions-card" style="margin-top: 24px;">
+          <h2 style="margin-bottom: 16px; font-size: 1.1rem; font-weight: 600;">Recent Practice Sessions</h2>
+          <div style="background-color: white; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;">
+            <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 14px;">
+              <thead>
+                <tr style="background-color: #f7fafc; border-bottom: 1px solid #e2e8f0;">
+                  <th style="padding: 12px 16px; font-weight: 600; color: #4a5568;">Date</th>
+                  <th style="padding: 12px 16px; font-weight: 600; color: #4a5568;">Subject</th>
+                  <th style="padding: 12px 16px; font-weight: 600; color: #4a5568;">Questions</th>
+                  <th style="padding: 12px 16px; font-weight: 600; color: #4a5568;">Correct</th>
+                  <th style="padding: 12px 16px; font-weight: 600; color: #4a5568;">Time</th>
+                  <th style="padding: 12px 16px; font-weight: 600; color: #4a5568;">Accuracy</th>
+                  <th style="padding: 12px 16px; font-weight: 600; color: #4a5568;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="recent-sessions-body">
+                <tr>
+                  <td colspan="5" style="padding: 16px; text-align: center; color: #718096;">Loading past sessions...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/practice/practice.js"></script>
+</body>
+</html>

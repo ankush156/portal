@@ -1,0 +1,38 @@
+[
+  {
+    "subject": "Geography",
+    "sub_subject": "Physical Geography",
+    "topic": "Geomorphology",
+    "sub_topic": "Earth's Structure & Rocks",
+    "question": "Which layer of the Earth's interior is composed primarily of molten iron and nickel and is responsible for generating Earth's magnetic field?",
+    "option_a": "Crust",
+    "option_b": "Mantle",
+    "option_c": "Outer Core",
+    "option_d": "Inner Core",
+    "correct_answer": "c",
+    "explanation": "The outer core is a liquid layer composed mainly of iron and nickel. The convective motion of this fluid metal generates the Earth's geomagnetic field through the geodynamo effect.",
+    "user_added_explanation": null,
+    "user_given_rating": 0,
+    "score": 0.00,
+    "source": "qeng",
+    "asked_in": "SSC CGL 2022 Tier 1"
+  },
+  {
+    "subject": "Geography",
+    "sub_subject": "Indian",
+    "topic": "Drainage System",
+    "sub_topic": "Peninsular Rivers",
+    "question": "Which of asdasdthe follosdfsd wing West-flowing Peninsular rivers flows through a rift valley between the Vindhya and Satpura ranges?",
+    "option_a": "Godavari",
+    "option_b": "Narmada",
+    "option_c": "Krishna",
+    "option_d": "Mahanadi",
+    "correct_answer": "b",
+    "explanation": "The Narmada River originates from the Amarkantak Plateau and flows westward through a rift valley created by faulting between the Vindhya range to the north and the Satpura range to the south.",
+    "user_added_explanation": null,
+    "user_given_rating": 0,
+    "score": 0.00,
+    "source": "qeng",
+    "asked_in": "SSC CHSL 2023"
+  }
+]

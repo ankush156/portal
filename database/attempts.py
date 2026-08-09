@@ -1,0 +1,318 @@
+"""
+Write/update path for test_attempts and test_attempt_answers.
+
+insert_attempt        — computes aggregate stats and persists the attempt.
+insert_attempt_answers — bulk-inserts one row per question.
+update_watch_out      — patches a single answer's is_watch_out flag,
+                        used when the user toggles it during post-submit
+                        review (immediate PATCH, not batched with submit).
+"""
+
+import uuid
+from datetime import datetime, timezone
+
+
+
+# Scoring constants — kept in sync with the frontend (test.js).
+# If these change, update both places.
+MARKS_CORRECT   =  2.0
+MARKS_INCORRECT = -0.5
+
+
+def _parse_iso(iso_str):
+    """
+    Parses an ISO 8601 string (with or without trailing Z) into a
+    naive UTC datetime suitable for MySQL DATETIME columns.
+    """
+    return datetime.fromisoformat(iso_str.replace("Z", "+00:00")).replace(tzinfo=None)
+
+
+def insert_attempt(conn, test_id, user_id, started_at, time_taken, answers, total_questions):
+    """
+    Computes aggregate stats from the answers list, persists the
+    test_attempts row, and returns a tuple of computed values so the
+    route can build the response without a second SELECT.
+
+    answers — list of dicts (already model_dump()'d AttemptAnswerIn).
+    """
+
+    correct_count   = sum(1 for a in answers if a["is_correct"])
+    incorrect_count = sum(
+        1 for a in answers
+        if a["selected_answer"] is not None and not a["is_correct"]
+    )
+    unanswered_count = sum(1 for a in answers if a["selected_answer"] is None)
+
+    score = round(
+        (correct_count * MARKS_CORRECT) + (incorrect_count * MARKS_INCORRECT),
+        2,
+    )
+
+    attempted = correct_count + incorrect_count
+    accuracy = round((correct_count / attempted) * 100, 2) if attempted > 0 else 0.0
+    completion_rate = round((attempted / total_questions) * 100, 2) if total_questions > 0 else 0.0
+
+    attempt_id = str(uuid.uuid4())
+    cursor = conn.cursor()
+
+    try:
+        cursor.execute(
+            """
+            INSERT INTO test_attempts (
+                attempt_id, test_id, user_id,
+                started_at, time_taken,
+                score, correct_count, incorrect_count, unanswered_count,
+                total_questions, accuracy, completion_rate
+            )
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+            """,
+            (
+                attempt_id,
+                test_id,
+                user_id,
+                _parse_iso(started_at),
+                time_taken,
+                score,
+                correct_count,
+                incorrect_count,
+                unanswered_count,
+                total_questions,
+                accuracy,
+                completion_rate,
+            ),
+        )
+
+        conn.commit()
+
+        return (
+            attempt_id,
+            score,
+            correct_count,
+            incorrect_count,
+            unanswered_count,
+            accuracy,
+            completion_rate,
+        )
+
+    finally:
+        cursor.close()
+
+
+def insert_attempt_answers(conn, attempt_id, answers):
+    """
+    Bulk-inserts one test_attempt_answers row per question.
+
+    Every question — including unanswered ones — gets a row so that
+    time_spent_seconds is recorded and aggregate counts stay consistent.
+    """
+
+    cursor = conn.cursor()
+
+    try:
+        rows = [
+            (
+                attempt_id,
+                a["question_id"],
+                a["selected_answer"],
+                a["is_correct"],
+                a["was_marked_review"],
+                a["is_watch_out"],
+                a["time_spent_seconds"],
+            )
+            for a in answers
+        ]
+
+        cursor.executemany(
+            """
+            INSERT INTO test_attempt_answers (
+                attempt_id, question_id,
+                selected_answer, is_correct,
+                was_marked_review, is_watch_out,
+                time_spent_seconds
+            )
+            VALUES (%s, %s, %s, %s, %s, %s, %s)
+            """,
+            rows,
+        )
+
+        conn.commit()
+
+    finally:
+        cursor.close()
+
+
+def update_watch_out(conn, attempt_id, question_id, is_watch_out):
+    """
+    Updates is_watch_out on a single already-persisted answer row.
+    Returns True if a row was found and updated, False otherwise.
+
+    Called by the PATCH endpoint when the user toggles watch-out
+    during the post-submit review screen.
+    """
+
+    cursor = conn.cursor()
+
+    try:
+        cursor.execute(
+            """
+            UPDATE test_attempt_answers
+            SET is_watch_out = %s
+            WHERE attempt_id = %s AND question_id = %s
+            """,
+            (is_watch_out, attempt_id, question_id),
+        )
+
+        conn.commit()
+
+        return cursor.rowcount > 0
+
+    finally:
+        cursor.close()
+
+
+def get_attempt(conn, attempt_id):
+    """
+    Returns the top-level attempt stats plus a list of every answer row
+    for that attempt. Used by GET /api/attempts/{attempt_id} to serve
+    the analysis page with all the data it needs in one call.
+
+    Returns None if the attempt_id doesn't exist.
+    """
+
+    cursor = conn.cursor(dictionary=True)
+
+    try:
+        cursor.execute(
+            """
+            SELECT
+                ta.attempt_id,
+                ta.test_id,
+                ta.user_id,
+                ta.started_at,
+                ta.time_taken,
+                ta.score,
+                ta.correct_count,
+                ta.incorrect_count,
+                ta.unanswered_count,
+                ta.total_questions,
+                ta.accuracy,
+                ta.completion_rate
+            FROM test_attempts ta
+            WHERE ta.attempt_id = %s
+            """,
+            (attempt_id,),
+        )
+
+        attempt = cursor.fetchone()
+        if not attempt:
+            return None
+
+        # Convert datetime to ISO string for JSON serialisation
+        if attempt["started_at"]:
+            attempt["started_at"] = attempt["started_at"].isoformat()
+
+        cursor.execute(
+            """
+            SELECT
+                question_id,
+                selected_answer,
+                is_correct,
+                was_marked_review,
+                is_watch_out,
+                time_spent_seconds
+            FROM test_attempt_answers
+            WHERE attempt_id = %s
+            """,
+            (attempt_id,),
+        )
+
+        attempt["answers"] = cursor.fetchall()
+        return attempt
+
+    finally:
+        cursor.close()
+
+
+def get_test_attempts_history(conn, test_id, user_id=1):
+    """
+    Returns a lightweight ordered list of all attempts for a given
+    (test_id, user_id) pair, newest first. Used to populate the
+    attempt-history dropdown on the analysis page.
+
+    Each row: { attempt_id, started_at, score, time_taken, total_questions }
+    """
+
+    cursor = conn.cursor(dictionary=True)
+
+    try:
+        cursor.execute(
+            """
+            SELECT
+                attempt_id,
+                started_at,
+                score,
+                time_taken,
+                total_questions,
+                accuracy
+            FROM test_attempts
+            WHERE test_id = %s AND user_id = %s
+            ORDER BY started_at DESC
+            """,
+            (test_id, user_id),
+        )
+
+        rows = cursor.fetchall()
+        for row in rows:
+            if row["started_at"]:
+                row["started_at"] = row["started_at"].isoformat()
+        return rows
+
+    finally:
+        cursor.close()
+
+
+def get_all_user_attempts(conn, user_id=1):
+    """
+    Returns all attempts across all tests for a given user.
+    Joins with tests and subjects to build a descriptive title.
+    """
+
+    cursor = conn.cursor(dictionary=True)
+
+    try:
+        cursor.execute(
+            """
+            SELECT
+                ta.attempt_id,
+                ta.test_id,
+                ta.started_at,
+                ta.time_taken,
+                ta.score,
+                ta.correct_count,
+                ta.incorrect_count,
+                ta.unanswered_count,
+                ta.total_questions,
+                ta.accuracy,
+                ta.completion_rate,
+                s.name as subject_name,
+                ss.name as sub_subject_name,
+                t.name as topic_name
+            FROM test_attempts ta
+            JOIN tests ts ON ta.test_id = ts.test_id
+            JOIN subjects s ON ts.subject_id = s.subject_id
+            LEFT JOIN sub_subjects ss ON ts.sub_subject_id = ss.sub_subject_id
+            LEFT JOIN topics t ON ts.topic_id = t.topic_id
+            WHERE ta.user_id = %s
+            ORDER BY ta.started_at DESC
+            """,
+            (user_id,)
+        )
+
+        rows = cursor.fetchall()
+        for row in rows:
+            if row["started_at"]:
+                row["started_at"] = row["started_at"].isoformat()
+        return rows
+
+    finally:
+        cursor.close()

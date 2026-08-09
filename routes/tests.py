@@ -1,0 +1,137 @@
+"""
+Test-generation and test-retrieval routes.
+
+POST /api/generate-test — generates and persists a test, returns
+    test_id (UUID) + questions + next_attempt_no (always 1 for a new
+    test). home.js uses these to navigate to /tests/{test_id}?attemptNo=1.
+
+GET /api/tests/{test_id} — returns the question set for an existing
+    test + next_attempt_no computed from the current attempt count.
+    The test page calls this on load (and again on retake) instead of
+    reading from sessionStorage.
+"""
+
+from fastapi import APIRouter, HTTPException
+
+from database.database import get_db_connection
+from database.question_bank import get_random_questions
+from database.tests import (
+    create_test,
+    insert_test_questions,
+    get_test_questions,
+    get_attempt_count,
+)
+from database.attempts import get_test_attempts_history
+from schemas import GenerateTestRequest
+from schemas.tests import GenerateTestResponse, GetTestResponse
+from schemas.attempts import GetAttemptHistoryResponse, AttemptHistoryItemOut
+
+
+router = APIRouter(prefix="/api", tags=["tests"])
+
+
+@router.post("/generate-test", response_model=GenerateTestResponse)
+def generate_test(payload: GenerateTestRequest):
+    """
+    Generates a test from the most specific hierarchy level provided,
+    capped at question_count (or fewer if the pool is smaller).
+
+    Persists a `tests` row (UUID PK) and a `test_questions` snapshot,
+    then returns the test_id so the frontend can navigate to
+    /tests/{test_id}?attemptNo=1 without a second round trip.
+    """
+
+    with get_db_connection() as conn:
+        questions = get_random_questions(
+            conn,
+            subject_id=payload.subject_id,
+            sub_subject_id=payload.sub_subject_id,
+            topic_id=payload.topic_id,
+            sub_topic_id=payload.sub_topic_id,
+            limit=payload.question_count,
+        )
+
+        test_id = create_test(
+            conn,
+            subject_id=payload.subject_id,
+            sub_subject_id=payload.sub_subject_id,
+            topic_id=payload.topic_id,
+            sub_topic_id=payload.sub_topic_id,
+            question_count=len(questions),
+        )
+
+        insert_test_questions(
+            conn,
+            test_id=test_id,
+            question_ids=[q["question_id"] for q in questions],
+        )
+
+    return GenerateTestResponse(
+        test_id=test_id,
+        next_attempt_no=1,
+        questions=questions,
+    )
+
+
+@router.get("/tests/{test_id}", response_model=GetTestResponse)
+def get_test(test_id: str):
+    """
+    Returns the question set for an existing test plus next_attempt_no.
+
+    Called by the test page on every load (including retakes) so it
+    always has fresh data without relying on sessionStorage. Returns
+    404 if the test_id doesn't exist.
+    """
+
+    with get_db_connection() as conn:
+        questions = get_test_questions(conn, test_id)
+
+        if not questions:
+            raise HTTPException(
+                status_code=404,
+                detail=f"Test '{test_id}' not found.",
+            )
+
+        attempt_count = get_attempt_count(conn, test_id, user_id=1)
+
+    return GetTestResponse(
+        test_id=test_id,
+        next_attempt_no=attempt_count + 1,
+        questions=questions,
+    )
+
+
+@router.get("/tests/{test_id}/attempts", response_model=GetAttemptHistoryResponse)
+def get_test_attempt_history(test_id: str):
+    """
+    Returns the full attempt history for a test (newest first).
+    Used by the analysis page to populate the history dropdown.
+    attempt_no is 1-indexed position in chronological order
+    (attempt_no=1 is the oldest, N is the latest).
+    """
+
+    with get_db_connection() as conn:
+        rows = get_test_attempts_history(conn, test_id, user_id=1)
+
+    if not rows:
+        raise HTTPException(
+            status_code=404,
+            detail=f"No attempts found for test '{test_id}'.",
+        )
+
+    total = len(rows)
+    # rows are newest-first; attempt_no is chronological (oldest=1)
+    attempts = [
+        AttemptHistoryItemOut(
+            attempt_id=row["attempt_id"],
+            attempt_no=total - idx,   # newest row gets highest attempt_no
+            started_at=row["started_at"],
+            score=row["score"],
+            time_taken=row["time_taken"],
+            accuracy=row["accuracy"],
+            total_questions=row["total_questions"],
+        )
+        for idx, row in enumerate(rows)
+    ]
+
+    return GetAttemptHistoryResponse(test_id=test_id, attempts=attempts)

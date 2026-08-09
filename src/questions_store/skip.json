@@ -1,0 +1,24 @@
+[
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "subject": "Geography",
+            "sub_subject": "Physical Geography",
+            "topic": "Geomorphology",
+            "sub_topic": "Earth's Structure & Rocks",
+            "question": "Which layer of the Earth's interior is composed primarily of molten iron and nickel and is responsible for generating Earth's magnetic field?",
+            "option_a": "Crust",
+            "option_b": "Mantle",
+            "option_c": "Outer Core",
+            "option_d": "Inner Core",
+            "correct_answer": "c",
+            "explanation": "The outer core is a liquid layer composed mainly of iron and nickel. The convective motion of this fluid metal generates the Earth's geomagnetic field through the geodynamo effect.",
+            "user_added_explanation": null,
+            "user_given_rating": 0,
+            "score": 0.0,
+            "source": "qeng",
+            "asked_in": "SSC CGL 2022 Tier 1"
+        }
+    }
+]

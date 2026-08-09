@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Performance Analysis — Test Portal</title>
+  <meta name="description" content="Detailed performance breakdown for your test attempt." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/analysis/analysis.css" />
+</head>
+<body>
+
+  <!-- ── HEADER ──────────────────────────────────────────── -->
+  <header class="site-header">
+    <div class="header-left">
+      <a href="/" class="logo-link">Test Portal</a>
+      <span class="header-divider">/</span>
+      <span class="header-sub" id="header-sub">Performance Analysis</span>
+    </div>
+
+    <div class="header-center">
+      <!-- Attempt history dropdown -->
+      <div class="attempt-dropdown-wrap" id="attempt-dropdown-wrap" style="display:none;">
+        <label class="attempt-label">Viewing:</label>
+        <select class="attempt-select" id="attempt-select"></select>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <button class="btn btn-ghost" id="btn-home" onclick="window.location.href='/'">← Home</button>
+    </div>
+  </header>
+
+  <!-- ── MAIN ────────────────────────────────────────────── -->
+  <main class="page-main" id="page-main">
+
+    <!-- Loading skeleton -->
+    <div class="loading-state" id="loading-state">
+      <div class="spinner"></div>
+      <p>Loading analysis…</p>
+    </div>
+
+    <!-- 404 / error state -->
+    <div class="error-state" id="error-state" style="display:none;">
+      <div class="error-icon">⚠️</div>
+      <h2>Attempt Not Found</h2>
+      <p>This attempt doesn't exist or hasn't been saved yet.</p>
+      <button class="btn btn-primary" onclick="window.location.href='/'">Go Home</button>
+    </div>
+
+    <!-- Main content (hidden until data loads) -->
+    <div class="content-wrap" id="content-wrap" style="display:none;">
+
+      <!-- Page title row -->
+      <div class="page-title-row">
+        <div>
+          <h1 class="page-title">Performance Analysis</h1>
+          <p class="page-sub" id="page-sub">Loading…</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-ghost" id="btn-reattempt">↺ Reattempt</button>
+          <button class="btn btn-primary" id="btn-solutions">Solutions</button>
+        </div>
+      </div>
+
+      <!-- Metric cards -->
+      <div class="metrics-grid">
+        <div class="metric-card" id="card-score">
+          <div class="metric-label">Overall Score</div>
+          <div class="metric-value" id="m-score">—</div>
+          <div class="metric-sub" id="m-score-sub"></div>
+        </div>
+        <div class="metric-card" id="card-accuracy">
+          <div class="metric-label">Accuracy</div>
+          <div class="metric-value" id="m-accuracy">—</div>
+          <div class="metric-sub" id="m-accuracy-sub"></div>
+        </div>
+        <div class="metric-card" id="card-completion">
+          <div class="metric-label">Completion Rate</div>
+          <div class="metric-value" id="m-completion">—</div>
+          <div class="metric-sub" id="m-completion-sub"></div>
+        </div>
+        <div class="metric-card" id="card-time">
+          <div class="metric-label">Avg Time / Question</div>
+          <div class="metric-value" id="m-time">—</div>
+          <div class="metric-sub" id="m-time-sub"></div>
+        </div>
+      </div>
+
+      <!-- Insight banner -->
+      <div class="insight-banner" id="insight-banner">
+        <div class="insight-icon" id="insight-icon">💡</div>
+        <div class="insight-body">
+          <div class="insight-tag">RESULT</div>
+          <div class="insight-heading" id="insight-heading">Loading…</div>
+          <div class="insight-text" id="insight-text"></div>
+        </div>
+      </div>
+
+      <!-- Question breakdown donut + stats -->
+      <div class="breakdown-row">
+        <div class="breakdown-card">
+          <div class="breakdown-title">Question Breakdown</div>
+          <div class="donut-wrap">
+            <svg class="donut-svg" viewBox="0 0 120 120" id="donut-svg">
+              <!-- drawn by JS -->
+            </svg>
+            <div class="donut-center">
+              <div class="donut-total" id="donut-total">—</div>
+              <div class="donut-label">Total</div>
+            </div>
+          </div>
+          <div class="donut-legend">
+            <div class="legend-item">
+              <span class="legend-dot correct-dot"></span>
+              <span id="legend-correct">0 Correct</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot incorrect-dot"></span>
+              <span id="legend-incorrect">0 Incorrect</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot skipped-dot"></span>
+              <span id="legend-skipped">0 Skipped</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="breakdown-card score-detail-card">
+          <div class="breakdown-title">Score Details</div>
+          <div class="score-rows">
+            <div class="score-row">
+              <span class="score-row-label">Correct</span>
+              <span class="score-row-count" id="sd-correct">0 × +2</span>
+              <span class="score-row-points positive" id="sd-correct-pts">+0</span>
+            </div>
+            <div class="score-row">
+              <span class="score-row-label">Incorrect</span>
+              <span class="score-row-count" id="sd-incorrect">0 × −0.5</span>
+              <span class="score-row-points negative" id="sd-incorrect-pts">−0</span>
+            </div>
+            <div class="score-row">
+              <span class="score-row-label">Skipped</span>
+              <span class="score-row-count" id="sd-skipped">0 × 0</span>
+              <span class="score-row-points neutral">0</span>
+            </div>
+            <div class="score-row total-row">
+              <span class="score-row-label">Total Score</span>
+              <span></span>
+              <span class="score-row-points" id="sd-total">0</span>
+            </div>
+          </div>
+          <div class="cutoff-bar-wrap">
+            <div class="cutoff-bar-label">
+              <span>0</span>
+              <span id="cutoff-bar-target">Cutoff</span>
+              <span id="cutoff-bar-max">Max</span>
+            </div>
+            <div class="cutoff-bar-track">
+              <div class="cutoff-bar-fill" id="cutoff-bar-fill"></div>
+              <div class="cutoff-bar-marker" id="cutoff-bar-marker"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content-wrap -->
+  </main>
+
+  <script src="/static/analysis/analysis.js"></script>
+</body>
+</html>

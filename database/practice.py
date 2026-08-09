@@ -1,0 +1,187 @@
+import uuid
+
+def create_practice_session(
+    conn,
+    user_id,
+    subject_id=None,
+    sub_subject_id=None,
+    topic_id=None,
+    sub_topic_id=None,
+):
+    session_id = str(uuid.uuid4())
+    cursor = conn.cursor()
+    try:
+        cursor.execute(
+            """
+            INSERT INTO practice_sessions 
+            (session_id, user_id, subject_id, sub_subject_id, topic_id, sub_topic_id)
+            VALUES (%s, %s, %s, %s, %s, %s)
+            """,
+            (session_id, user_id, subject_id, sub_subject_id, topic_id, sub_topic_id)
+        )
+        conn.commit()
+        return session_id
+    finally:
+        cursor.close()
+
+def get_more_practice_questions(conn, session_id, limit=25):
+    """
+    Fetches random questions matching the session's hierarchy that 
+    have NOT been added to this session yet.
+    """
+    cursor = conn.cursor(dictionary=True)
+    try:
+        cursor.execute(
+            "SELECT subject_id, sub_subject_id, topic_id, sub_topic_id FROM practice_sessions WHERE session_id = %s",
+            (session_id,)
+        )
+        session = cursor.fetchone()
+        if not session:
+            return []
+
+        filter_column = None
+        filter_value = None
+        for col in ["sub_topic_id", "topic_id", "sub_subject_id", "subject_id"]:
+            if session[col] is not None:
+                filter_column = col
+                filter_value = session[col]
+                break
+
+        if filter_column is None:
+            raise ValueError("Session has no hierarchy filters")
+
+        query = f"""
+            SELECT
+                q.question_id,
+                q.subject_id,
+                q.sub_subject_id,
+                q.topic_id,
+                q.sub_topic_id,
+                q.question,
+                q.option_a,
+                q.option_b,
+                q.option_c,
+                q.option_d,
+                q.correct_answer,
+                q.explanation,
+                q.source,
+                q.asked_in
+            FROM questions q
+            WHERE q.{filter_column} = %s
+            AND q.question_id NOT IN (
+                SELECT question_id FROM practice_session_questions WHERE session_id = %s
+            )
+            ORDER BY RAND()
+            LIMIT %s
+        """
+        cursor.execute(query, (filter_value, session_id, limit))
+        questions = cursor.fetchall()
+
+        if questions:
+            # Add them to the session
+            insert_q = """
+                INSERT INTO practice_session_questions (session_id, question_id)
+                VALUES (%s, %s)
+            """
+            cursor.executemany(insert_q, [(session_id, q["question_id"]) for q in questions])
+            conn.commit()
+
+        return questions
+    finally:
+        cursor.close()
+
+def save_practice_answers(conn, session_id, answers):
+    cursor = conn.cursor()
+    try:
+        query = """
+            INSERT INTO practice_answers 
+            (session_id, question_id, selected_answer, is_correct, time_spent_seconds)
+            VALUES (%s, %s, %s, %s, %s)
+            ON DUPLICATE KEY UPDATE 
+            selected_answer = VALUES(selected_answer),
+            is_correct = VALUES(is_correct),
+            time_spent_seconds = VALUES(time_spent_seconds)
+        """
+        cursor.executemany(
+            query,
+            [
+                (
+                    session_id,
+                    a.question_id,
+                    a.selected_answer,
+                    a.is_correct,
+                    a.time_spent_seconds,
+                )
+                for a in answers
+            ]
+        )
+        
+        cursor.execute("UPDATE practice_sessions SET ended_at = CURRENT_TIMESTAMP WHERE session_id = %s", (session_id,))
+        conn.commit()
+    finally:
+        cursor.close()
+
+def get_practice_sessions_history(conn, user_id):
+    """
+    Returns a list of past practice sessions for the user.
+    """
+    cursor = conn.cursor(dictionary=True)
+    try:
+        query = """
+            SELECT 
+                ps.session_id,
+                ps.started_at,
+                ps.ended_at,
+                s.name AS subject_name,
+                COUNT(psq.question_id) AS total_questions,
+                SUM(CASE WHEN pa.is_correct = 1 THEN 1 ELSE 0 END) AS correct_count,
+                SUM(CASE WHEN pa.is_correct = 0 THEN 1 ELSE 0 END) AS incorrect_count,
+                SUM(pa.time_spent_seconds) AS total_time_seconds
+            FROM practice_sessions ps
+            LEFT JOIN subjects s ON ps.subject_id = s.subject_id
+            LEFT JOIN practice_session_questions psq ON ps.session_id = psq.session_id
+            LEFT JOIN practice_answers pa ON ps.session_id = pa.session_id AND psq.question_id = pa.question_id
+            WHERE ps.user_id = %s AND ps.ended_at IS NOT NULL
+            GROUP BY ps.session_id, ps.started_at, ps.ended_at, s.name
+            ORDER BY ps.started_at DESC
+        """
+        cursor.execute(query, (user_id,))
+        return cursor.fetchall()
+    finally:
+        cursor.close()
+
+def get_practice_session_details(conn, session_id):
+    """
+    Returns the questions and user answers for a completed practice session.
+    """
+    cursor = conn.cursor(dictionary=True)
+    try:
+        query = """
+            SELECT
+                q.question_id,
+                q.subject_id,
+                q.sub_subject_id,
+                q.topic_id,
+                q.sub_topic_id,
+                q.question,
+                q.option_a,
+                q.option_b,
+                q.option_c,
+                q.option_d,
+                q.correct_answer,
+                q.explanation,
+                q.source,
+                q.asked_in,
+                pa.selected_answer,
+                pa.is_correct,
+                pa.time_spent_seconds
+            FROM practice_session_questions psq
+            JOIN questions q ON psq.question_id = q.question_id
+            LEFT JOIN practice_answers pa ON psq.session_id = pa.session_id AND q.question_id = pa.question_id
+            WHERE psq.session_id = %s
+            ORDER BY psq.added_at ASC
+        """
+        cursor.execute(query, (session_id,))
+        return cursor.fetchall()
+    finally:
+        cursor.close()

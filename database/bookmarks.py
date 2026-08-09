@@ -1,0 +1,128 @@
+"""
+Read/write path for question_bookmarks.
+
+toggle_bookmark — inserts or deletes a bookmark row and returns the
+    new bookmarked state. A single call is idempotent in either direction.
+
+get_bookmarks — returns all bookmark rows for a user, newest first.
+    Used on test page load to pre-populate the bookmark button state
+    for each question in the current test.
+"""
+
+
+def toggle_bookmark(conn, user_id, question_id, test_id=None):
+    """
+    Toggles the bookmark for (user_id, question_id).
+    If adding a bookmark, optionally stores the test_id.
+
+    Returns True  — question is now bookmarked.
+    Returns False — bookmark was removed.
+    """
+
+    cursor = conn.cursor()
+
+    try:
+        cursor.execute(
+            """
+            SELECT 1 FROM question_bookmarks
+            WHERE user_id = %s AND question_id = %s
+            """,
+            (user_id, question_id),
+        )
+
+        already_bookmarked = cursor.fetchone() is not None
+
+        if already_bookmarked:
+            cursor.execute(
+                """
+                DELETE FROM question_bookmarks
+                WHERE user_id = %s AND question_id = %s
+                """,
+                (user_id, question_id),
+            )
+            bookmarked = False
+        else:
+            cursor.execute(
+                """
+                INSERT INTO question_bookmarks (user_id, question_id, test_id)
+                VALUES (%s, %s, %s)
+                """,
+                (user_id, question_id, test_id),
+            )
+            bookmarked = True
+
+        conn.commit()
+
+        return bookmarked
+
+    finally:
+        cursor.close()
+
+
+def get_bookmarks(conn, user_id):
+    """
+    Returns all bookmarks for a user as a list of dicts:
+    [{ "question_id": "...", "created_at": <datetime> }, ...]
+
+    Ordered newest-first so the frontend can display a bookmark list
+    in chronological order if needed.
+    """
+
+    cursor = conn.cursor(dictionary=True)
+
+    try:
+        cursor.execute(
+            """
+            SELECT question_id, created_at
+            FROM question_bookmarks
+            WHERE user_id = %s
+            ORDER BY created_at DESC
+            """,
+            (user_id,),
+        )
+
+        return cursor.fetchall()
+
+    finally:
+        cursor.close()
+
+
+def get_bookmarked_questions(conn, user_id):
+    """
+    Returns full question details for all of a user's bookmarked questions.
+    """
+
+    cursor = conn.cursor(dictionary=True)
+
+    try:
+        cursor.execute(
+            """
+            SELECT
+                q.question_id,
+                q.subject_id,
+                q.sub_subject_id,
+                q.topic_id,
+                q.sub_topic_id,
+                q.question,
+                q.option_a,
+                q.option_b,
+                q.option_c,
+                q.option_d,
+                q.correct_answer,
+                q.explanation,
+                q.source,
+                q.asked_in,
+                qb.test_id
+            FROM question_bookmarks qb
+            JOIN questions q ON q.question_id = qb.question_id
+            WHERE qb.user_id = %s
+            ORDER BY qb.created_at DESC
+            """,
+            (user_id,),
+        )
+
+        return cursor.fetchall()
+
+    finally:
+        cursor.close()
+

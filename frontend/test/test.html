@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Portal - Test</title>
+  <link rel="stylesheet" href="/static/test/test.css" />
+</head>
+<body>
+
+  <header>
+    <div class="header-title">
+      <span id="test-title">Test</span>
+    </div>
+    <div class="top-controls">
+      <div class="mode-toggle" id="mode-toggle">
+        <button class="mode-btn active" id="quiz-mode-btn">Quiz Mode</button>
+        <button class="mode-btn" id="test-mode-btn">Test Mode</button>
+      </div>
+      <div class="timer-box" id="timer-display">00:00:00</div>
+    </div>
+  </header>
+
+  <div class="app-container" id="main-portal">
+    <main class="main-quiz-area">
+
+      <!-- Filter bar — shown in Analysis Mode -->
+      <div class="analysis-filters" id="analysis-filters">
+        <span class="filter-chip active" data-filter="all">All Questions</span>
+        <span class="filter-chip" data-filter="incorrect">Incorrect Only</span>
+        <span class="filter-chip" data-filter="unattempted">Unattempted Only</span>
+        <span class="filter-chip" data-filter="correct">Correct Only</span>
+      </div>
+
+      <div class="workspace-stack">
+        <div class="questions-card">
+          <div class="card-header-title">Question</div>
+          <div class="question-header">
+            <span id="q-num-display">Question 1 of 1</span>
+            <span id="q-mode-tag">Quiz Mode</span>
+          </div>
+
+          <div class="question-text-box" id="question-text"></div>
+          <div class="options-grid" id="options-container"></div>
+          <div class="time-spent-tag" id="time-spent-tag">Time spent on this question: 0s</div>
+        </div>
+
+        <div class="meaning-card" id="meaning-card">
+          <div class="meaning-header-title">Explanation</div>
+          <div class="exp-content" id="exp-content"></div>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <div class="nav-left-group">
+          <button class="action-btn secondary" id="prev-btn">Previous</button>
+          <button class="action-btn review-btn" id="review-btn">Mark for Review</button>
+          <button class="action-btn bookmark-btn" id="bookmark-btn">&#9733; Bookmark</button>
+          <button class="action-btn watch-out-btn" id="watch-out-btn">&#9888; Watch Out</button>
+        </div>
+
+        <!-- Re-attempt toggle — shown only in Analysis Mode -->
+        <div class="reattempt-toggle-box" id="reattempt-box">
+          <span class="reattempt-label">Re-attempt Questions</span>
+          <label class="switch-label">
+            <input type="checkbox" id="reattempt-switch" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="nav-right-group">
+          <button class="action-btn submit-btn" id="submit-paper-btn">Submit Test</button>
+          <button class="action-btn analysis-back-btn" id="back-report-btn" style="display:none;">Back to Report</button>
+          <button class="action-btn secondary" id="back-home-btn" style="display:none;">Back to Home</button>
+          <button class="action-btn" id="next-btn">Next</button>
+        </div>
+      </div>
+    </main>
+
+    <aside class="test-palette-sidebar">
+      <div class="score-stats">
+        <div class="stat-badge"><span class="badge-square badge-green" id="correct-cnt">0</span> Correct</div>
+        <div class="stat-badge"><span class="badge-square badge-red" id="incorrect-cnt">0</span> Incorrect</div>
+        <div class="stat-badge"><span class="badge-square badge-purple" id="review-cnt">0</span> Reviewed</div>
+        <div class="stat-badge"><span class="badge-square badge-white" id="unattempted-cnt">0</span> Remaining</div>
+      </div>
+      <div class="palette-title">QUESTION PALETTE</div>
+      <div class="palette-grid" id="palette-container"></div>
+    </aside>
+  </div>
+
+  <script src="/static/test/test.js"></script>
+</body>
+</html>

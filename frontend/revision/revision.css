@@ -1,0 +1,92 @@
+/* Custom styling for the revision page on top of home.css */
+
+.mt-4 {
+  margin-top: 1rem;
+}
+
+.section-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #4a5568;
+  margin-bottom: 8px;
+}
+
+.timeframe-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tf-btn {
+  padding: 8px 16px;
+  background-color: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #4a5568;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tf-btn:hover {
+  background-color: #e2e8f0;
+}
+
+.tf-btn.active {
+  background-color: #ebf8f0;
+  border-color: #2ebd66;
+  color: #2ebd66;
+}
+
+.date-inputs-container {
+  display: flex;
+  gap: 16px;
+}
+
+.date-inputs-container .field {
+  flex: 0 0 200px;
+}
+
+.settings-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 16px;
+}
+
+.action-btn {
+  padding: 10px 24px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: opacity 0.2s ease;
+}
+
+.action-btn:hover {
+  opacity: 0.9;
+}
+
+.action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.practice-btn {
+  background-color: #e2e8f0;
+  color: #2d3748;
+}
+
+.test-btn {
+  background-color: #2ebd66;
+  color: #ffffff;
+}
