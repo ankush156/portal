@@ -1,0 +1,136 @@
+.report-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.report-modal-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.report-modal-content {
+  background: #111827;
+  border: 1px solid #374151;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 500px;
+  padding: 20px;
+  color: #fff;
+  font-family: inherit;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+.report-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #374151;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.report-modal-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.report-modal-close {
+  background: none;
+  border: none;
+  color: #9ca3af;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.report-modal-close:hover {
+  color: #fff;
+}
+
+.report-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.report-select {
+  width: 100%;
+  padding: 10px;
+  background: #1f2937;
+  border: 1px solid #4b5563;
+  color: #fff;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+.report-select:focus {
+  outline: none;
+  border-color: #60a5fa;
+}
+
+.report-textarea {
+  width: 100%;
+  padding: 10px;
+  background: #1f2937;
+  border: 1px solid #4b5563;
+  color: #fff;
+  border-radius: 6px;
+  min-height: 100px;
+  resize: vertical;
+  font-family: inherit;
+}
+
+.report-textarea:focus {
+  outline: none;
+  border-color: #60a5fa;
+}
+
+.report-submit-btn {
+  background: #a5f3fc;
+  color: #0891b2;
+  font-weight: 600;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: opacity 0.2s;
+}
+
+.report-submit-btn:hover {
+  opacity: 0.9;
+}
+
+.report-submit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.report-error {
+  color: #ef4444;
+  font-size: 0.9rem;
+  display: none;
+}
+.report-error.visible {
+  display: block;
+}
+
+/* In-test Report Button state */
+.report-btn.reported {
+  color: #ef4444;
+  opacity: 0.7;
+  cursor: default;
+}
+.report-btn.reported:hover {
+  background: transparent;
+  color: #ef4444;
+}

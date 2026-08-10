@@ -146,13 +146,14 @@ def patch_watch_out(attempt_id: str, question_id: str, payload: WatchOutUpdate):
 
 
 @router.get("/user/attempts", response_model=GetUserAttemptsResponse)
-def get_user_attempts():
+def get_user_attempts(limit: int = 15, offset: int = 0):
     """
-    Returns all attempts across all tests for the current user (hardcoded to user 1 for now).
+    Returns attempts across all tests for the current user (hardcoded to user 1 for now).
+    Supports pagination via limit and offset.
     """
 
     with get_db_connection() as conn:
-        rows = get_all_user_attempts(conn, user_id=1)
+        rows = get_all_user_attempts(conn, user_id=1, limit=limit, offset=offset)
 
     attempts = [
         UserAttemptItemOut(**row)

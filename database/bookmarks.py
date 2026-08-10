@@ -112,7 +112,14 @@ def get_bookmarked_questions(conn, user_id):
                 q.explanation,
                 q.source,
                 q.asked_in,
-                qb.test_id
+                qb.test_id,
+                (
+                    SELECT ta.attempt_id 
+                    FROM test_attempts ta 
+                    WHERE ta.test_id = qb.test_id AND ta.user_id = qb.user_id 
+                    ORDER BY ta.started_at DESC 
+                    LIMIT 1
+                ) as latest_attempt_id
             FROM question_bookmarks qb
             JOIN questions q ON q.question_id = qb.question_id
             WHERE qb.user_id = %s

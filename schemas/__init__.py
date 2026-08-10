@@ -104,6 +104,9 @@ class QuestionOut(CamelModel):
     source: str | None = None
     asked_in: str | None = None
     test_id: str | None = None
+    latest_attempt_id: str | None = None
+    is_reported: bool = False
+    is_active: bool = True
 
 
 class HierarchyResponse(CamelModel):

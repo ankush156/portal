@@ -168,6 +168,7 @@ function renderPage(data) {
   });
 
   document.getElementById("btn-reattempt").addEventListener("click", () => {
+    if (!confirm("Are you sure you want to start a new reattempt for this test?")) return;
     window.location.href = `/tests/${testId}`;
   });
 

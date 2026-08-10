@@ -13,6 +13,7 @@ GetTestResponse — returned by GET /api/tests/{test_id}.
 """
 
 from schemas import CamelModel, QuestionOut
+from typing import Optional
 
 
 class GenerateTestResponse(CamelModel):
@@ -36,5 +37,7 @@ class GetTestResponse(CamelModel):
     """
 
     test_id: str
+    test_name: Optional[str] = None
     next_attempt_no: int
+    is_mock_test: bool = False
     questions: list[QuestionOut]

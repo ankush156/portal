@@ -31,7 +31,6 @@ body {
 
 /* ── Main ────────────────────────────────────── */
 .main {
-  margin-left: var(--sidebar-width);
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -153,13 +152,13 @@ body {
 }
 
 /* ── Test cards ────────────────────────────────── */
-.cards-list { display: flex; flex-direction: column; gap: 12px; }
+.cards-list { display: flex; flex-direction: column; gap: 8px; }
 
 .test-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 18px 22px;
+  border-radius: 10px;
+  padding: 12px 18px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -226,6 +225,66 @@ body {
   transition: all .15s;
 }
 .btn-outline:hover { border-color: #64748b; background: rgba(255,255,255,.04); }
+
+.btn-delete {
+  background: transparent;
+  color: #f87171;
+  border: 1px solid rgba(248,113,113,.3);
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all .15s;
+  line-height: 1;
+}
+.btn-delete:hover { background: rgba(248,113,113,.1); border-color: #f87171; }
+
+/* ── Delete confirm modal ───────────────────────── */
+.confirm-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.6);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+}
+.confirm-overlay.open { display: flex; }
+.confirm-box {
+  background: #1e293b;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 28px 32px;
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+}
+.confirm-title { font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+.confirm-sub { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 24px; line-height: 1.5; }
+.confirm-actions { display: flex; gap: 10px; justify-content: center; }
+.btn-confirm-delete {
+  background: #dc2626;
+  color: #fff;
+  border: none;
+  padding: 9px 22px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: background .15s;
+}
+.btn-confirm-delete:hover { background: #b91c1c; }
+.btn-confirm-cancel {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  padding: 9px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+.btn-confirm-cancel:hover { color: var(--text); }
 
 /* ── Empty state ────────────────────────────────── */
 .empty-state {

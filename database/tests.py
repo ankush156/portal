@@ -111,16 +111,29 @@ def get_test_questions(conn, test_id):
                 q.user_given_rating,
                 q.user_given_rating_updated_at,
                 q.source,
-                q.asked_in
+                q.asked_in,
+                q.is_active,
+                IF(rq.report_id IS NOT NULL, TRUE, FALSE) AS is_reported
             FROM test_questions tq
             JOIN questions q ON tq.question_id = q.question_id
+            LEFT JOIN reported_questions rq ON q.question_id = rq.question_id AND rq.user_id = 1 AND rq.status = 'pending'
             WHERE tq.test_id = %s
             ORDER BY tq.sequence
             """,
             (test_id,),
         )
 
-        return cursor.fetchall()
+        questions = cursor.fetchall()
+        for q in questions:
+            if not q.get("is_active", True):
+                q["question"] = "This question has been removed."
+                q["option_a"] = "-"
+                q["option_b"] = "-"
+                q["option_c"] = "-"
+                q["option_d"] = "-"
+                q["correct_answer"] = ""
+                q["explanation"] = "N/A"
+        return questions
 
     finally:
         cursor.close()

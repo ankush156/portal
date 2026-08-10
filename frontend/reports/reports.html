@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reported Questions — Test Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/reports/reports.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-left">
+      <a href="/" class="logo-link">Test Portal</a>
+      <span class="header-divider">/</span>
+      <span class="header-sub">Reported Questions</span>
+    </div>
+    <div class="header-right">
+      <button class="btn btn-ghost" onclick="window.location.href='/'">← Home</button>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="content-wrap">
+      
+      <div class="tabs-wrap" id="tabs-wrap">
+        <button class="tab-btn active" data-tab="pending">Reported Questions</button>
+        <button class="tab-btn" data-tab="solved">Solved Questions</button>
+      </div>
+
+      <div class="reports-list" id="reports-list">
+        <!-- Rendered by JS -->
+        <div class="loading-state" id="loading-state">
+          <div class="spinner"></div>
+          <p>Loading reports…</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Edit Question Modal -->
+  <div class="modal-overlay" id="edit-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Edit Question</h3>
+        <button class="modal-close" id="edit-modal-close">×</button>
+      </div>
+      <div class="modal-body">
+        <label>Question</label>
+        <textarea id="edit-q-text" class="form-input"></textarea>
+        
+        <label>Option A</label>
+        <input type="text" id="edit-opt-a" class="form-input" />
+        
+        <label>Option B</label>
+        <input type="text" id="edit-opt-b" class="form-input" />
+        
+        <label>Option C</label>
+        <input type="text" id="edit-opt-c" class="form-input" />
+        
+        <label>Option D</label>
+        <input type="text" id="edit-opt-d" class="form-input" />
+        
+        <label>Correct Answer (a/b/c/d)</label>
+        <select id="edit-correct-ans" class="form-input">
+          <option value="a">A</option>
+          <option value="b">B</option>
+          <option value="c">C</option>
+          <option value="d">D</option>
+        </select>
+
+        <label>Explanation</label>
+        <textarea id="edit-explanation" class="form-input"></textarea>
+
+        <div class="modal-actions">
+          <button class="btn btn-primary" id="save-edit-btn">Save Changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/reports/reports.js"></script>
+</body>
+</html>

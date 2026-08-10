@@ -28,6 +28,12 @@ const panelSave    = document.getElementById('panel-save');
 const jsonTextarea = document.getElementById('json-textarea');
 const panelError   = document.getElementById('panel-error');
 
+const confirmOverlay = document.getElementById('confirm-overlay');
+const confirmSub     = document.getElementById('confirm-sub');
+const confirmCancel  = document.getElementById('confirm-cancel');
+const confirmDelete  = document.getElementById('confirm-delete');
+let pendingDeleteId  = null;
+
 // ── Subject emoji map ─────────────────────────────────────
 const subjectEmojis = {
   english:     '📝',
@@ -159,6 +165,7 @@ function buildCards() {
         ` : `
           <button class="btn-start" data-id="${t.mock_test_id}" data-action="start">Start Now</button>
         `}
+        <button class="btn-delete" data-id="${t.mock_test_id}" data-name="${t.mock_name}" data-has-attempt="${hasAttempt}" data-action="delete" title="Delete mock test">&#x1F5D1;</button>
       </div>
     `;
     cardsList.appendChild(card);
@@ -170,14 +177,19 @@ function buildCards() {
       btn.dataset.action,
       btn.dataset.id,
       btn.dataset.attempt,
-      btn.dataset.test
+      btn.dataset.test,
+      btn.dataset.name,
+      btn.dataset.hasAttempt
     ));
   });
 }
 
 // ── Card actions ──────────────────────────────────────────
-async function handleCardAction(action, mockTestId, attemptId, testId) {
+async function handleCardAction(action, mockTestId, attemptId, testId, mockName, hasAttempt) {
   if (action === 'start' || action === 'reattempt') {
+    if (action === 'reattempt') {
+      if (!confirm("Are you sure you want to start a new reattempt for this mock test?")) return;
+    }
     try {
       const res = await fetch(`/api/mock-tests/${mockTestId}/start`, { method: 'POST' });
       const data = await res.json();
@@ -191,13 +203,47 @@ async function handleCardAction(action, mockTestId, attemptId, testId) {
     if (attemptId) {
       window.location.href = `/analysis/${attemptId}`;
     } else if (testId) {
-      // Fallback: go to the test in analysis mode
       window.location.href = `/tests/${testId}?attemptNo=1`;
     } else {
       console.error('No attempt or test ID available for analysis.');
     }
+  } else if (action === 'delete') {
+    pendingDeleteId = mockTestId;
+    if (hasAttempt === 'true') {
+      confirmSub.textContent = `"${mockName}" has attempts. It will be hidden but your history stays intact.`;
+    } else {
+      confirmSub.textContent = `"${mockName}" has no attempts and will be permanently deleted.`;
+    }
+    confirmOverlay.classList.add('open');
   }
 }
+
+// ── Confirm modal actions ────────────────────────────────
+confirmCancel.addEventListener('click', () => {
+  confirmOverlay.classList.remove('open');
+  pendingDeleteId = null;
+});
+
+confirmDelete.addEventListener('click', async () => {
+  if (!pendingDeleteId) return;
+  confirmDelete.disabled = true;
+  confirmDelete.textContent = 'Deleting...';
+  try {
+    const res = await fetch(`/api/mock-tests/${pendingDeleteId}`, { method: 'DELETE' });
+    if (res.ok) {
+      confirmOverlay.classList.remove('open');
+      pendingDeleteId = null;
+      await fetchTests();
+    } else {
+      alert('Failed to delete mock test.');
+    }
+  } catch (err) {
+    alert('Network error: ' + err.message);
+  } finally {
+    confirmDelete.disabled = false;
+    confirmDelete.textContent = 'Delete';
+  }
+});
 
 // ── Main render ───────────────────────────────────────────
 function render() {

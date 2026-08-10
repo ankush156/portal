@@ -33,9 +33,13 @@ const nextBtn = document.getElementById("next-btn");
 const reviewBtn = document.getElementById("review-btn");
 const bookmarkBtn = document.getElementById("bookmark-btn");
 const watchOutBtn = document.getElementById("watch-out-btn");
+const reportBtn = document.getElementById("report-btn");
 const submitBtn = document.getElementById("submit-paper-btn");
 const generateMoreBtn = document.getElementById("generate-more-btn");
 const backHomeBtn = document.getElementById("back-home-btn");
+const pauseBtn = document.getElementById("pause-btn");
+const pauseOverlay = document.getElementById("pause-overlay");
+const resumeBtn = document.getElementById("resume-btn");
 
 const correctCntEl = document.getElementById("correct-cnt");
 const incorrectCntEl = document.getElementById("incorrect-cnt");
@@ -135,6 +139,21 @@ function wireEvents() {
   reviewBtn.addEventListener("click", toggleReview);
   bookmarkBtn.addEventListener("click", toggleBookmark);
   watchOutBtn.addEventListener("click", toggleWatchOut);
+  reportBtn?.addEventListener("click", () => {
+    if (window.showReportModal && !questions[currentIdx].isReported) {
+      window.showReportModal(questions[currentIdx].questionId);
+    }
+  });
+
+  window.onReportSubmitted = (questionId) => {
+    const q = questions.find(q => q.questionId === questionId);
+    if (q) {
+      q.isReported = true;
+      if (questions[currentIdx].questionId === questionId) {
+        loadQuestion();
+      }
+    }
+  };
   submitBtn.addEventListener("click", confirmSubmit);
   generateMoreBtn.addEventListener("click", fetchMoreQuestions);
   backHomeBtn.addEventListener("click", () => (window.location.href = "/practice"));
@@ -177,6 +196,23 @@ function startTimers() {
   }, 1000);
 }
 
+function stopTimers() {
+  clearInterval(mainTimerInterval);
+  clearInterval(qTimerInterval);
+}
+
+if (pauseBtn && resumeBtn && pauseOverlay) {
+  pauseBtn.addEventListener("click", () => {
+    stopTimers();
+    pauseOverlay.style.display = "flex";
+  });
+  
+  resumeBtn.addEventListener("click", () => {
+    startTimers();
+    pauseOverlay.style.display = "none";
+  });
+}
+
 function formatHMS(totalSeconds) {
   const h = String(Math.floor(totalSeconds / 3600)).padStart(2, "0");
   const m = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, "0");
@@ -216,6 +252,10 @@ function loadQuestion() {
       if (effectiveAnswer === key && key !== q.correctAnswer) btn.classList.add("incorrect-show");
     }
 
+    if (q.isActive === false) {
+      btn.disabled = true;
+    }
+
     btn.addEventListener("click", () => selectAnswer(key));
     optionsContainer.appendChild(btn);
   });
@@ -233,6 +273,21 @@ function loadQuestion() {
   bookmarkBtn.classList.toggle("active", bookmarkStatus[currentIdx]);
   watchOutBtn.textContent = isWatchOut[currentIdx] ? "⚠ Watching" : "⚠ Watch Out";
   watchOutBtn.classList.toggle("active", isWatchOut[currentIdx]);
+
+  if (q.isActive === false) {
+    if (reportBtn) reportBtn.style.display = "none";
+  } else if (reportBtn) {
+    reportBtn.style.display = "inline-block";
+    if (q.isReported) {
+      reportBtn.textContent = "🚩 Reported";
+      reportBtn.classList.add("reported");
+      reportBtn.disabled = true;
+    } else {
+      reportBtn.textContent = "🚩 Report";
+      reportBtn.classList.remove("reported");
+      reportBtn.disabled = false;
+    }
+  }
 
   prevBtn.disabled = currentIdx === 0;
   
@@ -418,46 +473,83 @@ async function fetchMoreQuestions() {
 }
 
 async function confirmSubmit() {
-  if (!confirm("Are you sure you want to end your practice session?")) return;
+  const total = questions.length;
+  let answered = 0;
+  let notAnswered = 0;
+  let notVisited = 0;
+  let markedReview = 0;
+  let markedAnswered = 0;
 
-  clearInterval(mainTimerInterval);
-  clearInterval(qTimerInterval);
-  submitted = true;
+  for (let i = 0; i < total; i++) {
+    const ans = userAnswers[i];
+    const rev = reviewStatus[i];
+    const vis = visitedStatus[i];
 
-  submitBtn.disabled = true;
-  submitBtn.textContent = "Submitting…";
-  generateMoreBtn.style.display = "none";
-  nextBtn.style.display = "inline-block";
-
-  const answersPayload = questions.map((q, i) => ({
-    questionId: q.questionId,
-    selectedAnswer: userAnswers[i],
-    isCorrect: userAnswers[i] !== null && userAnswers[i] === q.correctAnswer,
-    timeSpentSeconds: questionTimeSpent[i],
-  }));
-
-  try {
-    const res = await fetch("/api/practice/submit", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ sessionId, answers: answersPayload })
-    });
-    if (!res.ok) console.error("Failed to save practice answers");
-  } catch (err) {
-    console.error("Submit error:", err);
+    if (ans !== null && rev) {
+      markedAnswered++;
+    } else if (ans !== null && !rev) {
+      answered++;
+    } else if (ans === null && rev) {
+      markedReview++;
+    } else if (ans === null && !rev && vis) {
+      notAnswered++;
+    } else if (ans === null && !rev && !vis) {
+      notVisited++;
+    }
   }
 
-  // Switch to review mode inline
-  document.getElementById("mode-toggle").style.display = "none";
-  analysisFilters.style.display = "flex";
-  submitBtn.style.display = "none";
-  backHomeBtn.style.display = "inline-block";
-  document.getElementById("q-mode-tag").textContent = "Review Mode";
-  document.body.classList.add("analysis-mode");
-  
-  reviewFilter = "all";
-  currentIdx = 0;
-  loadQuestion();
+  const timeString = formatHMS ? formatHMS(totalTimerSeconds) : "00:00:00";
+
+  const stats = {
+    total,
+    answered,
+    notAnswered,
+    notVisited,
+    markedReview,
+    markedAnswered,
+    timeRemaining: timeString
+  };
+
+  showSubmitModal(stats, async () => {
+    clearInterval(mainTimerInterval);
+    clearInterval(qTimerInterval);
+    submitted = true;
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Submitting…";
+    generateMoreBtn.style.display = "none";
+    nextBtn.style.display = "inline-block";
+
+    const answersPayload = questions.map((q, i) => ({
+      questionId: q.questionId,
+      selectedAnswer: userAnswers[i],
+      isCorrect: userAnswers[i] !== null && userAnswers[i] === q.correctAnswer,
+      timeSpentSeconds: questionTimeSpent[i],
+    }));
+
+    try {
+      const res = await fetch("/api/practice/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sessionId, answers: answersPayload })
+      });
+      if (!res.ok) console.error("Failed to save practice answers");
+    } catch (err) {
+      console.error("Submit error:", err);
+    }
+
+    // Switch to review mode inline
+    document.getElementById("mode-toggle").style.display = "none";
+    analysisFilters.style.display = "flex";
+    submitBtn.style.display = "none";
+    backHomeBtn.style.display = "inline-block";
+    document.getElementById("q-mode-tag").textContent = "Review Mode";
+    document.body.classList.add("analysis-mode");
+    
+    reviewFilter = "all";
+    currentIdx = 0;
+    loadQuestion();
+  });
 }
 
 init();

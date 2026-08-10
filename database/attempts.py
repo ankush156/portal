@@ -271,10 +271,11 @@ def get_test_attempts_history(conn, test_id, user_id=1):
         cursor.close()
 
 
-def get_all_user_attempts(conn, user_id=1):
+def get_all_user_attempts(conn, user_id=1, limit=15, offset=0):
     """
     Returns all attempts across all tests for a given user.
     Joins with tests and subjects to build a descriptive title.
+    Supports pagination.
     """
 
     cursor = conn.cursor(dictionary=True)
@@ -296,16 +297,19 @@ def get_all_user_attempts(conn, user_id=1):
                 ta.completion_rate,
                 s.name as subject_name,
                 ss.name as sub_subject_name,
-                t.name as topic_name
+                t.name as topic_name,
+                mt.mock_name
             FROM test_attempts ta
             JOIN tests ts ON ta.test_id = ts.test_id
             JOIN subjects s ON ts.subject_id = s.subject_id
             LEFT JOIN sub_subjects ss ON ts.sub_subject_id = ss.sub_subject_id
             LEFT JOIN topics t ON ts.topic_id = t.topic_id
+            LEFT JOIN mock_tests mt ON ts.mock_test_id = mt.mock_test_id
             WHERE ta.user_id = %s
             ORDER BY ta.started_at DESC
+            LIMIT %s OFFSET %s
             """,
-            (user_id,)
+            (user_id, limit, offset)
         )
 
         rows = cursor.fetchall()

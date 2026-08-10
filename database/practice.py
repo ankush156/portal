@@ -66,12 +66,14 @@ def get_more_practice_questions(conn, session_id, limit=25):
                 q.explanation,
                 q.user_added_explanation,
                 q.user_added_explanation_updated_at,
-                q.user_given_rating,
                 q.user_given_rating_updated_at,
                 q.source,
-                q.asked_in
+                q.asked_in,
+                IF(rq.report_id IS NOT NULL, TRUE, FALSE) AS is_reported
             FROM questions q
+            LEFT JOIN reported_questions rq ON q.question_id = rq.question_id AND rq.user_id = 1 AND rq.status = 'pending'
             WHERE q.{filter_column} = %s
+            AND q.is_active = TRUE
             AND q.question_id NOT IN (
                 SELECT question_id FROM practice_session_questions WHERE session_id = %s
             )
@@ -182,14 +184,27 @@ def get_practice_session_details(conn, session_id):
                 q.asked_in,
                 pa.selected_answer,
                 pa.is_correct,
-                pa.time_spent_seconds
+                pa.time_spent_seconds,
+                q.is_active,
+                IF(rq.report_id IS NOT NULL, TRUE, FALSE) AS is_reported
             FROM practice_session_questions psq
             JOIN questions q ON psq.question_id = q.question_id
             LEFT JOIN practice_answers pa ON psq.session_id = pa.session_id AND q.question_id = pa.question_id
+            LEFT JOIN reported_questions rq ON q.question_id = rq.question_id AND rq.user_id = 1 AND rq.status = 'pending'
             WHERE psq.session_id = %s
             ORDER BY psq.added_at ASC
         """
         cursor.execute(query, (session_id,))
-        return cursor.fetchall()
+        questions = cursor.fetchall()
+        for q in questions:
+            if not q.get("is_active", True):
+                q["question"] = "This question has been removed."
+                q["option_a"] = "-"
+                q["option_b"] = "-"
+                q["option_c"] = "-"
+                q["option_d"] = "-"
+                q["correct_answer"] = ""
+                q["explanation"] = "N/A"
+        return questions
     finally:
         cursor.close()

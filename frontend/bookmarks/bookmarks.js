@@ -171,7 +171,7 @@ function renderBookmarks(questions) {
       <div class="options-list">${optionsHTML}</div>
       <div class="card-actions" style="display: flex; justify-content: space-between; align-items: center;">
         <button class="toggle-solution-btn">Show Solution</button>
-        ${q.testId ? `<a href="/tests/${q.testId}" style="font-size: 13px; color: #3182ce; text-decoration: none; font-weight: 500;">View Source Test &rarr;</a>` : ''}
+        ${q.testId ? `<a href="/tests/${q.testId}${q.latestAttemptId ? `?mode=analysis&attemptId=${q.latestAttemptId}&qId=${q.questionId}` : `?qId=${q.questionId}`}" style="font-size: 13px; color: #3182ce; text-decoration: none; font-weight: 500;">View Source Test &rarr;</a>` : ''}
       </div>
       <div class="solution-box">
         <strong>Correct Answer: ${q.correctAnswer}</strong>

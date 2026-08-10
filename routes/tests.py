@@ -99,10 +99,46 @@ def get_test(test_id: str):
             )
 
         attempt_count = get_attempt_count(conn, test_id, user_id=1)
+        
+        cursor = conn.cursor(dictionary=True)
+        cursor.execute(
+            """
+            SELECT 
+                t.mock_test_id, 
+                mt.mock_name,
+                s.name as subject_name,
+                t_table.name as topic_name
+            FROM tests t
+            LEFT JOIN mock_tests mt ON t.mock_test_id = mt.mock_test_id
+            LEFT JOIN subjects s ON t.subject_id = s.subject_id
+            LEFT JOIN topics t_table ON t.topic_id = t_table.topic_id
+            WHERE t.test_id = %s
+            """, 
+            (test_id,)
+        )
+        test_row = cursor.fetchone()
+        cursor.close()
+
+        is_mock_test = False
+        test_name = "Practice Test"
+        if test_row:
+            if test_row["mock_test_id"]:
+                is_mock_test = True
+                test_name = test_row["mock_name"] or "Mock Test"
+            else:
+                parts = []
+                if test_row["subject_name"]:
+                    parts.append(test_row["subject_name"])
+                if test_row["topic_name"]:
+                    parts.append(test_row["topic_name"])
+                if parts:
+                    test_name = " - ".join(parts)
 
     return GetTestResponse(
         test_id=test_id,
+        test_name=test_name,
         next_attempt_no=attempt_count + 1,
+        is_mock_test=is_mock_test,
         questions=questions,
     )
 

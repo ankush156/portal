@@ -180,7 +180,7 @@ All tables are created and the guest user is seeded automatically on the first s
 
 | Method | Endpoint | Description |
 |---|---|---|
-| `POST` | `/api/generate-test` | Generate a new test with optional filters |
+| `POST` | `/api/generate-test` | Generate a new test with optional filters (Max 100 questions per request) |
 | `GET` | `/api/tests/{test_id}` | Get questions for an existing test |
 | `GET` | `/api/tests/{test_id}/attempts` | Get attempt history for a test |
 
@@ -191,15 +191,15 @@ All tables are created and the guest user is seeded automatically on the first s
 | `POST` | `/api/attempts` | Submit a completed test attempt |
 | `GET` | `/api/attempts/{attempt_id}` | Get full attempt detail |
 | `PATCH` | `/api/attempts/{attempt_id}/answers/{question_id}/watch-out` | Toggle watch-out flag |
-| `GET` | `/api/user/attempts` | Get all attempts for the current user |
+| `GET` | `/api/user/attempts` | Get all attempts for the current user (Supports `limit` and `offset` for infinite scrolling) |
 
 ### Bookmarks
 
 | Method | Endpoint | Description |
 |---|---|---|
 | `GET` | `/api/bookmarks` | List all bookmarks |
-| `POST` | `/api/bookmarks` | Add a bookmark |
-| `DELETE` | `/api/bookmarks/{question_id}` | Remove a bookmark |
+| `POST` | `/api/bookmarks/toggle` | Add or remove a bookmark |
+| `GET` | `/api/user/bookmarked-questions` | List bookmarked questions with source links mapped to analysis view |
 
 ### Revision
 
@@ -226,12 +226,13 @@ All tables are created and the guest user is seeded automatically on the first s
 | `GET` | `/api/mock-tests` | List all mock tests with attempt info |
 | `POST` | `/api/mock-tests` | Ingest a mock test from JSON |
 | `POST` | `/api/mock-tests/{mock_test_id}/start` | Start a mock test session |
+| `DELETE` | `/api/mock-tests/{mock_test_id}` | Soft/hard delete a mock test |
 
 ---
 
 ## 📥 Mock Test JSON Format
 
-Paste the following structure into the **Ingest** panel on the Mock Tests page:
+Paste the following structure into the **Ingest** panel on the Mock Tests page. (Internal fields like `score` and `user_added_explanation` should be omitted as they are populated automatically):
 
 ```json
 {
@@ -269,6 +270,9 @@ Every question has a `score` field (default `60.00`). After each attempt the sco
 
 ## 📝 Notes
 
+- **Infinite Scrolling**: The Attempted Tests page lazy-loads your history seamlessly using Intersection Observers and backend offset/limit pagination.
+- **Smart Bookmarks**: Viewing a bookmarked question's source test automatically resolves to your most recent attempt's analysis page and scrolls/jumps right to that specific question.
+- **Mock Test Deletion**: Deleting mock tests performs a soft-delete if attempt history exists (preserving your analytics), or a hard-delete if the test was never attempted.
 - The app currently uses a **hardcoded `user_id = 1`** (the `guest` user). Multi-user auth can be added by replacing the hardcoded value with a proper authentication layer.
 - Static assets are served from `/static/` which maps directly to the `frontend/` directory.
 - The interactive API docs (Swagger UI) are available at **http://127.0.0.1:8000/docs**.

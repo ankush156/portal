@@ -123,6 +123,7 @@ def create_tables():
 
                 source VARCHAR(255),
                 asked_in VARCHAR(255),
+                is_active BOOLEAN DEFAULT TRUE,
 
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
 
@@ -169,6 +170,7 @@ def create_tables():
                 category       VARCHAR(255) NOT NULL,
                 subject_id     INT NOT NULL,
                 total_questions INT NOT NULL,
+                is_active      BOOLEAN DEFAULT TRUE,
                 created_at     TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
 
                 FOREIGN KEY (subject_id)
@@ -349,6 +351,25 @@ def create_tables():
                 PRIMARY KEY (session_id, question_id),
                 FOREIGN KEY (session_id) REFERENCES practice_sessions(session_id),
                 FOREIGN KEY (question_id) REFERENCES questions(question_id)
+            )
+        """)
+
+        # --------------------------------------------------------
+        # REPORTED QUESTIONS
+        # --------------------------------------------------------
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS reported_questions (
+                report_id CHAR(36) PRIMARY KEY,
+                question_id CHAR(36) NOT NULL,
+                user_id INT NOT NULL,
+                reason VARCHAR(255) NOT NULL,
+                comments TEXT,
+                status ENUM('pending', 'solved') DEFAULT 'pending',
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                solved_at TIMESTAMP NULL,
+                
+                FOREIGN KEY (question_id) REFERENCES questions(question_id),
+                FOREIGN KEY (user_id) REFERENCES users(user_id)
             )
         """)
 

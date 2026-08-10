@@ -16,6 +16,7 @@ from database.mock_tests import (
     get_mock_test_question_ids,
     insert_mock_test,
     link_mock_test_questions,
+    delete_mock_test,
 )
 from database.tests import create_test, insert_test_questions
 from database.models import (
@@ -90,6 +91,7 @@ def ingest_mock_test(payload: IngestMockTestRequest):
         # 1. Resolve hierarchy IDs (get or create)
         subject_id = get_or_create_subject(conn, data["subject"])
         question_ids = []
+        seen_ids = set()
 
         for q in questions:
             sub_subject_id = get_or_create_sub_subject(conn, subject_id, q.get("sub_subject", "General"))
@@ -121,7 +123,10 @@ def ingest_mock_test(payload: IngestMockTestRequest):
                     "asked_in":      q.get("asked_in"),
                 })
 
-            question_ids.append(qid)
+            # Skip duplicate question_ids within this mock test
+            if qid not in seen_ids:
+                seen_ids.add(qid)
+                question_ids.append(qid)
 
         # 3. Create mock test record
         mock_test_id = insert_mock_test(
@@ -140,6 +145,19 @@ def ingest_mock_test(payload: IngestMockTestRequest):
         "mock_test_id": mock_test_id,
         "total_questions": len(question_ids),
     }
+
+
+@router.delete("/mock-tests/{mock_test_id}")
+def delete_mock_test_route(mock_test_id: str):
+    """
+    Smart delete a mock test.
+    - No attempts → hard delete (removes mock, links, and test sessions).
+    - Has attempts → soft delete (sets is_active=FALSE to preserve history).
+    Questions in the questions table are always preserved.
+    """
+    with get_db_connection() as conn:
+        was_soft = delete_mock_test(conn, mock_test_id)
+    return {"success": True, "soft_deleted": was_soft}
 
 
 @router.post("/mock-tests/{mock_test_id}/start")

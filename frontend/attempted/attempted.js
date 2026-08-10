@@ -1,37 +1,97 @@
 document.addEventListener("DOMContentLoaded", () => {
   const container = document.getElementById("attempts-container");
-  
-  async function fetchAttempts() {
+  let currentOffset = 0;
+  let currentLimit = 15;
+  let isFetching = false;
+  let hasMore = true;
+
+  let trigger = document.getElementById("infinite-scroll-trigger");
+  if (!trigger) {
+    trigger = document.createElement("div");
+    trigger.id = "infinite-scroll-trigger";
+    trigger.style = "height: 20px; width: 100%;";
+    container.parentNode.appendChild(trigger);
+  }
+
+  let loadingMoreState = document.getElementById("loading-more-state");
+  if (!loadingMoreState) {
+    loadingMoreState = document.createElement("div");
+    loadingMoreState.id = "loading-more-state";
+    loadingMoreState.className = "loading-state";
+    loadingMoreState.style = "display: none; padding: 20px;";
+    loadingMoreState.textContent = "Loading more...";
+    container.parentNode.appendChild(loadingMoreState);
+  }
+
+  async function fetchAttempts(offset, limit) {
+    if (isFetching || !hasMore) return;
+    isFetching = true;
+    
+    if (offset > 0) {
+      loadingMoreState.style.display = "block";
+    }
+
     try {
-      const res = await fetch("/api/user/attempts");
+      const res = await fetch(`/api/user/attempts?offset=${offset}&limit=${limit}`);
       if (!res.ok) {
         throw new Error(`Failed to load attempts: ${res.status}`);
       }
       
       const data = await res.json();
-      renderAttempts(data.attempts);
+      
+      if (data.attempts.length < limit) {
+        hasMore = false;
+      }
+      
+      if (offset === 0) {
+        container.innerHTML = "";
+      }
+      
+      renderAttempts(data.attempts, offset === 0);
+      
+      currentOffset += data.attempts.length;
+      
     } catch (error) {
       console.error(error);
-      container.innerHTML = `<div class="loading-state">Failed to load attempts. Please try again later.</div>`;
+      if (offset === 0) {
+        container.innerHTML = `<div class="loading-state">Failed to load attempts. Please try again later.</div>`;
+      }
+    } finally {
+      isFetching = false;
+      loadingMoreState.style.display = "none";
     }
   }
 
-  function renderAttempts(attempts) {
-    if (!attempts || attempts.length === 0) {
+  // Intersection Observer for Infinite Scroll
+  const observer = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting && hasMore && !isFetching) {
+      fetchAttempts(currentOffset, 10);
+    }
+  }, { rootMargin: '100px' });
+  
+  if (trigger) {
+    observer.observe(trigger);
+  }
+
+  function renderAttempts(attempts, isFirstLoad) {
+    if (isFirstLoad && (!attempts || attempts.length === 0)) {
       container.innerHTML = `<div class="loading-state">No attempted tests found.</div>`;
       return;
     }
 
-    container.innerHTML = "";
 
     attempts.forEach(attempt => {
       // Build title
-      let titleParts = [];
-      if (attempt.subjectName) titleParts.push(attempt.subjectName);
-      if (attempt.subSubjectName) titleParts.push(attempt.subSubjectName);
-      if (attempt.topicName) titleParts.push(`(${attempt.topicName})`);
-      
-      let title = titleParts.join(" - ") || "Practice Test";
+      let title = "Practice Test";
+      if (attempt.mockName) {
+        title = attempt.mockName;
+      } else {
+        let titleParts = [];
+        if (attempt.subjectName) titleParts.push(attempt.subjectName);
+        if (attempt.subSubjectName) titleParts.push(attempt.subSubjectName);
+        if (attempt.topicName) titleParts.push(`(${attempt.topicName})`);
+        if (titleParts.length > 0) title = titleParts.join(" - ");
+      }
 
       // Calculate if it's a good performance (e.g. > 70% accuracy)
       const isGood = attempt.accuracy >= 70;
@@ -44,15 +104,19 @@ document.addEventListener("DOMContentLoaded", () => {
       
       const maxMarks = attempt.totalQuestions * 2; // Assuming 2 marks per question
       
+      // Calculate fill percentage based on score (clamped between 0 and 100)
+      const fillPct = Math.min(100, Math.max(0, (attempt.score / maxMarks) * 100));
+      const fillStyle = `--fill-pct: ${fillPct}%;`;
+
       // We don't have actual rank, so we mock it as -/-, but we show the real score
       const rankStr = `--/-- Rank`;
 
       const cardHTML = `
         <div class="attempt-card">
-          <div class="card-main">
+          <div class="card-main ${bgClass}" style="${fillStyle}">
             <div class="card-indicator ${indicatorClass}"></div>
             <div class="card-info-wrapper">
-              <div class="card-info ${bgClass}">
+              <div class="card-info">
                 <div class="card-title">${title}</div>
                 <div class="card-stats">
                   <span class="stat-item ${statColor}">🏆 ${rankStr}</span>
@@ -68,7 +132,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <div class="card-footer">
             <div class="footer-left">
               Attempted on ${dateStr} 
-              <a href="/tests/${attempt.testId}" class="green-link">Reattempt &rarr;</a>
+              <a href="/tests/${attempt.testId}" class="green-link" onclick="return confirm('Are you sure you want to start a new reattempt for this test?');">Reattempt &rarr;</a>
             </div>
             <div class="footer-right">
               <a href="#" class="green-link">&lt; Share</a>
@@ -81,5 +145,5 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  fetchAttempts();
+  fetchAttempts(currentOffset, currentLimit);
 });

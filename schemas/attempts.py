@@ -133,6 +133,7 @@ class UserAttemptItemOut(CamelModel):
     subject_name: str
     sub_subject_name: str | None
     topic_name: str | None
+    mock_name: str | None = None
 
 
 class GetUserAttemptsResponse(CamelModel):

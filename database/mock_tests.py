@@ -6,7 +6,7 @@ import uuid
 
 def get_all_mock_tests(conn):
     """
-    Returns a summary list of all mock tests, including the subject name,
+    Returns a summary list of all active mock tests, including the subject name,
     attempt count, and the latest attempt_id (for Analysis button).
     """
     cursor = conn.cursor(dictionary=True)
@@ -26,6 +26,7 @@ def get_all_mock_tests(conn):
             JOIN subjects s ON mt.subject_id = s.subject_id
             LEFT JOIN tests t ON t.mock_test_id = mt.mock_test_id
             LEFT JOIN test_attempts ta ON ta.test_id = t.test_id AND ta.user_id = 1
+            WHERE mt.is_active = TRUE
             GROUP BY mt.mock_test_id, mt.mock_name, mt.category,
                      mt.total_questions, mt.created_at, s.name
             ORDER BY mt.created_at DESC
@@ -81,5 +82,58 @@ def link_mock_test_questions(conn, mock_test_id, question_ids):
             VALUES (%s, %s, %s)
         """, rows)
         conn.commit()
+    finally:
+        cursor.close()
+
+
+def delete_mock_test(conn, mock_test_id):
+    """
+    Smart delete:
+    - If the mock test has no attempts → hard delete (remove all linked data).
+    - If it has attempts → soft delete (set is_active = FALSE to preserve history).
+    Questions in the `questions` table are always preserved.
+    """
+    cursor = conn.cursor()
+    try:
+        # Check if any attempts exist for this mock test
+        cursor.execute("""
+            SELECT COUNT(ta.attempt_id)
+            FROM tests t
+            JOIN test_attempts ta ON ta.test_id = t.test_id
+            WHERE t.mock_test_id = %s
+        """, (mock_test_id,))
+        attempt_count = cursor.fetchone()[0]
+
+        if attempt_count > 0:
+            # Soft delete — just hide it
+            cursor.execute(
+                "UPDATE mock_tests SET is_active = FALSE WHERE mock_test_id = %s",
+                (mock_test_id,)
+            )
+        else:
+            # Hard delete — remove all linked data (questions stay in DB)
+            cursor.execute(
+                "DELETE FROM mock_test_questions WHERE mock_test_id = %s",
+                (mock_test_id,)
+            )
+            # Delete test_questions rows for linked test sessions
+            cursor.execute("""
+                DELETE tq FROM test_questions tq
+                JOIN tests t ON tq.test_id = t.test_id
+                WHERE t.mock_test_id = %s
+            """, (mock_test_id,))
+            # Delete the test sessions
+            cursor.execute(
+                "DELETE FROM tests WHERE mock_test_id = %s",
+                (mock_test_id,)
+            )
+            # Delete the mock test itself
+            cursor.execute(
+                "DELETE FROM mock_tests WHERE mock_test_id = %s",
+                (mock_test_id,)
+            )
+
+        conn.commit()
+        return attempt_count > 0  # True = soft deleted, False = hard deleted
     finally:
         cursor.close()

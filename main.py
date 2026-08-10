@@ -32,6 +32,7 @@ from routes.bookmarks import router as bookmarks_router
 from routes.revision import router as revision_router
 from routes.practice import router as practice_router
 from routes.mock_tests import router as mock_tests_router
+from routes.reports import router as reports_router
 
 app = FastAPI(title="Test Portal API")
 
@@ -47,37 +48,31 @@ app.include_router(bookmarks_router)
 app.include_router(revision_router)
 app.include_router(practice_router)
 app.include_router(mock_tests_router)
-
+app.include_router(reports_router)
 
 @app.get("/")
 def serve_home():
     return FileResponse("frontend/home/home.html")
 
-
 @app.get("/tests/{test_id}")
 def serve_test_by_id(test_id: str):
     return FileResponse("frontend/test/test.html")
-
 
 @app.get("/analysis/{attempt_id}")
 def serve_analysis(attempt_id: str):
     return FileResponse("frontend/analysis/analysis.html")
 
-
 @app.get("/attempted")
 def serve_attempted():
     return FileResponse("frontend/attempted/attempted.html")
-
 
 @app.get("/bookmarks")
 def serve_bookmarks():
     return FileResponse("frontend/bookmarks/bookmarks.html")
 
-
 @app.get("/revision")
 def serve_revision():
     return FileResponse("frontend/revision/revision.html")
-
 
 @app.get("/practice")
 def serve_practice():
@@ -87,10 +82,13 @@ def serve_practice():
 def serve_practice_session(session_id: str):
     return FileResponse("frontend/practice-session/practice-session.html")
 
-
 @app.get("/mock-tests")
 def serve_mock_tests():
     return FileResponse("frontend/mock_tests/mock_tests.html")
+
+@app.get("/reports")
+def serve_reports():
+    return FileResponse("frontend/reports/reports.html")
 
 
 # Serves every static asset (home.css/js, test.css/js) under

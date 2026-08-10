@@ -62,3 +62,34 @@ def update_question_rating(question_id: str, request: UpdateQuestionRatingReques
     with get_db_connection() as conn:
         update_user_rating(conn, question_id, request.user_given_rating)
         return {"success": True}
+
+from schemas.questions import EditQuestionRequest
+from database.questions import edit_question, soft_delete_question
+
+@router.patch("/questions/{question_id}/edit")
+def edit_question_route(question_id: str, request: EditQuestionRequest):
+    """
+    Edits a question's core fields.
+    """
+    with get_db_connection() as conn:
+        edit_question(
+            conn, 
+            question_id, 
+            request.question, 
+            request.option_a, 
+            request.option_b, 
+            request.option_c, 
+            request.option_d, 
+            request.correct_answer, 
+            request.explanation
+        )
+        return {"success": True}
+
+@router.delete("/questions/{question_id}")
+def delete_question_route(question_id: str):
+    """
+    Soft-deletes a question.
+    """
+    with get_db_connection() as conn:
+        soft_delete_question(conn, question_id)
+        return {"success": True}

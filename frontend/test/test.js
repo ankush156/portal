@@ -38,7 +38,7 @@ let visitedStatus     = [];
 let questionTimeSpent = [];
 
 let currentIdx        = 0;
-let mode              = "quiz"; // 'quiz' | 'test'
+let mode              = "test"; // 'quiz' | 'test'
 let activeMode        = "normal"; // 'normal' | 'analysis'
 let submitted         = false;
 let reviewFilter      = "all";
@@ -92,6 +92,10 @@ const reviewBtn      = document.getElementById("review-btn");
 const bookmarkBtn    = document.getElementById("bookmark-btn");
 const watchOutBtn    = document.getElementById("watch-out-btn");
 const rateBtn        = document.getElementById("rate-btn");
+const reportBtn      = document.getElementById("report-btn");
+const pauseBtn       = document.getElementById("pause-btn");
+const pauseOverlay   = document.getElementById("pause-overlay");
+const resumeBtn      = document.getElementById("resume-btn");
 const ratingPanel    = document.getElementById("rating-panel");
 const ratingSlider   = document.getElementById("rating-slider");
 const ratingValueDisplay = document.getElementById("rating-value-display");
@@ -133,8 +137,24 @@ function setAttemptNoInUrl(n) {
 // ============================================================
 
 async function init() {
+  const urlParams = new URLSearchParams(window.location.search);
   testId = getTestIdFromUrl();
+  const attemptNoStr = urlParams.get("attemptNo");
+
   if (!testId) { redirectHome("Invalid test URL."); return; }
+
+  try {
+    const res = await fetch(`/api/tests/${testId}`);
+    if (!res.ok) throw new Error("Failed to fetch test data");
+    const data = await res.json();
+    
+    if (!data.isMockTest) {
+      quizModeBtn.style.display = "none";
+    }
+  } catch (err) {
+    redirectHome("Could not load this test.");
+    return;
+  }
 
   const modeParam    = getUrlParam("mode");
   const attemptParam = getUrlParam("attemptId");
@@ -176,8 +196,9 @@ async function initNormalMode() {
   initStateArrays();
   startedAt = new Date().toISOString();
 
+  const testNamePrefix = fetchedData.test_name ? `${fetchedData.test_name} · ` : "Test · ";
   document.getElementById("test-title").textContent =
-    `Test · Attempt ${currentAttemptNo} (${questions.length} questions)`;
+    `${testNamePrefix}Attempt ${currentAttemptNo} (${questions.length} questions)`;
 
   await fetchExistingBookmarks();
   wireEvents();
@@ -236,8 +257,9 @@ async function initAnalysisMode(attemptParamId) {
 
   submitted = true;
 
+  const testNamePrefix = questionsData.test_name ? `${questionsData.test_name} · ` : "";
   document.getElementById("test-title").textContent =
-    `Solutions — Attempt ${attemptData.correctCount + attemptData.incorrectCount + attemptData.unansweredCount > 0 ? "" : ""}(${questions.length} questions)`;
+    `${testNamePrefix}Solutions (${questions.length} questions)`;
 
   qModeTag.textContent = "Analysis Mode";
 
@@ -274,7 +296,14 @@ function initStateArrays() {
   bookmarkStatus    = new Array(questions.length).fill(false);
   visitedStatus     = new Array(questions.length).fill(false);
   questionTimeSpent = new Array(questions.length).fill(0);
-  currentIdx        = 0;
+  
+  const targetQId = getUrlParam("qId");
+  let targetIdx = 0;
+  if (targetQId) {
+    const found = questions.findIndex(q => q.questionId === targetQId);
+    if (found !== -1) targetIdx = found;
+  }
+  currentIdx = targetIdx;
 }
 
 function appendStateArrays(count) {
@@ -411,6 +440,22 @@ function wireEvents() {
     }
   });
 
+  reportBtn?.addEventListener("click", () => {
+    if (window.showReportModal && !questions[currentIdx].isReported) {
+      window.showReportModal(questions[currentIdx].questionId);
+    }
+  });
+
+  window.onReportSubmitted = (questionId) => {
+    const q = questions.find(q => q.questionId === questionId);
+    if (q) {
+      q.isReported = true;
+      if (questions[currentIdx].questionId === questionId) {
+        loadQuestion();
+      }
+    }
+  };
+
   rateBtn.addEventListener("click", () => {
     if (ratingPanel.style.display === "flex") {
       ratingPanel.style.display = "none";
@@ -482,6 +527,23 @@ function startTimers() {
         `Time spent on this question: ${questionTimeSpent[currentIdx]}s`;
     }
   }, 1000);
+}
+
+function stopTimers() {
+  clearInterval(mainTimerInterval);
+  clearInterval(qTimerInterval);
+}
+
+if (pauseBtn && resumeBtn && pauseOverlay) {
+  pauseBtn.addEventListener("click", () => {
+    stopTimers();
+    pauseOverlay.style.display = "flex";
+  });
+  
+  resumeBtn.addEventListener("click", () => {
+    startTimers();
+    pauseOverlay.style.display = "none";
+  });
 }
 
 function formatHMS(totalSeconds) {
@@ -556,6 +618,10 @@ function loadQuestion() {
       btn.disabled = false;
     }
 
+    if (q.isActive === false) {
+      btn.disabled = true;
+    }
+
     btn.addEventListener("click", () => selectAnswer(key));
     optionsContainer.appendChild(btn);
   });
@@ -612,6 +678,22 @@ function loadQuestion() {
     rateBtn.innerHTML = `&#11088; Rate`;
     rateBtn.classList.remove("active");
   }
+
+  if (q.isActive === false) {
+    reportBtn.style.display = "none";
+  } else {
+    reportBtn.style.display = "inline-block";
+    if (q.isReported) {
+      reportBtn.textContent = "🚩 Reported";
+      reportBtn.classList.add("reported");
+      reportBtn.disabled = true;
+    } else {
+      reportBtn.textContent = "🚩 Report";
+      reportBtn.classList.remove("reported");
+      reportBtn.disabled = false;
+    }
+  }
+
   ratingPanel.style.display = "none";
 
   prevBtn.disabled = currentIdx === 0;
@@ -822,30 +904,67 @@ function renderPalette() {
 // ============================================================
 
 async function confirmSubmit() {
-  if (!confirm("Are you sure you want to submit your test?")) return;
+  const total = questions.length;
+  let answered = 0;
+  let notAnswered = 0;
+  let notVisited = 0;
+  let markedReview = 0;
+  let markedAnswered = 0;
 
-  clearInterval(mainTimerInterval);
-  clearInterval(qTimerInterval);
-  submitted = true;
+  for (let i = 0; i < total; i++) {
+    const ans = userAnswers[i];
+    const rev = reviewStatus[i];
+    const vis = visitedStatus[i];
 
-  submitBtn.disabled    = true;
-  submitBtn.textContent = "Submitting…";
-
-  const isPractice = getUrlParam("practice") === "true";
-  
-  if (isPractice) {
-    enterFallbackReview();
-    return;
+    if (ans !== null && rev) {
+      markedAnswered++;
+    } else if (ans !== null && !rev) {
+      answered++;
+    } else if (ans === null && rev) {
+      markedReview++;
+    } else if (ans === null && !rev && vis) {
+      notAnswered++;
+    } else if (ans === null && !rev && !vis) {
+      notVisited++;
+    }
   }
 
-  const savedAttemptId = await submitAttempt();
+  const timeString = formatHMS ? formatHMS(totalTimerSeconds) : "00:00:00";
 
-  if (savedAttemptId) {
-    window.location.href = `/analysis/${savedAttemptId}`;
-  } else {
-    // Persist failed — show inline review as fallback
-    enterFallbackReview();
-  }
+  const stats = {
+    total,
+    answered,
+    notAnswered,
+    notVisited,
+    markedReview,
+    markedAnswered,
+    timeRemaining: timeString
+  };
+
+  showSubmitModal(stats, async () => {
+    clearInterval(mainTimerInterval);
+    clearInterval(qTimerInterval);
+    submitted = true;
+
+    submitBtn.disabled    = true;
+    submitBtn.textContent = "Submitting…";
+
+    const isPractice = getUrlParam("practice") === "true";
+    
+    if (isPractice) {
+      enterFallbackReview();
+      return;
+    }
+
+    const savedAttemptId = await submitAttempt();
+
+    if (savedAttemptId) {
+      window.location.href = `/analysis/${savedAttemptId}`;
+    } else {
+      // Persist failed — show inline review as fallback
+      enterFallbackReview();
+    }
+  });
 }
 
 async function submitAttempt() {

@@ -12,6 +12,7 @@
     }
   </style>
   <link rel="stylesheet" href="/static/components/sidebar.css" />
+  <link rel="stylesheet" href="/static/components/submit-modal.css" />
 </head>
 <body>
 
@@ -24,11 +25,20 @@
         <button class="mode-btn active" id="quiz-mode-btn">Quiz Mode</button>
         <button class="mode-btn" id="test-mode-btn">Test Mode</button>
       </div>
+      <button class="pause-btn" id="pause-btn">⏸ Pause</button>
       <div class="timer-box" id="timer-display">00:00:00</div>
     </div>
   </header>
 
   <div class="app-container" id="main-portal">
+    <div id="pause-overlay" class="pause-overlay" style="display: none;">
+      <div class="pause-content">
+        <h2>Test Paused</h2>
+        <p>Your timer is paused and the questions are hidden.</p>
+        <button class="resume-btn" id="resume-btn">&#9654; Resume</button>
+      </div>
+    </div>
+
     <main class="main-quiz-area">
       <!-- Filter bar (only for analysis later) -->
       <div class="analysis-filters" id="analysis-filters" style="display:none;">
@@ -47,6 +57,7 @@
             <div class="question-header-actions">
               <button class="header-action-btn bookmark-btn" id="bookmark-btn">&#9733; Bookmark</button>
               <button class="header-action-btn watch-out-btn" id="watch-out-btn">&#9888; Watch Out</button>
+              <button class="header-action-btn report-btn" id="report-btn">&#x1F6A9; Report</button>
               <span id="q-mode-tag">Practice Mode</span>
             </div>
           </div>
@@ -91,7 +102,10 @@
     </aside>
   </div>
 
+  <link rel="stylesheet" href="/static/practice-session/practice-session.css" />
+  <link rel="stylesheet" href="/static/components/report-modal.css" />
   <script src="/static/practice-session/practice-session.js"></script>
-  <script src="/static/components/sidebar.js"></script>
+  <script src="/static/components/report-modal.js"></script>
+  <script src="/static/components/submit-modal.js"></script>
 </body>
 </html>

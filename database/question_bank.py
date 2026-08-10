@@ -65,7 +65,7 @@ def get_random_questions(
         )
 
     # Dynamic query building
-    where_clauses = [f"{filter_column} = %s"]
+    where_clauses = [f"{filter_column} = %s", "is_active = TRUE"]
     params = [filter_value]
 
     if difficulty == "easy":
