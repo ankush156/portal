@@ -1,0 +1,274 @@
+# 📚 Test Portal
+
+A full-stack exam preparation platform built with **FastAPI** and **Vanilla HTML/CSS/JS**, backed by **MySQL**. It lets you manage a question bank, generate topic-wise tests, run practice sessions, take mock exams, review your attempts with detailed analytics, bookmark questions for later, and build a personal revision list.
+
+---
+
+## ✨ Features
+
+| Feature | Description |
+|---|---|
+| **Question Bank** | Store MCQs organised into a 4-level hierarchy: Subject → Sub-Subject → Topic → Sub-Topic |
+| **Smart Test Generation** | Generate tests by any hierarchy level with optional filters (difficulty, rating, source, exam name, history, popularity) |
+| **Mock Tests** | Ingest predefined mock-test JSON payloads; start a mock test session that maps to the standard test flow |
+| **Practice Mode** | Flashcard-style infinite practice sessions; answers are saved and used to improve question scoring |
+| **Attempt Analysis** | Full post-test analysis with per-question breakdown, time spent, watch-out flags, and attempt history |
+| **Bookmarks** | Save questions during or after a test for quick access later |
+| **Revision** | Add questions to a personal revision list with notes |
+| **Duplicate Detection** | SHA-256 hash of normalised question text prevents duplicate questions per sub-topic |
+| **Adaptive Scoring** | Each question carries a dynamic `score` that shifts based on correct/incorrect attempts |
+
+---
+
+## 🗂️ Project Structure
+
+```
+Portal/
+├── main.py                  # FastAPI app entry-point; mounts routes & static files
+├── migrate_practice.py      # One-off migration script for practice session tables
+│
+├── database/
+│   ├── database.py          # MySQL connection context-manager
+│   ├── models.py            # DDL (CREATE TABLE) + shared CRUD helpers
+│   ├── question_bank.py     # Question retrieval / filtering logic
+│   ├── tests.py             # Test creation & question snapshot helpers
+│   ├── attempts.py          # Attempt persistence, scoring, history queries
+│   ├── bookmarks.py         # Bookmark add/remove/list
+│   ├── revision.py          # Revision list management
+│   ├── practice.py          # Practice session creation & answer saving
+│   ├── mock_tests.py        # Mock test CRUD
+│   ├── hierarchy.py         # Subject → Sub-subject → Topic → Sub-topic tree
+│   └── questions.py         # Per-question detail & update helpers
+│
+├── routes/
+│   ├── questions.py         # GET /api/hierarchy, GET/PATCH question endpoints
+│   ├── tests.py             # POST /api/generate-test, GET /api/tests/{id}
+│   ├── attempts.py          # POST/GET /api/attempts, PATCH watch-out
+│   ├── bookmarks.py         # GET/POST/DELETE /api/bookmarks
+│   ├── revision.py          # GET/POST/DELETE /api/revision
+│   ├── practice.py          # POST /api/practice/generate, /submit, GET /sessions
+│   └── mock_tests.py        # GET/POST /api/mock-tests, POST /start
+│
+├── schemas/
+│   ├── __init__.py          # Re-exports common request models
+│   ├── attempts.py          # Pydantic models for attempt requests/responses
+│   ├── bookmarks.py         # Bookmark schemas
+│   ├── practice.py          # Practice session schemas
+│   ├── revision.py          # Revision schemas
+│   ├── questions.py         # Question detail schemas
+│   └── tests.py             # Test generation schemas
+│
+└── frontend/
+    ├── home/                # Home page – test configuration & generation
+    ├── test/                # Test-taking page (timer, navigation, submit)
+    ├── analysis/            # Post-attempt analysis & answer review
+    ├── attempted/           # History of all past attempts
+    ├── bookmarks/           # Bookmarked questions browser
+    ├── revision/            # Revision list
+    ├── practice/            # Practice session configuration
+    ├── practice-session/    # Active practice session
+    ├── mock_tests/          # Mock test listing & ingestion
+    └── components/          # Shared UI components
+```
+
+---
+
+## 🗃️ Database Schema
+
+```
+subjects
+  └── sub_subjects
+        └── topics
+              └── sub_topics
+                    └── questions (UUID PK, options a-d, correct_answer, score, hash)
+
+users
+mock_tests  ──< mock_test_questions >── questions
+tests       ──< test_questions      >── questions
+test_attempts ──< test_attempt_answers >── questions
+question_bookmarks
+practice_sessions ──< practice_session_questions >── questions
+practice_answers
+```
+
+> All tables are created automatically on startup via `create_tables()`. A default `guest` user is also seeded.
+
+---
+
+## ⚙️ Prerequisites
+
+| Requirement | Version |
+|---|---|
+| Python | 3.10+ |
+| MySQL | 8.0+ |
+| pip packages | `fastapi`, `uvicorn`, `mysql-connector-python`, `pydantic` |
+
+---
+
+## 🚀 Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone <repo-url>
+cd Portal
+```
+
+### 2. Install dependencies
+
+```bash
+pip install fastapi uvicorn mysql-connector-python pydantic
+```
+
+### 3. Configure the database
+
+Edit `database/database.py` with your MySQL credentials:
+
+```python
+conn = mysql.connector.connect(
+    host="localhost",
+    database="Questions",   # create this database first
+    user="root",
+    password="root",
+    ...
+)
+```
+
+Create the MySQL database:
+
+```sql
+CREATE DATABASE Questions CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+### 4. Run the server
+
+```bash
+py -m uvicorn main:app --reload
+```
+
+The app will be available at **http://127.0.0.1:8000**.  
+All tables are created and the guest user is seeded automatically on the first startup.
+
+---
+
+## 🌐 Pages & Routes
+
+| URL | Description |
+|---|---|
+| `/` | Home – configure and generate a test |
+| `/tests/{test_id}` | Take a test |
+| `/analysis/{attempt_id}` | View attempt analysis |
+| `/attempted` | All past attempts |
+| `/bookmarks` | Bookmarked questions |
+| `/revision` | Revision list |
+| `/practice` | Configure a practice session |
+| `/practice/session/{session_id}` | Active practice session |
+| `/mock-tests` | Browse & ingest mock tests |
+
+---
+
+## 🔌 API Reference
+
+### Questions & Hierarchy
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/hierarchy` | Returns the full subject tree |
+| `GET` | `/api/filters-metadata` | Unique `asked_in` and `source` values for filter dropdowns |
+
+### Tests
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `POST` | `/api/generate-test` | Generate a new test with optional filters |
+| `GET` | `/api/tests/{test_id}` | Get questions for an existing test |
+| `GET` | `/api/tests/{test_id}/attempts` | Get attempt history for a test |
+
+### Attempts
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `POST` | `/api/attempts` | Submit a completed test attempt |
+| `GET` | `/api/attempts/{attempt_id}` | Get full attempt detail |
+| `PATCH` | `/api/attempts/{attempt_id}/answers/{question_id}/watch-out` | Toggle watch-out flag |
+| `GET` | `/api/user/attempts` | Get all attempts for the current user |
+
+### Bookmarks
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/bookmarks` | List all bookmarks |
+| `POST` | `/api/bookmarks` | Add a bookmark |
+| `DELETE` | `/api/bookmarks/{question_id}` | Remove a bookmark |
+
+### Revision
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/revision` | List revision items |
+| `POST` | `/api/revision` | Add to revision |
+| `DELETE` | `/api/revision/{question_id}` | Remove from revision |
+
+### Practice
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `POST` | `/api/practice/generate` | Start a new practice session |
+| `POST` | `/api/practice/generate-more` | Fetch more questions for an existing session |
+| `POST` | `/api/practice/submit` | Submit practice answers |
+| `GET` | `/api/practice/sessions` | Get practice session history |
+| `GET` | `/api/practice/session/{session_id}` | Get session details |
+
+### Mock Tests
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/mock-tests` | List all mock tests with attempt info |
+| `POST` | `/api/mock-tests` | Ingest a mock test from JSON |
+| `POST` | `/api/mock-tests/{mock_test_id}/start` | Start a mock test session |
+
+---
+
+## 📥 Mock Test JSON Format
+
+Paste the following structure into the **Ingest** panel on the Mock Tests page:
+
+```json
+{
+  "subject": "Physics",
+  "mock_name": "NEET 2023 Paper 1",
+  "category": "NEET",
+  "questions": [
+    {
+      "sub_subject": "Mechanics",
+      "topic": "Kinematics",
+      "sub_topic": "Projectile Motion",
+      "question": "A ball is thrown horizontally...",
+      "option_a": "10 m",
+      "option_b": "20 m",
+      "option_c": "30 m",
+      "option_d": "40 m",
+      "correct_answer": "b",
+      "explanation": "Using s = ut + ½at²...",
+      "source": "NEET",
+      "asked_in": "NEET 2023"
+    }
+  ]
+}
+```
+
+> Duplicate questions (same normalised text + sub-topic) are automatically detected and skipped.
+
+---
+
+## 🧠 Adaptive Scoring
+
+Every question has a `score` field (default `60.00`). After each attempt the score is updated based on correctness — making it easy to surface difficult questions more often in future tests when filtering by difficulty.
+
+---
+
+## 📝 Notes
+
+- The app currently uses a **hardcoded `user_id = 1`** (the `guest` user). Multi-user auth can be added by replacing the hardcoded value with a proper authentication layer.
+- Static assets are served from `/static/` which maps directly to the `frontend/` directory.
+- The interactive API docs (Swagger UI) are available at **http://127.0.0.1:8000/docs**.
