@@ -24,6 +24,7 @@ from database.attempts import (
     update_watch_out,
     get_attempt,
     get_all_user_attempts,
+    update_question_scores,
 )
 from schemas.attempts import (
     SubmitAttemptRequest,
@@ -68,6 +69,9 @@ def submit_attempt(payload: SubmitAttemptRequest):
         )
 
         insert_attempt_answers(conn, attempt_id=attempt_id, answers=answers)
+
+        # Update each question's global difficulty score based on this attempt
+        update_question_scores(conn, answers)
 
     return SubmitAttemptResponse(
         attempt_id=attempt_id,

@@ -140,11 +140,6 @@ function getDateRange() {
 // Submit Logic
 // ------------------------------------------------------------
 async function generateRevision(isPractice) {
-  if (!subjectSelect.value && !subSubjectSelect.value && !topicSelect.value && !subTopicSelect.value) {
-    alert("Please select at least one level from the hierarchy.");
-    return;
-  }
-
   const { startDate, endDate } = getDateRange();
   
   if (!startDate || !endDate) {
@@ -189,6 +184,7 @@ async function generateRevision(isPractice) {
 
     let url = `/tests/${data.testId}`;
     if (isPractice) {
+      sessionStorage.setItem("revisionPracticePayload", JSON.stringify(payload));
       url += "?practice=true";
     } else {
       url += "?attemptNo=1";

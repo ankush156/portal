@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Test Portal - Test</title>
   <link rel="stylesheet" href="/static/test/test.css" />
+  <link rel="stylesheet" href="/static/components/sidebar.css" />
 </head>
 <body>
 
@@ -30,14 +31,32 @@
         <span class="filter-chip" data-filter="incorrect">Incorrect Only</span>
         <span class="filter-chip" data-filter="unattempted">Unattempted Only</span>
         <span class="filter-chip" data-filter="correct">Correct Only</span>
+        <span class="filter-chip" data-filter="watchout">Watch Out Only</span>
       </div>
 
       <div class="workspace-stack">
         <div class="questions-card">
           <div class="card-header-title">Question</div>
-          <div class="question-header">
-            <span id="q-num-display">Question 1 of 1</span>
-            <span id="q-mode-tag">Quiz Mode</span>
+          <div class="question-header" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <div class="question-header-left" style="display: flex; align-items: center; gap: 12px;">
+              <span id="q-num-display">Question 1 of 1</span>
+              <span id="q-mode-tag">Quiz Mode</span>
+            </div>
+            <div class="question-header-actions" style="position: relative;">
+              <button class="header-action-btn bookmark-btn" id="bookmark-btn">&#9733; Bookmark</button>
+              <button class="header-action-btn watch-out-btn" id="watch-out-btn">&#9888; Watch Out</button>
+              <button class="header-action-btn rate-btn" id="rate-btn">&#11088; Rate</button>
+
+              <div id="rating-panel" style="display: none; position: absolute; bottom: calc(100% + 12px); right: 0; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; flex-direction: column; gap: 8px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); width: 170px; z-index: 50;">
+                <input type="range" id="rating-slider" min="1" max="100" value="15" style="width: 100%; cursor: pointer; accent-color: #0284c7; margin: 0;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <span id="rating-value-display" style="font-weight: 600; color: #0f172a; font-size: 0.95rem;">15</span>
+                  <button id="save-rating-btn" class="action-btn" style="padding: 4px 12px; font-size: 0.8rem; border-radius: 20px;">Save</button>
+                </div>
+                <!-- Triangle pointer -->
+                <div style="position: absolute; bottom: -5px; right: 28px; width: 10px; height: 10px; background: white; border-bottom: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; transform: rotate(45deg);"></div>
+              </div>
+            </div>
           </div>
 
           <div class="question-text-box" id="question-text"></div>
@@ -45,8 +64,35 @@
           <div class="time-spent-tag" id="time-spent-tag">Time spent on this question: 0s</div>
         </div>
 
+        <div class="user-notes-card" id="user-notes-card" style="display: none; background: #f8fafc; padding: 16px 20px; border-radius: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.03); border: 1px solid #e2e8f0;">
+          <div class="notes-header-title" style="display: flex; justify-content: space-between; align-items: center; color: #475569; font-weight: 800; font-size: 1.05rem; margin-bottom: 12px;">
+            <span>Your Notes</span>
+          </div>
+          
+          <div id="user-note-container">
+            <div id="user-note-edit-mode" style="display: none;">
+              <textarea id="user-note-textarea" rows="4" style="width: 100%; border-radius: 6px; border: 1px solid #cbd5e1; padding: 10px; font-family: inherit; resize: vertical;" placeholder="Add your notes here..."></textarea>
+              <div style="margin-top: 8px; display: flex; gap: 10px; justify-content: flex-end;">
+                <button id="cancel-note-btn" class="action-btn secondary" style="padding: 6px 12px; font-size: 0.9rem;">Cancel</button>
+                <button id="save-note-btn" class="action-btn" style="padding: 6px 12px; font-size: 0.9rem;">Save Note</button>
+              </div>
+            </div>
+            <div id="user-note-display-mode" class="user-note-box" style="background: transparent; border: none; padding: 0;">
+              <div class="user-note-actions" style="top: -35px;">
+                <button id="edit-note-btn" class="icon-btn" title="Edit Note">&#9998;</button>
+                <button id="delete-note-btn" class="icon-btn delete" title="Delete Note">&#128465;</button>
+              </div>
+              <div id="user-note-text" style="white-space: pre-wrap; font-size: 0.95rem; color: #1f2937;"></div>
+              <div id="user-note-timestamp" style="font-size: 0.75rem; color: #6b7280; margin-top: 8px; text-align: right;"></div>
+            </div>
+          </div>
+        </div>
+
         <div class="meaning-card" id="meaning-card">
-          <div class="meaning-header-title">Explanation</div>
+          <div class="meaning-header-title" style="display: flex; justify-content: space-between; align-items: center;">
+            <span>Explanation</span>
+            <button id="add-note-btn" class="action-btn" style="display: none; padding: 4px 8px; font-size: 0.85rem; background: white; color: var(--correct-green); border: 1px solid var(--correct-green);">+ Add Note</button>
+          </div>
           <div class="exp-content" id="exp-content"></div>
         </div>
       </div>
@@ -55,8 +101,6 @@
         <div class="nav-left-group">
           <button class="action-btn secondary" id="prev-btn">Previous</button>
           <button class="action-btn review-btn" id="review-btn">Mark for Review</button>
-          <button class="action-btn bookmark-btn" id="bookmark-btn">&#9733; Bookmark</button>
-          <button class="action-btn watch-out-btn" id="watch-out-btn">&#9888; Watch Out</button>
         </div>
 
         <!-- Re-attempt toggle — shown only in Analysis Mode -->
@@ -69,9 +113,6 @@
         </div>
 
         <div class="nav-right-group">
-          <button class="action-btn submit-btn" id="submit-paper-btn">Submit Test</button>
-          <button class="action-btn analysis-back-btn" id="back-report-btn" style="display:none;">Back to Report</button>
-          <button class="action-btn secondary" id="back-home-btn" style="display:none;">Back to Home</button>
           <button class="action-btn" id="next-btn">Next</button>
         </div>
       </div>
@@ -86,9 +127,16 @@
       </div>
       <div class="palette-title">QUESTION PALETTE</div>
       <div class="palette-grid" id="palette-container"></div>
+      <div class="sidebar-footer" style="flex-shrink: 0; padding-top: 12px; display: flex; flex-direction: column; gap: 8px;">
+        <button class="action-btn submit-btn" id="submit-paper-btn" style="width: 100%; padding: 8px 12px; font-size: 0.88rem;">Submit Test</button>
+        <button class="action-btn generate-more-btn" id="generate-more-btn" style="display:none; width: 100%; padding: 8px 12px; font-size: 0.88rem; background-color: var(--primary-color, #2563eb); color: white;">Generate More</button>
+        <button class="action-btn analysis-back-btn" id="back-report-btn" style="display:none; width: 100%; padding: 8px 12px; font-size: 0.88rem; background-color: #f97316; color: white;">Back to Report</button>
+        <button class="action-btn secondary" id="back-home-btn" style="display:none; width: 100%; padding: 8px 12px; font-size: 0.88rem;">Back to Home</button>
+      </div>
     </aside>
   </div>
 
   <script src="/static/test/test.js"></script>
+  <script src="/static/components/sidebar.js"></script>
 </body>
 </html>

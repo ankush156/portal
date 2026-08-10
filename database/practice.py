@@ -64,6 +64,10 @@ def get_more_practice_questions(conn, session_id, limit=25):
                 q.option_d,
                 q.correct_answer,
                 q.explanation,
+                q.user_added_explanation,
+                q.user_added_explanation_updated_at,
+                q.user_given_rating,
+                q.user_given_rating_updated_at,
                 q.source,
                 q.asked_in
             FROM questions q
@@ -170,6 +174,10 @@ def get_practice_session_details(conn, session_id):
                 q.option_d,
                 q.correct_answer,
                 q.explanation,
+                q.user_added_explanation,
+                q.user_added_explanation_updated_at,
+                q.user_given_rating,
+                q.user_given_rating_updated_at,
                 q.source,
                 q.asked_in,
                 pa.selected_answer,

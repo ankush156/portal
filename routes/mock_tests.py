@@ -1,0 +1,180 @@
+"""
+Mock Tests routes.
+
+GET  /api/mock-tests          — list all mock tests with attempt info
+POST /api/mock-tests          — ingest a JSON payload to create a new mock test
+POST /api/mock-tests/{id}/start — create a test session from a mock test, return test_id
+"""
+
+from fastapi import APIRouter, HTTPException
+from pydantic import BaseModel
+from typing import Any
+
+from database.database import get_db_connection
+from database.mock_tests import (
+    get_all_mock_tests,
+    get_mock_test_question_ids,
+    insert_mock_test,
+    link_mock_test_questions,
+)
+from database.tests import create_test, insert_test_questions
+from database.models import (
+    get_or_create_subject,
+    get_or_create_sub_subject,
+    get_or_create_topic,
+    get_or_create_sub_topic,
+    question_exists,
+    insert_question,
+)
+
+
+router = APIRouter(prefix="/api", tags=["mock-tests"])
+
+
+@router.get("/mock-tests")
+def list_mock_tests():
+    """
+    Returns all mock tests with subject name and attempt count.
+    """
+    with get_db_connection() as conn:
+        tests = get_all_mock_tests(conn)
+
+    # Extract unique categories for tab bar
+    categories = sorted(set(t["category"] for t in tests))
+
+    return {
+        "mock_tests": [
+            {
+                "mock_test_id": t["mock_test_id"],
+                "mock_name": t["mock_name"],
+                "category": t["category"],
+                "subject_name": t["subject_name"],
+                "total_questions": t["total_questions"],
+                "attempt_count": t["attempt_count"],
+                "latest_attempt_id": t.get("latest_attempt_id"),
+                "latest_test_id": t.get("latest_test_id"),
+                "created_at": t["created_at"].isoformat() if t["created_at"] else None,
+            }
+            for t in tests
+        ],
+        "categories": categories,
+    }
+
+
+class IngestMockTestRequest(BaseModel):
+    json_data: Any   # the raw parsed JSON from the textarea
+
+
+@router.post("/mock-tests")
+def ingest_mock_test(payload: IngestMockTestRequest):
+    """
+    Ingests a mock test from a JSON payload (pasted from textarea).
+    1. Parses subject/category/name from the JSON.
+    2. Inserts questions into the questions table (skips duplicates).
+    3. Creates a mock_test record.
+    4. Links questions to the mock test in order.
+    """
+    data = payload.json_data
+
+    # Validate required fields
+    required = ["subject", "mock_name", "category", "questions"]
+    for field in required:
+        if field not in data:
+            raise HTTPException(status_code=400, detail=f"Missing field: '{field}'")
+
+    questions = data["questions"]
+    if not questions:
+        raise HTTPException(status_code=400, detail="'questions' array is empty.")
+
+    with get_db_connection() as conn:
+        # 1. Resolve hierarchy IDs (get or create)
+        subject_id = get_or_create_subject(conn, data["subject"])
+        question_ids = []
+
+        for q in questions:
+            sub_subject_id = get_or_create_sub_subject(conn, subject_id, q.get("sub_subject", "General"))
+            topic_id       = get_or_create_topic(conn, sub_subject_id, q.get("topic", "General"))
+            sub_topic_id   = get_or_create_sub_topic(conn, topic_id, q.get("sub_topic", "General"))
+
+            # 2. Skip if exact duplicate exists
+            if question_exists(conn, sub_topic_id, q["question"]):
+                # fetch existing question_id instead
+                from database.models import get_existing_question_id
+                qid = get_existing_question_id(conn, sub_topic_id, q["question"])
+            else:
+                qid = insert_question(conn, {
+                    "subject_id":    subject_id,
+                    "sub_subject_id": sub_subject_id,
+                    "topic_id":      topic_id,
+                    "sub_topic_id":  sub_topic_id,
+                    "question":      q["question"],
+                    "option_a":      q["option_a"],
+                    "option_b":      q["option_b"],
+                    "option_c":      q["option_c"],
+                    "option_d":      q["option_d"],
+                    "correct_answer": q["correct_answer"],
+                    "explanation":   q.get("explanation"),
+                    "user_added_explanation": q.get("user_added_explanation"),
+                    "user_given_rating": q.get("user_given_rating", 15),
+                    "score":         q.get("score", 60.00),
+                    "source":        q.get("source"),
+                    "asked_in":      q.get("asked_in"),
+                })
+
+            question_ids.append(qid)
+
+        # 3. Create mock test record
+        mock_test_id = insert_mock_test(
+            conn,
+            mock_name=data["mock_name"],
+            category=data["category"],
+            subject_id=subject_id,
+            total_questions=len(question_ids),
+        )
+
+        # 4. Link questions in order
+        link_mock_test_questions(conn, mock_test_id, question_ids)
+
+    return {
+        "success": True,
+        "mock_test_id": mock_test_id,
+        "total_questions": len(question_ids),
+    }
+
+
+@router.post("/mock-tests/{mock_test_id}/start")
+def start_mock_test(mock_test_id: str):
+    """
+    Creates a standard test session from a mock test.
+    Returns test_id so the frontend can redirect to /tests/{test_id}.
+    """
+    with get_db_connection() as conn:
+        question_ids = get_mock_test_question_ids(conn, mock_test_id)
+
+        if not question_ids:
+            raise HTTPException(status_code=404, detail="Mock test not found.")
+
+        # Fetch subject_id from the mock test
+        cursor = conn.cursor()
+        cursor.execute("SELECT subject_id FROM mock_tests WHERE mock_test_id = %s", (mock_test_id,))
+        row = cursor.fetchone()
+        cursor.close()
+
+        if not row:
+            raise HTTPException(status_code=404, detail="Mock test not found.")
+
+        subject_id = row[0]
+
+        test_id = create_test(
+            conn,
+            subject_id=subject_id,
+            sub_subject_id=None,
+            topic_id=None,
+            sub_topic_id=None,
+            question_count=len(question_ids),
+            mock_test_id=mock_test_id,
+        )
+
+        insert_test_questions(conn, test_id=test_id, question_ids=question_ids)
+
+    return {"test_id": test_id, "next_attempt_no": 1}

@@ -49,6 +49,12 @@ def generate_test(payload: GenerateTestRequest):
             topic_id=payload.topic_id,
             sub_topic_id=payload.sub_topic_id,
             limit=payload.question_count,
+            difficulty=payload.difficulty,
+            rating=payload.rating,
+            asked_in=payload.asked_in,
+            source=payload.source,
+            history=payload.history,
+            popularity=payload.popularity,
         )
 
         test_id = create_test(
@@ -135,3 +141,26 @@ def get_test_attempt_history(test_id: str):
     ]
 
     return GetAttemptHistoryResponse(test_id=test_id, attempts=attempts)
+
+
+@router.get("/filters-metadata")
+def get_filters_metadata():
+    """
+    Returns unique non-null values for asked_in and source to populate
+    the advanced filters dropdowns on the frontend.
+    """
+    with get_db_connection() as conn:
+        cursor = conn.cursor()
+        
+        cursor.execute("SELECT DISTINCT asked_in FROM questions WHERE asked_in IS NOT NULL AND asked_in != '' ORDER BY asked_in")
+        asked_in_list = [row[0] for row in cursor.fetchall()]
+        
+        cursor.execute("SELECT DISTINCT source FROM questions WHERE source IS NOT NULL AND source != '' ORDER BY source")
+        source_list = [row[0] for row in cursor.fetchall()]
+        
+        cursor.close()
+        
+    return {
+        "asked_in": asked_in_list,
+        "source": source_list
+    }

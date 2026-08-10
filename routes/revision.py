@@ -4,6 +4,7 @@ from database.revision import get_revision_questions
 from database.tests import create_test, insert_test_questions
 from schemas.revision import GenerateRevisionRequest
 from schemas.tests import GenerateTestResponse
+from schemas.practice import GenerateMorePracticeResponse
 
 router = APIRouter(prefix="/api", tags=["revision"])
 
@@ -20,6 +21,7 @@ def generate_revision_test(payload: GenerateRevisionRequest):
             topic_id=payload.topic_id,
             sub_topic_id=payload.sub_topic_id,
             limit=payload.question_count,
+            exclude_question_ids=payload.exclude_question_ids
         )
 
         test_id = create_test(
@@ -43,3 +45,20 @@ def generate_revision_test(payload: GenerateRevisionRequest):
         next_attempt_no=1,
         questions=questions,
     )
+
+@router.post("/generate-revision-questions", response_model=GenerateMorePracticeResponse)
+def generate_revision_questions_endpoint(payload: GenerateRevisionRequest):
+    with get_db_connection() as conn:
+        questions = get_revision_questions(
+            conn,
+            user_id=1,
+            start_date=payload.start_date,
+            end_date=payload.end_date,
+            subject_id=payload.subject_id,
+            sub_subject_id=payload.sub_subject_id,
+            topic_id=payload.topic_id,
+            sub_topic_id=payload.sub_topic_id,
+            limit=payload.question_count,
+            exclude_question_ids=payload.exclude_question_ids
+        )
+    return GenerateMorePracticeResponse(questions=questions)

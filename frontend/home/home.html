@@ -6,57 +6,13 @@
   <title>Test Portal - Home</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/home/home.css" />
+  <link rel="stylesheet" href="/static/home/home_filters.css" />
+  <link rel="stylesheet" href="/static/components/sidebar.css" />
 </head>
 <body>
   <div class="layout">
     <!-- Sidebar -->
-    <aside class="sidebar">
-      <div class="sidebar-logo">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right: 8px;">
-          <path d="M12 3L1 9L12 15L21 10.09V17H23V9L12 3ZM12 12.8L3.4 8.1L12 3.4L20.6 8.1L12 12.8Z" fill="#2EBD66"/>
-        </svg>
-        Test Portal
-      </div>
-      
-      <div class="sidebar-section-title">LEARN</div>
-      <nav class="sidebar-nav">
-        <a href="/" class="nav-item active">
-          <span class="nav-icon">&#8962;</span> Home
-        </a>
-        <a href="/bookmarks" class="nav-item">
-          <span class="nav-icon">&#128278;</span> Bookmarks
-        </a>
-      </nav>
-
-      <div class="sidebar-section-title">TESTS</div>
-      <nav class="sidebar-nav">
-        <a href="/revision" class="nav-item">
-          <span class="nav-icon">&#8635;</span> Revision
-        </a>
-        <a href="/attempted" class="nav-item">
-          <span class="nav-icon">&#10003;</span> Attempted tests
-        </a>
-        <a href="#" class="nav-item">
-          <span class="nav-icon">&#128197;</span> Previous year
-        </a>
-        <a href="/practice" class="nav-item">
-          <span class="nav-icon">&#128214;</span> Practice
-        </a>
-      </nav>
-
-      <div class="sidebar-spacer"></div>
-
-      <nav class="sidebar-nav bottom-nav">
-        <a href="#" class="nav-item">
-          <span class="nav-icon">&#9881;</span> Settings
-        </a>
-        <a href="#" class="nav-item">
-          <span class="nav-icon">&#63;</span> Support
-        </a>
-      </nav>
-      
-      <button class="start-quiz-btn">Start Quiz</button>
-    </aside>
+    <aside id="sidebar-container" class="sidebar"></aside>
 
     <!-- Main content -->
     <main class="main">
@@ -122,12 +78,89 @@
             </div>
           </div>
 
+          <button id="toggle-filters-btn" class="toggle-filters-btn">
+            ⚙️ More Filters <span class="toggle-icon">⌄</span>
+          </button>
+
+          <!-- Advanced Filters Panel (Hidden by default) -->
+          <div id="advanced-filters-panel" class="advanced-filters-panel" style="display: none;">
+            <div class="filters-grid">
+              
+              <!-- Column 1: Difficulty -->
+              <div class="filter-col">
+                <div class="filter-col-title">Difficulty & Ratings</div>
+                <div class="field">
+                  <label for="filter-difficulty">Adaptive Score</label>
+                  <select id="filter-difficulty">
+                    <option value="">All Difficulties</option>
+                    <option value="easy">Easy (Score > 85)</option>
+                    <option value="medium">Medium (Score 70-85)</option>
+                    <option value="hard">Hard (Score < 70)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="filter-rating">Creator Rating</label>
+                  <select id="filter-rating">
+                    <option value="">All Ratings</option>
+                    <option value="easy">Easy (Rating < 40)</option>
+                    <option value="medium">Medium (Rating 40-75)</option>
+                    <option value="hard">Hard (Rating > 75)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Column 2: Meta Tags -->
+              <div class="filter-col">
+                <div class="filter-col-title">Metadata</div>
+                <div class="field">
+                  <label for="filter-asked-in">Exam (Asked In)</label>
+                  <select id="filter-asked-in">
+                    <option value="">Any Exam</option>
+                    <!-- populated by JS -->
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="filter-source">Source</label>
+                  <select id="filter-source">
+                    <option value="">Any Source</option>
+                    <!-- populated by JS -->
+                  </select>
+                </div>
+              </div>
+
+              <!-- Column 3: Personalization -->
+              <div class="filter-col">
+                <div class="filter-col-title">My History</div>
+                <div class="field">
+                  <label for="filter-history">Attempt Status</label>
+                  <select id="filter-history">
+                    <option value="">Any Questions</option>
+                    <option value="unattempted">Only Unattempted</option>
+                    <option value="mistakes">Only Mistakes</option>
+                    <option value="watch_out">Only Watch-Out</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="filter-popularity">Popularity</label>
+                  <select id="filter-popularity">
+                    <option value="">Random (Default)</option>
+                    <option value="most_attempted">Most Attempted</option>
+                    <option value="least_attempted">Least Attempted</option>
+                  </select>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
           <button id="generate-btn" class="generate-btn">Generate test</button>
         </section>
       </div>
     </main>
   </div>
 
+  <script src="/static/home/home_filters.js"></script>
   <script src="/static/home/home.js"></script>
+  <script src="/static/components/sidebar.js"></script>
 </body>
 </html>

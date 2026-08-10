@@ -31,6 +31,7 @@ from routes.attempts import router as attempts_router
 from routes.bookmarks import router as bookmarks_router
 from routes.revision import router as revision_router
 from routes.practice import router as practice_router
+from routes.mock_tests import router as mock_tests_router
 
 app = FastAPI(title="Test Portal API")
 
@@ -45,6 +46,7 @@ app.include_router(attempts_router)
 app.include_router(bookmarks_router)
 app.include_router(revision_router)
 app.include_router(practice_router)
+app.include_router(mock_tests_router)
 
 
 @app.get("/")
@@ -84,6 +86,11 @@ def serve_practice():
 @app.get("/practice/session/{session_id}")
 def serve_practice_session(session_id: str):
     return FileResponse("frontend/practice-session/practice-session.html")
+
+
+@app.get("/mock-tests")
+def serve_mock_tests():
+    return FileResponse("frontend/mock_tests/mock_tests.html")
 
 
 # Serves every static asset (home.css/js, test.css/js) under

@@ -11,6 +11,8 @@ FastAPI validates and serializes through these automatically when
 they're set as a route's response_model.
 """
 
+from datetime import datetime
+
 from pydantic import BaseModel, ConfigDict, Field, alias_generators
 
 
@@ -70,6 +72,14 @@ class GenerateTestRequest(CamelModel):
     # requirement - revisit if there's ever a real use case for
     # bigger generated tests.
     question_count: int = Field(gt=0, le=100)
+    
+    # Advanced Filters
+    difficulty: str | None = None
+    rating: str | None = None
+    asked_in: str | None = None
+    source: str | None = None
+    history: str | None = None
+    popularity: str | None = None
 
 
 class QuestionOut(CamelModel):
@@ -87,6 +97,10 @@ class QuestionOut(CamelModel):
     correct_answer: str
 
     explanation: str | None = None
+    user_added_explanation: str | None = None
+    user_added_explanation_updated_at: datetime | None = None
+    user_given_rating: int | None = None
+    user_given_rating_updated_at: datetime | None = None
     source: str | None = None
     asked_in: str | None = None
     test_id: str | None = None

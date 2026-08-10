@@ -7,6 +7,7 @@ let everMarked = [];
 let isWatchOut = [];
 let bookmarkStatus = [];
 let questionTimeSpent = [];
+let visitedStatus = [];
 
 let currentIdx = 0;
 let submitted = false;
@@ -112,6 +113,7 @@ function initStateArrays(startIndex) {
     isWatchOut.push(false);
     bookmarkStatus.push(false);
     questionTimeSpent.push(0);
+    visitedStatus.push(false);
   }
 }
 
@@ -187,6 +189,10 @@ function loadQuestion() {
   qNumDisplay.textContent = `Question ${currentIdx + 1} of ${questions.length}`;
   questionText.textContent = q.question;
   timeSpentTag.textContent = `Time spent on this question: ${questionTimeSpent[currentIdx]}s`;
+  
+  if (!submitted) {
+    visitedStatus[currentIdx] = true;
+  }
 
   optionsContainer.innerHTML = "";
   const effectiveAnswer = userAnswers[currentIdx];
@@ -307,6 +313,7 @@ function matchesFilter(idx, filter) {
   if (filter === "correct") return isCorrect;
   if (filter === "incorrect") return isAttempted && !isCorrect;
   if (filter === "unattempted") return !isAttempted;
+  if (filter === "watchout") return isWatchOut[idx];
   return true;
 }
 
@@ -355,8 +362,14 @@ function renderPalette() {
           // In test mode, we just show attempted style (no correct/incorrect colors yet)
           // node.classList.add("attempted"); is already applied. We'll just count as attempted.
         }
-      } else { unattemptedCnt++; }
+      } else { 
+        if (visitedStatus[i]) node.classList.add("not-answered");
+        unattemptedCnt++; 
+      }
     }
+    if (bookmarkStatus[i]) node.classList.add("bookmarked");
+    if (isWatchOut[i]) node.classList.add("watched");
+
     node.addEventListener("click", () => jumpToQuestion(i));
     paletteContainer.appendChild(node);
   });
@@ -440,6 +453,7 @@ async function confirmSubmit() {
   submitBtn.style.display = "none";
   backHomeBtn.style.display = "inline-block";
   document.getElementById("q-mode-tag").textContent = "Review Mode";
+  document.body.classList.add("analysis-mode");
   
   reviewFilter = "all";
   currentIdx = 0;

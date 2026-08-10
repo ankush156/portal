@@ -316,3 +316,125 @@ def get_all_user_attempts(conn, user_id=1):
 
     finally:
         cursor.close()
+
+
+# ============================================================
+# ADAPTIVE QUESTION SCORE UPDATE
+# ============================================================
+
+# Subjects that use the 25-second fast-answer threshold.
+# All other subjects fall back to 40 seconds.
+_SHORT_THRESHOLD_SUBJECTS = {"english", "gs"}
+
+# Score boundaries
+_SCORE_CORRECT_MAX   = 100
+_SCORE_INCORRECT     = 10
+_SCORE_MIN           = 60   # floor for correct answers with heavy time penalty
+
+
+def _compute_attempt_score(is_correct: bool, time_spent: int, subject_name: str) -> float:
+    """
+    Computes the score (10–100) for a single question answer.
+
+    Decay rule for correct answers that exceed the time threshold:
+      - First 15 seconds over threshold  → -2 pts per second
+      - Each additional second over that  → -1 pt per second
+      - Minimum score: 60
+
+    Args:
+        is_correct:    Whether the user selected the right answer.
+        time_spent:    Seconds the user spent on this question.
+        subject_name:  Subject name (used to pick the time threshold).
+    """
+    if not is_correct:
+        return float(_SCORE_INCORRECT)
+
+    # Determine threshold based on subject
+    threshold = 25 if subject_name.strip().lower() in _SHORT_THRESHOLD_SUBJECTS else 40
+
+    if time_spent <= threshold:
+        return float(_SCORE_CORRECT_MAX)
+
+    over = time_spent - threshold
+
+    # First 15 s over → 2 pts per second; remainder → 1 pt per second
+    fast_seconds = min(over, 15)
+    slow_seconds = max(0, over - 15)
+    penalty = (fast_seconds * 2) + (slow_seconds * 1)
+
+    return float(max(_SCORE_MIN, _SCORE_CORRECT_MAX - penalty))
+
+
+def update_question_scores(conn, answers: list[dict]) -> None:
+    """
+    After a test submission, recalculate every answered question's
+    global `score` using a true running average and increment
+    `attempt_count`.
+
+    Formula:
+        new_score = (old_score * old_count + attempt_score) / (old_count + 1)
+
+    Skips unanswered questions (selected_answer is None).
+
+    Args:
+        conn:    Active DB connection (already in a transaction).
+        answers: List of answer dicts (from AttemptAnswerIn.model_dump()).
+                 Must include: question_id, is_correct, time_spent_seconds,
+                 selected_answer.
+    """
+    # Only process questions that were actually answered
+    answered = [a for a in answers if a.get("selected_answer") is not None]
+    if not answered:
+        return
+
+    question_ids = [a["question_id"] for a in answered]
+    fmt = ",".join(["%s"] * len(question_ids))
+
+    cursor = conn.cursor(dictionary=True)
+    try:
+        # Fetch current score, attempt_count, and subject name in one shot
+        cursor.execute(
+            f"""
+            SELECT
+                q.question_id,
+                q.score,
+                q.attempt_count,
+                s.name AS subject_name
+            FROM questions q
+            JOIN subjects s ON q.subject_id = s.subject_id
+            WHERE q.question_id IN ({fmt})
+            """,
+            question_ids,
+        )
+        rows = {r["question_id"]: r for r in cursor.fetchall()}
+
+        # Build per-question update data
+        updates = []
+        for ans in answered:
+            qid = ans["question_id"]
+            if qid not in rows:
+                continue
+            row = rows[qid]
+
+            attempt_score = _compute_attempt_score(
+                is_correct=ans["is_correct"],
+                time_spent=ans.get("time_spent_seconds", 0),
+                subject_name=row["subject_name"],
+            )
+
+            old_score = float(row["score"])
+            old_count = int(row["attempt_count"])
+            new_score = round((old_score * old_count + attempt_score) / (old_count + 1), 2)
+
+            updates.append((new_score, old_count + 1, qid))
+
+        # Bulk update
+        if updates:
+            cursor.executemany(
+                "UPDATE questions SET score = %s, attempt_count = %s WHERE question_id = %s",
+                updates,
+            )
+        # conn is committed by the caller (route handler)
+
+    finally:
+        cursor.close()

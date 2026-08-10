@@ -30,24 +30,16 @@ def get_random_questions(
     topic_id=None,
     sub_topic_id=None,
     limit=20,
+    difficulty=None,
+    rating=None,
+    asked_in=None,
+    source=None,
+    history=None,
+    popularity=None,
 ):
     """
     Returns up to `limit` random questions matching the most
-    specific hierarchy level provided.
-
-    Only ONE filter is applied - whichever of sub_topic_id /
-    topic_id / sub_subject_id / subject_id is the most specific
-    non-None value. E.g. if both subject_id and sub_topic_id are
-    given, sub_topic_id wins and subject_id is ignored, since a
-    sub-topic is fully contained within its subject anyway.
-
-    If fewer than `limit` questions exist for the selected level,
-    all of them are returned - LIMIT naturally caps at whatever's
-    available, no separate COUNT(*) needed.
-
-    Raises ValueError if none of the four IDs are provided, since
-    an unfiltered "random questions from the entire question bank"
-    query is not a supported use case here.
+    specific hierarchy level provided, plus any optional advanced filters.
     """
 
     provided = {
@@ -72,8 +64,55 @@ def get_random_questions(
             "or sub_topic_id must be provided."
         )
 
-    cursor = conn.cursor(dictionary=True)
+    # Dynamic query building
+    where_clauses = [f"{filter_column} = %s"]
+    params = [filter_value]
 
+    if difficulty == "easy":
+        where_clauses.append("score > 85")
+    elif difficulty == "medium":
+        where_clauses.append("score >= 70 AND score <= 85")
+    elif difficulty == "hard":
+        where_clauses.append("score < 70")
+
+    if rating == "easy":
+        where_clauses.append("user_given_rating < 40")
+    elif rating == "medium":
+        where_clauses.append("user_given_rating >= 40 AND user_given_rating <= 75")
+    elif rating == "hard":
+        where_clauses.append("user_given_rating > 75")
+
+    if asked_in:
+        where_clauses.append("asked_in = %s")
+        params.append(asked_in)
+
+    if source:
+        where_clauses.append("source = %s")
+        params.append(source)
+
+    if history == "unattempted":
+        where_clauses.append(
+            "question_id NOT IN (SELECT question_id FROM test_attempt_answers)"
+        )
+    elif history == "mistakes":
+        where_clauses.append(
+            "question_id IN (SELECT question_id FROM test_attempt_answers WHERE is_correct = 0)"
+        )
+    elif history == "watch_out":
+        where_clauses.append(
+            "question_id IN (SELECT question_id FROM test_attempt_answers WHERE is_watch_out = 1)"
+        )
+
+    order_clause = "RAND()"
+    if popularity == "most_attempted":
+        order_clause = "attempt_count DESC, RAND()"
+    elif popularity == "least_attempted":
+        order_clause = "attempt_count ASC, RAND()"
+
+    where_sql = " AND ".join(where_clauses)
+    params.append(limit)
+
+    cursor = conn.cursor(dictionary=True)
     try:
         query = f"""
             SELECT
@@ -92,13 +131,11 @@ def get_random_questions(
                 source,
                 asked_in
             FROM questions
-            WHERE {filter_column} = %s
-            ORDER BY RAND()
+            WHERE {where_sql}
+            ORDER BY {order_clause}
             LIMIT %s
         """
-
-        cursor.execute(query, (filter_value, limit))
+        cursor.execute(query, tuple(params))
         return cursor.fetchall()
-
     finally:
         cursor.close()

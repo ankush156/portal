@@ -7,57 +7,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/home/home.css" />
   <link rel="stylesheet" href="/static/revision/revision.css" />
+  <link rel="stylesheet" href="/static/components/sidebar.css" />
 </head>
 <body>
   <div class="layout">
     <!-- Sidebar -->
-    <aside class="sidebar">
-      <div class="sidebar-logo">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right: 8px;">
-          <path d="M12 3L1 9L12 15L21 10.09V17H23V9L12 3ZM12 12.8L3.4 8.1L12 3.4L20.6 8.1L12 12.8Z" fill="#2EBD66"/>
-        </svg>
-        Test Portal
-      </div>
-      
-      <div class="sidebar-section-title">LEARN</div>
-      <nav class="sidebar-nav">
-        <a href="/" class="nav-item">
-          <span class="nav-icon">&#8962;</span> Home
-        </a>
-        <a href="/bookmarks" class="nav-item">
-          <span class="nav-icon">&#128278;</span> Bookmarks
-        </a>
-      </nav>
-
-      <div class="sidebar-section-title">TESTS</div>
-      <nav class="sidebar-nav">
-        <a href="/revision" class="nav-item active">
-          <span class="nav-icon">&#8635;</span> Revision
-        </a>
-        <a href="/attempted" class="nav-item">
-          <span class="nav-icon">&#10003;</span> Attempted tests
-        </a>
-        <a href="#" class="nav-item">
-          <span class="nav-icon">&#128197;</span> Previous year
-        </a>
-        <a href="/practice" class="nav-item">
-          <span class="nav-icon">&#128214;</span> Practice
-        </a>
-      </nav>
-
-      <div class="sidebar-spacer"></div>
-
-      <nav class="sidebar-nav bottom-nav">
-        <a href="#" class="nav-item">
-          <span class="nav-icon">&#9881;</span> Settings
-        </a>
-        <a href="#" class="nav-item">
-          <span class="nav-icon">&#63;</span> Support
-        </a>
-      </nav>
-      
-      <button class="start-quiz-btn">Start Quiz</button>
-    </aside>
+    <aside id="sidebar-container" class="sidebar"></aside>
 
     <!-- Main content -->
     <main class="main">
@@ -169,5 +124,6 @@
   </div>
 
   <script src="/static/revision/revision.js"></script>
+  <script src="/static/components/sidebar.js"></script>
 </body>
 </html>

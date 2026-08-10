@@ -116,7 +116,7 @@ def create_tables():
                 user_added_explanation TEXT,
                 user_added_explanation_updated_at TIMESTAMP NULL,
 
-                user_given_rating INT DEFAULT 60,
+                user_given_rating INT DEFAULT 15,
                 user_given_rating_updated_at TIMESTAMP NULL,
 
                 score DECIMAL(5,2) DEFAULT 60.00,
@@ -160,6 +160,38 @@ def create_tables():
         """)
 
         # --------------------------------------------------------
+        # MOCK TESTS  (predefined structured tests)
+        # --------------------------------------------------------
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS mock_tests (
+                mock_test_id   CHAR(36) PRIMARY KEY,
+                mock_name      VARCHAR(500) NOT NULL,
+                category       VARCHAR(255) NOT NULL,
+                subject_id     INT NOT NULL,
+                total_questions INT NOT NULL,
+                created_at     TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+                FOREIGN KEY (subject_id)
+                    REFERENCES subjects(subject_id)
+            )
+        """)
+
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS mock_test_questions (
+                mock_test_id CHAR(36) NOT NULL,
+                question_id  CHAR(36) NOT NULL,
+                sequence     INT NOT NULL,
+
+                PRIMARY KEY (mock_test_id, question_id),
+
+                FOREIGN KEY (mock_test_id)
+                    REFERENCES mock_tests(mock_test_id),
+                FOREIGN KEY (question_id)
+                    REFERENCES questions(question_id)
+            )
+        """)
+
+        # --------------------------------------------------------
         # TESTS  (the generated test template / blueprint)
         # --------------------------------------------------------
         cursor.execute("""
@@ -170,6 +202,7 @@ def create_tables():
                 topic_id       INT,
                 sub_topic_id   INT,
                 question_count INT NOT NULL,
+                mock_test_id   CHAR(36) NULL,
                 created_at     TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
 
                 FOREIGN KEY (subject_id)
@@ -532,6 +565,26 @@ def question_exists(conn, sub_topic_id, question_text):
         cursor.close()
 
 
+def get_existing_question_id(conn, sub_topic_id, question_text):
+    """
+    Returns the question_id of an existing question by hash, or None.
+    """
+    cursor = conn.cursor()
+    try:
+        cursor.execute(
+            """
+            SELECT question_id
+            FROM questions
+            WHERE sub_topic_id = %s AND question_hash = %s
+            """,
+            (sub_topic_id, hash_question(question_text))
+        )
+        row = cursor.fetchone()
+        return row[0] if row else None
+    finally:
+        cursor.close()
+
+
 # ============================================================
 # INSERT QUESTION
 # ============================================================
@@ -610,7 +663,7 @@ def insert_question(conn, data):
             data.get("explanation"),
             data.get("user_added_explanation"),
 
-            data.get("user_given_rating", 60),
+            data.get("user_given_rating", 15),
             data.get("score", 60.00),
 
             data.get("source"),

@@ -16,7 +16,7 @@ get_attempt_count    — returns how many completed attempts exist for a
 import uuid
 
 
-def create_test(conn, subject_id, sub_subject_id, topic_id, sub_topic_id, question_count):
+def create_test(conn, subject_id, sub_subject_id, topic_id, sub_topic_id, question_count, mock_test_id=None):
     """
     Generates a UUID test_id, inserts a row into `tests`, and returns
     the UUID string. Using UUID (vs INT) makes the test_id safe to
@@ -32,11 +32,11 @@ def create_test(conn, subject_id, sub_subject_id, topic_id, sub_topic_id, questi
             """
             INSERT INTO tests (
                 test_id, subject_id, sub_subject_id, topic_id,
-                sub_topic_id, question_count
+                sub_topic_id, question_count, mock_test_id
             )
-            VALUES (%s, %s, %s, %s, %s, %s)
+            VALUES (%s, %s, %s, %s, %s, %s, %s)
             """,
-            (test_id, subject_id, sub_subject_id, topic_id, sub_topic_id, question_count),
+            (test_id, subject_id, sub_subject_id, topic_id, sub_topic_id, question_count, mock_test_id),
         )
 
         conn.commit()
@@ -106,6 +106,10 @@ def get_test_questions(conn, test_id):
                 q.option_d,
                 q.correct_answer,
                 q.explanation,
+                q.user_added_explanation,
+                q.user_added_explanation_updated_at,
+                q.user_given_rating,
+                q.user_given_rating_updated_at,
                 q.source,
                 q.asked_in
             FROM test_questions tq

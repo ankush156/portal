@@ -34,6 +34,7 @@ let reviewStatus      = [];     // current toggle state
 let everMarked        = [];     // true if ever marked review (one-way)
 let isWatchOut        = [];
 let bookmarkStatus    = [];
+let visitedStatus     = [];
 let questionTimeSpent = [];
 
 let currentIdx        = 0;
@@ -72,12 +73,31 @@ const timeSpentTag     = document.getElementById("time-spent-tag");
 const meaningCard      = document.getElementById("meaning-card");
 const expContent       = document.getElementById("exp-content");
 
+const userNotesCard    = document.getElementById("user-notes-card");
+const addNoteBtn       = document.getElementById("add-note-btn");
+const userNoteContainer = document.getElementById("user-note-container");
+const userNoteEditMode = document.getElementById("user-note-edit-mode");
+const userNoteTextarea = document.getElementById("user-note-textarea");
+const cancelNoteBtn    = document.getElementById("cancel-note-btn");
+const saveNoteBtn      = document.getElementById("save-note-btn");
+const userNoteDisplayMode = document.getElementById("user-note-display-mode");
+const editNoteBtn      = document.getElementById("edit-note-btn");
+const deleteNoteBtn    = document.getElementById("delete-note-btn");
+const userNoteText     = document.getElementById("user-note-text");
+const userNoteTimestamp = document.getElementById("user-note-timestamp");
+
 const prevBtn        = document.getElementById("prev-btn");
 const nextBtn        = document.getElementById("next-btn");
 const reviewBtn      = document.getElementById("review-btn");
 const bookmarkBtn    = document.getElementById("bookmark-btn");
 const watchOutBtn    = document.getElementById("watch-out-btn");
+const rateBtn        = document.getElementById("rate-btn");
+const ratingPanel    = document.getElementById("rating-panel");
+const ratingSlider   = document.getElementById("rating-slider");
+const ratingValueDisplay = document.getElementById("rating-value-display");
+const saveRatingBtn  = document.getElementById("save-rating-btn");
 const submitBtn      = document.getElementById("submit-paper-btn");
+const generateMoreBtn = document.getElementById("generate-more-btn");
 const backReportBtn  = document.getElementById("back-report-btn");
 const backHomeBtn    = document.getElementById("back-home-btn");
 const reattemptBox   = document.getElementById("reattempt-box");
@@ -103,7 +123,9 @@ function getUrlParam(name) {
 }
 
 function setAttemptNoInUrl(n) {
-  history.replaceState(null, "", `/tests/${testId}?attemptNo=${n}`);
+  const url = new URL(window.location.href);
+  url.searchParams.set("attemptNo", n);
+  history.replaceState(null, "", url.toString());
 }
 
 // ============================================================
@@ -160,6 +182,12 @@ async function initNormalMode() {
   await fetchExistingBookmarks();
   wireEvents();
   startTimers();
+  
+  const isPractice = getUrlParam("practice") === "true";
+  if (isPractice) {
+    generateMoreBtn.style.display = "block";
+  }
+  
   loadQuestion();
 }
 
@@ -214,6 +242,7 @@ async function initAnalysisMode(attemptParamId) {
   qModeTag.textContent = "Analysis Mode";
 
   // Show analysis UI, hide normal-test UI
+  document.body.classList.add("analysis-mode");
   document.getElementById("mode-toggle").style.display = "none";
   analysisFilters.style.display  = "flex";
   reattemptBox.style.display     = "flex";
@@ -243,8 +272,20 @@ function initStateArrays() {
   everMarked        = new Array(questions.length).fill(false);
   isWatchOut        = new Array(questions.length).fill(false);
   bookmarkStatus    = new Array(questions.length).fill(false);
+  visitedStatus     = new Array(questions.length).fill(false);
   questionTimeSpent = new Array(questions.length).fill(0);
   currentIdx        = 0;
+}
+
+function appendStateArrays(count) {
+  userAnswers       = userAnswers.concat(new Array(count).fill(null));
+  reattemptAnswers  = reattemptAnswers.concat(new Array(count).fill(null));
+  reviewStatus      = reviewStatus.concat(new Array(count).fill(false));
+  everMarked        = everMarked.concat(new Array(count).fill(false));
+  isWatchOut        = isWatchOut.concat(new Array(count).fill(false));
+  bookmarkStatus    = bookmarkStatus.concat(new Array(count).fill(false));
+  visitedStatus     = visitedStatus.concat(new Array(count).fill(false));
+  questionTimeSpent = questionTimeSpent.concat(new Array(count).fill(0));
 }
 
 function redirectHome(msg) {
@@ -278,6 +319,10 @@ function wireEvents() {
 
   prevBtn.addEventListener("click", () => navigateQuestion(-1));
   nextBtn.addEventListener("click", () => navigateQuestion(1));
+  
+  if (generateMoreBtn) {
+    generateMoreBtn.addEventListener("click", generateMoreQuestions);
+  }
 
   reviewBtn.addEventListener("click", toggleReview);
   bookmarkBtn.addEventListener("click", toggleBookmark);
@@ -288,6 +333,132 @@ function wireEvents() {
 
   document.querySelectorAll(".filter-chip").forEach((chip) => {
     chip.addEventListener("click", () => setReviewFilter(chip.dataset.filter, chip));
+  });
+
+  addNoteBtn.addEventListener("click", () => {
+    addNoteBtn.style.display = "none";
+    userNotesCard.style.display = "block";
+    userNoteContainer.style.display = "block";
+    userNoteEditMode.style.display = "block";
+    userNoteDisplayMode.style.display = "none";
+    userNoteTextarea.value = "";
+    userNoteTextarea.focus();
+  });
+
+  editNoteBtn.addEventListener("click", () => {
+    userNoteEditMode.style.display = "block";
+    userNoteDisplayMode.style.display = "none";
+    userNoteTextarea.value = questions[currentIdx].userAddedExplanation || "";
+    userNoteTextarea.focus();
+  });
+
+  cancelNoteBtn.addEventListener("click", () => {
+    const q = questions[currentIdx];
+    if (q.userAddedExplanation) {
+      userNoteEditMode.style.display = "none";
+      userNoteDisplayMode.style.display = "block";
+    } else {
+      userNotesCard.style.display = "none";
+      userNoteContainer.style.display = "none";
+      addNoteBtn.style.display = "block";
+    }
+  });
+
+  saveNoteBtn.addEventListener("click", async () => {
+    const text = userNoteTextarea.value.trim();
+    if (!text) return;
+    
+    saveNoteBtn.disabled = true;
+    saveNoteBtn.textContent = "Saving...";
+    
+    const q = questions[currentIdx];
+    try {
+      const res = await fetch(`/api/questions/${q.questionId}/notes`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ userAddedExplanation: text })
+      });
+      if (res.ok) {
+        q.userAddedExplanation = text;
+        q.userAddedExplanationUpdatedAt = new Date().toISOString();
+        loadQuestion();
+      }
+    } catch (err) {
+      console.error("Failed to save note:", err);
+    } finally {
+      saveNoteBtn.disabled = false;
+      saveNoteBtn.textContent = "Save Note";
+    }
+  });
+
+  deleteNoteBtn.addEventListener("click", async () => {
+    if (!confirm("Are you sure you want to delete this note?")) return;
+    
+    const q = questions[currentIdx];
+    try {
+      const res = await fetch(`/api/questions/${q.questionId}/notes`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ userAddedExplanation: null })
+      });
+      if (res.ok) {
+        q.userAddedExplanation = null;
+        q.userAddedExplanationUpdatedAt = null;
+        loadQuestion();
+      }
+    } catch (err) {
+      console.error("Failed to delete note:", err);
+    }
+  });
+
+  rateBtn.addEventListener("click", () => {
+    if (ratingPanel.style.display === "flex") {
+      ratingPanel.style.display = "none";
+    } else {
+      const q = questions[currentIdx];
+      ratingPanel.style.display = "flex";
+      ratingSlider.value = q.userGivenRating || 15;
+      ratingValueDisplay.textContent = ratingSlider.value;
+    }
+  });
+
+  ratingSlider.addEventListener("input", (e) => {
+    ratingValueDisplay.textContent = e.target.value;
+  });
+
+  document.addEventListener("click", (e) => {
+    if (ratingPanel.style.display === "flex" && 
+        !ratingPanel.contains(e.target) && 
+        !rateBtn.contains(e.target)) {
+      ratingPanel.style.display = "none";
+    }
+  });
+
+  saveRatingBtn.addEventListener("click", async () => {
+    const rating = parseInt(ratingSlider.value, 10);
+    const q = questions[currentIdx];
+    
+    saveRatingBtn.disabled = true;
+    saveRatingBtn.textContent = "Saving...";
+    
+    try {
+      const res = await fetch(`/api/questions/${q.questionId}/rating`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ userGivenRating: rating })
+      });
+      if (res.ok) {
+        q.userGivenRating = rating;
+        q.userGivenRatingUpdatedAt = new Date().toISOString();
+        ratingPanel.style.display = "none";
+        loadQuestion();
+      }
+    } catch (err) {
+      console.error("Failed to save rating:", err);
+    } finally {
+      saveRatingBtn.disabled = false;
+      saveRatingBtn.textContent = "Save Rating";
+    }
   });
 }
 
@@ -342,6 +513,10 @@ function loadQuestion() {
 
   qNumDisplay.textContent  = `Question ${currentIdx + 1} of ${questions.length}`;
   questionText.textContent = q.question;
+
+  if (!submitted && activeMode !== "analysis") {
+    visitedStatus[currentIdx] = true;
+  }
   timeSpentTag.textContent =
     `Time spent on this question: ${questionTimeSpent[currentIdx]}s`;
 
@@ -389,8 +564,34 @@ function loadQuestion() {
   if (showFeedback && q.explanation) {
     meaningCard.style.display = "block";
     expContent.textContent    = q.explanation;
+    
+    if (activeMode === "analysis") {
+      if (q.userAddedExplanation) {
+        addNoteBtn.style.display = "none";
+        userNotesCard.style.display = "block";
+        userNoteContainer.style.display = "block";
+        userNoteEditMode.style.display = "none";
+        userNoteDisplayMode.style.display = "block";
+        
+        userNoteText.textContent = q.userAddedExplanation;
+        
+        let dateStr = '';
+        if (q.userAddedExplanationUpdatedAt) {
+           const d = new Date(q.userAddedExplanationUpdatedAt);
+           dateStr = `Last edited: ${d.toLocaleString()}`;
+        }
+        userNoteTimestamp.textContent = dateStr;
+      } else {
+        addNoteBtn.style.display = "block";
+        userNotesCard.style.display = "none";
+      }
+    } else {
+      addNoteBtn.style.display = "none";
+      userNotesCard.style.display = "none";
+    }
   } else {
     meaningCard.style.display = "none";
+    userNotesCard.style.display = "none";
   }
 
   // Button states
@@ -402,6 +603,16 @@ function loadQuestion() {
 
   watchOutBtn.textContent = isWatchOut[currentIdx] ? "⚠ Watching" : "⚠ Watch Out";
   watchOutBtn.classList.toggle("active", isWatchOut[currentIdx]);
+
+  const r = q.userGivenRating;
+  if (r) {
+    rateBtn.innerHTML = `&#11088; ${r}/100`;
+    rateBtn.classList.add("active");
+  } else {
+    rateBtn.innerHTML = `&#11088; Rate`;
+    rateBtn.classList.remove("active");
+  }
+  ratingPanel.style.display = "none";
 
   prevBtn.disabled = currentIdx === 0;
   nextBtn.disabled = currentIdx === questions.length - 1;
@@ -524,6 +735,7 @@ function matchesFilter(idx, filter) {
   if (filter === "correct")     return isCorrect;
   if (filter === "incorrect")   return isAttempted && !isCorrect;
   if (filter === "unattempted") return !isAttempted;
+  if (filter === "watchout")    return isWatchOut[idx];
   return true;
 }
 
@@ -570,6 +782,7 @@ function renderPalette() {
           node.classList.add("incorrect"); incorrectCnt++;
         }
       } else {
+        if (visitedStatus[i]) node.classList.add("not-answered");
         unattemptedCnt++;
       }
     } else {
@@ -585,9 +798,13 @@ function renderPalette() {
           }
         }
       } else {
+        if (visitedStatus[i]) node.classList.add("not-answered");
         unattemptedCnt++;
       }
     }
+
+    if (bookmarkStatus[i]) node.classList.add("bookmarked");
+    if (isWatchOut[i]) node.classList.add("watched");
 
     node.addEventListener("click", () => jumpToQuestion(i));
     paletteContainer.appendChild(node);
@@ -667,6 +884,7 @@ async function submitAttempt() {
 
 // Fallback: if persist failed, show inline review without analysis page
 function enterFallbackReview() {
+  document.body.classList.add("analysis-mode");
   document.getElementById("mode-toggle").style.display = "none";
   analysisFilters.style.display = "flex";
   reattemptBox.style.display    = "flex";
@@ -679,7 +897,65 @@ function enterFallbackReview() {
 }
 
 // ============================================================
-// Run
+// Generate More (Revision Practice Mode)
 // ============================================================
+async function generateMoreQuestions() {
+  const payloadStr = sessionStorage.getItem("revisionPracticePayload");
+  if (!payloadStr) {
+    alert("Could not find revision filters. Please start a new revision session.");
+    return;
+  }
+  
+  const payload = JSON.parse(payloadStr);
+  
+  // exclude all currently loaded question IDs
+  payload.excludeQuestionIds = questions.map(q => q.questionId);
+  
+  const originalText = generateMoreBtn.textContent;
+  generateMoreBtn.textContent = "Generating...";
+  generateMoreBtn.disabled = true;
+  
+  try {
+    const res = await fetch("/api/generate-revision-questions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    
+    if (!res.ok) {
+      const err = await res.json();
+      throw new Error(err.detail || "Failed to generate more questions");
+    }
+    
+    const data = await res.json();
+    if (!data.questions || data.questions.length === 0) {
+      alert("No more questions available for this timeframe!");
+      return;
+    }
+    
+    const newCount = data.questions.length;
+    const oldLength = questions.length;
+    
+    questions = questions.concat(data.questions);
+    appendStateArrays(newCount);
+    
+    // re-render palette (also updates all stat counts)
+    renderPalette();
+    
+    // Jump to first new question
+    currentIdx = oldLength;
+    loadQuestion();
+    
+    document.getElementById("test-title").textContent =
+      `Test · Attempt ${currentAttemptNo} (${questions.length} questions)`;
+      
+  } catch(err) {
+    console.error(err);
+    alert(err.message);
+  } finally {
+    generateMoreBtn.textContent = originalText;
+    generateMoreBtn.disabled = false;
+  }
+}
 
 init();

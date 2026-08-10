@@ -19,6 +19,7 @@ def get_revision_questions(
     topic_id=None,
     sub_topic_id=None,
     limit=20,
+    exclude_question_ids=None
 ):
     """
     Returns up to `limit` revision questions for a user.
@@ -41,11 +42,8 @@ def get_revision_questions(
             filter_value = provided[column]
             break
 
-    if filter_column is None:
-        raise ValueError(
-            "At least one of subject_id, sub_subject_id, topic_id, "
-            "or sub_topic_id must be provided."
-        )
+    # filter_column may remain None if no hierarchy was selected — that's OK,
+    # we will simply fetch all questions from the timeframe.
 
     cursor = conn.cursor(dictionary=True)
 
@@ -55,6 +53,22 @@ def get_revision_questions(
         # We also want to order them so that 'wrong' questions come first.
         # MIN(CAST(taa.is_correct AS UNSIGNED)) is 0 if any attempt was wrong, 1 if all were right.
         
+        exclude_clause = ""
+        params = [user_id, start_date, end_date]
+        
+        # Only add the hierarchy filter if one was provided
+        hierarchy_clause = ""
+        if filter_column is not None:
+            hierarchy_clause = f"AND q.{filter_column} = %s"
+            params.append(filter_value)
+        
+        if exclude_question_ids:
+            placeholders = ", ".join(["%s"] * len(exclude_question_ids))
+            exclude_clause = f"AND q.question_id NOT IN ({placeholders})"
+            params.extend(exclude_question_ids)
+            
+        params.append(limit)
+
         query = f"""
             SELECT
                 q.question_id,
@@ -71,6 +85,7 @@ def get_revision_questions(
                 q.explanation,
                 q.source,
                 q.asked_in,
+                q.score,
                 MIN(CAST(taa.is_correct AS UNSIGNED)) as min_correct
             FROM test_attempts ta
             JOIN test_attempt_answers taa ON ta.attempt_id = taa.attempt_id
@@ -78,13 +93,14 @@ def get_revision_questions(
             WHERE ta.user_id = %s
               AND ta.started_at >= %s
               AND ta.started_at <= %s
-              AND q.{filter_column} = %s
+              {hierarchy_clause}
+              {exclude_clause}
             GROUP BY q.question_id
-            ORDER BY min_correct ASC, RAND()
+            ORDER BY min_correct ASC, q.score ASC
             LIMIT %s
         """
 
-        cursor.execute(query, (user_id, start_date, end_date, filter_value, limit))
+        cursor.execute(query, params)
         return cursor.fetchall()
 
     finally:

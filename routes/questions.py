@@ -40,3 +40,25 @@ def get_hierarchy():
             topics=get_all_topics(conn),
             sub_topics=get_all_sub_topics(conn),
         )
+
+
+from schemas.questions import UpdateQuestionNoteRequest, UpdateQuestionRatingRequest
+from database.questions import update_user_explanation, update_user_rating
+
+@router.put("/questions/{question_id}/notes")
+def update_question_notes(question_id: str, request: UpdateQuestionNoteRequest):
+    """
+    Updates the user_added_explanation for a specific question.
+    """
+    with get_db_connection() as conn:
+        update_user_explanation(conn, question_id, request.user_added_explanation)
+        return {"success": True}
+
+@router.put("/questions/{question_id}/rating")
+def update_question_rating(question_id: str, request: UpdateQuestionRatingRequest):
+    """
+    Updates the user_given_rating for a specific question.
+    """
+    with get_db_connection() as conn:
+        update_user_rating(conn, question_id, request.user_given_rating)
+        return {"success": True}

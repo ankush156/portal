@@ -15,86 +15,6 @@ body {
   min-height: 100vh;
 }
 
-/* Sidebar */
-.sidebar {
-  width: 240px;
-  flex-shrink: 0;
-  background: #242d3c;
-  padding: 20px 12px;
-  display: flex;
-  flex-direction: column;
-}
-
-.sidebar-logo {
-  font-size: 16px;
-  font-weight: 600;
-  color: #2EBD66;
-  padding: 0 12px 24px;
-  display: flex;
-  align-items: center;
-}
-
-.sidebar-section-title {
-  font-size: 11px;
-  font-weight: 700;
-  color: #cbd5e0;
-  padding: 16px 12px 8px;
-  letter-spacing: 0.05em;
-}
-
-.nav-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 12px;
-  border-radius: 6px;
-  font-size: 14px;
-  color: #e2e8f0;
-  text-decoration: none;
-  margin-bottom: 4px;
-  transition: all 0.2s;
-}
-
-.nav-item:hover {
-  background: rgba(255, 255, 255, 0.05);
-}
-
-.nav-item.active {
-  background: #0e8c45;
-  color: #ffffff;
-  font-weight: 500;
-}
-
-.nav-icon {
-  font-size: 16px;
-  width: 20px;
-  text-align: center;
-}
-
-.sidebar-spacer {
-  flex: 1;
-}
-
-.bottom-nav {
-  margin-bottom: 16px;
-}
-
-.start-quiz-btn {
-  background: #0e8c45;
-  color: #ffffff;
-  border: none;
-  padding: 12px;
-  border-radius: 6px;
-  font-weight: 600;
-  font-size: 14px;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-.start-quiz-btn:hover {
-  background: #0b6f36;
-}
-
 /* Main Content */
 .main {
   flex: 1;
@@ -291,11 +211,7 @@ body {
   .layout {
     flex-direction: column;
   }
-  .sidebar {
-    width: 100%;
-    flex-direction: row;
-    overflow-x: auto;
-  }
+
   .generator-grid {
     grid-template-columns: 1fr;
   }

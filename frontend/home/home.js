@@ -169,6 +169,10 @@ generateBtn.addEventListener("click", async () => {
     questionCount,
   };
 
+  if (typeof window.getAdvancedFilters === 'function') {
+    Object.assign(requestBody, window.getAdvancedFilters());
+  }
+
   generateBtn.disabled = true;
   generateBtn.textContent = "Generating...";
 

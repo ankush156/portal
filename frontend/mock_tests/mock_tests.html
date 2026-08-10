@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Portal - Mock Tests</title>
+  <link rel="stylesheet" href="/static/mock_tests/mock_tests.css" />
+  <link rel="stylesheet" href="/static/components/sidebar.css" />
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside id="sidebar-container" class="sidebar"></aside>
+
+  <!-- Main -->
+  <div class="main">
+    <!-- Top bar -->
+    <div class="topbar">
+      <div class="topbar-title">&#128221; Mock Tests</div>
+      <button class="add-btn" id="add-btn">
+        &#43; Add Mock Test
+      </button>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+
+      <!-- Persistent Subject Strip (always visible) -->
+      <div class="subject-strip" id="subject-grid">
+        <!-- populated by JS -->
+      </div>
+
+      <!-- Breadcrumb (shown when a subject is selected) -->
+      <div class="breadcrumb" id="breadcrumb" style="display:none;">
+        <a href="/mock-tests" class="bc-link">Mock Tests</a>
+        <span class="bc-sep">›</span>
+        <span class="bc-active" id="bc-subject"></span>
+      </div>
+
+      <!-- Category Tabs + Cards (shown after subject is selected) -->
+      <div id="test-section" style="display: none;">
+        <div class="tabs-wrap" id="tabs-wrap"></div>
+        <div class="cards-list" id="cards-list"></div>
+      </div>
+
+      <!-- Empty state -->
+      <div class="empty-state" id="empty-state" style="display:none;">
+        <div class="empty-icon">&#128203;</div>
+        <div class="empty-title">No mock tests yet</div>
+        <div class="empty-sub">Click "+ Add Mock Test" to upload your first JSON mock test.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upload Panel Overlay -->
+  <div class="panel-overlay" id="panel-overlay"></div>
+
+  <!-- Upload Panel -->
+  <div class="upload-panel" id="upload-panel">
+    <div class="panel-header">
+      <span class="panel-title">&#128203; Add Mock Test</span>
+      <button class="panel-close" id="panel-close">&#x2715;</button>
+    </div>
+    <div class="panel-body">
+      <div>
+        <div class="panel-label">Paste JSON content</div>
+        <textarea
+          class="panel-textarea"
+          id="json-textarea"
+          placeholder='Paste your mock.json content here...&#10;&#10;Expected format:&#10;{&#10;  "subject": "english",&#10;  "mock_name": "Sentence Improvement - 1",&#10;  "category": "Sentence Improvement",&#10;  "questions": [...]&#10;}'
+        ></textarea>
+      </div>
+      <div class="panel-error" id="panel-error"></div>
+    </div>
+    <div class="panel-footer">
+      <button class="btn-cancel" id="panel-cancel">Cancel</button>
+      <button class="btn-save" id="panel-save">&#10003; Save Mock Test</button>
+    </div>
+  </div>
+
+  <script src="/static/mock_tests/mock_tests.js"></script>
+  <script src="/static/components/sidebar.js"></script>
+</body>
+</html>
