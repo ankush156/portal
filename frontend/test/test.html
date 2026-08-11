@@ -11,17 +11,29 @@
 </head>
 <body>
 
-  <header>
-    <div class="header-title">
-      <span id="test-title">Test</span>
+  <header class="test-header">
+    <div class="header-left">
+      <div class="header-title-main" id="test-title">Test</div>
     </div>
-    <div class="top-controls">
-      <div class="mode-toggle" id="mode-toggle">
-        <button class="mode-btn" id="quiz-mode-btn">Quiz Mode</button>
-        <button class="mode-btn active" id="test-mode-btn">Test Mode</button>
+    <div class="header-center">
+      <div class="timer-container">
+        <div class="timer-label">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> TIME
+        </div>
+        <div class="timer-value" id="timer-display">00:00:00</div>
       </div>
-      <button class="pause-btn" id="pause-btn">⏸ Pause</button>
-      <div class="timer-box" id="timer-display">00:00:00</div>
+    </div>
+    <div class="header-right">
+      <div class="mode-toggle" id="mode-toggle">
+        <button class="mode-btn" id="quiz-mode-btn">Quiz</button>
+        <button class="mode-btn active" id="test-mode-btn">Test</button>
+      </div>
+      <button class="fullscreen-btn" id="fullscreen-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg> Fullscreen
+      </button>
+      <button class="header-pause-btn" id="pause-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg> Pause
+      </button>
     </div>
   </header>
 
@@ -125,6 +137,7 @@
         </div>
 
         <div class="nav-right-group">
+          <button class="action-btn secondary" id="clear-btn">Clear Option</button>
           <button class="action-btn" id="next-btn">Next</button>
         </div>
       </div>

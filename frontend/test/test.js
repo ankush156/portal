@@ -88,12 +88,14 @@ const userNoteTimestamp = document.getElementById("user-note-timestamp");
 
 const prevBtn        = document.getElementById("prev-btn");
 const nextBtn        = document.getElementById("next-btn");
+const clearBtn       = document.getElementById("clear-btn");
 const reviewBtn      = document.getElementById("review-btn");
 const bookmarkBtn    = document.getElementById("bookmark-btn");
 const watchOutBtn    = document.getElementById("watch-out-btn");
 const rateBtn        = document.getElementById("rate-btn");
 const reportBtn      = document.getElementById("report-btn");
 const pauseBtn       = document.getElementById("pause-btn");
+const fullscreenBtn  = document.getElementById("fullscreen-btn");
 const pauseOverlay   = document.getElementById("pause-overlay");
 const resumeBtn      = document.getElementById("resume-btn");
 const ratingPanel    = document.getElementById("rating-panel");
@@ -196,9 +198,8 @@ async function initNormalMode() {
   initStateArrays();
   startedAt = new Date().toISOString();
 
-  const testNamePrefix = fetchedData.test_name ? `${fetchedData.test_name} · ` : "Test · ";
-  document.getElementById("test-title").textContent =
-    `${testNamePrefix}Attempt ${currentAttemptNo} (${questions.length} questions)`;
+  const testTitle = fetchedData.testName ? fetchedData.testName : "Practice Test";
+  document.getElementById("test-title").textContent = testTitle;
 
   await fetchExistingBookmarks();
   wireEvents();
@@ -257,9 +258,8 @@ async function initAnalysisMode(attemptParamId) {
 
   submitted = true;
 
-  const testNamePrefix = questionsData.test_name ? `${questionsData.test_name} · ` : "";
-  document.getElementById("test-title").textContent =
-    `${testNamePrefix}Solutions (${questions.length} questions)`;
+  const testTitle = questionsData.testName ? questionsData.testName : "Practice Test";
+  document.getElementById("test-title").textContent = testTitle;
 
   qModeTag.textContent = "Analysis Mode";
 
@@ -270,6 +270,7 @@ async function initAnalysisMode(attemptParamId) {
   reattemptBox.style.display     = "flex";
   reviewBtn.style.display        = "none";
   submitBtn.style.display        = "none";
+  if (pauseBtn) pauseBtn.style.display = "none";
   backReportBtn.style.display    = "inline-block";
   backHomeBtn.style.display      = "none";
 
@@ -348,6 +349,16 @@ function wireEvents() {
 
   prevBtn.addEventListener("click", () => navigateQuestion(-1));
   nextBtn.addEventListener("click", () => navigateQuestion(1));
+  clearBtn.addEventListener("click", () => {
+    if (activeMode === "analysis") {
+      if (!isReattemptActive) return;
+      reattemptAnswers[currentIdx] = null;
+    } else {
+      if (submitted) return;
+      userAnswers[currentIdx] = null;
+    }
+    loadQuestion();
+  });
   
   if (generateMoreBtn) {
     generateMoreBtn.addEventListener("click", generateMoreQuestions);
@@ -359,6 +370,18 @@ function wireEvents() {
   submitBtn.addEventListener("click", confirmSubmit);
   backHomeBtn.addEventListener("click", () => (window.location.href = "/"));
   reattemptSwitch.addEventListener("change", toggleReattemptMode);
+
+  if (fullscreenBtn) {
+    fullscreenBtn.addEventListener("click", () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(err => {
+          console.error(`Error attempting to enable fullscreen: ${err.message}`);
+        });
+      } else {
+        document.exitFullscreen();
+      }
+    });
+  }
 
   document.querySelectorAll(".filter-chip").forEach((chip) => {
     chip.addEventListener("click", () => setReviewFilter(chip.dataset.filter, chip));
@@ -541,7 +564,9 @@ if (pauseBtn && resumeBtn && pauseOverlay) {
   });
   
   resumeBtn.addEventListener("click", () => {
-    startTimers();
+    if (activeMode !== "analysis") {
+      startTimers();
+    }
     pauseOverlay.style.display = "none";
   });
 }
@@ -698,6 +723,11 @@ function loadQuestion() {
 
   prevBtn.disabled = currentIdx === 0;
   nextBtn.disabled = currentIdx === questions.length - 1;
+
+  if (clearBtn) {
+    const canClear = (activeMode === "normal" && !submitted) || (activeMode === "analysis" && isReattemptActive);
+    clearBtn.style.display = canClear ? "inline-block" : "none";
+  }
 
   renderPalette();
 }
@@ -1065,9 +1095,7 @@ async function generateMoreQuestions() {
     currentIdx = oldLength;
     loadQuestion();
     
-    document.getElementById("test-title").textContent =
-      `Test · Attempt ${currentAttemptNo} (${questions.length} questions)`;
-      
+    // Title is already correctly set, no need to update it here unless testName changes, which it doesn't.
   } catch(err) {
     console.error(err);
     alert(err.message);

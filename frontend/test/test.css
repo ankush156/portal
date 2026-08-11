@@ -25,67 +25,140 @@ body {
 }
 
 /* Header */
-header {
-  background: #ffffff;
-  border-bottom: 2px solid var(--border-color);
-  padding: 10px 20px;
+.test-header {
+  position: relative;
+  background: #4c1d95; /* Lighter purple */
+  border-bottom: 1px solid #3b0764;
+  padding: 6px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 55px;
+  height: 50px;
+  color: white;
 }
 
-.header-title {
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--primary-dark);
+.header-left {
+  flex: 1;
+  min-width: 0; /* Important for flex child truncation */
+  padding-right: 16px; /* space between text and timer */
 }
 
-.top-controls {
+.header-center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
   display: flex;
   align-items: center;
-  gap: 15px;
+}
+
+.header-title-main {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  justify-content: flex-end;
 }
 
 .mode-toggle {
   display: flex;
-  background: #f1f5f9;
-  border: 1px solid var(--border-color);
-  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
   padding: 2px;
 }
 
 .mode-btn {
-  padding: 4px 12px;
-  border-radius: 16px;
+  padding: 5px 12px;
+  border-radius: 4px;
   border: none;
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
   background: transparent;
-  color: #64748b;
+  color: rgba(255, 255, 255, 0.6);
+  transition: all 0.2s;
 }
 
 .mode-btn.active {
-  background: var(--primary-blue);
+  background: rgba(255, 255, 255, 0.2);
   color: white;
 }
 
-.timer-box {
-  background: #f1f5f9;
-  border: 1px solid var(--border-color);
-  padding: 4px 10px;
+.fullscreen-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 6px 14px;
   border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.fullscreen-btn:hover { background: rgba(255, 255, 255, 0.2); }
+
+.header-pause-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #d32f2f;
+  border: 1px solid #b71c1c;
+  color: white;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.header-pause-btn:hover { background: #b71c1c; }
+
+.timer-container {
+  display: flex;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.timer-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  font-size: 0.65rem;
   font-weight: 700;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.8);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.timer-value {
+  padding: 4px 10px;
+  font-weight: 800;
   font-family: monospace;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
+  color: #ffeb3b;
 }
 
 /* Layout */
 .app-container {
   display: flex;
   flex: 1;
-  height: calc(100vh - 55px);
+  height: calc(100vh - 50px);
   overflow: hidden;
 }
 
@@ -360,7 +433,7 @@ header {
 .badge-green { background: var(--correct-green); }
 .badge-red { background: var(--incorrect-red); }
 .badge-purple { background: var(--review-purple); }
-.badge-white { background: white; color: black; border: 1px solid #94a3b8; }
+.badge-white { background: white; color: #000000 !important; border: 1px solid #94a3b8; }
 
 .palette-title {
   background: #bae6fd;
@@ -671,4 +744,20 @@ input:checked + .slider::before { transform: translateX(22px); }
   background: #fee2e2;
   color: #ef4444;
   border-color: #fca5a5;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .test-header {
+    padding: 10px 12px;
+  }
+  .header-title-main {
+    font-size: 0.95rem;
+  }
+  .fullscreen-btn {
+    display: none;
+  }
+  .timer-label {
+    display: none;
+  }
 }
