@@ -128,6 +128,10 @@ def get_random_questions(
                 option_d,
                 correct_answer,
                 explanation,
+                question_type,
+                content_json,
+                options_json,
+                explanation_json,
                 source,
                 asked_in
             FROM questions

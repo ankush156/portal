@@ -13,7 +13,7 @@ they're set as a route's response_model.
 
 from datetime import datetime
 
-from pydantic import BaseModel, ConfigDict, Field, alias_generators
+from pydantic import BaseModel, ConfigDict, Field, alias_generators, Json
 
 
 class CamelModel(BaseModel):
@@ -89,12 +89,19 @@ class QuestionOut(CamelModel):
     topic_id: int
     sub_topic_id: int
 
+    # Legacy flat fields (kept for backward compat)
     question: str
     option_a: str
     option_b: str
     option_c: str
     option_d: str
     correct_answer: str
+
+    # Structured JSON fields
+    question_type: str | None = "standard"
+    content_json: Json[dict | list] | dict | list | None = None
+    options_json: Json[list] | list | None = None
+    explanation_json: Json[list] | list | None = None
 
     explanation: str | None = None
     user_added_explanation: str | None = None

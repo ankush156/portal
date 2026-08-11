@@ -39,7 +39,6 @@ def create_test(conn, subject_id, sub_subject_id, topic_id, sub_topic_id, questi
             (test_id, subject_id, sub_subject_id, topic_id, sub_topic_id, question_count, mock_test_id),
         )
 
-        conn.commit()
 
         return test_id
 
@@ -73,7 +72,6 @@ def insert_test_questions(conn, test_id, question_ids):
             rows,
         )
 
-        conn.commit()
 
     finally:
         cursor.close()
@@ -106,6 +104,10 @@ def get_test_questions(conn, test_id):
                 q.option_d,
                 q.correct_answer,
                 q.explanation,
+                q.question_type,
+                q.content_json,
+                q.options_json,
+                q.explanation_json,
                 q.user_added_explanation,
                 q.user_added_explanation_updated_at,
                 q.user_given_rating,
@@ -133,6 +135,9 @@ def get_test_questions(conn, test_id):
                 q["option_d"] = "-"
                 q["correct_answer"] = ""
                 q["explanation"] = "N/A"
+                q["content_json"] = None
+                q["options_json"] = None
+                q["explanation_json"] = None
         return questions
 
     finally:

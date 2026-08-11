@@ -1,3 +1,157 @@
+function renderQuestionContent(el, q) {
+  el.innerHTML = "";
+  const c = q.content_json;
+
+  if (!c) {
+    el.textContent = q.question || "";
+    return;
+  }
+
+  const type = q.question_type || "standard";
+
+  if (type === "standard") {
+    const p = document.createElement("p");
+    p.textContent = c.text || q.question || "";
+    el.appendChild(p);
+
+  } else if (type === "statement_evaluation") {
+    if (c.preamble) {
+      const pre = document.createElement("p");
+      pre.className = "q-preamble";
+      pre.textContent = c.preamble;
+      el.appendChild(pre);
+    }
+    if (Array.isArray(c.statements)) {
+      const ol = document.createElement("ol");
+      ol.className = "q-statements";
+      c.statements.forEach(s => {
+        const li = document.createElement("li");
+        li.textContent = s.text;
+        ol.appendChild(li);
+      });
+      el.appendChild(ol);
+    }
+    if (c.sub_question) {
+      const sq = document.createElement("p");
+      sq.className = "q-sub-question";
+      sq.textContent = c.sub_question;
+      el.appendChild(sq);
+    }
+
+  } else if (type === "match_columns") {
+    if (c.text) {
+      const pre = document.createElement("p");
+      pre.className = "q-preamble";
+      pre.textContent = c.text;
+      el.appendChild(pre);
+    }
+    const td = c.table_data;
+    if (td) {
+      const table = document.createElement("table");
+      table.className = "q-match-table";
+      const thead = document.createElement("thead");
+      thead.innerHTML = `<tr><th>Column A</th><th>Column B</th></tr>`;
+      table.appendChild(thead);
+      const tbody = document.createElement("tbody");
+      const colA = td.column_a || [];
+      const colB = td.column_b || [];
+      const rows = Math.max(colA.length, colB.length);
+      for (let i = 0; i < rows; i++) {
+        const tr = document.createElement("tr");
+        const tdA = document.createElement("td");
+        tdA.textContent = colA[i] ? `${colA[i].id}. ${colA[i].text}` : "";
+        const tdB = document.createElement("td");
+        tdB.textContent = colB[i] ? `${colB[i].id}. ${colB[i].text}` : "";
+        tr.appendChild(tdA);
+        tr.appendChild(tdB);
+        tbody.appendChild(tr);
+      }
+      table.appendChild(tbody);
+      el.appendChild(table);
+    }
+
+  } else if (type === "assertion_reason") {
+    if (c.preamble) {
+      const pre = document.createElement("p");
+      pre.className = "q-preamble";
+      pre.textContent = c.preamble;
+      el.appendChild(pre);
+    }
+    [["Assertion (A)", c.assertion], ["Reason (R)", c.reason]].forEach(([label, text]) => {
+      if (!text) return;
+      const p = document.createElement("p");
+      p.className = "q-ar-block";
+      p.innerHTML = `<strong>${label}:</strong> ${text}`;
+      el.appendChild(p);
+    });
+
+  } else if (type === "sequence_arrangement") {
+    if (c.preamble) {
+      const pre = document.createElement("p");
+      pre.className = "q-preamble";
+      pre.textContent = c.preamble;
+      el.appendChild(pre);
+    }
+    if (Array.isArray(c.items)) {
+      const ol = document.createElement("ol");
+      ol.className = "q-statements";
+      c.items.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item.text;
+        ol.appendChild(li);
+      });
+      el.appendChild(ol);
+    }
+    if (c.sub_question) {
+      const sq = document.createElement("p");
+      sq.className = "q-sub-question";
+      sq.textContent = c.sub_question;
+      el.appendChild(sq);
+    }
+
+  } else if (type === "comprehension") {
+    if (c.passage) {
+      const box = document.createElement("div");
+      box.className = "q-passage-box";
+      box.textContent = c.passage;
+      el.appendChild(box);
+    }
+    if (c.question) {
+      const p = document.createElement("p");
+      p.className = "q-sub-question";
+      p.textContent = c.question;
+      el.appendChild(p);
+    }
+
+  } else {
+    el.textContent = c.text || q.question || JSON.stringify(c);
+  }
+}
+
+function renderOptionsPreview(el, q) {
+  el.innerHTML = "";
+
+  let opts = [];
+  if (Array.isArray(q.options_json) && q.options_json.length) {
+    opts = q.options_json.map(o => ({ id: o.id, text: o.text }));
+  } else {
+    ['a', 'b', 'c', 'd'].forEach(key => {
+      const t = q[`option_${key}`];
+      if (t) opts.push({ id: key, text: t });
+    });
+  }
+
+  opts.forEach(({ id, text }) => {
+    const optDiv = document.createElement("div");
+    optDiv.className = "q-opt";
+    if (id === q.correct_answer) {
+      optDiv.classList.add("correct");
+    }
+    optDiv.textContent = `${id.toUpperCase()}: ${text}`;
+    el.appendChild(optDiv);
+  });
+}
+
 let currentTab = 'pending';
 let reports = [];
 
@@ -65,14 +219,7 @@ function renderReports() {
       
       ${r.comments ? `<div class="report-comments">"${r.comments}"</div>` : ''}
       
-      <div class="question-preview">
-        <div class="q-text">${r.question}</div>
-        <div class="q-options">
-          <div class="q-opt ${r.correct_answer === 'a' ? 'correct' : ''}">A: ${r.option_a}</div>
-          <div class="q-opt ${r.correct_answer === 'b' ? 'correct' : ''}">B: ${r.option_b}</div>
-          <div class="q-opt ${r.correct_answer === 'c' ? 'correct' : ''}">C: ${r.option_c}</div>
-          <div class="q-opt ${r.correct_answer === 'd' ? 'correct' : ''}">D: ${r.option_d}</div>
-        </div>
+      <div class="question-preview" id="preview-${r.report_id}">
       </div>
       
       <div class="report-actions">
@@ -83,8 +230,37 @@ function renderReports() {
     `;
     
     reportsList.appendChild(card);
+    
+    // Inject the structured question into the preview container
+    const previewContainer = card.querySelector(`#preview-${r.report_id}`);
+    
+    const qTextDiv = document.createElement('div');
+    qTextDiv.className = 'q-text';
+    renderQuestionContent(qTextDiv, r);
+    previewContainer.appendChild(qTextDiv);
+
+    const qOptionsDiv = document.createElement('div');
+    qOptionsDiv.className = 'q-options';
+    renderOptionsPreview(qOptionsDiv, r);
+    previewContainer.appendChild(qOptionsDiv);
   });
 }
+
+const toggleJsonBtn = document.getElementById('advanced-json-toggle');
+const simpleEditMode = document.getElementById('simple-edit-mode');
+const advancedEditMode = document.getElementById('advanced-edit-mode');
+const editJsonText = document.getElementById('edit-json-text');
+const editJsonCorrectAns = document.getElementById('edit-json-correct-ans');
+
+toggleJsonBtn.addEventListener('change', (e) => {
+  if (e.target.checked) {
+    simpleEditMode.style.display = 'none';
+    advancedEditMode.style.display = 'block';
+  } else {
+    simpleEditMode.style.display = 'block';
+    advancedEditMode.style.display = 'none';
+  }
+});
 
 function openEditModal(reportId) {
   const report = reports.find(r => r.report_id === reportId);
@@ -93,6 +269,7 @@ function openEditModal(reportId) {
   editingReportId = report.report_id;
   editingQuestionId = report.question_id;
   
+  // Populate simple UI
   inputQText.value = report.question;
   inputOptA.value = report.option_a;
   inputOptB.value = report.option_b;
@@ -100,6 +277,32 @@ function openEditModal(reportId) {
   inputOptD.value = report.option_d;
   selectCorrect.value = report.correct_answer;
   inputExp.value = report.explanation || '';
+
+  // Populate advanced JSON UI
+  editJsonCorrectAns.value = report.correct_answer;
+  const jsonRep = {
+    question_type: report.question_type || 'standard',
+    content_json: report.content_json || { text: report.question },
+    options_json: report.options_json || [
+      { id: 'a', text: report.option_a },
+      { id: 'b', text: report.option_b },
+      { id: 'c', text: report.option_c },
+      { id: 'd', text: report.option_d }
+    ],
+    explanation_json: report.explanation_json || (report.explanation ? [{ type: 'text', content: report.explanation }] : null)
+  };
+  editJsonText.value = JSON.stringify(jsonRep, null, 2);
+
+  // Auto-switch to JSON mode if it's a complex question type
+  if (report.question_type && report.question_type !== 'standard') {
+    toggleJsonBtn.checked = true;
+    simpleEditMode.style.display = 'none';
+    advancedEditMode.style.display = 'block';
+  } else {
+    toggleJsonBtn.checked = false;
+    simpleEditMode.style.display = 'block';
+    advancedEditMode.style.display = 'none';
+  }
   
   editModal.classList.add('open');
 }
@@ -118,15 +321,35 @@ btnSaveEdit.addEventListener('click', async () => {
   btnSaveEdit.disabled = true;
   btnSaveEdit.textContent = 'Saving...';
   
-  const payload = {
-    question: inputQText.value.trim(),
-    option_a: inputOptA.value.trim(),
-    option_b: inputOptB.value.trim(),
-    option_c: inputOptC.value.trim(),
-    option_d: inputOptD.value.trim(),
-    correct_answer: selectCorrect.value,
-    explanation: inputExp.value.trim() || null
-  };
+  let payload = {};
+
+  if (toggleJsonBtn.checked) {
+    try {
+      const parsed = JSON.parse(editJsonText.value);
+      payload = {
+        question_type: parsed.question_type,
+        content_json: parsed.content_json,
+        options_json: parsed.options_json,
+        explanation_json: parsed.explanation_json,
+        correct_answer: editJsonCorrectAns.value,
+      };
+    } catch (e) {
+      alert("Invalid JSON format. Please check your syntax.");
+      btnSaveEdit.disabled = false;
+      btnSaveEdit.textContent = 'Save Changes';
+      return;
+    }
+  } else {
+    payload = {
+      question: inputQText.value.trim(),
+      option_a: inputOptA.value.trim(),
+      option_b: inputOptB.value.trim(),
+      option_c: inputOptC.value.trim(),
+      option_d: inputOptD.value.trim(),
+      correct_answer: selectCorrect.value,
+      explanation: inputExp.value.trim() || null
+    };
+  }
   
   try {
     const res = await fetch(`/api/questions/${editingQuestionId}/edit`, {

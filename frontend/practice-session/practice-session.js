@@ -220,49 +220,246 @@ function formatHMS(totalSeconds) {
   return `${h}:${m}:${s}`;
 }
 
+// ============================================================
+// Rendering helpers — polymorphic JSON question support
+// ============================================================
+
+function renderQuestionContent(el, q) {
+  el.innerHTML = "";
+  const c = q.contentJson;
+
+  if (!c) {
+    el.textContent = q.question || "";
+    return;
+  }
+
+  const type = q.questionType || "standard";
+
+  if (type === "standard") {
+    const p = document.createElement("p");
+    p.textContent = c.text || q.question || "";
+    el.appendChild(p);
+
+  } else if (type === "statement_evaluation") {
+    if (c.preamble) {
+      const pre = document.createElement("p");
+      pre.className = "q-preamble";
+      pre.textContent = c.preamble;
+      el.appendChild(pre);
+    }
+    if (Array.isArray(c.statements)) {
+      const ol = document.createElement("ol");
+      ol.className = "q-statements";
+      c.statements.forEach(s => {
+        const li = document.createElement("li");
+        li.textContent = s.text;
+        ol.appendChild(li);
+      });
+      el.appendChild(ol);
+    }
+    if (c.sub_question) {
+      const sq = document.createElement("p");
+      sq.className = "q-sub-question";
+      sq.textContent = c.sub_question;
+      el.appendChild(sq);
+    }
+
+  } else if (type === "match_columns") {
+    if (c.text) {
+      const pre = document.createElement("p");
+      pre.className = "q-preamble";
+      pre.textContent = c.text;
+      el.appendChild(pre);
+    }
+    const td = c.table_data;
+    if (td) {
+      const table = document.createElement("table");
+      table.className = "q-match-table";
+      const thead = document.createElement("thead");
+      thead.innerHTML = `<tr><th>Column A</th><th>Column B</th></tr>`;
+      table.appendChild(thead);
+      const tbody = document.createElement("tbody");
+      const colA = td.column_a || [];
+      const colB = td.column_b || [];
+      const rows = Math.max(colA.length, colB.length);
+      for (let i = 0; i < rows; i++) {
+        const tr = document.createElement("tr");
+        const tdA = document.createElement("td");
+        tdA.textContent = colA[i] ? `${colA[i].id}. ${colA[i].text}` : "";
+        const tdB = document.createElement("td");
+        tdB.textContent = colB[i] ? `${colB[i].id}. ${colB[i].text}` : "";
+        tr.appendChild(tdA);
+        tr.appendChild(tdB);
+        tbody.appendChild(tr);
+      }
+      table.appendChild(tbody);
+      el.appendChild(table);
+    }
+
+  } else if (type === "assertion_reason") {
+    if (c.preamble) {
+      const pre = document.createElement("p");
+      pre.className = "q-preamble";
+      pre.textContent = c.preamble;
+      el.appendChild(pre);
+    }
+    [["Assertion (A)", c.assertion], ["Reason (R)", c.reason]].forEach(([label, text]) => {
+      if (!text) return;
+      const p = document.createElement("p");
+      p.className = "q-ar-block";
+      p.innerHTML = `<strong>${label}:</strong> ${text}`;
+      el.appendChild(p);
+    });
+
+  } else if (type === "sequence_arrangement") {
+    if (c.preamble) {
+      const pre = document.createElement("p");
+      pre.className = "q-preamble";
+      pre.textContent = c.preamble;
+      el.appendChild(pre);
+    }
+    if (Array.isArray(c.items)) {
+      const ol = document.createElement("ol");
+      ol.className = "q-statements";
+      c.items.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item.text;
+        ol.appendChild(li);
+      });
+      el.appendChild(ol);
+    }
+    if (c.sub_question) {
+      const sq = document.createElement("p");
+      sq.className = "q-sub-question";
+      sq.textContent = c.sub_question;
+      el.appendChild(sq);
+    }
+
+  } else if (type === "comprehension") {
+    if (c.passage) {
+      const box = document.createElement("div");
+      box.className = "q-passage-box";
+      box.textContent = c.passage;
+      el.appendChild(box);
+    }
+    if (c.question) {
+      const p = document.createElement("p");
+      p.className = "q-sub-question";
+      p.textContent = c.question;
+      el.appendChild(p);
+    }
+
+  } else {
+    el.textContent = c.text || q.question || JSON.stringify(c);
+  }
+}
+
+function renderOptions(q, effectiveAnswer, showFeedback) {
+  optionsContainer.innerHTML = "";
+
+  let opts = [];
+  if (Array.isArray(q.optionsJson) && q.optionsJson.length) {
+    opts = q.optionsJson.map(o => ({ id: o.id, text: o.text }));
+  } else {
+    OPTION_KEYS.forEach(key => {
+      const t = q[`option${key.toUpperCase()}`];
+      if (t) opts.push({ id: key, text: t });
+    });
+  }
+
+  opts.forEach(({ id, text }) => {
+    const btn = document.createElement("button");
+    btn.className   = "option-btn";
+    btn.textContent = `${id}) ${text}`;
+
+    if (effectiveAnswer === id) btn.classList.add("selected");
+
+    if (showFeedback) {
+      if (mode === "quiz") btn.disabled = true;
+      if (submitted) btn.disabled = true;
+      
+      if (id === q.correctAnswer) btn.classList.add("correct-show");
+      if (effectiveAnswer === id && id !== q.correctAnswer) btn.classList.add("incorrect-show");
+    }
+
+    if (q.isActive === false) btn.disabled = true;
+
+    btn.addEventListener("click", () => selectAnswer(id));
+    optionsContainer.appendChild(btn);
+  });
+}
+
+function renderExplanation(q) {
+  expContent.innerHTML = "";
+
+  const blocks = q.explanationJson;
+  if (Array.isArray(blocks) && blocks.length) {
+    blocks.forEach(block => {
+      if (block.type === "text") {
+        const p = document.createElement("p");
+        p.className = "exp-text-block";
+        p.style.whiteSpace = "pre-wrap";
+        p.textContent = block.content;
+        expContent.appendChild(p);
+      } else if (block.type === "table") {
+        const table = document.createElement("table");
+        table.className = "exp-table";
+        if (Array.isArray(block.headers)) {
+          const thead = document.createElement("thead");
+          const tr = document.createElement("tr");
+          block.headers.forEach(h => {
+            const th = document.createElement("th");
+            th.textContent = h;
+            tr.appendChild(th);
+          });
+          thead.appendChild(tr);
+          table.appendChild(thead);
+        }
+        if (Array.isArray(block.rows)) {
+          const tbody = document.createElement("tbody");
+          block.rows.forEach(row => {
+            const tr = document.createElement("tr");
+            row.forEach(cell => {
+              const td = document.createElement("td");
+              td.textContent = cell;
+              tr.appendChild(td);
+            });
+            tbody.appendChild(tr);
+          });
+          table.appendChild(tbody);
+        }
+        expContent.appendChild(table);
+      }
+    });
+    return;
+  }
+
+  if (q.explanation) {
+    const p = document.createElement("p");
+    p.style.whiteSpace = "pre-wrap";
+    p.textContent = q.explanation;
+    expContent.appendChild(p);
+  }
+}
+
 function loadQuestion() {
   const q = questions[currentIdx];
   qNumDisplay.textContent = `Question ${currentIdx + 1} of ${questions.length}`;
-  questionText.textContent = q.question;
+  renderQuestionContent(questionText, q);
   timeSpentTag.textContent = `Time spent on this question: ${questionTimeSpent[currentIdx]}s`;
   
   if (!submitted) {
     visitedStatus[currentIdx] = true;
   }
 
-  optionsContainer.innerHTML = "";
   const effectiveAnswer = userAnswers[currentIdx];
   const showFeedback = (submitted || (mode === "quiz" && effectiveAnswer !== null));
 
-  OPTION_KEYS.forEach((key) => {
-    const optionText = q[`option${key.toUpperCase()}`];
-    if (!optionText) return;
+  renderOptions(q, effectiveAnswer, showFeedback);
 
-    const btn = document.createElement("button");
-    btn.className = "option-btn";
-    btn.textContent = `${key}) ${optionText}`;
-
-    if (effectiveAnswer === key) btn.classList.add("selected");
-
-    if (showFeedback) {
-      if (mode === "quiz") btn.disabled = true; // In Quiz mode lock options. Test mode allows changing.
-      if (submitted) btn.disabled = true;
-      
-      if (key === q.correctAnswer) btn.classList.add("correct-show");
-      if (effectiveAnswer === key && key !== q.correctAnswer) btn.classList.add("incorrect-show");
-    }
-
-    if (q.isActive === false) {
-      btn.disabled = true;
-    }
-
-    btn.addEventListener("click", () => selectAnswer(key));
-    optionsContainer.appendChild(btn);
-  });
-
-  if (showFeedback && q.explanation) {
+  if (showFeedback && (q.explanation || (q.explanationJson && q.explanationJson.length))) {
     meaningCard.style.display = "block";
-    expContent.textContent = q.explanation;
+    renderExplanation(q);
   } else {
     meaningCard.style.display = "none";
   }

@@ -101,6 +101,7 @@ def create_tables():
                 topic_id INT NOT NULL,
                 sub_topic_id INT NOT NULL,
 
+                -- Legacy flat columns (kept for backward compat during migration)
                 question TEXT NOT NULL,
                 question_hash CHAR(64) NOT NULL,
 
@@ -113,6 +114,12 @@ def create_tables():
 
                 explanation TEXT,
 
+                -- Structured JSON columns
+                question_type VARCHAR(50) DEFAULT 'standard',
+                content_json JSON,
+                options_json JSON,
+                explanation_json JSON,
+
                 user_added_explanation TEXT,
                 user_added_explanation_updated_at TIMESTAMP NULL,
 
@@ -120,6 +127,7 @@ def create_tables():
                 user_given_rating_updated_at TIMESTAMP NULL,
 
                 score DECIMAL(5,2) DEFAULT 60.00,
+                attempt_count INT DEFAULT 0,
 
                 source VARCHAR(255),
                 asked_in VARCHAR(255),
@@ -145,6 +153,11 @@ def create_tables():
                 )
             )
         """)
+
+        # Safely add new columns to the questions table if they don't exist.
+        # This handles the case where the table already exists from an older
+        # version of the schema (non-destructive migration).
+        _safe_add_columns(cursor, conn)
 
         # --------------------------------------------------------
         # USERS
@@ -373,18 +386,48 @@ def create_tables():
             )
         """)
 
-        conn.commit()
 
         cursor.close()
 
     print("All tables created (or already exist.)")
 
 
+def _safe_add_columns(cursor, conn):
+    """
+    Safely adds new columns to the questions table if they don't already
+    exist. Checks information_schema.COLUMNS before issuing each ALTER TABLE
+    so it works on MySQL 5.7+, MySQL 8.0+, and MariaDB without relying on
+    the MariaDB-only 'IF NOT EXISTS' ALTER TABLE syntax.
+    """
+    # List of (column_name, column_definition) to add if missing
+    columns_to_add = [
+        ("question_type",    "VARCHAR(50) DEFAULT 'standard'"),
+        ("content_json",     "JSON"),
+        ("options_json",     "JSON"),
+        ("explanation_json", "JSON"),
+        ("attempt_count",    "INT DEFAULT 0"),
+    ]
+
+    for col_name, col_def in columns_to_add:
+        cursor.execute("""
+            SELECT COUNT(*)
+            FROM information_schema.COLUMNS
+            WHERE TABLE_SCHEMA = DATABASE()
+              AND TABLE_NAME   = 'questions'
+              AND COLUMN_NAME  = %s
+        """, (col_name,))
+        exists = cursor.fetchone()[0]
+        if not exists:
+            cursor.execute(
+                f"ALTER TABLE questions ADD COLUMN {col_name} {col_def}"
+            )
+            print(f"  Added column: {col_name}")
+
+
 def seed_guest_user():
     with get_db_connection() as conn:
         cursor = conn.cursor()
         cursor.execute("INSERT IGNORE INTO users (username, name) VALUES ('guest', 'Guest User')")
-        conn.commit()
         cursor.close()
 
 
@@ -416,7 +459,6 @@ def get_or_create_subject(conn, name):
             (name,)
         )
 
-        conn.commit()
 
         return cursor.lastrowid
 
@@ -460,7 +502,6 @@ def get_or_create_sub_subject(conn, subject_id, name):
             (subject_id, name)
         )
 
-        conn.commit()
 
         return cursor.lastrowid
 
@@ -504,7 +545,6 @@ def get_or_create_topic(conn, sub_subject_id, name):
             (sub_subject_id, name)
         )
 
-        conn.commit()
 
         return cursor.lastrowid
 
@@ -548,7 +588,6 @@ def get_or_create_sub_topic(conn, topic_id, name):
             (topic_id, name)
         )
 
-        conn.commit()
 
         return cursor.lastrowid
 
@@ -614,13 +653,54 @@ def insert_question(conn, data):
     """
     Inserts a question using the existing database connection.
     Returns the generated question_id.
+
+    Supports both the old flat format (option_a/b/c/d + question string)
+    and the new structured JSON format (content_json + options_json).
+    When the flat fields are provided, this function automatically
+    builds the JSON columns too, so both representations stay in sync.
     """
+    import json as _json
 
     question_id = str(uuid.uuid4())
 
     cursor = conn.cursor()
 
     try:
+        # --- Build JSON columns from incoming data ---
+
+        # question_type defaults to 'standard' unless explicitly provided
+        question_type = data.get("question_type", "standard")
+
+        # content_json: use the provided value, or auto-build from flat 'question'
+        if data.get("content_json") is not None:
+            content_json = _json.dumps(data["content_json"], ensure_ascii=False)
+        else:
+            content_json = _json.dumps(
+                {"text": data["question"]}, ensure_ascii=False
+            )
+
+        # options_json: use the provided value, or auto-build from flat option_a/b/c/d
+        if data.get("options_json") is not None:
+            options_json = _json.dumps(data["options_json"], ensure_ascii=False)
+        else:
+            options_json = _json.dumps([
+                {"id": "a", "text": data["option_a"]},
+                {"id": "b", "text": data["option_b"]},
+                {"id": "c", "text": data["option_c"]},
+                {"id": "d", "text": data["option_d"]},
+            ], ensure_ascii=False)
+
+        # explanation_json: use the provided value, or auto-build from flat 'explanation'
+        raw_explanation = data.get("explanation")
+        if data.get("explanation_json") is not None:
+            explanation_json = _json.dumps(data["explanation_json"], ensure_ascii=False)
+        elif raw_explanation:
+            explanation_json = _json.dumps(
+                [{"type": "text", "content": raw_explanation}],
+                ensure_ascii=False,
+            )
+        else:
+            explanation_json = None
 
         query = """
             INSERT INTO questions (
@@ -644,6 +724,11 @@ def insert_question(conn, data):
                 explanation,
                 user_added_explanation,
 
+                question_type,
+                content_json,
+                options_json,
+                explanation_json,
+
                 user_given_rating,
                 score,
 
@@ -658,6 +743,7 @@ def insert_question(conn, data):
                 %s, %s, %s, %s,
                 %s,
                 %s, %s,
+                %s, %s, %s, %s,
                 %s, %s,
                 %s, %s
             )
@@ -681,8 +767,13 @@ def insert_question(conn, data):
 
             data["correct_answer"],
 
-            data.get("explanation"),
+            raw_explanation,
             data.get("user_added_explanation"),
+
+            question_type,
+            content_json,
+            options_json,
+            explanation_json,
 
             data.get("user_given_rating", 15),
             data.get("score", 60.00),
@@ -693,7 +784,6 @@ def insert_question(conn, data):
 
         cursor.execute(query, values)
 
-        conn.commit()
 
         return question_id
 

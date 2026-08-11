@@ -52,6 +52,7 @@ def update_question_notes(question_id: str, request: UpdateQuestionNoteRequest):
     """
     with get_db_connection() as conn:
         update_user_explanation(conn, question_id, request.user_added_explanation)
+        conn.commit()
         return {"success": True}
 
 @router.put("/questions/{question_id}/rating")
@@ -61,6 +62,7 @@ def update_question_rating(question_id: str, request: UpdateQuestionRatingReques
     """
     with get_db_connection() as conn:
         update_user_rating(conn, question_id, request.user_given_rating)
+        conn.commit()
         return {"success": True}
 
 from schemas.questions import EditQuestionRequest
@@ -81,7 +83,11 @@ def edit_question_route(question_id: str, request: EditQuestionRequest):
             request.option_c, 
             request.option_d, 
             request.correct_answer, 
-            request.explanation
+            request.explanation,
+            request.question_type,
+            request.content_json,
+            request.options_json,
+            request.explanation_json
         )
         return {"success": True}
 
@@ -92,4 +98,5 @@ def delete_question_route(question_id: str):
     """
     with get_db_connection() as conn:
         soft_delete_question(conn, question_id)
-        return {"success": True}
+        conn.commit()
+        return {"success": True}

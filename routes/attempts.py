@@ -72,6 +72,11 @@ def submit_attempt(payload: SubmitAttemptRequest):
 
         # Update each question's global difficulty score based on this attempt
         update_question_scores(conn, answers)
+        
+        # Commit the updates since update_question_scores relies on the caller to commit
+        conn.commit()
+
+        conn.commit()
 
     return SubmitAttemptResponse(
         attempt_id=attempt_id,
@@ -135,6 +140,8 @@ def patch_watch_out(attempt_id: str, question_id: str, payload: WatchOutUpdate):
             question_id=question_id,
             is_watch_out=payload.is_watch_out,
         )
+
+        conn.commit()
 
     if not updated:
         raise HTTPException(

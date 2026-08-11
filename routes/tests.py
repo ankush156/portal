@@ -72,6 +72,8 @@ def generate_test(payload: GenerateTestRequest):
             question_ids=[q["question_id"] for q in questions],
         )
 
+        conn.commit()
+
     return GenerateTestResponse(
         test_id=test_id,
         next_attempt_no=1,

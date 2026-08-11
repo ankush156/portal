@@ -51,7 +51,6 @@ def toggle_bookmark(conn, user_id, question_id, test_id=None):
             )
             bookmarked = True
 
-        conn.commit()
 
         return bookmarked
 
@@ -110,6 +109,10 @@ def get_bookmarked_questions(conn, user_id):
                 q.option_d,
                 q.correct_answer,
                 q.explanation,
+                q.question_type,
+                q.content_json,
+                q.options_json,
+                q.explanation_json,
                 q.source,
                 q.asked_in,
                 qb.test_id,

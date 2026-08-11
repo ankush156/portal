@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/static/reports/reports.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.8/purify.min.js"></script>
 </head>
 <body>
 
@@ -49,31 +50,52 @@
         <button class="modal-close" id="edit-modal-close">×</button>
       </div>
       <div class="modal-body">
-        <label>Question</label>
-        <textarea id="edit-q-text" class="form-input"></textarea>
-        
-        <label>Option A</label>
-        <input type="text" id="edit-opt-a" class="form-input" />
-        
-        <label>Option B</label>
-        <input type="text" id="edit-opt-b" class="form-input" />
-        
-        <label>Option C</label>
-        <input type="text" id="edit-opt-c" class="form-input" />
-        
-        <label>Option D</label>
-        <input type="text" id="edit-opt-d" class="form-input" />
-        
-        <label>Correct Answer (a/b/c/d)</label>
-        <select id="edit-correct-ans" class="form-input">
-          <option value="a">A</option>
-          <option value="b">B</option>
-          <option value="c">C</option>
-          <option value="d">D</option>
-        </select>
+        <div style="margin-bottom: 15px; display: flex; align-items: center; gap: 8px; justify-content: flex-end;">
+          <input type="checkbox" id="advanced-json-toggle" />
+          <label for="advanced-json-toggle" style="margin: 0; font-size: 0.85rem; color: #475569; font-weight: 600; cursor: pointer;">Advanced JSON Edit</label>
+        </div>
 
-        <label>Explanation</label>
-        <textarea id="edit-explanation" class="form-input"></textarea>
+        <div id="simple-edit-mode">
+          <label>Question</label>
+          <textarea id="edit-q-text" class="form-input"></textarea>
+          
+          <label>Option A</label>
+          <input type="text" id="edit-opt-a" class="form-input" />
+          
+          <label>Option B</label>
+          <input type="text" id="edit-opt-b" class="form-input" />
+          
+          <label>Option C</label>
+          <input type="text" id="edit-opt-c" class="form-input" />
+          
+          <label>Option D</label>
+          <input type="text" id="edit-opt-d" class="form-input" />
+          
+          <label>Correct Answer (a/b/c/d)</label>
+          <select id="edit-correct-ans" class="form-input">
+            <option value="a">A</option>
+            <option value="b">B</option>
+            <option value="c">C</option>
+            <option value="d">D</option>
+          </select>
+
+          <label>Explanation</label>
+          <textarea id="edit-explanation" class="form-input"></textarea>
+        </div>
+
+        <div id="advanced-edit-mode" style="display: none;">
+          <label>Raw JSON Definition</label>
+          <p style="font-size: 0.8rem; color: #64748b; margin-bottom: 8px;">Edit the full JSON structure (question_type, content_json, options_json, explanation_json).</p>
+          <textarea id="edit-json-text" class="form-input" style="height: 350px; font-family: monospace; font-size: 0.85rem;"></textarea>
+          
+          <label style="margin-top: 15px;">Correct Answer (a/b/c/d)</label>
+          <select id="edit-json-correct-ans" class="form-input">
+            <option value="a">A</option>
+            <option value="b">B</option>
+            <option value="c">C</option>
+            <option value="d">D</option>
+          </select>
+        </div>
 
         <div class="modal-actions">
           <button class="btn btn-primary" id="save-edit-btn">Save Changes</button>

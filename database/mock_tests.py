@@ -64,7 +64,6 @@ def insert_mock_test(conn, mock_name, category, subject_id, total_questions):
             INSERT INTO mock_tests (mock_test_id, mock_name, category, subject_id, total_questions)
             VALUES (%s, %s, %s, %s, %s)
         """, (mock_test_id, mock_name, category, subject_id, total_questions))
-        conn.commit()
         return mock_test_id
     finally:
         cursor.close()
@@ -81,7 +80,6 @@ def link_mock_test_questions(conn, mock_test_id, question_ids):
             INSERT INTO mock_test_questions (mock_test_id, question_id, sequence)
             VALUES (%s, %s, %s)
         """, rows)
-        conn.commit()
     finally:
         cursor.close()
 
@@ -133,7 +131,6 @@ def delete_mock_test(conn, mock_test_id):
                 (mock_test_id,)
             )
 
-        conn.commit()
         return attempt_count > 0  # True = soft deleted, False = hard deleted
     finally:
         cursor.close()

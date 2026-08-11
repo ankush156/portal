@@ -33,6 +33,8 @@ def generate_practice(payload: GeneratePracticeRequest):
         )
         questions = get_more_practice_questions(conn, session_id, limit=25)
 
+        conn.commit()
+
     return GeneratePracticeResponse(
         session_id=session_id,
         questions=questions,
@@ -42,6 +44,7 @@ def generate_practice(payload: GeneratePracticeRequest):
 def generate_more_practice(payload: GenerateMorePracticeRequest):
     with get_db_connection() as conn:
         questions = get_more_practice_questions(conn, payload.session_id, limit=25)
+        conn.commit()
 
     return GenerateMorePracticeResponse(
         questions=questions,
@@ -51,6 +54,8 @@ def generate_more_practice(payload: GenerateMorePracticeRequest):
 def submit_practice(payload: SubmitPracticeRequest):
     with get_db_connection() as conn:
         save_practice_answers(conn, payload.session_id, payload.answers)
+
+        conn.commit()
 
     return SubmitPracticeResponse(success=True)
 

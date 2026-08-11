@@ -9,6 +9,7 @@ POST /api/mock-tests/{id}/start — create a test session from a mock test, retu
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 from typing import Any
+import json
 
 from database.database import get_db_connection
 from database.mock_tests import (
@@ -98,25 +99,35 @@ def ingest_mock_test(payload: IngestMockTestRequest):
             topic_id       = get_or_create_topic(conn, sub_subject_id, q.get("topic", "General"))
             sub_topic_id   = get_or_create_sub_topic(conn, topic_id, q.get("sub_topic", "General"))
 
+            # Derive a text string for duplicate hashing / legacy column
+            question_text = q.get("question")
+            content_json = q.get("content_json")
+            if not question_text and content_json:
+                question_text = content_json.get("text") or content_json.get("preamble") or content_json.get("assertion") or json.dumps(content_json)
+
             # 2. Skip if exact duplicate exists
-            if question_exists(conn, sub_topic_id, q["question"]):
+            if question_exists(conn, sub_topic_id, question_text):
                 # fetch existing question_id instead
                 from database.models import get_existing_question_id
-                qid = get_existing_question_id(conn, sub_topic_id, q["question"])
+                qid = get_existing_question_id(conn, sub_topic_id, question_text)
             else:
                 qid = insert_question(conn, {
                     "subject_id":    subject_id,
                     "sub_subject_id": sub_subject_id,
                     "topic_id":      topic_id,
                     "sub_topic_id":  sub_topic_id,
-                    "question":      q["question"],
-                    "option_a":      q["option_a"],
-                    "option_b":      q["option_b"],
-                    "option_c":      q["option_c"],
-                    "option_d":      q["option_d"],
+                    "question":      question_text,
+                    "option_a":      q.get("option_a", ""),
+                    "option_b":      q.get("option_b", ""),
+                    "option_c":      q.get("option_c", ""),
+                    "option_d":      q.get("option_d", ""),
                     "correct_answer": q["correct_answer"],
                     "explanation":   q.get("explanation"),
                     "user_added_explanation": q.get("user_added_explanation"),
+                    "question_type": q.get("question_type", "standard"),
+                    "content_json":  q.get("content_json"),
+                    "options_json":  q.get("options_json"),
+                    "explanation_json": q.get("explanation_json"),
                     "user_given_rating": q.get("user_given_rating", 15),
                     "score":         q.get("score", 60.00),
                     "source":        q.get("source"),
@@ -140,6 +151,8 @@ def ingest_mock_test(payload: IngestMockTestRequest):
         # 4. Link questions in order
         link_mock_test_questions(conn, mock_test_id, question_ids)
 
+        conn.commit()
+
     return {
         "success": True,
         "mock_test_id": mock_test_id,
@@ -157,6 +170,8 @@ def delete_mock_test_route(mock_test_id: str):
     """
     with get_db_connection() as conn:
         was_soft = delete_mock_test(conn, mock_test_id)
+        conn.commit()
+
     return {"success": True, "soft_deleted": was_soft}
 
 
@@ -194,5 +209,7 @@ def start_mock_test(mock_test_id: str):
         )
 
         insert_test_questions(conn, test_id=test_id, question_ids=question_ids)
+
+        conn.commit()
 
     return {"test_id": test_id, "next_attempt_no": 1}

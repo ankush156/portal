@@ -39,8 +39,6 @@ SKIP_PATH = os.path.join(os.path.dirname(__file__), "skip.json")
 
 REQUIRED_FIELDS = [
     "subject", "sub_subject", "topic", "sub_topic",
-    "question",
-    "option_a", "option_b", "option_c", "option_d",
     "correct_answer",
 ]
 
@@ -84,6 +82,31 @@ def load_questions():
                 if not entry.get(field)
             ]
 
+            # ------------------------------------------------
+            # Handle AI-generated JSON looseness
+            # ------------------------------------------------
+            content_json = entry.get("content_json", {})
+            if not content_json:
+                if entry.get("question_text"): content_json["text"] = entry["question_text"]
+                if entry.get("preamble"): content_json["preamble"] = entry["preamble"]
+                if entry.get("columns"): content_json["table_data"] = entry["columns"]
+                if entry.get("statements"): content_json["statements"] = entry["statements"]
+                if entry.get("assertion"): content_json["assertion"] = entry["assertion"]
+                if entry.get("reason"): content_json["reason"] = entry["reason"]
+                if entry.get("items"): content_json["items"] = entry["items"]
+
+            options_json = entry.get("options_json", [])
+            for opt in options_json:
+                if "option_value" in opt: opt["id"] = opt.pop("option_value")
+                if "option_text" in opt: opt["text"] = opt.pop("option_text")
+
+            # We must have EITHER the old flat fields OR the new JSON fields
+            has_flat = all(entry.get(f) for f in ["question", "option_a", "option_b", "option_c", "option_d"])
+            has_json = bool(content_json and options_json)
+
+            if not has_flat and not has_json:
+                missing.append("EITHER (question, option_a-d) OR (content_json/question_text, options_json)")
+
             if missing:
                 skipped.append({
                     "reason": "missing_field",
@@ -92,6 +115,12 @@ def load_questions():
                 })
                 print(f"  SKIPPED - Missing fields: {missing}")
                 continue
+
+            # Derive a text string for duplicate hashing / legacy column
+            question_text = entry.get("question")
+            if not question_text and content_json:
+                # Use text or preamble as the unique string for hashing
+                question_text = content_json.get("text") or content_json.get("preamble") or content_json.get("assertion") or json.dumps(content_json)
 
             # ------------------------------------------------
             # Validate + normalize correct_answer
@@ -161,7 +190,7 @@ def load_questions():
                 # Check duplicate
                 # ------------------------------------------------
 
-                if question_exists(conn, sub_topic_id, entry["question"]):
+                if question_exists(conn, sub_topic_id, question_text):
                     skipped.append({
                         "reason": "duplicate",
                         "details": "Question already exists under this sub-topic",
@@ -180,15 +209,23 @@ def load_questions():
                     "topic_id": topic_id,
                     "sub_topic_id": sub_topic_id,
 
-                    "question": entry["question"],
-                    "option_a": entry["option_a"],
-                    "option_b": entry["option_b"],
-                    "option_c": entry["option_c"],
-                    "option_d": entry["option_d"],
+                    # Fallbacks for legacy flat columns
+                    "question": question_text,
+                    "option_a": entry.get("option_a", ""),
+                    "option_b": entry.get("option_b", ""),
+                    "option_c": entry.get("option_c", ""),
+                    "option_d": entry.get("option_d", ""),
+                    
                     "correct_answer": entry["correct_answer"],
 
                     "explanation": entry.get("explanation"),
                     "user_added_explanation": entry.get("user_added_explanation"),
+
+                    # New structured JSON columns
+                    "question_type": entry.get("question_type", "standard"),
+                    "content_json": content_json if content_json else None,
+                    "options_json": options_json if options_json else None,
+                    "explanation_json": entry.get("explanation_json"),
 
                     # `or 60` (not `.get(key, 60)`) is intentional:
                     # entries commonly set these to 0 to mean
@@ -212,6 +249,8 @@ def load_questions():
                 })
                 print(f"  SKIPPED - Error: {e}")
                 continue
+
+        conn.commit()
 
     # ========================================================
     # SUMMARY

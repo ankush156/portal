@@ -37,6 +37,7 @@ def toggle(payload: BookmarkToggleRequest):
 
     with get_db_connection() as conn:
         bookmarked = toggle_bookmark(conn, payload.user_id, payload.question_id, payload.test_id)
+        conn.commit()
 
     return BookmarkToggleResponse(
         question_id=payload.question_id,

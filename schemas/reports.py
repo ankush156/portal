@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Json
 from typing import Optional, Literal
 from datetime import datetime
 
@@ -24,3 +24,7 @@ class ReportResponse(BaseModel):
     option_d: str
     correct_answer: str
     explanation: Optional[str]
+    question_type: str = "standard"
+    content_json: Json[dict | list] | dict | list | None = None
+    options_json: Json[list] | list | None = None
+    explanation_json: Json[list] | list | None = None

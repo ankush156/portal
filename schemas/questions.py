@@ -7,10 +7,17 @@ class UpdateQuestionRatingRequest(CamelModel):
     user_given_rating: int
 
 class EditQuestionRequest(CamelModel):
-    question: str
-    option_a: str
-    option_b: str
-    option_c: str
-    option_d: str
+    # Legacy flat fields (optional now)
+    question: str | None = None
+    option_a: str | None = None
+    option_b: str | None = None
+    option_c: str | None = None
+    option_d: str | None = None
     correct_answer: str
     explanation: str | None = None
+
+    # Structured JSON fields
+    question_type: str | None = "standard"
+    content_json: dict | list | None = None
+    options_json: list | None = None
+    explanation_json: list | None = None

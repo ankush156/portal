@@ -82,7 +82,6 @@ def insert_attempt(conn, test_id, user_id, started_at, time_taken, answers, tota
             ),
         )
 
-        conn.commit()
 
         return (
             attempt_id,
@@ -135,7 +134,6 @@ def insert_attempt_answers(conn, attempt_id, answers):
             rows,
         )
 
-        conn.commit()
 
     finally:
         cursor.close()
@@ -162,7 +160,6 @@ def update_watch_out(conn, attempt_id, question_id, is_watch_out):
             (is_watch_out, attempt_id, question_id),
         )
 
-        conn.commit()
 
         return cursor.rowcount > 0
 

@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const container = document.getElementById("attempts-container");
   let currentOffset = 0;
-  let currentLimit = 15;
+  let currentLimit = 10;
   let isFetching = false;
   let hasMore = true;
 
@@ -32,14 +32,15 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     try {
-      const res = await fetch(`/api/user/attempts?offset=${offset}&limit=${limit}`);
+      const actualLimit = offset === 0 ? 10 : 7;
+      const res = await fetch(`/api/user/attempts?offset=${offset}&limit=${actualLimit}`);
       if (!res.ok) {
         throw new Error(`Failed to load attempts: ${res.status}`);
       }
       
       const data = await res.json();
       
-      if (data.attempts.length < limit) {
+      if (data.attempts.length < actualLimit) {
         hasMore = false;
       }
       

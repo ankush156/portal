@@ -19,7 +19,6 @@ def create_practice_session(
             """,
             (session_id, user_id, subject_id, sub_subject_id, topic_id, sub_topic_id)
         )
-        conn.commit()
         return session_id
     finally:
         cursor.close()
@@ -64,6 +63,10 @@ def get_more_practice_questions(conn, session_id, limit=25):
                 q.option_d,
                 q.correct_answer,
                 q.explanation,
+                q.question_type,
+                q.content_json,
+                q.options_json,
+                q.explanation_json,
                 q.user_added_explanation,
                 q.user_added_explanation_updated_at,
                 q.user_given_rating_updated_at,
@@ -90,7 +93,6 @@ def get_more_practice_questions(conn, session_id, limit=25):
                 VALUES (%s, %s)
             """
             cursor.executemany(insert_q, [(session_id, q["question_id"]) for q in questions])
-            conn.commit()
 
         return questions
     finally:
@@ -123,7 +125,6 @@ def save_practice_answers(conn, session_id, answers):
         )
         
         cursor.execute("UPDATE practice_sessions SET ended_at = CURRENT_TIMESTAMP WHERE session_id = %s", (session_id,))
-        conn.commit()
     finally:
         cursor.close()
 
@@ -176,6 +177,10 @@ def get_practice_session_details(conn, session_id):
                 q.option_d,
                 q.correct_answer,
                 q.explanation,
+                q.question_type,
+                q.content_json,
+                q.options_json,
+                q.explanation_json,
                 q.user_added_explanation,
                 q.user_added_explanation_updated_at,
                 q.user_given_rating,

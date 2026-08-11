@@ -12,7 +12,6 @@ def insert_report(conn, question_id: str, user_id: int, reason: str, comments: s
             VALUES (%s, %s, %s, %s, %s)
         """
         cursor.execute(query, (report_id, question_id, user_id, reason, comments))
-        conn.commit()
         return report_id
     finally:
         cursor.close()
@@ -33,7 +32,8 @@ def get_all_reports(conn, status=None):
         query = f"""
             SELECT 
                 r.report_id, r.reason, r.comments, r.status, r.created_at, r.solved_at,
-                q.question_id, q.question, q.option_a, q.option_b, q.option_c, q.option_d, q.correct_answer, q.explanation
+                q.question_id, q.question, q.option_a, q.option_b, q.option_c, q.option_d, q.correct_answer, q.explanation,
+                q.question_type, q.content_json, q.options_json, q.explanation_json
             FROM reported_questions r
             JOIN questions q ON r.question_id = q.question_id
             {where_clause}
@@ -56,6 +56,5 @@ def mark_report_solved(conn, report_id: str):
             WHERE report_id = %s
         """
         cursor.execute(query, (report_id,))
-        conn.commit()
     finally:
         cursor.close()

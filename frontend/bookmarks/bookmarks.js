@@ -128,6 +128,113 @@ subTopicSelect.addEventListener("change", () => {
 });
 
 // ============================================================
+// HTML Generators for Polymorphic JSON Questions
+// ============================================================
+function getQuestionContentHtml(q) {
+  const c = q.contentJson;
+  if (!c) return `<div class="question-text">${q.question || ""}</div>`;
+
+  const type = q.questionType || "standard";
+  let html = "";
+
+  if (type === "standard") {
+    html += `<p>${c.text || q.question || ""}</p>`;
+  } else if (type === "statement_evaluation") {
+    if (c.preamble) html += `<p class="q-preamble">${c.preamble}</p>`;
+    if (Array.isArray(c.statements)) {
+      html += `<ol class="q-statements">`;
+      c.statements.forEach(s => html += `<li>${s.text}</li>`);
+      html += `</ol>`;
+    }
+    if (c.sub_question) html += `<p class="q-sub-question">${c.sub_question}</p>`;
+  } else if (type === "match_columns") {
+    if (c.text) html += `<p class="q-preamble">${c.text}</p>`;
+    const td = c.table_data;
+    if (td) {
+      html += `<table class="q-match-table"><thead><tr><th>Column A</th><th>Column B</th></tr></thead><tbody>`;
+      const colA = td.column_a || [];
+      const colB = td.column_b || [];
+      const rows = Math.max(colA.length, colB.length);
+      for (let i = 0; i < rows; i++) {
+        const tA = colA[i] ? `${colA[i].id}. ${colA[i].text}` : "";
+        const tB = colB[i] ? `${colB[i].id}. ${colB[i].text}` : "";
+        html += `<tr><td>${tA}</td><td>${tB}</td></tr>`;
+      }
+      html += `</tbody></table>`;
+    }
+  } else if (type === "assertion_reason") {
+    if (c.preamble) html += `<p class="q-preamble">${c.preamble}</p>`;
+    if (c.assertion) html += `<p class="q-ar-block"><strong>Assertion (A):</strong> ${c.assertion}</p>`;
+    if (c.reason) html += `<p class="q-ar-block"><strong>Reason (R):</strong> ${c.reason}</p>`;
+  } else if (type === "sequence_arrangement") {
+    if (c.preamble) html += `<p class="q-preamble">${c.preamble}</p>`;
+    if (Array.isArray(c.items)) {
+      html += `<ol class="q-statements">`;
+      c.items.forEach(s => html += `<li>${s.text}</li>`);
+      html += `</ol>`;
+    }
+    if (c.sub_question) html += `<p class="q-sub-question">${c.sub_question}</p>`;
+  } else if (type === "comprehension") {
+    if (c.passage) html += `<div class="q-passage-box">${c.passage}</div>`;
+    if (c.question) html += `<p class="q-sub-question">${c.question}</p>`;
+  } else {
+    html += `<p>${c.text || q.question || JSON.stringify(c)}</p>`;
+  }
+  return `<div class="question-text">${html}</div>`;
+}
+
+function getOptionsHtml(q) {
+  let opts = [];
+  if (Array.isArray(q.optionsJson) && q.optionsJson.length) {
+    opts = q.optionsJson.map(o => ({ id: o.id, text: o.text }));
+  } else {
+    ['a', 'b', 'c', 'd'].forEach(key => {
+      if (q[`option${key.toUpperCase()}`]) opts.push({ id: key, text: q[`option${key.toUpperCase()}`] });
+    });
+  }
+
+  return opts.map(opt => {
+    const isCorrect = q.correctAnswer === opt.id;
+    return `
+      <div class="option-item" data-correct="${isCorrect}">
+        ${opt.id}) ${opt.text}
+      </div>
+    `;
+  }).join("");
+}
+
+function getExplanationHtml(q) {
+  const blocks = q.explanationJson;
+  if (Array.isArray(blocks) && blocks.length) {
+    let html = "";
+    blocks.forEach(block => {
+      if (block.type === "text") {
+        html += `<p class="exp-text-block" style="margin-top:8px; white-space:pre-wrap;">${block.content}</p>`;
+      } else if (block.type === "table") {
+        html += `<table class="exp-table" style="margin-top:8px; width:100%; border-collapse:collapse;">`;
+        if (Array.isArray(block.headers)) {
+          html += `<thead><tr>`;
+          block.headers.forEach(h => html += `<th style="text-align:left; border:1px solid #cbd5e1; padding:4px;">${h}</th>`);
+          html += `</tr></thead>`;
+        }
+        if (Array.isArray(block.rows)) {
+          html += `<tbody>`;
+          block.rows.forEach(row => {
+            html += `<tr>`;
+            row.forEach(cell => html += `<td style="border:1px solid #cbd5e1; padding:4px;">${cell}</td>`);
+            html += `</tr>`;
+          });
+          html += `</tbody>`;
+        }
+        html += `</table>`;
+      }
+    });
+    return html;
+  }
+  return q.explanation ? `<p style="margin-top:8px">${q.explanation}</p>` : '';
+}
+
+// ============================================================
 // Render bookmarked questions
 // ============================================================
 function renderBookmarks(questions) {
@@ -152,22 +259,14 @@ function renderBookmarks(questions) {
     card.className = "bookmark-card";
 
     // Build options
-    const optionsHTML = ['A', 'B', 'C', 'D'].map(optChar => {
-      const optionText = q[`option${optChar}`];
-      const isCorrect = q.correctAnswer === optChar;
-      return `
-        <div class="option-item" data-correct="${isCorrect}">
-          ${optChar}. ${optionText}
-        </div>
-      `;
-    }).join("");
+    const optionsHTML = getOptionsHtml(q);
 
     card.innerHTML = `
       <div class="bookmark-card-header">
         <div class="question-tags">${tags.join(" • ")}</div>
         <button class="bookmark-btn" onclick="toggleBookmark('${q.questionId}', this)">🔖</button>
       </div>
-      <div class="question-text">${q.question}</div>
+      ${getQuestionContentHtml(q)}
       <div class="options-list">${optionsHTML}</div>
       <div class="card-actions" style="display: flex; justify-content: space-between; align-items: center;">
         <button class="toggle-solution-btn">Show Solution</button>
@@ -175,7 +274,7 @@ function renderBookmarks(questions) {
       </div>
       <div class="solution-box">
         <strong>Correct Answer: ${q.correctAnswer}</strong>
-        ${q.explanation ? `<p style="margin-top:8px">${q.explanation}</p>` : ''}
+        ${getExplanationHtml(q)}
       </div>
     `;
 

@@ -20,6 +20,8 @@ def submit_report(payload: SubmitReportRequest):
             reason=payload.reason, 
             comments=payload.comments
         )
+        conn.commit()
+
     return {"success": True, "report_id": report_id}
 
 @router.get("/reports", response_model=List[ReportResponse])
@@ -38,4 +40,5 @@ def solve_report(report_id: str):
     """
     with get_db_connection() as conn:
         mark_report_solved(conn, report_id)
+        conn.commit()
     return {"success": True}
