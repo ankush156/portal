@@ -1,22 +1,22 @@
 # 📚 Test Portal
 
-A full-stack exam preparation platform built with **FastAPI** and **Vanilla HTML/CSS/JS**, backed by **MySQL**. It lets you manage a question bank, generate topic-wise tests, run practice sessions, take mock exams, review your attempts with detailed analytics, bookmark questions for later, and build a personal revision list.
+A full-stack eexam preparation platform built with **FastAPI** and **Vanilla HTML/CSS/JS**, backed by **MySQL**. It lets you manage a question bank, generate topic-wise tests, run practice sessions, take mock exams, review your attempts with detailed analytics, bookmark questions for later, and build a personal revision list.
 
 ---
 
 ## ✨ Features
 
-| Feature | Description |
-|---|---|
-| **Question Bank** | Store MCQs organised into a 4-level hierarchy: Subject → Sub-Subject → Topic → Sub-Topic |
+| Feature                         | Description                                                                                                              |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| **Question Bank**         | Store MCQs organised into a 4-level hierarchy: Subject → Sub-Subject → Topic → Sub-Topic                              |
 | **Smart Test Generation** | Generate tests by any hierarchy level with optional filters (difficulty, rating, source, exam name, history, popularity) |
-| **Mock Tests** | Ingest predefined mock-test JSON payloads; start a mock test session that maps to the standard test flow |
-| **Practice Mode** | Flashcard-style infinite practice sessions; answers are saved and used to improve question scoring |
-| **Attempt Analysis** | Full post-test analysis with per-question breakdown, time spent, watch-out flags, and attempt history |
-| **Bookmarks** | Save questions during or after a test for quick access later |
-| **Revision** | Add questions to a personal revision list with notes |
-| **Duplicate Detection** | SHA-256 hash of normalised question text prevents duplicate questions per sub-topic |
-| **Adaptive Scoring** | Each question carries a dynamic `score` that shifts based on correct/incorrect attempts |
+| **Mock Tests**            | Ingest predefined mock-test JSON payloads; start a mock test session that maps to the standard test flow                 |
+| **Practice Mode**         | Flashcard-style infinite practice sessions; answers are saved and used to improve question scoring                       |
+| **Attempt Analysis**      | Full post-test analysis with per-question breakdown, time spent, watch-out flags, and attempt history                    |
+| **Bookmarks**             | Save questions during or after a test for quick access later                                                             |
+| **Revision**              | Add questions to a personal revision list with notes                                                                     |
+| **Duplicate Detection**   | SHA-256 hash of normalised question text prevents duplicate questions per sub-topic                                      |
+| **Adaptive Scoring**      | Each question carries a dynamic`score` that shifts based on correct/incorrect attempts                                 |
 
 ---
 
@@ -97,10 +97,10 @@ practice_answers
 
 ## ⚙️ Prerequisites
 
-| Requirement | Version |
-|---|---|
-| Python | 3.10+ |
-| MySQL | 8.0+ |
+| Requirement  | Version                                                            |
+| ------------ | ------------------------------------------------------------------ |
+| Python       | 3.10+                                                              |
+| MySQL        | 8.0+                                                               |
 | pip packages | `fastapi`, `uvicorn`, `mysql-connector-python`, `pydantic` |
 
 ---
@@ -146,24 +146,24 @@ CREATE DATABASE Questions CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 py -m uvicorn main:app --reload
 ```
 
-The app will be available at **http://127.0.0.1:8000**.  
+The app will be available at **http://127.0.0.1:8000**.
 All tables are created and the guest user is seeded automatically on the first startup.
 
 ---
 
 ## 🌐 Pages & Routes
 
-| URL | Description |
-|---|---|
-| `/` | Home – configure and generate a test |
-| `/tests/{test_id}` | Take a test |
-| `/analysis/{attempt_id}` | View attempt analysis |
-| `/attempted` | All past attempts |
-| `/bookmarks` | Bookmarked questions |
-| `/revision` | Revision list |
-| `/practice` | Configure a practice session |
-| `/practice/session/{session_id}` | Active practice session |
-| `/mock-tests` | Browse & ingest mock tests |
+| URL                                | Description                           |
+| ---------------------------------- | ------------------------------------- |
+| `/`                              | Home – configure and generate a test |
+| `/tests/{test_id}`               | Take a test                           |
+| `/analysis/{attempt_id}`         | View attempt analysis                 |
+| `/attempted`                     | All past attempts                     |
+| `/bookmarks`                     | Bookmarked questions                  |
+| `/revision`                      | Revision list                         |
+| `/practice`                      | Configure a practice session          |
+| `/practice/session/{session_id}` | Active practice session               |
+| `/mock-tests`                    | Browse & ingest mock tests            |
 
 ---
 
@@ -171,62 +171,62 @@ All tables are created and the guest user is seeded automatically on the first s
 
 ### Questions & Hierarchy
 
-| Method | Endpoint | Description |
-|---|---|---|
-| `GET` | `/api/hierarchy` | Returns the full subject tree |
-| `GET` | `/api/filters-metadata` | Unique `asked_in` and `source` values for filter dropdowns |
+| Method  | Endpoint                  | Description                                                   |
+| ------- | ------------------------- | ------------------------------------------------------------- |
+| `GET` | `/api/hierarchy`        | Returns the full subject tree                                 |
+| `GET` | `/api/filters-metadata` | Unique`asked_in` and `source` values for filter dropdowns |
 
 ### Tests
 
-| Method | Endpoint | Description |
-|---|---|---|
-| `POST` | `/api/generate-test` | Generate a new test with optional filters (Max 100 questions per request) |
-| `GET` | `/api/tests/{test_id}` | Get questions for an existing test |
-| `GET` | `/api/tests/{test_id}/attempts` | Get attempt history for a test |
+| Method   | Endpoint                          | Description                                                               |
+| -------- | --------------------------------- | ------------------------------------------------------------------------- |
+| `POST` | `/api/generate-test`            | Generate a new test with optional filters (Max 100 questions per request) |
+| `GET`  | `/api/tests/{test_id}`          | Get questions for an existing test                                        |
+| `GET`  | `/api/tests/{test_id}/attempts` | Get attempt history for a test                                            |
 
 ### Attempts
 
-| Method | Endpoint | Description |
-|---|---|---|
-| `POST` | `/api/attempts` | Submit a completed test attempt |
-| `GET` | `/api/attempts/{attempt_id}` | Get full attempt detail |
-| `PATCH` | `/api/attempts/{attempt_id}/answers/{question_id}/watch-out` | Toggle watch-out flag |
-| `GET` | `/api/user/attempts` | Get all attempts for the current user (Supports `limit` and `offset` for infinite scrolling) |
+| Method    | Endpoint                                                       | Description                                                                                     |
+| --------- | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `POST`  | `/api/attempts`                                              | Submit a completed test attempt                                                                 |
+| `GET`   | `/api/attempts/{attempt_id}`                                 | Get full attempt detail                                                                         |
+| `PATCH` | `/api/attempts/{attempt_id}/answers/{question_id}/watch-out` | Toggle watch-out flag                                                                           |
+| `GET`   | `/api/user/attempts`                                         | Get all attempts for the current user (Supports`limit` and `offset` for infinite scrolling) |
 
 ### Bookmarks
 
-| Method | Endpoint | Description |
-|---|---|---|
-| `GET` | `/api/bookmarks` | List all bookmarks |
-| `POST` | `/api/bookmarks/toggle` | Add or remove a bookmark |
-| `GET` | `/api/user/bookmarked-questions` | List bookmarked questions with source links mapped to analysis view |
+| Method   | Endpoint                           | Description                                                         |
+| -------- | ---------------------------------- | ------------------------------------------------------------------- |
+| `GET`  | `/api/bookmarks`                 | List all bookmarks                                                  |
+| `POST` | `/api/bookmarks/toggle`          | Add or remove a bookmark                                            |
+| `GET`  | `/api/user/bookmarked-questions` | List bookmarked questions with source links mapped to analysis view |
 
 ### Revision
 
-| Method | Endpoint | Description |
-|---|---|---|
-| `GET` | `/api/revision` | List revision items |
-| `POST` | `/api/revision` | Add to revision |
+| Method     | Endpoint                        | Description          |
+| ---------- | ------------------------------- | -------------------- |
+| `GET`    | `/api/revision`               | List revision items  |
+| `POST`   | `/api/revision`               | Add to revision      |
 | `DELETE` | `/api/revision/{question_id}` | Remove from revision |
 
 ### Practice
 
-| Method | Endpoint | Description |
-|---|---|---|
-| `POST` | `/api/practice/generate` | Start a new practice session |
-| `POST` | `/api/practice/generate-more` | Fetch more questions for an existing session |
-| `POST` | `/api/practice/submit` | Submit practice answers |
-| `GET` | `/api/practice/sessions` | Get practice session history |
-| `GET` | `/api/practice/session/{session_id}` | Get session details |
+| Method   | Endpoint                               | Description                                  |
+| -------- | -------------------------------------- | -------------------------------------------- |
+| `POST` | `/api/practice/generate`             | Start a new practice session                 |
+| `POST` | `/api/practice/generate-more`        | Fetch more questions for an existing session |
+| `POST` | `/api/practice/submit`               | Submit practice answers                      |
+| `GET`  | `/api/practice/sessions`             | Get practice session history                 |
+| `GET`  | `/api/practice/session/{session_id}` | Get session details                          |
 
 ### Mock Tests
 
-| Method | Endpoint | Description |
-|---|---|---|
-| `GET` | `/api/mock-tests` | List all mock tests with attempt info |
-| `POST` | `/api/mock-tests` | Ingest a mock test from JSON |
-| `POST` | `/api/mock-tests/{mock_test_id}/start` | Start a mock test session |
-| `DELETE` | `/api/mock-tests/{mock_test_id}` | Soft/hard delete a mock test |
+| Method     | Endpoint                                 | Description                           |
+| ---------- | ---------------------------------------- | ------------------------------------- |
+| `GET`    | `/api/mock-tests`                      | List all mock tests with attempt info |
+| `POST`   | `/api/mock-tests`                      | Ingest a mock test from JSON          |
+| `POST`   | `/api/mock-tests/{mock_test_id}/start` | Start a mock test session             |
+| `DELETE` | `/api/mock-tests/{mock_test_id}`       | Soft/hard delete a mock test          |
 
 ---
 
