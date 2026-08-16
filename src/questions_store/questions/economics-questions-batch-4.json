@@ -1,0 +1,3126 @@
+[
+  {
+    "id": "191",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII 02/08/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Inflation",
+    "sub_topic": "Stagflation",
+    "question_text": "What is the term for the economic phenomenon where high inflation is combined with stagnant economic growth?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Recession"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Hyperinflation"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Stagflation"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Deflation"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "When the rate of inflation in an economy is very high and at the same time the rate of economic growth is falling or remains stagnant, this situation is called Stagflation. It is a lethal combination of high unemployment and rising prices. This is a very challenging economic situation for policy makers because steps to control inflation often further increase unemployment."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Supply-Side Shock**: Stagflation is often triggered by supply-side shocks (like the 1970s oil crisis). It represents a structural breakdown of the traditional Keynesian Phillips Curve, which assumes an inverse relationship between inflation and unemployment."
+      }
+    ]
+  },
+  {
+    "id": "192",
+    "question_type": "standard",
+    "asked_in": "SSC CHSL TIER-I, 12/11/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Inflation",
+    "sub_topic": "Wholesale Price Index",
+    "question_text": "Abhijit Sen was the chairman of the Committee on the Wholesale Price Index which submitted its report in_______.",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "2004"
+      },
+      {
+        "option_value": "b",
+        "option_text": "2008"
+      },
+      {
+        "option_value": "c",
+        "option_text": "2010"
+      },
+      {
+        "option_value": "d",
+        "option_text": "2006"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The committee chaired by Abhijit Sen was constituted to reform the base year and methodology of the Wholesale Price Index (WPI). This committee submitted its final report in 2008, in which it recommended modernising the basket of goods for calculating the index and changing the base year from 1993-94 to 2004-05."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **WPI Basket**: The Abhijit Sen Committee recommended expanding commodity coverage and updating weights. WPI strictly measures primary articles, fuel & power, and manufactured products, completely omitting services (which are included in the CPI)."
+      }
+    ]
+  },
+  {
+    "id": "193",
+    "question_type": "standard",
+    "asked_in": "SSC CHSL TIER-I, 19/11/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Inflation",
+    "sub_topic": "Demand-Pull Inflation",
+    "question_text": "Why prices rise when the government increases spending or cuts taxes?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Firm not be able to produce higher quantities that are being demanded at ongoing prices."
+      },
+      {
+        "option_value": "b",
+        "option_text": "Aggregate demand falls rapidly."
+      },
+      {
+        "option_value": "c",
+        "option_text": "Wage increases unprecedently."
+      },
+      {
+        "option_value": "d",
+        "option_text": "Firm exports their produces to the"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "When the government increases its spending or cuts taxes, people have more money to spend, which leads to a rapid increase in aggregate demand in the market. If firms (companies) are unable to increase production quickly enough to match this rising demand, a shortage of goods occurs. Due to this imbalance, prices begin to rise, which is called \u2018demand-pull inflation\u2019 in economics."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Demand-Pull Dynamics**: 'Too much money chasing too few goods'. When demand outpaces the economy's productive capacity, prices must adjust upward to clear the market shortage."
+      }
+    ]
+  },
+  {
+    "id": "194",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII 26/07/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Inflation",
+    "sub_topic": "Consumer Price Index",
+    "question_text": "What is the term for the economic measure that tracks changes in the price level of a basket of goods and services?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Consumer Price Index (CPI)"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Gross Domestic Product (GDP)"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Gini Coefficient"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Balance of payments"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Consumer Price Index (CPI) measures the average change in the prices of a representative basket of goods and services purchased by consumers (average households). It is the most accurate measure to understand the impact of inflation on the common man."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **CPI in India**: Currently released by the National Statistical Office (NSO) under MoSPI. There are separate indices for Industrial Workers (CPI-IW), Agricultural Labourers (CPI-AL), Rural Labourers (CPI-RL), and CPI-Combined, with 2012 as the base year."
+      }
+    ]
+  },
+  {
+    "id": "195",
+    "question_type": "standard",
+    "asked_in": "SSC CPO TIER-I, 09/12/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Inflation",
+    "sub_topic": "Value of Money",
+    "question_text": "Which of the following statements shows an accurate understanding of a macroeconomic concept?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Gross Domestic Product includes eamings sent home by citizens working abroad."
+      },
+      {
+        "option_value": "b",
+        "option_text": "When the general price level rises, the value of money tends to fall,"
+      },
+      {
+        "option_value": "c",
+        "option_text": "A country\u2019s budget is considered balanced when exports exceed imports."
+      },
+      {
+        "option_value": "d",
+        "option_text": "The central bank controls inflation mainly through changes in income"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "When the general price level rises (inflation), the purchasing power of money decreases, which means that the value of money has fallen. During inflation, fewer goods or services can be purchased with the same amount of money compared to before."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Value of Money**: The value of money is the reciprocal of the price level ($V_m = 1/P$). When prices double, the value of money is halved, reducing real cash balance utility."
+      }
+    ]
+  },
+  {
+    "id": "196",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER - I, 19/09/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Inflation",
+    "sub_topic": "Core Inflation",
+    "question_text": "What is the main reason for the decline in core inflation across most countries in 2024?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Fall in service productivity"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Decrease in export demand"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Drop in international commodity prices"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Increase in fiscal deficit"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The primary reason for the decline in core inflation globally in 2024 is the decrease in international commodity prices. The fall in prices of energy (oil, gas), metals, and agricultural inputs reduced production and transportation costs for industries, leading to a moderation in the prices of non-food and non-fuel items and easing the pressure of \u2018imported inflation\u2019."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Core vs Headline**: Core inflation represents long-term underlying inflation trends, completely stripping out the volatile components of food and fuel."
+      }
+    ]
+  },
+  {
+    "id": "197",
+    "question_type": "standard",
+    "asked_in": "SSC Stenographer 06-08-2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Inflation",
+    "sub_topic": "Recessionary Policy",
+    "question_text": "According to Keynesian theory, what should the government ideally do during a recession?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Increase interest rates"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Increase spending and reduce taxes"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Promote imports"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Reduce spending"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "According to Keynesian Economics, to tackle a recession, the government should increase its spending and cut taxes to stimulate aggregate demand in the market. This is known as an \u2018Expansionary Fiscal Policy\u2019, which re-energizes economic growth by compensating for the lack of private sector investment."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Expansionary Stance**: Under recessionary conditions, demand is deficient. By injecting money through infrastructure outlays and offering tax relief, the government stimulates spending and increases circular velocity."
+      }
+    ]
+  },
+  {
+    "id": "198",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 21/09/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Inflation",
+    "sub_topic": "Cost-Push Inflation",
+    "question_text": "When inflation is caused by a rise in the cost of production factors like wages and raw materials, it is classified as:",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Demand-pull inflation"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Cost-push inflation"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Built-in inflation"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Hyperinflation"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Cost-push inflation occurs when the cost of factors of production (such as labor and raw materials) increases, leading to a reduction in aggregate supply. This causes the price level of goods to rise as producers pass on the higher production costs to consumers."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Supply Shift**: It is depicted by a leftward shift of the Aggregate Supply (AS) curve, driving up prices while reducing output\u2014which frequently leads directly to stagflation."
+      }
+    ]
+  },
+  {
+    "id": "199",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 22/09/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Inflation",
+    "sub_topic": "Inflation Targeting",
+    "question_text": "In India, the statutory inflation targeting framework is based on which index and what is the current target range?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "WPI; 4% with a band of +/- 2%"
+      },
+      {
+        "option_value": "b",
+        "option_text": "CPI-Combined; 4% with a band of +/- 2%"
+      },
+      {
+        "option_value": "c",
+        "option_text": "GDP Deflator; 5% with a band of +/- 1%"
+      },
+      {
+        "option_value": "d",
+        "option_text": "CPI-Combined; 5% with a band of +/- 2%"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Following the recommendations of the Urjit Patel Committee, the RBI adopted CPI-Combined as the key measure for inflation targeting. Under the statutory framework, the inflation target is set at 4% with a tolerance band of +/- 2% (i.e., a range of 2% to 6%)."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Inflation targeting**: Legally codified in the RBI Act (amended in 2016). The 4% +/- 2% target ensures a balance between price stability and economic growth, monitored by the 6-member MPC."
+      }
+    ]
+  },
+  {
+    "id": "200",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII 28/07/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Inflation",
+    "sub_topic": "GDP Deflator",
+    "question_text": "Which macroeconomic indicator measures the ratio of Nominal GDP to Real GDP and reflects the price changes of all domestically produced goods?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Consumer Price Index"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Wholesale Price Index"
+      },
+      {
+        "option_value": "c",
+        "option_text": "GDP Deflator"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Producer Price Index"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The GDP Deflator is a comprehensive measure of inflation that represents the ratio of Nominal GDP (output at current prices) to Real GDP (output at constant prices). Unlike the CPI or WPI, which track a fixed basket of goods, the GDP Deflator covers all goods and services produced domestically. Formula: GDP Deflator = (Nominal GDP / Real GDP) * 100."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **GDP Deflator Advantage**: It is not subject to 'substitution bias' because its weights change dynamically as the composition of GDP shifts. It is the broadest indicator of inflation, though published with a lag."
+      }
+    ]
+  },
+  {
+    "id": "201",
+    "question_type": "standard",
+    "asked_in": "SSC CHSL TIER-I, 28/11/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Poverty & Unemployment",
+    "sub_topic": "Poverty Committees",
+    "question_text": "The Expert Group under the Chairmanship of Dr. C. Rangarajan to Review the Methodology for Measurement of Poverty in the country was constituted by the Planning Commission in_______.",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "2012"
+      },
+      {
+        "option_value": "b",
+        "option_text": "2010"
+      },
+      {
+        "option_value": "c",
+        "option_text": "2008"
+      },
+      {
+        "option_value": "d",
+        "option_text": "2006"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "An expert group was constituted by the Planning Commission in 2012 under the chairmanship of Dr. C. Rangarajan to review the methodology for the determination of the poverty line. This committee submitted its report in 2014, in which it revised the estimates of the Tendulkar Committee and proposed a monthly per capita expenditure of 972 for rural areas and 1407 for urban areas as the poverty line."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Rangarajan thresholds**: The monthly per capita expenditures translate to a daily spending limit of Rs. 32 in rural areas and Rs. 47 in urban areas. This committee estimated that 29.5% of the population lived in poverty in 2011-12, compared to Tendulkar's estimate of 21.9%."
+      }
+    ]
+  },
+  {
+    "id": "202",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII 30/07/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Poverty & Unemployment",
+    "sub_topic": "Demographics",
+    "question_text": "Which one of the following defines elderly dependency ratio?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "The ratio of children to the working-age population"
+      },
+      {
+        "option_value": "b",
+        "option_text": "The ratio of elderly (65+) to the working-age population"
+      },
+      {
+        "option_value": "c",
+        "option_text": "The ratio of elderly to children in a population"
+      },
+      {
+        "option_value": "d",
+        "option_text": "The ratio of urban to rural elderly population"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Old-age Dependency Ratio indicates the burden of retired or elderly people (usually 65+ years) on the working population (15\u201364 years) in a society."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Demographic Dividend**: In India, the working age is usually defined as 15\u201359 years due to statutory retirement ages. A lower dependency ratio is crucial for harnessing the Demographic Dividend, as it reduces fiscal strain on social security systems."
+      }
+    ]
+  },
+  {
+    "id": "203",
+    "question_type": "standard",
+    "asked_in": "SSC Stenographer 08/08/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Poverty & Unemployment",
+    "sub_topic": "Migration",
+    "question_text": "Which economic consequence of migration is generally considered a challenge for the destination regions in India, particularly concerning unskilled rural migrants?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Increased per capita income due to the inflow of highly skilled labor"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Reduction in pressure on land resources and unemployment rates"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Exploitation of migrant labor and the growth of informal sector employment"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Balanced regional development across states"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Unskilled rural migration towards cities (destination areas) in India often results in migrant laborers being forced to work at low wages in the informal sector, where they do not receive the benefits of social security. This situation leads to large-scale exploitation of workers and excessive pressure on urban infrastructure, creating challenges for employment and labor rights in destination areas."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Socio-Economic Strains**: Unplanned urban migration shifts poverty from rural areas to urban slums, creating highly vulnerable, unregulated labor pools in the construction, domestic, and local transport sectors."
+      }
+    ]
+  },
+  {
+    "id": "204",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 24/09/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Poverty & Unemployment",
+    "sub_topic": "Poverty Committees",
+    "question_text": "Which poverty measurement committee in India moved away from calorie-consumption based estimation to a basket of goods including health and education spending?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Alagh Committee"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Lakdawala Committee"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Tendulkar Committee"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Rangarajan Committee"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Suresh Tendulkar Committee (appointed in 2005, submitted report in 2009) recommended shifting away from the calorie-anchored poverty line. It incorporated expenditures on health and education into the poverty basket and used the Mixed Reference Period (MRP) for data collection, resulting in a revised poverty line."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Tendulkar Reforms**: It adopted 'Uniform Reference Period' (URP) values mapped to a cost-of-living index, aligning India's poverty lines with standard international definitions of private consumption."
+      }
+    ]
+  },
+  {
+    "id": "205",
+    "question_type": "standard",
+    "asked_in": "SSC CPO TIER-I, 10/12/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Poverty & Unemployment",
+    "sub_topic": "Unemployment Types",
+    "question_text": "What type of unemployment is characterized by marginal productivity of labor being zero, commonly observed in Indian agriculture?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Structural unemployment"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Frictional unemployment"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Disguised unemployment"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Seasonal unemployment"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Disguised unemployment occurs when more people are engaged in an activity than are actually required. In Indian agriculture, multiple members of a household often work on the same small landholding; if some are removed, total output remains unchanged because their marginal productivity is zero."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Agricultural Overcrowding**: This reflects the lack of job opportunities in the secondary (manufacturing) and tertiary (services) sectors, which prevents the rural surplus labor from migrating to high-productivity occupations."
+      }
+    ]
+  },
+  {
+    "id": "206",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 21/09/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Poverty & Unemployment",
+    "sub_topic": "Unemployment Types",
+    "question_text": "Unemployment that arises due to a mismatch between the skills of the workers and the jobs available in the market is known as:",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Frictional unemployment"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Structural unemployment"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Cyclical unemployment"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Disguised unemployment"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Structural unemployment is caused by structural shifts in the economy, such as technological changes or decline of certain industries, which leave workers without the skills demanded by new employers. It represents a long-term mismatch in the labor market."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **India's Structural Skill Gap**: Despite high GDP growth led by the services sector, a massive portion of the educated youth remain structurally unemployed because college curriculums do not match changing corporate and tech requirements."
+      }
+    ]
+  },
+  {
+    "id": "207",
+    "question_type": "standard",
+    "asked_in": "SSC CHSL TIER-I, 15/11/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Poverty & Unemployment",
+    "sub_topic": "Poverty Indicators",
+    "question_text": "The Multidimensional Poverty Index (MPI) compiled globally by OPHI and UNDP evaluates poverty across which three core dimensions?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Income, employment, and assets"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Health, education, and standard of living"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Nutrition, sanitation, and electricity"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Food, clothing, and shelter"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Global Multidimensional Poverty Index (MPI) measures acute poverty across three equally weighted dimensions: Health, Education, and Standard of Living, which are evaluated using 10 indicators (such as nutrition, child mortality, years of schooling, cooking fuel, and sanitation)."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **NITI Aayog MPI**: NITI Aayog is the nodal agency for releasing India's National MPI. It maps the global UNDP index but includes two customized additional indicators: **Antenatal Care** (under Health) and **Bank Accounts** (under Standard of Living)."
+      }
+    ]
+  },
+  {
+    "id": "208",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 18/09/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Poverty & Unemployment",
+    "sub_topic": "Unemployment Measures",
+    "question_text": "Under the Periodic Labour Force Survey (PLFS), which metric measures the percentage of persons in the labor force (either employed or looking for work) in the total population?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Labour Force Participation Rate (LFPR)"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Worker Population Ratio (WPR)"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Unemployment Rate (UR)"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Activity Status Ratio"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Labour Force Participation Rate (LFPR) is defined as the percentage of persons in the labour force (i.e. those working or seeking/available for work) in the total population. Formula: LFPR = (Labour Force / Total Population) * 100."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **LFPR vs UR**: The Unemployment Rate is calculated only relative to the labor force, not the entire population ($UR = (Unemployed / Labor Force) * 100$). A low LFPR (especially among females) is a structural constraint of India's labor market."
+      }
+    ]
+  },
+  {
+    "id": "209",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII 29/07/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Poverty & Unemployment",
+    "sub_topic": "Unemployment Types",
+    "question_text": "The temporary unemployment that occurs when a worker is in the process of moving from one job to another is called:",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Structural unemployment"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Seasonal unemployment"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Frictional unemployment"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Cyclical unemployment"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Frictional unemployment is short-term unemployment that occurs when workers voluntarily leave their jobs to search for better ones, or when new graduates enter the labor market. It represents the time lag in job matching."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Search Theory**: Frictional unemployment exists even in a full-employment economy. It reflects job-search durations, information asymmetry, and geographic relocations of workers."
+      }
+    ]
+  },
+  {
+    "id": "210",
+    "question_type": "standard",
+    "asked_in": "SSC CPO TIER-I, 12/12/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Poverty & Unemployment",
+    "sub_topic": "Poverty Lines",
+    "question_text": "Which concept of poverty defines poverty in relation to the average economic standards of the surrounding society, reflecting income inequality?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Absolute poverty"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Relative poverty"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Subjective poverty"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Situational poverty"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Relative poverty measures poverty by comparing an individual's or household's income to the average income of the population. It reflects the distribution of wealth and level of inequality in society, unlike absolute poverty, which is based on a fixed survival threshold."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Poverty Metrics**: Absolute poverty uses a fixed baseline (like the World Bank's $2.15/day). Relative poverty scales with median national incomes, meaning it exists even in highly developed, wealthy nations."
+      }
+    ]
+  },
+  {
+    "id": "211",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 13/09/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Agriculture",
+    "sub_topic": "Agri-Infrastructure",
+    "question_text": "The Agriculture Infrastructure Fund (AIF) provides support for?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Free fertilizers"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Agri-logistics and cold chains"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Cash transfers"
+      },
+      {
+        "option_value": "d",
+        "option_text": "MGNREGA work"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The objective of the Agriculture Infrastructure Fund (AIF) is to provide financial support for facilities such as agri-logistics, cold chains, warehouses, and primary processing units. It provides loans at low interest rates to farmers, FPOs, cooperative societies, and agri-entrepreneurs."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **AIF Mechanics**: Implemented under the Aatmanirbhar Bharat package. It provides a medium-to-long term debt financing facility, offering 3% interest subvention per annum on credit up to Rs. 2 crore."
+      }
+    ]
+  },
+  {
+    "id": "212",
+    "question_type": "standard",
+    "asked_in": "SSC CPO TIER-I, 10/12/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Agriculture",
+    "sub_topic": "Green Revolution",
+    "question_text": "The Green Revolution led to regional imbalances in agricultural growth because:",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "It was completely unsuccessful in India"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Land reforms were implemented uniformly"
+      },
+      {
+        "option_value": "c",
+        "option_text": "HYV technology and irrigation facilities were initially available only in select states"
+      },
+      {
+        "option_value": "d",
+        "option_text": "The government banned exports from eastern states"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Green Revolution led to regional imbalances in agricultural development. High Yielding Variety (HYV) agricultural techniques, fertilizers, and irrigation facilities were initially available only in selected states (such as Punjab, Haryana, and Western Uttar Pradesh)."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Geographical Disparity**: The first phase of the Green Revolution (mid-1960s to mid-1970s) focused strictly on wheat-growing well-irrigated regions. This created a stark economic divide between the prosperous northwest and the rest of dryland/rainfed India."
+      }
+    ]
+  },
+  {
+    "id": "213",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 22/09/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Agriculture",
+    "sub_topic": "Structural Transformation",
+    "question_text": "Which statement best reflects the failure of structural transformation in Indian agriculture between 1950-1990?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Agricultural GDP doubled"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Agricultural workforce declined rapidly"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Industrial sector absorbed excess labour"
+      },
+      {
+        "option_value": "d",
+        "option_text": "65% of population remained in agriculture"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "A general rule of economic development is that as the share of agriculture in GDP declines, there should be a corresponding shift of the workforce from agriculture to the industrial and service sectors. However, this did not happen in India. Between 1950 and 1990, although the contribution of agriculture to the GDP decreased significantly, the percentage of the population dependent on agriculture remained at a high level of 65%."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Unbalanced Transition**: While agriculture's share of GVA fell from ~50% to under 30%, the labor share barely budged, reflecting the secondary sector's failure to generate sufficient employment to absorb low-productivity rural labor."
+      }
+    ]
+  },
+  {
+    "id": "214",
+    "question_type": "standard",
+    "asked_in": "SSC CHSL TIER-I, 21/11/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Agriculture",
+    "sub_topic": "Certification Marks",
+    "question_text": "The AGMARK is the certification mark for______ in India.",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "industrial products"
+      },
+      {
+        "option_value": "b",
+        "option_text": "software products"
+      },
+      {
+        "option_value": "c",
+        "option_text": "agriculture products"
+      },
+      {
+        "option_value": "d",
+        "option_text": "financial products"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "AGMARK is a legal certification mark in India to ensure the quality and purity of agricultural products. This mark is issued under the \u2018Agricultural Produce (Grading and Marking) Act, 1937\u2019."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Agri-Quality Assurance**: The certification is managed by the Directorate of Marketing and Inspection, Ministry of Agriculture. It covers commodities like pulses, spices, vegetable oils, and honey."
+      }
+    ]
+  },
+  {
+    "id": "215",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 21/09/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Agriculture",
+    "sub_topic": "Subsidies",
+    "question_text": "Why were fertilizer subsidies a double-edged policy instrument during 1960-1990?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "They promoted global trade"
+      },
+      {
+        "option_value": "b",
+        "option_text": "They reduced rural employment"
+      },
+      {
+        "option_value": "c",
+        "option_text": "They supported productivity but often benefited richer farmers"
+      },
+      {
+        "option_value": "d",
+        "option_text": "They discouraged use of HYV seeds"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Fertilizer subsidy is called a \u2018double-edged sword\u2019 because it played a vital role in increasing agricultural productivity during the Green Revolution, but its benefits were primarily reaped by large and prosperous farmers. Due to limited resources, small farmers could not take full advantage of it, which led to increased economic inequality in rural areas."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Subsidies & Soils**: While critical for early food security, fertilizer subsidies (especially urea) have led to severe overuse, altering the ideal N:P:K ratio in soil, which degrades groundwater quality and long-term land productivity."
+      }
+    ]
+  },
+  {
+    "id": "216",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII 29/08/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Agriculture",
+    "sub_topic": "Mechanisation",
+    "question_text": "Under SMAM, what percentage grant is provided to FPOs for Kisan Drone demonstrations?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "40%"
+      },
+      {
+        "option_value": "b",
+        "option_text": "50%"
+      },
+      {
+        "option_value": "c",
+        "option_text": "75%"
+      },
+      {
+        "option_value": "d",
+        "option_text": "100%"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Under the Sub-Mission on Agricultural Mechanization (SMAM) scheme, Farmer Producer Organizations (FPOs) are provided with a financial grant of 75% of the cost for conducting demonstrations of drones on farmers\u2019 fields. The objective is to make modern technology accessible to small farmers and bring precision to agricultural activities."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Precision Agriculture**: Drones assist in targeted liquid spraying, reducing input volume and pesticide exposure. Under the scheme, agricultural universities and state bodies can receive up to 100% grant for drones."
+      }
+    ]
+  },
+  {
+    "id": "217",
+    "question_type": "standard",
+    "asked_in": "SSC Stenographer 07/08/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Agriculture",
+    "sub_topic": "Historical Structure",
+    "question_text": "What was the main occupation of the majority of the Indian population during the period immediately after independence (around 1947)?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Agriculture"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Information Technology"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Manufacturing"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Services"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "At the time of Independence (1947), about 70\u201375% of India\u2019s population depended on agriculture for their livelihood, which was the main base of the economy at that time. Agriculture also had the highest contribution to the Gross Domestic Product (GDP), because the manufacturing and service sectors were in their early stages."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Agrarian Stagnation**: Under British rule, Indian agriculture suffered from land-tenure distortions (Zamindari system), high rent, and complete lack of public investment, leading to low yields and recurring famines."
+      }
+    ]
+  },
+  {
+    "id": "218",
+    "question_type": "standard",
+    "asked_in": "SSC Stenographer 06/08/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Agriculture",
+    "sub_topic": "Land Records",
+    "question_text": "Which of the following statements are correct regarding the Unique Land Parcel Identification Number (ULPIN) system?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "1, 2, and 3 only"
+      },
+      {
+        "option_value": "b",
+        "option_text": "1, 2, and 4 only"
+      },
+      {
+        "option_value": "c",
+        "option_text": "2 and 3 only"
+      },
+      {
+        "option_value": "d",
+        "option_text": "1, 3, and 4 only"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The ULPIN system digitally integrates land records by providing a 14-digit alphanumeric unique identity to each land parcel. This makes it possible to track ownership and reduce disputes, and it is being widely implemented in both rural and urban areas."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Bhadar standard**: ULPIN is based on geo-coordinates of vertices of land parcels, complying with international spatial standards. It is rolled out under the Digital India Land Records Modernization Programme (DILRMP)."
+      }
+    ]
+  },
+  {
+    "id": "219",
+    "question_type": "standard",
+    "asked_in": "SSC Stenographer 06/08/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Agriculture",
+    "sub_topic": "Employment Distribution",
+    "question_text": "Which Indian state has the highest absolute number and proportion of its workforce population engaged in agriculture?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Rajasthan"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Uttar Pradesh"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Bihar"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Punjab"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Uttar Pradesh is the most populous state of India, where a large part of the working population is engaged in agriculture and allied activities. Agriculture is the main source of livelihood in the state due to the fertile Ganga-Yamuna plain, adequate water resources, and a majority of the rural population."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Workforce Density**: Because of fertile alluvial plains, UP has a very high agricultural density. To improve farmer income, the state is shifting focus toward high-value horticulture and crop diversification."
+      }
+    ]
+  },
+  {
+    "id": "220",
+    "question_type": "standard",
+    "asked_in": "SSC Stenographer 06/08/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Agriculture",
+    "sub_topic": "Diversification",
+    "question_text": "What is the term for the shift of workers from agriculture to industry and services?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Industrialization"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Urbanization"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Occupational diversification"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Economic transition"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The process of shifting the workforce from the agricultural sector towards non-agricultural sectors such as industry and service sectors is known as diversification of livelihood. This process helps in reducing risk in the rural economy and generating new sources of income, which ultimately leads to structural economic change."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Labor Reallocation**: Occupational diversification decreases underemployment in farming. Developing non-farm rural sectors (like agro-processing and tourism) is essential to provide alternative sustainable livelihoods."
+      }
+    ]
+  },
+  {
+    "id": "221",
+    "question_type": "standard",
+    "asked_in": "SSC CHSL TIER-I, 22/11/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Agriculture",
+    "sub_topic": "Price Incentives",
+    "question_text": "The price declared by the Government of India every year before the sowing season to provide an assured price incentive to farmers is called:",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Issue Price"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Maximum Retail Price"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Minimum Support Price (MSP)"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Procurement Price"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Minimum Support Price (MSP) is the rate at which the government purchases crops from farmers, and it is announced before the sowing season based on the recommendations of the Commission for Agricultural Costs and Prices (CACP) to protect farmers from any sharp fall in market prices."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Swaminathan Formula**: Under the National Policy for Farmers, the MSP should theoretically be set at $1.5$ times the comprehensive cost of production ($C_2$). CACP currently recommends MSP based on the $A_2+FL$ (actual cost + family labor) formula."
+      }
+    ]
+  },
+  {
+    "id": "222",
+    "question_type": "standard",
+    "asked_in": "SSC Stenographer 06/08/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Agriculture",
+    "sub_topic": "Green Revolution",
+    "question_text": "Which Indian state was the first and major beneficiary of the Green Revolution in the late 1960s?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Haryana"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Uttar Pradesh"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Rajasthan"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Punjab"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Punjab was the first state in India to benefit from the Green Revolution, due to its fertile land, pre-existing canal irrigation network, and relatively prosperous farmers who could afford the high capital inputs of the HYV seed-fertilizer-water technology."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Granary of India**: The deployment of wheat rust-resistant dwarf seeds turned Punjab into a food surplus state, making it the bedrock of the Food Corporation of India's (FCI) grain procurement operations."
+      }
+    ]
+  },
+  {
+    "id": "223",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII 25/07/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Agriculture",
+    "sub_topic": "Institutional Support",
+    "question_text": "Which apex institutional body was established in 1982 to supervise and coordinate rural credit and agricultural financing in India?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Small Industries Development Bank of India (SIDBI)"
+      },
+      {
+        "option_value": "b",
+        "option_text": "National Bank for Agriculture and Rural Development (NABARD)"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Regional Rural Banks (RRBs)"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Industrial Development Bank of India (IDBI)"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "To strengthen the rural credit system, the National Bank for Agriculture and Rural Development (NABARD) was established on 12 July 1982 under the NABARD Act on the recommendations of the B. Sivaraman Committee, replacing the Agricultural Credit Department of the RBI."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **NABARD Functions**: It does not lend directly to individuals, but refinances credit institutions like State Cooperative Banks, Regional Rural Banks (RRBs), and Commercial Banks to expand their rural credit portfolio."
+      }
+    ]
+  },
+  {
+    "id": "224",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII 29/08/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Agriculture",
+    "sub_topic": "Land Reforms",
+    "question_text": "The primary objective of land reforms implemented in India immediately after independence was to:",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Promote large-scale commercial farming."
+      },
+      {
+        "option_value": "b",
+        "option_text": "Consolidate land holdings for increased efficiency."
+      },
+      {
+        "option_value": "c",
+        "option_text": "Reduce inequalities in land ownership and abolish intermediaries."
+      },
+      {
+        "option_value": "d",
+        "option_text": "Encourage the cultivation of cash crops for export."
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "After independence, the primary objective of land reforms in India was to reduce inequalities in land ownership, abolish exploitative systems like Zamindari and intermediaries, and ensure social justice and agricultural productivity by redistributing land to the landless."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Tenancy Protection**: Land reforms aimed at 'Land to the Tiller' and protected tenant farmers from arbitrary eviction. It also implemented Land Ceiling Acts, limiting the maximum arable land an individual could own."
+      }
+    ]
+  },
+  {
+    "id": "225",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 21/09/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Agriculture",
+    "sub_topic": "Inputs",
+    "question_text": "The Miracle Seeds introduced during the Green Revolution that led to a massive surge in food production in India are scientifically known as:",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Genetically Modified (GM) seeds"
+      },
+      {
+        "option_value": "b",
+        "option_text": "High Yielding Variety (HYV) seeds"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Organic heirloom seeds"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Open-pollinated native seeds"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "High Yielding Variety (HYV) seeds, particularly dwarf varieties of wheat (developed by Norman Borlaug) and rice (developed by IRRI), were introduced in India. These seeds required controlled irrigation, fertilizers, and pesticides to yield multiple times more than native crops."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Genetic Base**: HYV seeds have shorter stalks, enabling them to bear heavier grain loads without lodging (falling over). This was a vital breakthrough in changing India from a chronic food deficit nation to self-sufficiency."
+      }
+    ]
+  },
+  {
+    "id": "226",
+    "question_type": "standard",
+    "asked_in": "SSC CHSL TIER - I, 26/11/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Industry",
+    "sub_topic": "Rural Industrialisation",
+    "question_text": "The Karve Committee was formed in which year to evaluate the role of village and small-scale industries?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "1948"
+      },
+      {
+        "option_value": "b",
+        "option_text": "1953"
+      },
+      {
+        "option_value": "c",
+        "option_text": "1955"
+      },
+      {
+        "option_value": "d",
+        "option_text": "1982"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Karve Committee, also known as the \u2018Village and Small-scale Industries Committee\u2019, was constituted in 1955. This committee recommended the use of small-scale industries for promoting rural development, as they are labour-intensive."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Karve Recommendations**: The committee emphasized that small-scale industries distribute employment over rural populations, helping check distress migration to cities and utilizing localized skills and capital."
+      }
+    ]
+  },
+  {
+    "id": "227",
+    "question_type": "standard",
+    "asked_in": "SSC CHSL TIER-I, 22/11/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Industry",
+    "sub_topic": "Affordable Housing",
+    "question_text": "The Deepak Parekh Committee was constituted by the Government of India in_______ to suggest measures for financing and policy interventions in affordable housing.",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "2008"
+      },
+      {
+        "option_value": "b",
+        "option_text": "2001"
+      },
+      {
+        "option_value": "c",
+        "option_text": "2005"
+      },
+      {
+        "option_value": "d",
+        "option_text": "2011"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Deepak Parekh Committee was constituted by the Government of India in 2008 to suggest measures for financing and policy interventions in affordable housing. This committee presented significant recommendations to encourage private investment for infrastructure development and to address the housing shortage in urban areas."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Housing Finance**: The committee laid the foundation for tax incentives, external commercial borrowings (ECB) for real estate, and simplified zoning laws, which later shaped the Pradhan Mantri Awas Yojana (PMAY)."
+      }
+    ]
+  },
+  {
+    "id": "228",
+    "question_type": "standard",
+    "asked_in": "SSC CHSL TIER - I, 29/11/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Industry",
+    "sub_topic": "Public Sector Autonomy",
+    "question_text": "The Government introduced the 'Navratna\u2019 scheme in ______ to identify and support CPSEs with their competitive advantages in their journey to becoming global leaders.",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "2001"
+      },
+      {
+        "option_value": "b",
+        "option_text": "1993"
+      },
+      {
+        "option_value": "c",
+        "option_text": "1999"
+      },
+      {
+        "option_value": "d",
+        "option_text": "1997"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Government of India introduced the \u2018Navratna\u2019 scheme in 1997 to provide greater autonomy to Central Public Sector Enterprises (CPSEs) and to make them globally competitive. Under this scheme, 9 companies were initially identified, which were granted significant financial independence in investments up to 1000 crore and other operational matters without prior government approval."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Autonomy Hierarchy**: Navratna companies must first be Miniratna Category-I. They have higher autonomy than Miniratnas but lower than Maharatnas (which can invest up to Rs. 5000 crore independently)."
+      }
+    ]
+  },
+  {
+    "id": "229",
+    "question_type": "standard",
+    "asked_in": "SSC Stenographer 06/08/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Industry",
+    "sub_topic": "Industrial Policy",
+    "question_text": "The first official Industrial Policy Resolution of independent India, which laid the foundation of a 'mixed economy', was declared in:",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "1948"
+      },
+      {
+        "option_value": "b",
+        "option_text": "1956"
+      },
+      {
+        "option_value": "c",
+        "option_text": "1977"
+      },
+      {
+        "option_value": "d",
+        "option_text": "1991"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Industrial Policy Resolution of 1948 was the first official policy of independent India, which laid the foundation of a \u2018mixed economy\u2019 and made the role of the public sector mandatory in strategic industries such as defense and atomic energy. The main objective of this policy was to keep the command of economic development in the hands of the government so that the private and public sectors could together contribute to nation-building."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Mixed Economy Origins**: IPR 1948 clearly demarcated roles: the state had complete monopoly over core sectors (defense, railways, atomic energy), while private players were allowed to operate in consumer and light manufacturing fields."
+      }
+    ]
+  },
+  {
+    "id": "230",
+    "question_type": "standard",
+    "asked_in": "SSC Stenographer 08/08/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Industry",
+    "sub_topic": "Industrial Policy",
+    "question_text": "The Industrial Policy Resolution of 1956, often called the 'Economic Constitution of India', classified Indian industries into how many Schedules?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Two"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Three"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Four"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Five"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Industrial Policy Resolution of 1956 classified Indian industries into three Schedules (Schedule A, B, and C), in which industries of strategic and basic importance were completely reserved for the public sector (government)."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Socialist Pattern**: Reflecting the 2nd Five Year Plan's socialist focus. Schedule A (17 industries) reserved for State monopoly; Schedule B (12 industries) open to private but state-led; Schedule C left for private players (under strict licensing)."
+      }
+    ]
+  },
+  {
+    "id": "231",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 13/09/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Industry",
+    "sub_topic": "Basic vs Consumer Goods",
+    "question_text": "Which of the following industry pairs is correctly grouped as heavy industries?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Sewing machines and Paint brushes"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Shipbuilding and Automobile"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Electric bulbs and Fuse wires"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Watches and Paint brushes"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Heavy industries are those in which capital-intensive goods are produced by using heavy inputs such as heavy machinery, capital, and massive infrastructure. Shipbuilding & automobile industries are both classified as heavy industries because they require large quantities of metal, energy, labor, and technology, whereas sewing machines, paintbrushes, watches, or electric bulbs are light industries."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Capital Density**: Heavy industries have a high Capital-Output Ratio ($v = K/Y$). They require large-scale, deep-dock infrastructure and transport corridors, serving as capital goods suppliers for downstream lighter sectors."
+      }
+    ]
+  },
+  {
+    "id": "232",
+    "question_type": "standard",
+    "asked_in": "SSC CPO TIER-I, 11/12/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Industry",
+    "sub_topic": "Basic vs Consumer Goods",
+    "question_text": "Which of the following is correctly classified as a basic industry because it provides raw materials to other manufacturing sectors?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Sugar"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Fans"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Sewing machines"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Aluminium smelting"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Basic industries are those industries that serve as the backbone of the economy; aluminum smelting provides raw materials to sectors such as automobile, construction, and electricity, therefore it is included in the category of basic industries."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Core Industries**: Basic industries produce intermediate outputs used by other factories. Iron & steel, cement, and non-ferrous metals are vital basic sectors. Consumer goods (like fans and sewing machines) are final utility outputs."
+      }
+    ]
+  },
+  {
+    "id": "233",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 12/09/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Industry",
+    "sub_topic": "Cooperative Sector",
+    "question_text": "Which of the following correctly describes cooperative sector industries?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Owned and operated by central government agencies."
+      },
+      {
+        "option_value": "b",
+        "option_text": "Operated solely for export purposes."
+      },
+      {
+        "option_value": "c",
+        "option_text": "Owned by workers or suppliers sharing profits and losses"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Maintained by foreign companies with Indian partnerships."
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Cooperative sector industries are those which are based on the mutual cooperation of members, where profit and loss are shared among all the members. Their objective is socio-economic welfare, rather than just profit."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Cooperative Model**: Designed to bypass intermediaries, allowing raw material producers (like sugarcane farmers or milk herders) to own the processing plant, ensuring fair margins and democratic management."
+      }
+    ]
+  },
+  {
+    "id": "234",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII 29/08/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Industry",
+    "sub_topic": "Textile Sector",
+    "question_text": "Which of the following statements about the textile industry in India is correct?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "It is dependent on foreign raw materials."
+      },
+      {
+        "option_value": "b",
+        "option_text": "It is not involved in foreign exchange earnings."
+      },
+      {
+        "option_value": "c",
+        "option_text": "It plays a key role in industrial output and jobs"
+      },
+      {
+        "option_value": "d",
+        "option_text": "It only manufactures low-value goods."
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The textile industry is the second largest employment-generating sector in India after agriculture. It holds a significant share in industrial production and strengthens the economy by being self-reliant across the entire value chain, from raw materials to finished products."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Complete Value Chain**: Unlike assembly-oriented industries, India's textile sector is completely integrated, spanning cotton farming, ginning, spinning, weaving, garment design, and high-value exports."
+      }
+    ]
+  },
+  {
+    "id": "235",
+    "question_type": "standard",
+    "asked_in": "SSC Stenographer 08/08/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Industry",
+    "sub_topic": "License Raj",
+    "question_text": "Which of the following was a major criticism of the industrial policy followed in India during 1950-1990?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Too much emphasis on exports."
+      },
+      {
+        "option_value": "b",
+        "option_text": "Creation of a protected market leading to inefficiency and lack of innovation."
+      },
+      {
+        "option_value": "c",
+        "option_text": "Excessive competition among domestic industries."
+      },
+      {
+        "option_value": "d",
+        "option_text": "Neglect of the public sector."
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The \u2018inward-looking\u2019 trade policy adopted in India during 1950-1990 completely protected domestic industries from foreign competition by imposing strict restrictions on imports, which resulted in the loss of incentive for Indian companies to improve quality and innovate. The main criticism of this policy is that it created a \u2018protected market\u2019 where consumers had to depend on expensive and low-quality products manufactured by inefficient industries."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Inward Bias**: The high tariff walls and import quotas sheltered local companies from global market dynamics. This created a high-cost economy, slow quality progression, and technological obsolescence."
+      }
+    ]
+  },
+  {
+    "id": "236",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 22/09/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Industry",
+    "sub_topic": "Corporate Imperialism",
+    "question_text": "During the 'License Raj' era, large industrial houses often blocked competitors by obtaining licenses for limited capacities without actually establishing factories. This practice was criticized as 'Corporate Imperialism' by which committee?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Karve Committee"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Dutt Committee"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Hazari Committee"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Swaminathan Committee"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "During the \u2018License Raj\u2019, large industrial houses often used license pre-emption to prevent the entry of competitors. They would obtain licenses without actually setting up new factories, as the government issued licenses for only limited capacity. The Hazari Committee (1960s) described this practice as \u201cCorporate Imperialism,\u201d which led to reduced competition, lower quality, and increased prices. This distortion was largely eliminated through the Economic Reforms of 1991."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Pre-emption of capacity**: Industrial licensing rules set capacity ceilings to prevent overproduction, but large firms gamed the system by hoarding licenses, creating a structural barrier for new entrepreneurs."
+      }
+    ]
+  },
+  {
+    "id": "237",
+    "question_type": "standard",
+    "asked_in": "SSC CHSL TIER-I, 19/11/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Industry",
+    "sub_topic": "Competition Regulation",
+    "question_text": "In which year was the Competition Act passed by the Parliament in India, replacing the old MRTP Act?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "1998"
+      },
+      {
+        "option_value": "b",
+        "option_text": "2004"
+      },
+      {
+        "option_value": "c",
+        "option_text": "2000"
+      },
+      {
+        "option_value": "d",
+        "option_text": "2002"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Indian Parliament passed the Competition Act in the year 2002, which replaced the old Monopolies and Restrictive Trade Practices Act (MRTP Act, 1969). Under this Act, the Competition Commission of India (CCI) was established, which keeps a check on the abuse of dominance and anti-competitive agreements in the market."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **MRTP vs Competition Act**: While the MRTP Act focused on restricting the *size* of conglomerates (pre-empting monopolies), the Competition Act of 2002 focuses on regulating *market behavior* (prohibiting anti-competitive agreements and abuse of dominance)."
+      }
+    ]
+  },
+  {
+    "id": "238",
+    "question_type": "standard",
+    "asked_in": "SSC Stenographer 06/08/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Industry",
+    "sub_topic": "Industrial Disputes",
+    "question_text": "What is the primary purpose of the Insolvency and Bankruptcy Code (IBC), 2016?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "To regulate stock market investments"
+      },
+      {
+        "option_value": "b",
+        "option_text": "To promote foreign direct investment"
+      },
+      {
+        "option_value": "c",
+        "option_text": "To simplify the process of resolving financial distress in businesses"
+      },
+      {
+        "option_value": "d",
+        "option_text": "To provide protection for startups from financial harassment"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Insolvency and Bankruptcy Code (IBC), 2016 was implemented to resolve disputes related to the debts of failed businesses and companies within a fixed time limit (180-330 days). Its main objective is to accelerate the recovery of bad loans (NPA), attempt to revive debt-ridden companies, and ultimately promote \u2018Ease of Doing Business\u2019 in India."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Timely Exit**: IBC replaced a fragmented legal framework, consolidating insolvency resolution for corporate persons, partnership firms, and individuals. Under the code, creditors' committees take control of the debtor's assets to restructure or liquidate."
+      }
+    ]
+  },
+  {
+    "id": "239",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII 29/07/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Industry",
+    "sub_topic": "Agro-Based Industry",
+    "question_text": "Why are sugarcane crushing mills in India predominantly located in close geographic proximity to sugarcane fields?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Sugarcane is a weight-losing raw material with rapidly declining sucrose content after harvest."
+      },
+      {
+        "option_value": "b",
+        "option_text": "Mills require massive land areas which are only available in sugarcane tracts."
+      },
+      {
+        "option_value": "c",
+        "option_text": "Sugarcane requires high-tech crushing machinery that cannot be transported."
+      },
+      {
+        "option_value": "d",
+        "option_text": "Local state laws prohibit the transport of sugarcane across district borders."
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Sugarcane is a weight-losing raw material. Its sucrose content begins to decline rapidly within 24 hours of harvest due to dry spelling. This necessitates immediate crushing near the fields, which is why sugarcane processing mills are established directly in sugarcane-producing regions."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Weber's Location Theory**: Alfred Weber's industrial location model classifies sugarcane as a highly 'weight-losing' raw material, making the processing industry strictly 'resource-oriented' to minimize transport costs."
+      }
+    ]
+  },
+  {
+    "id": "240",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 23/09/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Industry",
+    "sub_topic": "Industrial Classification",
+    "question_text": "Under the Industrial Policy Resolution of 1956, Schedule A industries were characterized by:",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Joint ownership by state and private entities"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Exclusive ownership and control by the State"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Private operations subject to strict licensing"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Exemption from all tax regulations"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Industrial Policy Resolution 1956 classified industries into three schedules. Schedule A (comprising 17 industries, such as arms, ammunition, atomic energy, and railways) was reserved exclusively for the public sector under complete state control."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Commanding Heights**: This policy reserved heavy machinery, core infrastructure, minerals, and defense for State monopoly, forcing the private sector to function primarily as subcontractors or utility buyers."
+      }
+    ]
+  },
+  {
+    "id": "241",
+    "question_type": "standard",
+    "asked_in": "SSC CPO TIER-I, 10/12/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Foreign Trade & International Institutions",
+    "sub_topic": "Balance of Payments",
+    "question_text": "Which of the following statements correctly describes a current account surplus in the Balance of Payments?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "It indicates that payments exceed receipts, making the country a debtor."
+      },
+      {
+        "option_value": "b",
+        "option_text": "It signifies that a country is a net lender to the rest of the world because receipts exceed payments."
+      },
+      {
+        "option_value": "c",
+        "option_text": "It is always balanced by a capital account surplus."
+      },
+      {
+        "option_value": "d",
+        "option_text": "It excludes trade in services."
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "A current account surplus occurs when a country\u2019s total receipts exceed its total payments, making that country a net lender to the rest of the world. When payments exceed receipts, it is not called \u2018surplus amount\u2019 but current account deficit. A balanced position occurs when receipts and payments are equal."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Macro Balance**: A current account surplus indicates net savings of the domestic economy are lent abroad ($S - I = X - M > 0$)."
+      }
+    ]
+  },
+  {
+    "id": "242",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER - I, 17/09/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Foreign Trade & International Institutions",
+    "sub_topic": "Balance of Payments",
+    "question_text": "The Balance of Payments (BOP) crisis of 1991 in India was directly triggered by a severe shortage of:",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Water"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Electricity"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Foreign exchange"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Domestic currency"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The \u2018Balance of Payments crisis\u2019 of 1991 occurred due to a heavy decline in India\u2019s foreign exchange reserves. By June 1991, India was left with only $1.1 billion in foreign exchange, which was sufficient to pay for only two weeks of imports (especially petroleum and essential goods)."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Crisis Dynamics**: High structural fiscal deficits throughout the 1980s led to large current account deficits, culminating in a crisis when the Gulf War cut off remittance flows and spiked the import bill."
+      }
+    ]
+  },
+  {
+    "id": "243",
+    "question_type": "assertion_reason",
+    "asked_in": "SSC PHASE XIII 29/08/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Foreign Trade & International Institutions",
+    "sub_topic": "International Institutions",
+    "preamble": "Read the below statements marked as Assertion (A) and Reason (R). Mark the correct options:",
+    "assertion": "WTO encourages free and fair trade across nations",
+    "reason": "It allows countries to impose arbitrary restrictions to protect domestic industries",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Both A and R are true, and R is the correct explanation of A."
+      },
+      {
+        "option_value": "b",
+        "option_text": "Both A and R are true, but R is not the correct explanation of A."
+      },
+      {
+        "option_value": "c",
+        "option_text": "A is true, but R is false."
+      },
+      {
+        "option_value": "d",
+        "option_text": "A is false, but R is true."
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The main objective of the WTO is to promote rule-based free and fair international trade and reduce trade barriers. Therefore, Assertion (A) is true. The WTO does not allow arbitrary restrictions, but only permits limited protective measures under prescribed rules."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Non-Discrimination**: The WTO operates on principles of MFN (Most Favoured Nation) and National Treatment, preventing arbitrary unilateral trade blocks, allowing tariffs only under regulated trade-remedy frameworks (like anti-dumping)."
+      }
+    ]
+  },
+  {
+    "id": "244",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII 29/07/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Foreign Trade & International Institutions",
+    "sub_topic": "Foreign Investment",
+    "question_text": "What is the primary role of Foreign Institutional Investors (FIIs) in India's post-1991 financial reforms?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Support agriculture subsidies"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Invest in government salaries"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Invest in India financial markets"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Subsidize rural infrastructure"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Under Foreign Institutional Investment (FII), foreign banks, insurance companies, and mutual funds invest in the Indian stock and bond markets. Since the 1991 reforms, they have played a crucial role in linking Indian financial markets to the global level and increasing the availability of capital in the Indian market."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Portfolio Flows**: FII represents portfolio investments in financial securities (stocks/bonds) rather than direct industrial facilities. It enhances market liquidity but can be highly volatile ('hot money')."
+      }
+    ]
+  },
+  {
+    "id": "245",
+    "question_type": "standard",
+    "asked_in": "SSC Stenographer 08/08/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Foreign Trade & International Institutions",
+    "sub_topic": "Trade Policies (1947-1990)",
+    "question_text": "Between 1947 and 1990, India's foreign trade policy was primarily characterized by:",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Promoting imports as a way to boost domestic competition."
+      },
+      {
+        "option_value": "b",
+        "option_text": "Primarily focusing on the import of luxury goods and consumer durables."
+      },
+      {
+        "option_value": "c",
+        "option_text": "Following a strategy of import substitution to protect domestic industries."
+      },
+      {
+        "option_value": "d",
+        "option_text": "Encouraging unrestricted import of capital goods."
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Between 1947 and 1990, India adopted the policy of import substitution, the main objective of which was to reduce dependence on foreign goods and protect domestic industries from international competition. Under this strategy, heavy tariffs and quotas were imposed on imported goods so that \u201cself-reliance\u201d could be achieved and local manufacturing could be encouraged"
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Inward-Looking Stance**: This approach is structurally known as an 'inward-looking trade strategy'. It prioritized domestic manufacturing capabilities over export-led integration, restricting consumer choice."
+      }
+    ]
+  },
+  {
+    "id": "246",
+    "question_type": "standard",
+    "asked_in": "SSC CHSL TIER-I, 13/11/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Foreign Trade & International Institutions",
+    "sub_topic": "Trade Policy Tools",
+    "question_text": "In the context of trade policy tools, which of the following is considered as tariff measure?\\n1. Export taxes\\n2. Import taxes",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Only 1"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Only 2"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Both 1 and 2"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Neither 1 nor 2"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Tariffs are taxes that are levied on goods crossing borders and serve as a source of revenue for the government. Import duty protects domestic industries and controls imports, whereas export duty ensures the availability of domestic raw materials and resource conservation."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Border Duties**: Tariffs act as a price-based barrier to restrict trade. In contrast, quotas, licensing, and standards are non-tariff measures (NTMs) that affect quantities directly."
+      }
+    ]
+  },
+  {
+    "id": "247",
+    "question_type": "assertion_reason",
+    "asked_in": "SSC CGL TIER - I, 19/09/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Foreign Trade & International Institutions",
+    "sub_topic": "Bilateral treaties",
+    "preamble": "Read the statements marked as Assertion (A) and Reason (R):",
+    "assertion": "Pakistan\u2019s move from a \u2018Positive List\u2019 to a \u2018Negative List\u2019 of 1209 tariff lines for Indian goods under SAFTA was challenged by India as a violation of the agreement.",
+    "reason": "Article 23 of the SAFTA Agreement permits member countries to make unilateral tariff reservations in case of political disagreement.",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Both A and R are true, and R is the correct explanation of A"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Both A and R are true, but R is not the correct explanation of A"
+      },
+      {
+        "option_value": "c",
+        "option_text": "A is true, but R is false"
+      },
+      {
+        "option_value": "d",
+        "option_text": "A is false, but R is true"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Under the South Asian Free Trade Area (SAFTA) agreement, member nations are expected to gradually reduce tariffs and eliminate trade barriers. Pakistan's unilateral negative list of 1209 items was challenged by India because SAFTA does not permit arbitrary unilateral tariff reservations without mutual consultation."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Trade Disputes**: SAFTA aims for regional integration. India had extended MFN status to Pakistan in 1996, but Pakistan used a positive list (restricting imports from India to specific listed items) before shifting to a negative list."
+      }
+    ]
+  },
+  {
+    "id": "248",
+    "question_type": "standard",
+    "asked_in": "SSC CPO TIER-I, 09/12/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Foreign Trade & International Institutions",
+    "sub_topic": "Export Processing Zones",
+    "question_text": "The first export processing zone (EPZ) in India, which was also the first in Asia, was set up in which year and at what location?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "1949, Bombay"
+      },
+      {
+        "option_value": "b",
+        "option_text": "1965, Kandla"
+      },
+      {
+        "option_value": "c",
+        "option_text": "1984, Santacruz"
+      },
+      {
+        "option_value": "d",
+        "option_text": "1992, Cochin"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "India\u2019s first Export Processing Zone (EPZ) was established in 1965 at Kandla in Gujarat, which was not only India\u2019s but also Asia\u2019s first EPZ. The primary objective of establishing this zone was to earn foreign exchange, promote exports, and develop infrastructure for industrial development."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **EPZ to SEZ**: Kandla EPZ set the path for special export-focused enclaves. In 2000, India overhauled this policy, converting existing EPZs into Special Economic Zones (SEZs) to provide simpler tax and customs administration."
+      }
+    ]
+  },
+  {
+    "id": "249",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 14/09/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Foreign Trade & International Institutions",
+    "sub_topic": "Regional forums",
+    "question_text": "Which of the following regional organizations was originally established in 1997 as BIST-EC and comprises seven member states around the Bay of Bengal?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "SAARC"
+      },
+      {
+        "option_value": "b",
+        "option_text": "ASEAN"
+      },
+      {
+        "option_value": "c",
+        "option_text": "BIMSTEC"
+      },
+      {
+        "option_value": "d",
+        "option_text": "SCO"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "BIMSTEC (Bay of Bengal Initiative for Multi-Sectoral Technical and Economic Cooperation) was originally established in June 1997 as BIST-EC (Bangladesh, India, Sri Lanka, Thailand Economic Cooperation). Myanmar joined in late 1997, and Nepal and Bhutan joined in 2004, bringing the total membership to seven."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **BIMSTEC Geopolitics**: Serving as a bridge between South Asia and Southeast Asia. Since SAARC has remained largely dormant, BIMSTEC has become India's primary forum for regional neighborhood trade cooperation."
+      }
+    ]
+  },
+  {
+    "id": "250",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER - I, 18/09/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Foreign Trade & International Institutions",
+    "sub_topic": "Bilateral relations",
+    "question_text": "Which of the following best reflects the strategic impact of the India-Australia Economic Cooperation and Trade Agreement (ECTA) after three years of implementation?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "ECTA removed all tariffs on Australian farm goods unilaterally"
+      },
+      {
+        "option_value": "b",
+        "option_text": "ECTA mainly benefitted old sectors like cotton, with little new growth"
+      },
+      {
+        "option_value": "c",
+        "option_text": "ECTA led to 14% export growth (2022\u201324) and added new items like Air Liquefaction Machinery"
+      },
+      {
+        "option_value": "d",
+        "option_text": "ECTA includes mutual defence procurement via an Indo-Pacific"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The India-Australia ECTA has expanded the trade basket and promoted exports in new sectors such as engineering and machinery, in addition to traditional goods. A significant increase in exports was observed after its implementation, and the inclusion of high-tech items like \u2018air liquefaction machinery\u2019 reflects its strategic success and diversification."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Bilateral Trade**: ECTA signed in 2022 offers tariff-free access to 100% of Indian textile, leather, and gems exports, while protecting sensitive agricultural crops (like dairy and wheat) in India."
+      }
+    ]
+  },
+  {
+    "id": "251",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII 24/07/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "New Economic Policy (NEP) 1991",
+    "sub_topic": "Stabilization Measures",
+    "question_text": "The first and most immediate stabilization measure taken by the Indian government in July 1991 to tackle the Balance of Payments crisis was:",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Complete privatization of railways"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Devaluation of the rupee against major foreign currencies"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Introduction of a gold standard"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Imposing strict price controls on essential commodities"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "In 1991, due to the Balance of Payments (BoP) crisis, the rupee was devalued, which made exports cheaper and increased the inflow of foreign exchange. This step was taken to improve foreign exchange reserves in accordance with the New Economic Policy and the IMF (International Monetary Fund) assistance conditions."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Rupee Correction**: RBI devalued the rupee in two phases (July 1 and July 3, 1991) by a cumulative 18.5% against the US Dollar to prevent further capital flight and encourage exports."
+      }
+    ]
+  },
+  {
+    "id": "252",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 26/09/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "New Economic Policy (NEP) 1991",
+    "sub_topic": "Economic Reforms",
+    "question_text": "The New Economic Policy (NEP) of 1991, which marked the transition to LPG reforms, was introduced under which Prime Minister and Finance Minister?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Indira Gandhi and Pranab Mukherjee"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Rajiv Gandhi and V.P. Singh"
+      },
+      {
+        "option_value": "c",
+        "option_text": "P.V. Narasimha Rao and Dr. Manmohan Singh"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Atal Bihari Vajpayee and Yashwant Sinha"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Large-scale economic reforms were initiated in India on 24 July, 1991, when the country was facing a severe balance of payments crisis. These reforms were introduced by the then Prime Minister P.V. Narasimha Rao and Finance Minister Dr. Manmohan Singh, which is also known as the \u201cRao-Manmohan model\u201d."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Rao-Manmohan Legacy**: Narasimha Rao provided political consensus, while Dr. Manmohan Singh formulated the blueprint to dismantle the License Raj, remove trade barriers, and float the exchange rate."
+      }
+    ]
+  },
+  {
+    "id": "253",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 24/09/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "New Economic Policy (NEP) 1991",
+    "sub_topic": "Liberalization",
+    "question_text": "Under the New Industrial Policy of 1991, industrial licensing was abolished for almost all sectors EXCEPT for which of the following?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Textiles, fertilizers, and cement"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Electronics, software, and automobiles"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Alcohol, cigarettes, hazardous chemicals, and industrial explosives"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Information technology and telecommunications"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Under the New Industrial Policy of 1991, the \u2018License Raj\u2019 was abolished, and most consumer and basic industries (such as textiles, fertilizers, and chemicals) were exempted from licensing. In contrast, sectors such as alcohol, cigarettes, hazardous chemicals, and industrial explosives were kept under compulsory licensing even today due to security, health, and environmental reasons."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Abolition of License Raj**: This reform dismantled state capacity-allocation limits, allowing firms to expand production based on market demands rather than bureaucratic permission."
+      }
+    ]
+  },
+  {
+    "id": "254",
+    "question_type": "standard",
+    "asked_in": "SSC CHSL TIER-I, 22/11/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "New Economic Policy (NEP) 1991",
+    "sub_topic": "Privatization",
+    "question_text": "When the government sells a substantial portion of its stake in a PSU (more than 51%) and transfers management control to private hands, it is referred to as:",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Minority disinvestment"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Strategic disinvestment or privatization"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Token disinvestment"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Corporate restructuring"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Disinvestment is the process through which the government mobilises resources by selling its equity or shares in Public Sector Undertakings (PSUs). When the government sells a substantial portion of its stake (specifically more than 51%) and transfers management control to private hands, it is referred to as \u2018Strategic Disinvestment\u2019 or Privatisation."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Management Transfer**: Strategic disinvestment differs from ordinary disinvestment (which merely raises cash without altering state control) because it introduces private sector management and operational efficiency."
+      }
+    ]
+  },
+  {
+    "id": "255",
+    "question_type": "standard",
+    "asked_in": "SSC CHSL TIER-I, 22/11/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "New Economic Policy (NEP) 1991",
+    "sub_topic": "Globalization",
+    "question_text": "Which component of globalization involves an investment made by a foreign company to establish a lasting interest and physical business presence in India?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Foreign Institutional Investment (FII)"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Foreign Direct Investment (FDI)"
+      },
+      {
+        "option_value": "c",
+        "option_text": "External Commercial Borrowings (ECB)"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Official Development Assistance (ODA)"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Foreign Direct Investment (FDI) is a key component of the process of globalization, as it allows foreign companies to invest in the Indian economy and expand trade across borders. The objective of globalization is to integrate the domestic economy with the rest of the world, in which FDI plays an important role in bringing in capital, technology, and international management skills."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Long-term Capital**: FDI involves the transfer of technology, skills, and long-term capital, whereas portfolio investment (FII/FPI) targets liquid secondary markets and can depart rapidly during global stress."
+      }
+    ]
+  },
+  {
+    "id": "256",
+    "question_type": "standard",
+    "asked_in": "SSC CPO TIER-I, 09/12/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "New Economic Policy (NEP) 1991",
+    "sub_topic": "Financial Sector Reforms",
+    "question_text": "A major outcome of the financial sector reforms initiated under the NEP 1991 based on the Narasimham Committee recommendations was:",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Increased RBI control over daily bank lending decisions"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Nationalization of remaining private banks"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Allowing the establishment of private sector banks"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Complete restriction of foreign investments in banking"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Under the New Economic Policy (1991), financial sector reforms were based on the recommendations of the Narasimham Committee. Its key feature was allowing the establishment of private sector banks, which increased competition and efficiency in the banking system. As a result, new private banks like ICICI and HDFC emerged, and the limit for Foreign Direct Investment (FDI) in the banking sector was also increased."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Banking Competition**: This reform broke the state monopoly on commercial banking, introducing competitive pricing, robust technology platforms, and modern credit-scoring models."
+      }
+    ]
+  },
+  {
+    "id": "257",
+    "question_type": "standard",
+    "asked_in": "SSC CPO TIER-I, 12/12/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "New Economic Policy (NEP) 1991",
+    "sub_topic": "Ease of Doing Business",
+    "question_text": "Which e-governance initiative introduced by the Ministry of Corporate Affairs has simplified 'Starting a Business' in India by digitizing company registration?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "DigiLocker"
+      },
+      {
+        "option_value": "b",
+        "option_text": "MCA21"
+      },
+      {
+        "option_value": "c",
+        "option_text": "GST Portal"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Udyam Portal"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "MCA 21 is a major e-governance initiative of the Ministry of Corporate Affairs (MCA), which has simplified the process of \u201cStarting a Business\u201d by completely digitizing company registration and compliance processes in India. Under this, integrated forms like SPICe+ were introduced, through which company name, registration, PAN, and TAN are obtained together."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **SPICe+ Integration**: SPICe+ serves as a single-window interface. It integrates company name approval, incorporation, DIN, PAN, TAN, EPFO and ESIC registrations, saving months of manual paperwork."
+      }
+    ]
+  },
+  {
+    "id": "258",
+    "question_type": "standard",
+    "asked_in": "SSC CHSL TIER-I, 13/11/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "New Economic Policy (NEP) 1991",
+    "sub_topic": "Special Economic Zones",
+    "question_text": "The Special Economic Zones (SEZs) policy was launched in India in April 2000, which was later backed by the SEZ Act of:",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "2002"
+      },
+      {
+        "option_value": "b",
+        "option_text": "2005"
+      },
+      {
+        "option_value": "c",
+        "option_text": "2006"
+      },
+      {
+        "option_value": "d",
+        "option_text": "2008"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Government of India implemented the SEZ policy in April 2000 based on the model of China, under which 8 Export Processing Zones (EPZs) were converted into SEZs. Later, to provide a legal basis, the Special Economic Zone Act, 2005 was passed, which became effective from 10 February 2006."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Zone Incentives**: The SEZ Act of 2005 standardized tax holidays (100% income tax exemption for the first 5 years), single-window customs clearance, and duty-free import of capital goods for developers and units."
+      }
+    ]
+  },
+  {
+    "id": "259",
+    "question_type": "standard",
+    "asked_in": "SSC CHSL TIER-I, 20/11/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "New Economic Policy (NEP) 1991",
+    "sub_topic": "Trade Reforms",
+    "question_text": "The Indian Rupee was made fully convertible on the current account of the Balance of Payments in:",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "August 1991"
+      },
+      {
+        "option_value": "b",
+        "option_text": "March 1993"
+      },
+      {
+        "option_value": "c",
+        "option_text": "August 1994"
+      },
+      {
+        "option_value": "d",
+        "option_text": "January 1995"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Reserve Bank of India (RBI) declared the Indian Rupee fully convertible on current account on 19 August, 1994. This means that foreign exchange was allowed to be freely converted at market rates for transactions such as the import-export of goods and services, tourism, and education abroad."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **IMF Article VIII**: Current account convertibility aligned India with Article VIII of IMF guidelines, facilitating seamless payments for international goods and invisible trade flows."
+      }
+    ]
+  },
+  {
+    "id": "260",
+    "question_type": "standard",
+    "asked_in": "SSC CHSL TIER-I, 26/11/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "New Economic Policy (NEP) 1991",
+    "sub_topic": "Liberalization",
+    "question_text": "As part of the post-1991 financial sector reforms, the investment limit for foreign entities in private sector banks was progressively raised to:",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "20%"
+      },
+      {
+        "option_value": "b",
+        "option_text": "34%"
+      },
+      {
+        "option_value": "c",
+        "option_text": "43%"
+      },
+      {
+        "option_value": "d",
+        "option_text": "74%"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Following the economic reforms of 1991, the limit for Foreign Direct Investment (FDI) in foreign private banks was progressively increased to 74% to liberalize the banking sector. The main objective of this reform was to encourage global working methods, advanced technology, and higher capital investment in the Indian banking system."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **FDI in Banking**: Allowing up to 74% FDI in private banks (under approval/automatic route) has brought robust foreign capital, preventing capital constraints and improving corporate governance standards."
+      }
+    ]
+  },
+  {
+    "id": "261",
+    "question_type": "standard",
+    "asked_in": "SSC CHSL TIER-I, 13/11/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "National Financial Institutions",
+    "sub_topic": "Capital Markets",
+    "question_text": "In which year did the Securities and Exchange Board of India (SEBI) first formulate formal regulations to prohibit insider trading?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "1996"
+      },
+      {
+        "option_value": "b",
+        "option_text": "1990"
+      },
+      {
+        "option_value": "c",
+        "option_text": "1992"
+      },
+      {
+        "option_value": "d",
+        "option_text": "1994"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Securities and Exchange Board of India (SEBI) notified the \u2018Insider Trading Regulations\u2019 in the year 1992 to ensure transparency in the stock market and to prevent the misuse of confidential information. This was the first formal regulatory framework in India to prohibit trading based on Unpublished Price-Sensitive Information (UPSI)."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **SEBI Statutes**: Granted statutory powers under the SEBI Act of 1992. The Prohibition of Insider Trading (PIT) regulations were later comprehensively overhauled in 2015 to prevent market manipulation."
+      }
+    ]
+  },
+  {
+    "id": "262",
+    "question_type": "standard",
+    "asked_in": "SSC CHSL TIER-I, 12/11/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "National Financial Institutions",
+    "sub_topic": "Insurance Regulation",
+    "question_text": "The Insurance Regulatory and Development Authority of India (IRDAI) was established in 1999 based on the recommendations of which committee?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Chelliah Committee"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Malhotra Committee"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Narasimham Committee"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Nachiket Mor Committee"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The primary objective of IRDAI is to protect the interests of policyholders and to ensure the fair and orderly growth of the insurance industry. This authority frames rules and specifications for the registration of insurance companies, monitoring the settlement of claims, and fixing accountability towards policyholders. IRDAI was established on the basis of the recommendations of the Malhotra Committee under the IRDAI Act, 1999."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Malhotra Reforms**: The Malhotra Committee (1993-94) recommended ending the state monopoly (held by LIC and GIC) and opening up the sector to private and foreign entities (FDI limit initially 26%, now raised to 74%)."
+      }
+    ]
+  },
+  {
+    "id": "263",
+    "question_type": "standard",
+    "asked_in": "SSC CHSL TIER-I, 22/11/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Demography",
+    "sub_topic": "Population Density",
+    "question_text": "According to the 2011 Census, what is the population density of India (persons per square kilometer)?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "324"
+      },
+      {
+        "option_value": "b",
+        "option_text": "382"
+      },
+      {
+        "option_value": "c",
+        "option_text": "412"
+      },
+      {
+        "option_value": "d",
+        "option_text": "455"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Population density refers to the average number of people living per square kilometer (1 km2) area. According to the 2011 Census, the population density of India is 382 persons per sq km."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Density Trends**: Population density rose significantly from 324 (2001) to 382 (2011). Bihar is the most densely populated state (1106), while Arunachal Pradesh has the lowest density (17)."
+      }
+    ]
+  },
+  {
+    "id": "264",
+    "question_type": "standard",
+    "asked_in": "SSC CHSL TIER-I, 24/11/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Demography",
+    "sub_topic": "Historical Growth",
+    "question_text": "Which period in the demographic history of India is referred to as a stagnant or stationary phase of population growth?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "1901-1921"
+      },
+      {
+        "option_value": "b",
+        "option_text": "1921-1941"
+      },
+      {
+        "option_value": "c",
+        "option_text": "1911-1931"
+      },
+      {
+        "option_value": "d",
+        "option_text": "1891-1921"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The period from 1901-1921 in India is known as the stagnant or stationary phase of population growth, as both birth rate and death rate were very high during this period. Especially in the decade of 1911-1921, due to famines and epidemics (such as influenza), India recorded a negative population growth rate (-0.31%), which is referred to as the stagnation before the \u2018Year of the Great Divide\u2019 (1921) in statistical history."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Phase I Demographics**: Poor sanitation, recurrent famines, and complete lack of public healthcare infrastructure during this period kept mortality rates high enough to completely offset natural birth increases."
+      }
+    ]
+  },
+  {
+    "id": "265",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII 29/08/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Demography",
+    "sub_topic": "Historical Growth",
+    "question_text": "Which decade in the demographic transition of India recorded a negative population growth rate of -0.31%?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "1901-1911"
+      },
+      {
+        "option_value": "b",
+        "option_text": "1911-1921"
+      },
+      {
+        "option_value": "c",
+        "option_text": "1921-1931"
+      },
+      {
+        "option_value": "d",
+        "option_text": "1931-1941"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "In the demographic history of India, the decade of 1911-1921 was the only period when a negative growth rate of -0.31% was recorded in the population. The main reasons for this were the First World War, severe famines, and the \u2018Influenza Pandemic\u2019 of 1918 (Spanish Flu), which claimed millions of lives. For this reason, the year 1921 is called the \u2018Year of the Great Divide\u2019 in the history of Indian population."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **The Great Divide**: The year 1921 serves as a statistical boundary line: prior to 1921, Indian population growth was highly erratic and stagnant. Post-1921, improvements in control over famines and epidemics led to steady, non-negative growth."
+      }
+    ]
+  },
+  {
+    "id": "266",
+    "question_type": "standard",
+    "asked_in": "SSC CHSL TIER-I, 22/11/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Demography",
+    "sub_topic": "Historical Growth",
+    "question_text": "Which phase in the demographic transition of India (1901\u2013present) is referred to as the phase of 'population explosion'?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Phase I (1901-1921)"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Phase II (1921-1951)"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Phase III (1951-1981)"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Phase IV (1981-present)"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Phase III (1951\u20131981) is referred to as the phase of population explosion in India. This was caused by a rapid and steep fall in the death rate due to health improvements, while the fertility or birth rate remained very high."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Explosion Dynamics**: Decadal growth rates peaked at 24.8% during this phase, driven by localized eradication of famines, mass malaria-control outlays, and penicillin deployment while traditional high-fertility culture persisted."
+      }
+    ]
+  },
+  {
+    "id": "267",
+    "question_type": "standard",
+    "asked_in": "SSC Stenographer 07/08/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Demography",
+    "sub_topic": "Malthusian Theory",
+    "question_text": "According to Thomas Malthus\u2019s theory of population growth, population increases at a ________ rate, while food supply increases only at an ________ rate.",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Arithmetic, geometric"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Geometric, arithmetic"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Exponential, logarithmic"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Logarithmic, exponential"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "According to Thomas Malthus\u2019s theory, population increases at a geometric rate, while food supply increases only at an arithmetic rate. As a result, a permanent imbalance develops between the two. If this growth is not controlled by moral restraint or disasters, it gives rise to natural checks such as famine, disease, and war."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Malthusian Trap**: The gap between geometric population growth ($1, 2, 4, 8...$) and arithmetic agricultural growth ($1, 2, 3, 4...$) predicts inevitable resource exhaustion unless checked."
+      }
+    ]
+  },
+  {
+    "id": "268",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII 29/07/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Demography",
+    "sub_topic": "Adolescents",
+    "question_text": "According to the Census of India 2011, adolescents constitute approximately what share of India's total population, and in what age bracket are they grouped?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "One-tenth, 15 to 24 years"
+      },
+      {
+        "option_value": "b",
+        "option_text": "One-fifth, 10 to 19 years"
+      },
+      {
+        "option_value": "c",
+        "option_text": "One-third, 10 to 14 years"
+      },
+      {
+        "option_value": "d",
+        "option_text": "One-fourth, 15 to 29 years"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "According to the Census of India (2011) and recent demographic projections, adolescents constitute about 20% (one-fifth) of India\u2019s total population. This large youth population forms the basis of India\u2019s \u2018Demographic Dividend\u2019. According to the standards of the WHO, adolescents are grouped in the age bracket of 10 to 19 years."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Demographic Window**: This huge demographic share underscores the critical need for target policies in adolescent nutrition, reproductive healthcare, and school-to-work skill transitions."
+      }
+    ]
+  },
+  {
+    "id": "269",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII 02/08/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Demography",
+    "sub_topic": "Fertility",
+    "question_text": "What does the General Fertility Rate (GFR) measure in demography?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Number of live births per 1000 people in the population"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Number of women in the population between ages 15 and 49"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Number of live births per 1000 women aged 15 to 49 in a given year"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Number of children born per family regardless of age"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "GFR measures the number of live births per 1000 women of childbearing age (usually defined as 15 to 49 years) in a given year, which is a more refined measure of fertility than the Crude Birth Rate."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **CBR vs GFR**: Crude Birth Rate (CBR) calculates births relative to the *entire* population (including males, children, and elderly), whereas GFR isolates the actual biologically reproductive segment (women 15-49)."
+      }
+    ]
+  },
+  {
+    "id": "270",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII 26/07/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Demography",
+    "sub_topic": "Demographics",
+    "question_text": "The scientific and statistical study of human populations, including their size, structure, distribution, and vital statistics, is known as:",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Sociology"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Demographics or Demography"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Anthropology"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Geography"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The statistical analysis of various characteristics of a population, such as age, sex, and income, is called Demography. It helps governments in planning for the country\u2019s future and the efficient allocation of resources. It enables data-based studies of population density, distribution, and health-related trends."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Analytical Scope**: Demography covers quantitative measures of births, deaths, migrations, and aging (formal demography), alongside qualitative evaluations of their socio-economic drivers."
+      }
+    ]
+  }
+]

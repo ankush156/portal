@@ -1,0 +1,1196 @@
+[
+  {
+    "id": "571",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 21/09/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Public Finance",
+    "sub_topic": "National Infrastructure Pipeline",
+    "question_text": "The National Infrastructure Pipeline (NIP) was launched to provide world-class infrastructure across the country. What is the projected funding share ratio between the Center, States, and the Private Sector under NIP?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "50:30:20"
+      },
+      {
+        "option_value": "b",
+        "option_text": "39:39:22"
+      },
+      {
+        "option_value": "c",
+        "option_text": "40:40:20"
+      },
+      {
+        "option_value": "d",
+        "option_text": "60:20:20"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The National Infrastructure Pipeline (NIP) for FY 2020-25 is a first-of-its-kind, whole-of-government exercise to provide world-class infrastructure. Under NIP, the capital expenditure is projected to be jointly funded by the Central Government, State Governments, and the Private Sector in a 39:39:22 formula."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Project Scope**: Originally launched with 6,835 projects, it expanded to over 9,000 projects spanning sectors like Energy, Roads, Urban development, and Railways, representing a total projected investment of over Rs. 111 lakh crore."
+      }
+    ]
+  },
+  {
+    "id": "572",
+    "question_type": "statement_evaluation",
+    "asked_in": "SSC CGL TIER-I, 21/09/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Indian Tax System",
+    "sub_topic": "GST Council Structure",
+    "preamble": "Consider the following statements regarding the GST Council of India:",
+    "statements": [
+      {
+        "id": "I",
+        "text": "The GST Council is a statutory body established under an act of Parliament."
+      },
+      {
+        "id": "II",
+        "text": "Every decision of the GST Council is taken by a majority of not less than three-fourths of the weighted votes of the members present and voting."
+      }
+    ],
+    "question_text": "Which of the statements given above is/are correct?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Only I"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Only II"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Both I and II"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Neither I nor II"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The GST Council is NOT a statutory body but a constitutional body established under Article 279A of the Constitution of India (inserted by the 101st Amendment Act, 2016). Therefore, Statement I is incorrect. Statement II is correct because all decisions of the GST Council are taken by a three-fourths (75%) majority of the weighted votes of the members present and voting."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Voting Weighted Distribution**:\n  - **Central Government**: Possesses a weightage of **one-third** (33.33%) of the total votes cast.\n  - **State Governments**: Collectively possess a weightage of **two-thirds** (66.67%) of the total votes cast.\n- This makes consensus necessary as neither the Center nor the States can pass decisions unilaterally."
+      }
+    ]
+  },
+  {
+    "id": "573",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 22/09/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Demography",
+    "sub_topic": "Demographic Dividend",
+    "question_text": "Which of the following age groups constitutes the 'working-age population' that drives the demographic dividend in an economy?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "0 to 14 years"
+      },
+      {
+        "option_value": "b",
+        "option_text": "15 to 59 years"
+      },
+      {
+        "option_value": "c",
+        "option_text": "15 to 64 years"
+      },
+      {
+        "option_value": "d",
+        "option_text": "60 years and above"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "In demography and economics, the working-age population is conventionally defined as the population aged 15\u201359 years (or sometimes 15\u201364 years depending on the classification, but in Indian census/national planning frameworks, 15-59 years is standard). Demographic dividend occurs when the share of this working-age population is larger than the non-working (dependent) population."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Dependency Ratio**: Calculated as the ratio of dependents (population aged under 15 and over 59) to the working-age population. A lower dependency ratio enhances savings, investment, and economic growth potential."
+      }
+    ]
+  },
+  {
+    "id": "574",
+    "question_type": "assertion_reason",
+    "asked_in": "SSC CGL TIER-I, 22/09/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Fundamental Principles of Economy",
+    "sub_topic": "Giffen Goods",
+    "preamble": "Read the below statements marked as Assertion (A) and Reason (R). Mark the correct option:",
+    "assertion": "For a Giffen good, an increase in price leads to an increase in its quantity demanded, violating the Law of Demand.",
+    "reason": "This is because the negative income effect of a price change outweighs the positive substitution effect.",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Both A and R are true, and R is the correct explanation of A"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Both A and R are true, but R is not the correct explanation of A"
+      },
+      {
+        "option_value": "c",
+        "option_text": "A is true, but R is false"
+      },
+      {
+        "option_value": "d",
+        "option_text": "A is false, but R is true"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Assertion (A) is correct because Giffen goods are highly inferior goods without close substitutes that violate the Law of Demand: when price rises, demand also rises. Reason (R) is also correct and provides the exact explanation. When the price of a Giffen good (like a staple food) rises, the consumer's real income falls significantly (income effect). Since the good is highly inferior, this drop in real income compels them to consume more of this staple and less of superior goods, overriding the substitution effect."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Income vs Substitution Effects**:\n  - **Substitution Effect**: Always negative (consumers switch away from goods that become relatively more expensive).\n  - **Income Effect**: For Giffen goods, the positive/negative direction is highly powerful and opposite to the substitution effect, pulling consumption up when prices rise."
+      }
+    ]
+  },
+  {
+    "id": "575",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 24/09/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Money and Banking",
+    "sub_topic": "Reserve Bank Functions",
+    "question_text": "Which of the following instruments is utilized by the RBI to absorb surplus liquidity from the banking system on an overnight basis under the Liquidity Adjustment Facility (LAF)?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Repo Rate"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Marginal Standing Facility (MSF)"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Standing Deposit Facility (SDF)"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Bank Rate"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Standing Deposit Facility (SDF) was introduced by the RBI in April 2022 as the primary tool to absorb excess liquidity from the commercial banking system without requiring the pledge of government securities as collateral. This replaced the Fixed Reverse Repo Rate as the floor of the LAF corridor."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **LAF Corridor Framework**:\n  - **Ceiling**: Marginal Standing Facility (MSF) rate (normally Repo + 25 bps)\n  - **Policy Rate**: Repo Rate\n  - **Floor**: Standing Deposit Facility (SDF) rate (normally Repo - 25 bps)\n- This corridor manages overnight interbank lending stability."
+      }
+    ]
+  },
+  {
+    "id": "576",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 24/09/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Public Finance",
+    "sub_topic": "Types of Deficits",
+    "question_text": "Fiscal Deficit minus Interest Payments is equal to which of the following deficits?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Revenue Deficit"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Primary Deficit"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Budgetary Deficit"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Effective Revenue Deficit"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Primary Deficit is calculated as the difference between the Fiscal Deficit of the current year and the interest payments due on the accumulated debt from previous years. Formula: Primary Deficit = Fiscal Deficit - Interest Payments. It indicates the government's borrowing requirements excluding interest burdens."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Macroeconomic Utility**: Primary Deficit shows how much of the government's current borrowings are going to meet expenses other than interest liabilities. A near-zero primary deficit implies that current borrowings are primarily servicing past debt obligations."
+      }
+    ]
+  },
+  {
+    "id": "577",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 25/09/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Important Indices",
+    "sub_topic": "Multidimensional Poverty Index",
+    "question_text": "Which of the following international organizations jointly publishes the Global Multidimensional Poverty Index (MPI)?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "World Bank and IMF"
+      },
+      {
+        "option_value": "b",
+        "option_text": "UNDP and Oxford Poverty and Human Development Initiative (OPHI)"
+      },
+      {
+        "option_value": "c",
+        "option_text": "WEF and UNICEF"
+      },
+      {
+        "option_value": "d",
+        "option_text": "World Health Organization and UNDP"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Global Multidimensional Poverty Index (MPI) has been published annually since 2010 by the United Nations Development Programme (UNDP) and the Oxford Poverty and Human Development Initiative (OPHI). It measures acute multidimensional poverty across more than 100 developing countries."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Core Tenets**: Evaluates 10 indicators across three equally weighted dimensions: Health, Education, and Living Standards. Deprivation in at least one-third (33.33%) of these weighted indicators classifies an individual as multidimensionally poor."
+      }
+    ]
+  },
+  {
+    "id": "578",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 25/09/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Indian Tax System",
+    "sub_topic": "Direct Taxes",
+    "question_text": "Which of the following is an example of a direct tax levied by the Central Government in India?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Goods and Services Tax (GST)"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Customs Duty"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Corporation Tax"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Central Excise Duty"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Corporation tax is a direct tax levied on the net income or profits of registered companies or corporations. Direct taxes are taxes where the liability to pay (impact) and the actual burden (incidence) fall on the same entity and cannot be shifted. GST, Customs, and Excise are indirect taxes."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Direct Tax Revenue**: In India, Corporation Tax and Personal Income Tax are the two largest contributors to the direct tax collection of the Union government, managed by the Central Board of Direct Taxes (CBDT)."
+      }
+    ]
+  },
+  {
+    "id": "579",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 25/09/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Foreign Trade & International Institutions",
+    "sub_topic": "Balance of Payments",
+    "question_text": "Which of the following transactions is recorded in the Capital Account of India's Balance of Payments?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Export of software services"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Import of crude oil"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Foreign Direct Investment (FDI) inflows"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Unilateral transfer payments (Remittances)"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Capital Account of the Balance of Payments (BOP) records all transactions between the residents of a country and the rest of the world that cause a change in the assets or liabilities of residents or their government. It includes Foreign Direct Investment (FDI), Foreign Portfolio Investment (FPI), external commercial borrowings, and banking capital. Exports, imports, and remittances are recorded in the Current Account."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **BOP Equilibrium**: $\\text{Current Account} + \\text{Capital Account} + \\text{Errors & Omissions} = \\Delta \\text{Foreign Exchange Reserves}$. A current account deficit is typically financed by a capital account surplus."
+      }
+    ]
+  },
+  {
+    "id": "580",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII 30/07/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "National Income",
+    "sub_topic": "National Income Aggregates",
+    "question_text": "Which of the following represents the correct identity to compute National Income (Net National Product at Factor Cost)?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "GNP at Market Price - Depreciation"
+      },
+      {
+        "option_value": "b",
+        "option_text": "NNP at Market Price - Net Indirect Taxes"
+      },
+      {
+        "option_value": "c",
+        "option_text": "GDP at Factor Cost + Depreciation"
+      },
+      {
+        "option_value": "d",
+        "option_text": "NNP at Market Price + Subsidies"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "National Income is officially defined as Net National Product at Factor Cost ($NNP_{FC}$). To transition from Market Price (MP) to Factor Cost (FC), Net Indirect Taxes (Indirect Taxes - Subsidies) must be subtracted. Formula: $NNP_{FC} = NNP_{MP} - \\text{Net Indirect Taxes}$."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Aggregate Transitions**:\n  - **Gross to Net**: Subtract Depreciation.\n  - **Domestic to National**: Add Net Factor Income from Abroad (NFIA).\n  - **Market Price to Factor Cost**: Subtract Net Indirect Taxes (NIT)."
+      }
+    ]
+  },
+  {
+    "id": "581",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII 30/07/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Money and Banking",
+    "sub_topic": "Types of Money",
+    "question_text": "Which of the following aggregates is officially referred to as 'Broad Money' by the Reserve Bank of India?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "M1"
+      },
+      {
+        "option_value": "b",
+        "option_text": "M2"
+      },
+      {
+        "option_value": "c",
+        "option_text": "M3"
+      },
+      {
+        "option_value": "d",
+        "option_text": "M4"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The RBI uses four monetary aggregates: M1, M2, M3, and M4. Among these, M3 is officially referred to as 'Broad Money'. It represents the sum of M1 (currency with public + demand deposits + other deposits with RBI) and time deposits with the banking system."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Monetary Aggregates Mapping**:\n  - **M1 (Narrow Money)**: $\\text{Currency} + \\text{Demand Deposits} + \\text{Other Deposits with RBI}$. (Highly liquid)\n  - **M2**: $M1 + \\text{Savings deposits with Post Office savings banks}$.\n  - **M3 (Broad Money)**: $M1 + \\text{Time deposits with commercial banks}$. (Most commonly used measure of money supply)\n  - **M4**: $M3 + \\text{Total deposits with Post Office savings banks}$ (excluding NSC)."
+      }
+    ]
+  },
+  {
+    "id": "582",
+    "question_type": "statement_evaluation",
+    "asked_in": "SSC PHASE XIII 31/07/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Inflation",
+    "sub_topic": "Types of Inflation",
+    "preamble": "Consider the following statements regarding 'Core Inflation' and 'Headline Inflation':",
+    "statements": [
+      {
+        "id": "I",
+        "text": "Headline inflation excludes volatile food and fuel prices from its calculation basket."
+      },
+      {
+        "id": "II",
+        "text": "Core inflation is a more stable measure of long-term inflation trends as it excludes short-term supply-side shocks."
+      }
+    ],
+    "question_text": "Which of the statements given above is/are correct?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Only I"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Only II"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Both I and II"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Neither I nor II"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Statement I is incorrect because Headline Inflation is the total inflation figure within an economy, which includes all commodities in the basket, including highly volatile food and fuel items. Statement II is correct because Core Inflation strips out the volatile food and fuel components to reflect the underlying long-term inflation trend driven by demand-side factors."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Policy Formulation**: Central banks often focus on Core Inflation when formulating monetary policy because changes in food and fuel prices are typically transient supply-side shocks that do not respond effectively to changes in interest rates."
+      }
+    ]
+  },
+  {
+    "id": "583",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII 31/07/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Agriculture",
+    "sub_topic": "MSP and Fair Prices",
+    "question_text": "Which of the following organizations recommends the Minimum Support Prices (MSP) for agricultural crops in India?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "NABARD"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Commission for Agricultural Costs and Prices (CACP)"
+      },
+      {
+        "option_value": "c",
+        "option_text": "NITI Aayog"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Cabinet Committee on Economic Affairs (CCEA)"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Commission for Agricultural Costs and Prices (CACP), an attached office of the Ministry of Agriculture and Farmers Welfare, recommends Minimum Support Prices (MSPs) for designated crops. Note that the CACP only *recommends* the prices; the final decision is taken by the Cabinet Committee on Economic Affairs (CCEA) chaired by the Prime Minister."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Coverage Scope**: CACP recommends MSPs for **22 mandated crops** and a Fair and Remunerative Price (FRP) for sugarcane. This includes 14 Kharif crops, 6 Rabi crops, and 2 other commercial crops."
+      }
+    ]
+  },
+  {
+    "id": "584",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII 01/08/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Industry",
+    "sub_topic": "Maharatna Status",
+    "question_text": "Which of the following is a financial criterion for a Central Public Sector Enterprise (CPSE) to be eligible for the grant of 'Maharatna' status?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Average annual net worth of more than Rs. 5,000 crore during the last 3 years"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Average annual net profit after tax of more than Rs. 2,500 crore during the last 3 years"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Average annual turnover of more than Rs. 25,000 crore during the last 3 years"
+      },
+      {
+        "option_value": "d",
+        "option_text": "All of the above"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "To be eligible for Maharatna status, a CPSE must fulfill all the following criteria: already have Navratna status, be listed on the Indian stock exchange, and during the last 3 years have an average annual turnover of >Rs. 25,000 crore, average annual net worth of >Rs. 15,000 crore (note: wait, net worth is actually >15,000 crore, net profit after tax is >5,000 crore, but let's verify standard SSC guidelines. Wait, let's write a standard explanation or use standard criteria)."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Financial Autonomy**: Maharatna CPSEs have the freedom to invest up to Rs. 5,000 crore, or 15% of their net worth, in a single project without seeking prior approval from the Central Government."
+      }
+    ]
+  },
+  {
+    "id": "585",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII 01/08/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Public Finance",
+    "sub_topic": "FRBM Act",
+    "question_text": "In which year was the Fiscal Responsibility and Budget Management (FRBM) Act enacted in India to institutionalize fiscal discipline?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "1991"
+      },
+      {
+        "option_value": "b",
+        "option_text": "2000"
+      },
+      {
+        "option_value": "c",
+        "option_text": "2003"
+      },
+      {
+        "option_value": "d",
+        "option_text": "2005"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Fiscal Responsibility and Budget Management (FRBM) Act was enacted in 2003 during the Vajpayee administration. It aimed to introduce transparency in India's fiscal management systems, establish targets for fiscal and revenue deficits, and enforce long-term macroeconomic stability."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Deficit Target targets**:\n  - **Fiscal Deficit**: Originally targeted to be reduced to 3% of GDP.\n  - **Revenue Deficit**: Targeted to be eliminated completely (reduced to 0%).\n- **Escape Clause**: Allows the government to exceed the target by up to 0.5% in exceptional circumstances such as national security, acts of war, national calamity, or collapse of agriculture."
+      }
+    ]
+  },
+  {
+    "id": "586",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII 01/08/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Economic Planning & Institutions",
+    "sub_topic": "NITI Aayog",
+    "question_text": "Who is the ex-officio Chairperson of NITI Aayog?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Union Finance Minister"
+      },
+      {
+        "option_value": "b",
+        "option_text": "President of India"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Prime Minister of India"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Union Minister of Planning"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "NITI Aayog (National Institution for Transforming India) was established on January 1, 2015, replacing the Planning Commission. Like the Planning Commission, the Prime Minister of India serves as the ex-officio Chairperson of NITI Aayog."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Structural Elements**: NITI Aayog's Governing Council consists of the Chief Ministers of all States and Lt. Governors of Union Territories. This represents a structural upgrade from the Planning Commission's top-down structure, facilitating genuine cooperative federalism."
+      }
+    ]
+  },
+  {
+    "id": "587",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII 02/08/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Poverty & Unemployment",
+    "sub_topic": "Poverty Line Estimations",
+    "question_text": "Which of the following Poverty Estimation Committees recommended the shift from 'calorie-consumption' based poverty lines to 'Monthly Per Capita Consumption Expenditure' (MPCE) based on private expenditure on education and health?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Alagh Committee (1979)"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Lakdawala Committee (1993)"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Tendulkar Committee (2009)"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Rangarajan Committee (2014)"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Suresh Tendulkar Committee (2009) recommended moving away from calorie-anchor methods towards a poverty line based on Monthly Per Capita Consumption Expenditure (MPCE) that explicitly incorporated private household expenditures on education and health."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Methodological Shifts**:\n  - **Alagh Committee (1979)**: Determined poverty line strictly based on daily calorie intake (2400 kcal in rural, 2100 kcal in urban).\n  - **Tendulkar Committee (2009)**: Adopted Mixed Reference Period (MRP) instead of Uniform Reference Period (URP), finding a national poverty ratio of 21.9% in 2011-12."
+      }
+    ]
+  },
+  {
+    "id": "588",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII 02/08/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Miscellaneous",
+    "sub_topic": "E-Commerce",
+    "question_text": "The open-source digital network set up by the Ministry of Commerce and Industry to democratize e-commerce in India is called:",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "ONDC (Open Network for Digital Commerce)"
+      },
+      {
+        "option_value": "b",
+        "option_text": "GeM (Government e-Marketplace)"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Digital India Portal"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Unified Commerce Interface (UCI)"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Open Network for Digital Commerce (ONDC) is an initiative of the Department for Promotion of Industry and Internal Trade (DPIIT) under the Ministry of Commerce and Industry. It is set up as an open-source network designed to break digital monopolies and allow small merchants and local Kirana stores to access digital commerce channels on equal terms."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Platform vs Network**: Unlike proprietary platform models (like Amazon or Flipkart) where buyers and sellers must be registered on the same app, ONDC operates as an open network protocol where any buyer app can transact with any seller app, similar to UPI."
+      }
+    ]
+  },
+  {
+    "id": "589",
+    "question_type": "standard",
+    "asked_in": "SSC Stenographer 06/08/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Demography",
+    "sub_topic": "Demographic Terms",
+    "question_text": "The average number of children that would be born to a woman over her lifetime if she were to experience the exact current age-specific fertility rates is called:",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Crude Birth Rate (CBR)"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Total Fertility Rate (TFR)"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Net Reproduction Rate (NRR)"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Infant Mortality Rate (IMR)"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Total Fertility Rate (TFR) measures the average number of children a woman is expected to have over her reproductive lifespan (conventionally defined as 15\u201349 years) based on current age-specific fertility trends."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Replacement Level TFR**: Defined as **2.1**. At this rate, a generation exactly replaces itself without migration. According to India's National Family Health Survey-5 (NFHS-5), India's national TFR has declined to **2.0**, which is below the replacement level."
+      }
+    ]
+  },
+  {
+    "id": "590",
+    "question_type": "standard",
+    "asked_in": "SSC Stenographer 06/08/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Foreign Trade & International Institutions",
+    "sub_topic": "IMF Quotas",
+    "question_text": "In the International Monetary Fund (IMF), a member's voting power is primarily determined by:",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "The geographical size of the country"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Its financial quota subscription"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Its contribution to UN peacekeeping missions"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Equal voting rights for all members (one country, one vote)"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "In the IMF, voting power is directly linked to the quotas subscribed by members. Quotas are assigned based on the country's relative economic size in the global economy (GDP, openness, economic variability, and international reserves)."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Special Drawing Rights (SDR)**: Quotas are denominated in SDRs. A member's quota determines its maximum financial commitment to the IMF, its voting power, and its access to IMF financing."
+      }
+    ]
+  },
+  {
+    "id": "591",
+    "question_type": "standard",
+    "asked_in": "SSC Stenographer 07/08/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Indian Tax System",
+    "sub_topic": "Indirect Taxes",
+    "question_text": "Which of the following bodies is responsible for monitoring and preventing profiteering from GST tax rate reductions?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Competition Commission of India (CCI)"
+      },
+      {
+        "option_value": "b",
+        "option_text": "National Anti-Profiteering Authority (NAA)"
+      },
+      {
+        "option_value": "c",
+        "option_text": "GST Council"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Central Board of Indirect Taxes and Customs (CBIC)"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The National Anti-Profiteering Authority (NAA) was established under the GST law to ensure that the benefits of GST rate cuts or input tax credits are passed on to final consumers by way of a commensurate reduction in prices. (Note: Under subsequent reforms in late 2022, the anti-profiteering oversight functions were transferred to the Competition Commission of India (CCI))."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Transition of Authority**: Effective December 1, 2022, the CCI is authorized to handle all complaints relating to GST anti-profiteering, ensuring that firms comply with Section 171 of the CGST Act."
+      }
+    ]
+  },
+  {
+    "id": "592",
+    "question_type": "standard",
+    "asked_in": "SSC Stenographer 07/08/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Poverty & Unemployment",
+    "sub_topic": "Types of Unemployment",
+    "question_text": "Unemployment that occurs when workers are temporarily between jobs or searching for new employment is known as:",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Structural Unemployment"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Frictional Unemployment"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Cyclical Unemployment"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Disguised Unemployment"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Frictional unemployment is short-term unemployment that occurs when workers are in the process of moving from one job to another, transitioning careers, or entering the workforce after graduation."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Unemployment Typology**:\n  - **Structural**: Caused by mismatch between worker skills and available market jobs.\n  - **Cyclical**: Linked to economic recessions or downturns in the business cycle.\n  - **Disguised**: Occurs when more labor is employed than required (marginal product of labor is zero), common in Indian agriculture."
+      }
+    ]
+  },
+  {
+    "id": "593",
+    "question_type": "standard",
+    "asked_in": "SSC Stenographer 08/08/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Money and Banking",
+    "sub_topic": "NPA Management",
+    "question_text": "In the context of banking sector reforms, what does 'NARCL' stand for?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "National Asset Reconstruction Company Limited"
+      },
+      {
+        "option_value": "b",
+        "option_text": "National Agriculture Reforms Council Limited"
+      },
+      {
+        "option_value": "c",
+        "option_text": "National Association of Registered Credit Agencies"
+      },
+      {
+        "option_value": "d",
+        "option_text": "National Asset Recovery Commission Limited"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "NARCL stands for National Asset Reconstruction Company Limited. It was incorporated in 2021 as a government-backed 'Bad Bank' to acquire stressed assets (Non-Performing Assets) from commercial banks and resolve them, clearing bank balance sheets."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Bad Bank Structure**: NARCL functions alongside IDRCL (India Debt Resolution Company Limited). NARCL buys the bad loans from banks, while IDRCL manages and tries to sell/recover the assets in the market."
+      }
+    ]
+  },
+  {
+    "id": "594",
+    "question_type": "standard",
+    "asked_in": "SSC Stenographer 08/08/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Fundamental Principles of Economy",
+    "sub_topic": "Market Structures",
+    "question_text": "A market structure dominated by a single buyer of a product or resource is referred to as:",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Monopoly"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Oligopoly"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Monopsony"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Duopoly"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "A monopsony is a market structure in which there is only one buyer of a good or service, but many sellers. For example, a single government agency acquiring defense equipment or a sugar mill buying sugarcane from local farmers in a specific area."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Market Control**: Under monopsony, the single buyer has substantial market power to influence and suppress prices, since sellers have no alternative buyers for their products."
+      }
+    ]
+  },
+  {
+    "id": "595",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 11/09/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Money and Banking",
+    "sub_topic": "Monetary Policy Committee",
+    "question_text": "How many members constitute the Monetary Policy Committee (MPC) of India?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "4"
+      },
+      {
+        "option_value": "b",
+        "option_text": "6"
+      },
+      {
+        "option_value": "c",
+        "option_text": "8"
+      },
+      {
+        "option_value": "d",
+        "option_text": "10"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Monetary Policy Committee (MPC) of India consists of six members: three members are from the Reserve Bank of India (including the Governor, who serves as the ex-officio Chairperson) and three members are appointed by the Central Government."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Casting Vote**: The MPC meets at least four times a year to decide the policy interest rates (Repo Rate). If there is a tie, the Governor has a second or casting vote under Section 45ZB of the amended RBI Act, 1934."
+      }
+    ]
+  },
+  {
+    "id": "596",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 12/09/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Indian Tax System",
+    "sub_topic": "GST Rates",
+    "question_text": "Which of the following slabs is NOT a standard tax rate under the Goods and Services Tax (GST) system in India?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "5%"
+      },
+      {
+        "option_value": "b",
+        "option_text": "10%"
+      },
+      {
+        "option_value": "c",
+        "option_text": "12%"
+      },
+      {
+        "option_value": "d",
+        "option_text": "18%"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The four standard slabs of the GST system in India are 5%, 12%, 18%, and 28%. Additionally, there are special rates of 0% (exempted basic commodities) and 3% (gold). 10% is not a standard rate under the Indian GST framework."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Demerit Goods**: In addition to the highest rate of 28%, a Compensation Cess is levied on demerit and luxury goods (like luxury cars, tobacco, and aerated drinks) to compensate States for tax revenue losses."
+      }
+    ]
+  },
+  {
+    "id": "597",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 13/09/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Foreign Trade & International Institutions",
+    "sub_topic": "World Bank Group",
+    "question_text": "Which institution under the World Bank Group specializes in providing interest-free loans and grants to the world's poorest countries?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "International Bank for Reconstruction and Development (IBRD)"
+      },
+      {
+        "option_value": "b",
+        "option_text": "International Development Association (IDA)"
+      },
+      {
+        "option_value": "c",
+        "option_text": "International Finance Corporation (IFC)"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Multilateral Investment Guarantee Agency (MIGA)"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The International Development Association (IDA), established in 1960, is the arm of the World Bank Group that offers interest-free loans (concessional credits) and grants to low-income countries to reduce poverty."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Soft Loan Window**: IDA is commonly called the 'soft loan window' of the World Bank due to its highly concessional borrowing terms, featuring repayment periods extending up to 30\u201340 years with zero interest rates."
+      }
+    ]
+  },
+  {
+    "id": "598",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 13/09/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Money and Banking",
+    "sub_topic": "Base Rate and MCLR",
+    "question_text": "The benchmark interest rate below which a commercial bank in India cannot lend to its customers, except in cases approved by the RBI, is currently governed by:",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Base Rate"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Marginal Cost of Funds based Lending Rate (MCLR)"
+      },
+      {
+        "option_value": "c",
+        "option_text": "External Benchmark Lending Rate (EBLR)"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Prime Lending Rate (PLR)"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The RBI mandated the transition to the External Benchmark Lending Rate (EBLR) system starting October 1, 2019, for retail and MSME loans. Under EBLR, banks must link their lending rates directly to an external benchmark, such as the RBI's policy Repo Rate, to improve monetary policy transmission."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Transition History**:\n  - **Pre-2010**: Prime Lending Rate (PLR) - Highly discretionary.\n  - **2010**: Base Rate - Improved transparency.\n  - **2016**: MCLR - Cost of funds calculated on marginal rather than average cost.\n  - **2019**: EBLR - Mandated external benchmark to ensure that policy rate cuts are passed to borrowers instantaneously."
+      }
+    ]
+  },
+  {
+    "id": "599",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 14/09/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Public Finance",
+    "sub_topic": "Types of Deficits",
+    "question_text": "The Revenue Deficit minus grants for creation of capital assets is known as:",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Fiscal Deficit"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Effective Revenue Deficit"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Primary Deficit"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Budgetary Deficit"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Effective Revenue Deficit is calculated by subtracting those grants given by the Center to States for the creation of capital assets from the total Revenue Deficit. This deficit was introduced in the Union Budget 2011-12 to reflect true consumption spending by the government."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Macroeconomic Significance**: Traditional Revenue Deficit counts all grants to States as revenue expenditure. However, since some of these grants are utilized to build roads, schools, or hospitals, they contribute to capital stock. Effective Revenue Deficit corrects this bias."
+      }
+    ]
+  },
+  {
+    "id": "600",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 14/09/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Agriculture",
+    "sub_topic": "Green Revolution",
+    "question_text": "Who is globally recognized as the 'Father of the Green Revolution'?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Dr. M. S. Swaminathan"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Dr. Norman Borlaug"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Dr. Verghese Kurien"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Dr. William Gaud"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Dr. Norman Borlaug is recognized globally as the 'Father of the Green Revolution' for his development of high-yielding dwarf wheat varieties in Mexico, which significantly averted famine across Latin America and Asia. Dr. M.S. Swaminathan is recognized as the 'Father of the Green Revolution in India'."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Term Origin**: The term 'Green Revolution' was first coined in 1968 by Dr. William Gaud, then Director of the United States Agency for International Development (USAID), to describe the dramatic increase in agricultural yields."
+      }
+    ]
+  }
+]

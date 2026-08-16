@@ -1,0 +1,1251 @@
+[
+  {
+    "id": "661",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 21/09/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Government Schemes",
+    "sub_topic": "Social Security",
+    "question_text": "Which government scheme aims to provide financial support to senior citizens who may have lost their means of sustenance?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Indira Gandhi National Old Age Pension Scheme (IGNOAPS)"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Atal Pension Yojana (APY)"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Pradhan Mantri Vaya Vandana Yojana (PMVVY)"
+      },
+      {
+        "option_value": "d",
+        "option_text": "National Social Assistance Programme (NSAP)"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The objective of the Indira Gandhi National Old Age Pension Scheme (IGNOAPS) is to provide financial assistance in the form of a monthly pension to those senior citizens living Below the Poverty Line (BPL) who have no regular means of subsistence. This scheme was launched on 19 November, 2007."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Welfare Integration**: IGNOAPS is a sub-component of the National Social Assistance Programme (NSAP), which is implemented by the Ministry of Rural Development. Under this, central assistance of Rs. 200 per month is provided to persons aged 60-79 years, and Rs. 500 per month to those aged 80 years and above."
+      }
+    ]
+  },
+  {
+    "id": "662",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 22/09/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Government Schemes",
+    "sub_topic": "Urban Infrastructure",
+    "question_text": "Which government initiative focuses on improving urban infrastructure, including water supply, sewerage, and urban transport, in cities across India?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Smart Cities Mission"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Atal Mission for Rejuvenation and Urban Transformation (AMRUT)"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Swachh Bharat Mission (Urban)"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Housing for All by 2022"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Atal Mission for Rejuvenation and Urban Transformation (AMRUT) was launched in June 2015. Its objective is to provide every household in urban areas with a tap water supply and sewerage facilities. Additionally, this mission focuses on stormwater drainage, urban transport, and parks. AMRUT 2.0 was implemented in 2021 to ensure water security."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Target Coverage**: AMRUT covers 500 cities with a population of over one lakh, all capital cities, and key heritage areas. It promotes cooperative federalism by giving states the autonomy to design and execute projects, while the Centre provides capital grants based on milestones."
+      }
+    ]
+  },
+  {
+    "id": "663",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 23/09/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Government Schemes",
+    "sub_topic": "Affordable Housing",
+    "question_text": "The \u201cPradhan Mantri Awas Yojana - Urban (PMAY-U)\u201d aims to address the housing shortage in urban areas. Which of the following approaches is a key component of this scheme to achieve its objectives?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Primarily focusing on providing rental housing for migrant workers"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Providing financial assistance to beneficiaries for the construction, purchase, or enhancement of affordable housing"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Mandating the use of only indigenous building materials in all PMAY-U projects"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Concentrating housing development in industrial zones only"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Pradhan Mantri Awas Yojana-Urban (PMAY-U) (launched June 25, 2015) aims to ensure \u201cHousing for All,\u201d under which demand-oriented direct financial assistance is provided to the urban poor (EWS, LIG and MIG) to build or purchase a permanent (pucca) house. This scheme provides slum redevelopment, interest subsidy on home loans, affordable housing construction, and individual housing assistance through four components: ISSR, CLSS, AHP and BLC."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Four Vertical Pillars**:\n  - **ISSR**: In-situ Slum Redevelopment (using land as resource).\n  - **CLSS**: Credit Linked Subsidy Scheme (interest subvention on home loans).\n  - **AHP**: Affordable Housing in Partnership (public-private tie-ups).\n  - **BLC**: Beneficiary-led individual house Construction/enhancements."
+      }
+    ]
+  },
+  {
+    "id": "664",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 24/09/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Government Schemes",
+    "sub_topic": "Agricultural Energy",
+    "question_text": "The \u201cPradhan Mantri Kisan Urja Suraksha evam Utthan Mahabhiyan (PM-KUSUM)\u201d scheme has a focus on the energy sector within agriculture. What is the primary objective of this scheme?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "To provide free electricity to all agricultural consumers"
+      },
+      {
+        "option_value": "b",
+        "option_text": "To promote the use of chemical fertilizers and pesticides for higher yields"
+      },
+      {
+        "option_value": "c",
+        "option_text": "To encourage the installation of solar pumps and grid-connected solar power plants in rural areas"
+      },
+      {
+        "option_value": "d",
+        "option_text": "To improve the rural electricity grid infrastructure for better power supply"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The objective of the PM-KUSUM scheme is to add 34,800 MW of solar capacity with central assistance of Rs. 34,422 crore by March 2026. Its components are: Component A (10,000 MW of decentralized grid-connected solar/other renewable energy plants), Component B (14 lakh stand-alone solar agriculture pumps), and Component C (Solarisation of 35 lakh grid-connected agriculture pumps, including feeder-level solarisation)."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **De-dieselising Agriculture**: Reduces the reliance on diesel generator sets for irrigation, thereby lowering farming input costs, improving groundwater conservation via regulated micro-irrigation, and generating supplementary income for farmers by selling surplus solar energy back to regional DISCOMs."
+      }
+    ]
+  },
+  {
+    "id": "665",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 24/09/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Government Schemes",
+    "sub_topic": "Lead Bank Scheme",
+    "question_text": "The Lead Bank Scheme was introduced in India in which of the following years?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "1969"
+      },
+      {
+        "option_value": "b",
+        "option_text": "1975"
+      },
+      {
+        "option_value": "c",
+        "option_text": "1980"
+      },
+      {
+        "option_value": "d",
+        "option_text": "1990"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Lead Bank Scheme was launched by the Reserve Bank of India in December 1969 based on the recommendations of the Nariman Committee. Its main objective was to designate a specific bank in each district as the \u2018Lead Bank\u2019 by adopting an \u2018area approach\u2019, so that it could lead the expansion of banking and credit facilities in that district."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Area Approach Coordination**: Under this scheme, a commercial bank is assigned a district where it acts as a catalytic agent for financial development. It coordinates with other banks and government agencies through the District Consultative Committee (DCC) to draft and implement the Annual District Credit Plan."
+      }
+    ]
+  },
+  {
+    "id": "666",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 24/09/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Government Schemes",
+    "sub_topic": "Production Linked Incentive",
+    "question_text": "The \u201cProduction Linked Incentive (PLI) scheme\u201d has been introduced for various sectors in India. What is the primary goal behind the implementation of this scheme?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "To reduce the fiscal deficit of the country"
+      },
+      {
+        "option_value": "b",
+        "option_text": "To boost domestic manufacturing and attract investments"
+      },
+      {
+        "option_value": "c",
+        "option_text": "To promote exports of agricultural commodities"
+      },
+      {
+        "option_value": "d",
+        "option_text": "To improve the skill development of the workforce"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The main objective of the PLI (Production Linked Incentive) scheme is to make India a global manufacturing hub. Under this scheme, domestic manufacturing is strengthened by providing financial incentives to domestic companies for increasing production, and foreign investment is attracted. This scheme has been implemented to give momentum to the \u2018Atmanirbhar Bharat\u2019 (Self-Reliant India) campaign and to reduce dependence on imports."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Incentive Structure**: Provides cash incentives of 4% to 6% on incremental sales of goods manufactured in India over a base year. It targets 14 strategic sectors including mobile manufacturing, active pharmaceutical ingredients (APIs), medical devices, automobiles, solar PV modules, and advanced chemistry cell (ACC) batteries."
+      }
+    ]
+  },
+  {
+    "id": "667",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 25/09/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Government Schemes",
+    "sub_topic": "Atal Pension Yojana",
+    "question_text": "Which government scheme aims to provide social security to workers in the unorganized sector?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Mahatma Gandhi National Rural Employment Guarantee Act (MGNREGA)"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Atal Pension Yojana (APY)"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Pradhan Mantri Jan Dhan Yojana (PMJDY)"
+      },
+      {
+        "option_value": "d",
+        "option_text": "National Health Mission (NHM)"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Atal Pension Yojana has been launched to provide financial security in old age to workers in the unorganised sector, under which a guaranteed monthly pension of Rs. 1,000 \u2013 Rs. 5,000 is provided after the age of 60 years. Any Indian citizen aged 18 \u2013 40 years can join this scheme. In the event of death, the pension is given to the spouse, and subsequently, the corpus amount is given to the nominee."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Regulatory Framework**: Regulated by the Pension Fund Regulatory and Development Authority (PFRDA) through the NPS architecture. It replaces the Swavalamban Scheme and is designed to mitigate longevity risk among informal workers who lack formal provident fund arrangements."
+      }
+    ]
+  },
+  {
+    "id": "668",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 26/09/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Government Schemes",
+    "sub_topic": "Rural Livelihoods",
+    "question_text": "Which government scheme aims to provide financial assistance to women Self-Help Groups (SHGs) in rural areas?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Rashtriya Mahila Kosh (RMK)"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Deendayal Antyodaya Yojana\u2013National Rural Livelihoods Mission (DAY-NRLM)"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Pradhan Mantri Jan Dhan Yojana (PMJDY)"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Mahila E-Haat"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The objective of DAY-NRLM is to organize rural poor women into Self-Help Groups (SHGs) and provide them with continuous financial support for self-employment through a Revolving Fund, Community Investment Fund, and bank credit. It was launched in June 2011 as SGSY and was renamed on 29 March 2016; it is a centrally sponsored scheme implemented by the Ministry of Rural Development and supported by the World Bank, which aims to reduce poverty through institutional empowerment."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Pillars of NRLM**: Focuses on social mobilization (ensuring at least one woman from every poor rural household is in an SHG), financial inclusion (direct bank linkage and interest subventions), and livelihood promotion (RF of Rs. 10,000-15,000 and Community Investment Fund of Rs. 50,000)."
+      }
+    ]
+  },
+  {
+    "id": "669",
+    "question_type": "statement_evaluation",
+    "asked_in": "SSC CGL TIER-I, 14/10/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Government Schemes",
+    "sub_topic": "Crop Insurance",
+    "preamble": "Consider the following statements regarding the \u201cPradhan Mantri Fasal Bima Yojana (PMFBY)\u201d (Prime Minister\u2019s Crop Insurance Scheme):",
+    "statements": [
+      {
+        "id": "I",
+        "text": "It provides comprehensive insurance coverage against crop losses due to non-preventable natural risks."
+      },
+      {
+        "id": "II",
+        "text": "Enrollment in the scheme is mandatory for all farmers in India to ensure maximum coverage."
+      },
+      {
+        "id": "III",
+        "text": "It aims to stabilize the income of farmers and encourage them to adopt innovative agricultural practices."
+      },
+      {
+        "id": "IV",
+        "text": "The premium rates payable by farmers are uniform across all crops and all states."
+      }
+    ],
+    "question_text": "Which of the statements given above accurately describe the features of the PMFBY?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "I and III only"
+      },
+      {
+        "option_value": "b",
+        "option_text": "II and IV only"
+      },
+      {
+        "option_value": "c",
+        "option_text": "I and IV only"
+      },
+      {
+        "option_value": "d",
+        "option_text": "II and III only"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Pradhan Mantri Fasal Bima Yojana (PMFBY) stabilizes farmers\u2019 income by providing comprehensive coverage against crop losses caused by natural calamities and pests. Therefore, statements I and III are correct. This scheme is voluntary for all farmers, not mandatory. Additionally, the premium rates are not uniform for all crops; it is fixed at 2% for Kharif, 1.5% for Rabi, and 5% for commercial/horticultural crops. Therefore, statements II and IV are incorrect."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Premium Structure**:\n  - **Kharif Crops**: 2.0% of sum insured.\n  - **Rabi Crops**: 1.5% of sum insured.\n  - **Commercial/Horticultural Crops**: 5.0% of sum insured.\n- The balance premium is shared equally (50:50) as a subsidy between the Central and State Governments (90:10 in North Eastern states)."
+      }
+    ]
+  },
+  {
+    "id": "670",
+    "question_type": "standard",
+    "asked_in": "SSC CPO TIER-I, 09/12/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Government Schemes",
+    "sub_topic": "Farmer Pension",
+    "question_text": "Who are the main beneficiaries of the Pradhan Mantri Kisan Maandhan Yojana (PM-KMY)?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Fishermen"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Women SHGs"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Small and marginal farmers"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Retired civil servants"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The primary objective of the Pradhan Mantri Kisan Maandhan Yojana (PM-KMY) is to provide minimum pension security to small and marginal farmers in their old age. Under this scheme, eligible farmers receive a pension of Rs. 3,000 per month after reaching the age of 60 years."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Eligibility Criteria**: Open to small and marginal farmers (SMFs) who own cultivable land up to 2 hectares, falling in the age bracket of 18 to 40 years. It is a voluntary and contributory pension scheme, co-contributed equally by the beneficiary and the Central Government."
+      }
+    ]
+  },
+  {
+    "id": "671",
+    "question_type": "standard",
+    "asked_in": "SSC CPO TIER-I, 09/12/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Government Schemes",
+    "sub_topic": "Waste to Wealth",
+    "question_text": "The GOBARdhan scheme focuses on converting which of the following into valuable resources like compost and biogas?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Industrial effluents and hazardous waste"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Agricultural waste and cattle dung"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Plastic waste and e-waste"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Marine waste and fish residues"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The GOBARdhan scheme focuses on converting organic waste like cattle dung and agricultural residue into biogas, compost, and clean energy. It is managed by the Ministry of Jal Shakti and its objective is to increase farmers\u2019 income through \u201cWaste to Wealth\u201d, reduce pollution, and promote rural sanitation and clean fuel."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Unified Portal Integration**: GOBARdhan stands for Galvanizing Organic Bio-Agro Resources Dhan. It acts as an umbrella initiative consolidating biogas-related schemes across multiple ministries (including SATAT by Petroleum ministry and waste-to-energy projects) to support the compressed biogas (CBG) sector."
+      }
+    ]
+  },
+  {
+    "id": "672",
+    "question_type": "standard",
+    "asked_in": "SSC CPO TIER-I, 09/12/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Government Schemes",
+    "sub_topic": "Universal Healthcare",
+    "question_text": "Which of the following is a key objective of the National Health Mission (NHM)?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Industrial growth"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Child mortality reduction"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Space exploration"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Wildlife protection"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The main objective of the National Health Mission (NHM) is to reduce maternal mortality rate and infant mortality rate, for which affordable, accessible and quality health services are provided in both rural and urban areas. Under this, special emphasis is given to institutional delivery, complete immunization (such as Mission Indradhanush) and strengthening the primary health infrastructure. There are two major components of NHM\u2014 National Rural Health Mission (NRHM) and National Urban Health Mission (NUHM)."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Core Strategy**: Utilizes community-based mobilizers like Accredited Social Health Activists (ASHAs) and Auxiliary Nurse Midwives (ANMs) to build a robust referral chain, strengthening primary healthcare delivery through Ayushman Bharat Health and Wellness Centres (AB-HWCs)."
+      }
+    ]
+  },
+  {
+    "id": "673",
+    "question_type": "standard",
+    "asked_in": "SSC CPO TIER-I, 09/12/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Government Schemes",
+    "sub_topic": "Soil Fertility",
+    "question_text": "Which of the following initiative-objective pairings is correctly matched as per Government of India schemes?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "UDAN - Road Safety"
+      },
+      {
+        "option_value": "b",
+        "option_text": "PM PRANAM - Fertilizer diversification"
+      },
+      {
+        "option_value": "c",
+        "option_text": "NBS - Airline support"
+      },
+      {
+        "option_value": "d",
+        "option_text": "NSWS - Social welfare"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The main objective of the PM-PRANAM scheme is to reduce the use of chemical fertilizers and promote fertilizer diversification (use of alternative organic and bio-fertilizers). The full name of this scheme is \u2018PRANAM\u2019 (Programme for Restoration, Awareness, Nourishment and Amelioration of Mother Earth), which has been launched to preserve soil fertility for sustainable agriculture."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Financial Structure**: Under PM-PRANAM, there is no separate budget allocation. Instead, 50% of the fertilizer subsidy saved by a State/UT by reducing chemical fertilizer consumption is given as a grant to that state to support alternative organic fertilizer manufacturing infrastructure."
+      }
+    ]
+  },
+  {
+    "id": "674",
+    "question_type": "standard",
+    "asked_in": "SSC CPO TIER-I, 10/12/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Government Schemes",
+    "sub_topic": "Digital Markets",
+    "question_text": "The e-NAM (National Agriculture Market) portal is primarily aimed at which of the following?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Farm insurance"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Online crop procurement"
+      },
+      {
+        "option_value": "c",
+        "option_text": "National digital market"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Agro-export facilitation"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The objective of e-NAM (National Agriculture Market) is to implement the concept of \u201cOne Nation, One Market\u201d by connecting agricultural mandis across the country through a digital platform. It ensures better prices for farmers by providing access to buyers at the national level, real-time price discovery, transparent online auctions, and quality-based trading, while reducing the role of middlemen."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Digital Infrastructure**: e-NAM integrates physical wholesale mandis (APMCs) into a virtual network. It utilizes assaying labs, electronic weighing scales, and online payment clearing gateways (DBT) to facilitate inter-mandi and inter-state trade."
+      }
+    ]
+  },
+  {
+    "id": "675",
+    "question_type": "statement_evaluation",
+    "asked_in": "SSC CPO TIER-I, 10/12/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Government Schemes",
+    "sub_topic": "Fertilizer Subsidies",
+    "preamble": "Consider the following statements about the Nutrient Based Subsidy (NBS) scheme:",
+    "statements": [
+      {
+        "id": "I",
+        "text": "The NBS scheme provides fixed per-kg subsidy rates for N, P, K, and S in non-urea fertilizers."
+      },
+      {
+        "id": "II",
+        "text": "Freight assistance is also provided under the scheme."
+      }
+    ],
+    "question_text": "Which of the statements given above is/are correct?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Only I"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Only II"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Both I and II"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Neither I nor II"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Under the Nutrient Based Subsidy (NBS) scheme, the government provides an annual fixed subsidy on a per kilogram basis for the nutrients (N, P, K, and S) present in non-urea fertilizers (P-K). Along with this, freight subsidy is also provided for their transportation to far-flung areas to ensure a smooth supply of fertilizers."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **NBS Policy Shift**: Launched in 2010 to replace the earlier product-price controls. While urea remains under statutory MRP controls, NBS allows market-determined pricing for complex non-urea fertilizers, with the government fixing a flat per-kg nutrient subsidy annually."
+      }
+    ]
+  },
+  {
+    "id": "676",
+    "question_type": "match_columns",
+    "asked_in": "SSC CPO TIER-I, 10/12/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Government Schemes",
+    "sub_topic": "Portal Classification",
+    "preamble": "Match the government schemes with their correct objectives and choose the correct option:",
+    "columns": {
+      "column_a": [
+        {
+          "id": "A",
+          "text": "Dak Karmayogi"
+        },
+        {
+          "id": "B",
+          "text": "India Post Payments Bank (IPPB)"
+        },
+        {
+          "id": "C",
+          "text": "Aadhaar-enabled Payment System (AePS)"
+        },
+        {
+          "id": "D",
+          "text": "PRAGATI"
+        }
+      ],
+      "column_b": [
+        {
+          "id": "1",
+          "text": "Infra monitoring digital platform"
+        },
+        {
+          "id": "2",
+          "text": "Capacity building for government personnel"
+        },
+        {
+          "id": "3",
+          "text": "Aadhaar-based cashless banking"
+        },
+        {
+          "id": "4",
+          "text": "Financial inclusion through doorstep banking"
+        }
+      ]
+    },
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "A - 2, B - 4, C - 3, D - 1"
+      },
+      {
+        "option_value": "b",
+        "option_text": "A - 2, B - 1, C - 4, D - 3"
+      },
+      {
+        "option_value": "c",
+        "option_text": "A - 4, B - 3, C - 1, D - 2"
+      },
+      {
+        "option_value": "d",
+        "option_text": "A - 1, B - 3, C - 2, D - 4"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Dak Karmayogi is a capacity building program for government employees, particularly for postal employees. India Post Payments Bank promotes financial inclusion through doorstep banking services. Aadhaar-enabled Payment System makes Aadhaar-based cashless banking possible. PRAGATI is a digital platform for monitoring infrastructure projects."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Platform Synergy**: These portals represent e-governance pillars under the Digital India campaign, combining capacity building (Mission Karmayogi), financial outreach (IPPB and AePS), and high-level infrastructure monitoring (PRAGATI) to reduce red tape."
+      }
+    ]
+  },
+  {
+    "id": "677",
+    "question_type": "standard",
+    "asked_in": "SSC CPO TIER-I, 10/12/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Government Schemes",
+    "sub_topic": "Nodal Ministries",
+    "question_text": "The Soil Health Card (SHC) scheme is implemented by which of the following ministries?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Ministry of Environment, Forest and Climate Change (MoEFCC)"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Ministry of Jal Shakti"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Ministry of Agriculture and Farmers Welfare (MoA&FW)"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Ministry of Statistics and Programme Implementation (MoSPI)"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Soil Health Card (SHC) scheme is implemented by the Ministry of Agriculture and Farmers Welfare. The objective of this scheme is to promote balanced fertilizer use, increase productivity, and soil conservation by providing farmers with information regarding the nutrient status of the soil."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **12-Parameter soil card**: Tests and provides recommendations on 12 physical and chemical soil properties (macro-nutrients N, P, K; secondary nutrient S; micro-nutrients Zn, Fe, Cu, Mn, B; and physical parameters pH, EC, OC) once every 2 years."
+      }
+    ]
+  },
+  {
+    "id": "678",
+    "question_type": "standard",
+    "asked_in": "SSC CPO TIER-I, 11/12/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Government Schemes",
+    "sub_topic": "Rural Employment",
+    "question_text": "The Rural Landless Employment Guarantee Programme (RLEGP) was initiated in which of the following Five-Year Plans?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Fourth"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Fifth"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Sixth"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Seventh"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Rural Landless Employment Guarantee Programme (RLEGP) was launched on 15 August 1983 during the Sixth Five Year Plan (1980\u201385), with the objective of providing 100 days of employment in a year to one member of rural landless households and creating rural infrastructure."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Policy Merger**: RLEGP was fully funded by the Central Government. In 1989 (during the late Seventh Plan), RLEGP was merged with the National Rural Employment Programme (NREP) to form the **Jawahar Rozgar Yojana (JRY)**, rationalizing rural wage-employment delivery."
+      }
+    ]
+  },
+  {
+    "id": "679",
+    "question_type": "statement_evaluation",
+    "asked_in": "SSC CPO TIER-I, 11/12/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Government Schemes",
+    "sub_topic": "Fertilizer Subsidies",
+    "preamble": "Consider the following statements regarding the Urea Subsidy Scheme:",
+    "statements": [
+      {
+        "id": "I",
+        "text": "Urea is sold to farmers at a fixed Maximum Retail Price (MRP)."
+      },
+      {
+        "id": "II",
+        "text": "The subsidy is directly transferred as cash into the bank accounts of farmers."
+      }
+    ],
+    "question_text": "Which of the statements given above is/are correct?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Only I"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Only II"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Both I and II"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Neither I nor II"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Government of India fixes the statutory MRP of urea (currently 242 per 45 kg bag), while the difference between the actual cost of production and the MRP is paid to fertilizer companies as a subsidy. Urea subsidy is not given directly to farmers as DBT; instead, this amount is paid to fertilizer companies after the sale is verified through Point of Sale (PoS) machines."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Fertilizer DBT Mechanism**: Under the current system, farmers purchase urea at statutory subsidized prices. The subsidy is released to manufacturing/importing companies only *after* the retail sale is recorded on Point of Sale (PoS) machines with biometric Aadhaar authentication."
+      }
+    ]
+  },
+  {
+    "id": "680",
+    "question_type": "standard",
+    "asked_in": "SSC CPO TIER-I, 11/12/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Government Schemes",
+    "sub_topic": "Oil Palm Cultivation",
+    "question_text": "What is the primary focus of the National Mission on Edible Oils-Oil Palm (NMEO-OP)?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Enhancing oilseed storage capacity"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Promoting cultivation of a tropical oil-rich crop"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Diversifying inland fisheries production"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Supporting aromatic plant-based biofuels"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The main objective of the National Mission on Edible Oils - Oil Palm (NMEO-OP) is to increase edible oil production by promoting the cultivation of oil palm. This mission has a special focus on the North-Eastern states and the Andaman and Nicobar Islands, where the climate is suitable for oil palm cultivation."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Import Substitution Target**: Aims to cover an additional 6.5 lakh hectares under oil palm by 2025-26, aiming to dramatically curb India's massive financial outlays on crude palm oil imports from Malaysia and Indonesia."
+      }
+    ]
+  },
+  {
+    "id": "681",
+    "question_type": "standard",
+    "asked_in": "SSC CPO TIER-I, 11/12/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Government Schemes",
+    "sub_topic": "Crop Insurance",
+    "question_text": "Which of the following schemes provides insurance to farmers against crop failure due to non-preventable natural risks?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "RKVY (Rashtriya Krishi Vikas Yojana)"
+      },
+      {
+        "option_value": "b",
+        "option_text": "PMFBY (Pradhan Mantri Fasal Bima Yojana)"
+      },
+      {
+        "option_value": "c",
+        "option_text": "SMAM (Sub-Mission on Agricultural Mechanization)"
+      },
+      {
+        "option_value": "d",
+        "option_text": "AIF (Agriculture Infrastructure Fund)"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The main objective of the Pradhan Mantri Fasal Bima Yojana (PMFBY) is to provide financial security to farmers in the event of crop failure. This scheme was launched on February 18, 2016, and it aims to stabilize the income of farmers by providing insurance coverage for crop losses caused by natural calamities such as drought, floods, pests, and diseases."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Technology Integration**: Utilizes remote sensing, satellite imagery, and mobile apps (like Crop Insurance App) to expedite Crop Cutting Experiments (CCEs) and streamline rapid insurance claim settlement directly into farmers' bank accounts."
+      }
+    ]
+  },
+  {
+    "id": "682",
+    "question_type": "standard",
+    "asked_in": "SSC CPO TIER-I, 11/12/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Government Schemes",
+    "sub_topic": "Infrastructure Planning",
+    "question_text": "Under PM Gati Shakti National Master Plan, which department is responsible for nodal coordination and integrated planning?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Ministry of Finance (MoF)"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Department for Promotion of Industry and Internal Trade (DPIIT)"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Ministry of Home Affairs (MHA)"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Telecom Regulatory Authority of India (TRAI)"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Department for Promotion of Industry and Internal Trade (DPIIT) is responsible as the nodal department for the implementation and inter-ministerial coordination of the \u2018PM Gati Shakti\u2019 National Master Plan. This department comes under the Ministry of Commerce and Industry. The objective of this scheme is to reduce logistics costs and ensure seamless connectivity through integrated infrastructure development."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Digital GIS Platform**: Uses a centralized GIS-based digital platform developed by BISAG-N, incorporating over 200 spatial layers of infrastructure (roads, rails, power lines, forests) from 16 ministries to facilitate coordinated, multi-modal project planning."
+      }
+    ]
+  },
+  {
+    "id": "683",
+    "question_type": "standard",
+    "asked_in": "SSC CPO TIER-I, 12/12/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Government Schemes",
+    "sub_topic": "Rural Employment",
+    "question_text": "What does the acronym MGNREGA stand for in Indian social welfare legislation?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Mahatma Gandhi National Rural Employment Generation Act"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Mahatma Gandhi National Rural Employment Guarantee Act"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Mahatma Gandhi National Regulated Employment Generation Act"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Mahatma Gandhi National Regulated Employment Guarantee Act"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The full form of MGNREGA is the \u2018Mahatma Gandhi National Rural Employment Guarantee Act\u2019. It is a labour law and social security measure implemented in India that provides a legal guarantee of at least 100 days of wage employment in a financial year to adult members of rural households who are willing to do unskilled manual work. Note- The Viksit Bharat Guarantee for Employment and Livelihood Mission (Rural) or Viksit Bharat - G RAM G (VB-G RAM G) scheme, 2025 has been introduced to replace MGNREGA to strengthen rural employment. Under this scheme, the number of working days has been increased from 100 to 125."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Rights-Based Model**: MGNREGA is a demand-driven scheme where work must be provided within 15 days of demand, failing which applicants are legally entitled to an unemployment allowance. It mandates that at least one-third of the beneficiaries must be women."
+      }
+    ]
+  },
+  {
+    "id": "684",
+    "question_type": "standard",
+    "asked_in": "SSC CPO TIER-I, 12/12/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Government Schemes",
+    "sub_topic": "Fertilizer Subsidies",
+    "question_text": "Under the Direct Benefit Transfer (DBT) system in fertilizers, which of the following statements accurately reflects the actual implementation mechanism?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "State Governments receive direct financial benefits to distribute"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Farmers pay the market price and receive cash back post-usage"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Real-time subsidy is paid directly to fertilizer companies post-sale"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Subsidy is deposited as advance cash in farmers' bank accounts"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "DBT in the fertilizer sector is different from other schemes because here the subsidy, instead of going into the farmer\u2019s account, is given to the companies after the sale is completed by the retailer through a \u2018Point of Sale\u2019 (PoS) machine. The farmer receives fertilizers only at subsidized rates, and the government releases the subsidy amount to the respective company only after real-time Aadhaar authentication."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Biometric Sales Validation**: The e-Urvarak portal tracks fertilizer movement. The payment of subsidy to the companies is tied to actual retail sale transactions verified by retailers, preventing black marketing, diversion, and smuggling."
+      }
+    ]
+  },
+  {
+    "id": "685",
+    "question_type": "standard",
+    "asked_in": "SSC CPO TIER-I, 12/12/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Government Schemes",
+    "sub_topic": "Child Healthcare",
+    "question_text": "The Rashtriya Bal Swasthya Karyakram (RBSK) aims to screen and manage children up to what age?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "5 years"
+      },
+      {
+        "option_value": "b",
+        "option_text": "10 years"
+      },
+      {
+        "option_value": "c",
+        "option_text": "18 years"
+      },
+      {
+        "option_value": "d",
+        "option_text": "21 years"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The objective of the Rashtriya Bal Swasthya Karyakram (RBSK) is to screen children from birth up to 18 years of age. Under this, early treatment and management are ensured by identifying \u20184Ds\u2019 in children, namely\u2014Defects at birth, Diseases, Deficiencies, and Developmental delays."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **The '4Ds' Screenings**:\n  - **Defects at birth**: e.g., neural tube defects, cleft lip/palate.\n  - **Deficiencies**: e.g., anemia, vitamin deficiencies, malnutrition.\n  - **Diseases**: e.g., skin conditions, otitis media.\n  - **Developmental delays**: e.g., cognitive, motor, hearing, and vision delays."
+      }
+    ]
+  },
+  {
+    "id": "686",
+    "question_type": "standard",
+    "asked_in": "SSC CPO TIER-I, 12/12/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Government Schemes",
+    "sub_topic": "Maternal Healthcare",
+    "question_text": "What is a key financial benefit provided under the Janani Shishu Suraksha Karyakram (JSSK)?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Free monthly ration to pregnant women"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Free delivery and C-section services in public health institutions"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Paid private ambulance transport reimbursement"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Subsidized infant clothing and baby kits"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Janani Shishu Suraksha Karyakram (JSSK), launched in June 2011, primarily aims to provide the facility of absolutely free delivery (both normal and C-section) to pregnant women in public health institutions. Under this, provisions for free medicines, consumables, diagnostic tests, food, and transport from home to the hospital have been made so that the expenses incurred during delivery can be eliminated."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Zero Out-of-Pocket Cost**: JSSK targets the complete elimination of out-of-pocket expenditure (OOPE) during childbirth. It also covers sick newborns (up to 30 days after birth, recently extended to 1 year) for free treatment, diagnostics, and transport in public facilities."
+      }
+    ]
+  },
+  {
+    "id": "687",
+    "question_type": "standard",
+    "asked_in": "SSC CPO TIER-I, 13/12/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Government Schemes",
+    "sub_topic": "Women Safety & Empowerment",
+    "question_text": "The \u201cMission Shakti\u201d scheme, launched by the Indian government, aims to address which of the following issues?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Promoting renewable energy adoption among women entrepreneurs"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Strengthening the healthcare infrastructure for women and infant immunization"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Ensuring safety, security, and empowerment of women through targeted interventions"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Providing financial assistance for higher education exclusively to female students"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The primary objective of the \u201cMission Shakti\u201d scheme, launched by the Ministry of Women and Child Development, Government of India, during the 15th Finance Commission period from 2021-22 to 2025-26, is to ensure the safety, security, and empowerment of women through various interventions. It includes two components: \u2018Sambal\u2019 (Safety and Security) and \u2018Samarthya\u2019 (Empowerment). Sambal includes schemes like One Stop Centre and Women Helpline, while Samarthya includes the PM Matru Vandana Yojana and Beti Bachao Beti Padhao."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Administrative Split**:\n  - **Sambal**: 100% centrally funded sub-scheme focusing on safety (includes OSC, 181 Women Helpline, Beti Bachao Beti Padhao, and Nari Adalats).\n  - **Samarthya**: Centrally sponsored sub-scheme (60:40 share) focusing on socio-economic empowerment (includes PMMVY, Shakti Sadan, Sakhi Niwas, and Palna creche schemes)."
+      }
+    ]
+  },
+  {
+    "id": "688",
+    "question_type": "standard",
+    "asked_in": "SSC CPO TIER-I, 13/12/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Government Schemes",
+    "sub_topic": "Horticulture Mission",
+    "question_text": "Which of the following agricultural crops is NOT covered under the Mission for Integrated Development of Horticulture (MIDH)?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Fruits"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Spices"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Cereals"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Flowers"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Under the Mission for Integrated Development of Horticulture (MIDH), horticultural crops such as fruits, vegetables, spices, flowers, coconut, and cashew have been included. Cereals (such as wheat, rice) come under the National Food Security Mission (NFSM)."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Developmental Mandate**: MIDH is a Centrally Sponsored Scheme (60:40 funding pattern) launched during the Twelfth Plan. It consolidates previous sub-schemes like National Horticulture Mission (NHM), Horticulture Mission for North East & Himalayan States (HMNEH), and National Bamboo Mission (NBM)."
+      }
+    ]
+  },
+  {
+    "id": "689",
+    "question_type": "standard",
+    "asked_in": "SSC CHSL TIER-I, 13/11/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Government Schemes",
+    "sub_topic": "Affordable Housing",
+    "question_text": "The Pradhan Mantri Awas Yojana Urban 2.0 (PMAY-U 2.0), approved in August 2024, aims to provide housing subsidies to which of the following groups?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Urban poor and middle-class families"
+      },
+      {
+        "option_value": "b",
+        "option_text": "All rural-to-urban women-headed households"
+      },
+      {
+        "option_value": "c",
+        "option_text": "MSME workers in designated urban slums"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Airline industry employees"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The objective of PMAY-U 2.0 is to provide assistance to 1 crore urban poor and middle-class families for the construction, purchase, or rental of pucca houses during 2024\u20132029. Under this, eligible beneficiaries of the EWS (up to 3 lakh), LIG (3 to 6 lakh), and MIG (income up to 6 to 9 lakh) categories are provided with an interest subsidy of up to 4% on home loans (maximum 1.80 lakh)."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Target Outreach**: Expands the scope of the original PMAY-U to include middle-income families, offering financial assistance through interest subvention and public-private partnership models to address urban density challenges."
+      }
+    ]
+  },
+  {
+    "id": "690",
+    "question_type": "standard",
+    "asked_in": "SSC CHSL TIER-I, 13/11/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Government Schemes",
+    "sub_topic": "Trade Logistics",
+    "question_text": "The National Logistics Policy aims to improve India\u2019s Logistics Performance Index (LPI) ranking to be among the top 25 countries by which of the following years?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "2027"
+      },
+      {
+        "option_value": "b",
+        "option_text": "2030"
+      },
+      {
+        "option_value": "c",
+        "option_text": "2035"
+      },
+      {
+        "option_value": "d",
+        "option_text": "2040"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The National Logistics Policy launched in September 2022 aims to improve India\u2019s ranking in the Logistics Performance Index (LPI) to be among the top 25 countries by 2030, reduce logistics costs from 13\u201314% of GDP to approximately 8%, and develop a data-driven, efficient logistics ecosystem."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Strategic Targets**: Integrates the Unified Logistics Interface Platform (ULIP) and Ease of Logistics (ELog) portals, promoting digitisation and multi-modal synergy to make Indian exports highly competitive globally."
+      }
+    ]
+  }
+]

@@ -458,6 +458,7 @@ body {
   grid-template-columns: repeat(4, 1fr);
   gap: 8px;
   overflow-y: auto;
+  overflow-x: hidden;
   flex: 1;
   align-content: start;
   padding-bottom: 8px;
@@ -871,13 +872,14 @@ input:checked + .slider::before { transform: translateX(22px); }
 }
 
 /* Explanation table */
-.exp-table {
+.exp-table, .markdown-body table {
   width: 100%;
   border-collapse: collapse;
   margin-top: 10px;
+  margin-bottom: 15px;
   font-size: 0.88rem;
 }
-.exp-table th {
+.exp-table th, .markdown-body th {
   background: #f1f5f9;
   font-weight: 700;
   padding: 7px 10px;
@@ -885,13 +887,13 @@ input:checked + .slider::before { transform: translateX(22px); }
   border: 1px solid #cbd5e1;
   color: #0f172a;
 }
-.exp-table td {
+.exp-table td, .markdown-body td {
   padding: 6px 10px;
   border: 1px solid #e2e8f0;
   color: #334155;
   vertical-align: top;
   line-height: 1.5;
 }
-.exp-table tbody tr:nth-child(even) td {
+.exp-table tbody tr:nth-child(even) td, .markdown-body tbody tr:nth-child(even) td {
   background: #f8fafc;
 }

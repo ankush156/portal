@@ -1,0 +1,1216 @@
+[
+  {
+    "id": "161",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-II 18/01/2026",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Public Finance",
+    "sub_topic": "Fiscal Deficits",
+    "question_text": "From a macroeconomic perspective, which indicator best captures the government\u2019s borrowing requirement excluding interest payments on past debt?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Budget deficit"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Fiscal deficit"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Revenue deficit"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Primary deficit"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Primary deficit is the difference between the fiscal deficit and the interest payments made on previous loans. It indicates how much borrowing is required to meet the current expenses of the government (excluding interest payments)."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Formula**: $\\text{Primary Deficit} = \\text{Fiscal Deficit} - \\text{Interest Payments}$.\n- **Significance**: A zero primary deficit means the government is borrowing strictly to pay off interest on past debts, not to fund current operations."
+      }
+    ]
+  },
+  {
+    "id": "162",
+    "question_type": "standard",
+    "asked_in": "SSC CHSL TIER - I, 29/11/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Economic Planning & Institutions",
+    "sub_topic": "Planning Commission",
+    "question_text": "Who was the Chairperson of the Planning Commission when it was formed?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Jawaharlal Nehru"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Morarji Desai"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Sardar Vallabh Bhai Patel"
+      },
+      {
+        "option_value": "d",
+        "option_text": "K Kamraj"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "At the time of the formation of the Planning Commission (15 March, 1950), its first Chairman was Jawaharlal Nehru, as the Prime Minister was the ex-officio Chairman of this Commission. This Commission was established as an advisory body to the government, whose first Deputy Chairman was Gulzarilal Nanda."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Ex-Officio Position**: The Prime Minister of India served as the ex-officio chairman of the Planning Commission from 1950 to 2014, and continues to serve as the ex-officio chairperson of its successor body, NITI Aayog."
+      }
+    ]
+  },
+  {
+    "id": "163",
+    "question_type": "standard",
+    "asked_in": "SSC CHSL TIER-I, 22/11/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Economic Planning & Institutions",
+    "sub_topic": "Planning Commission",
+    "question_text": "Who was architect of Indian Planning?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Prasanta Chandra Mahalanobis"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Sardar Vallabh Bhai Patel"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Manmohan Singh"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Jay Prakash Narayan"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Prasanta Chandra Mahalanobis is regarded as the architect of Indian planning, who prepared the blueprint for the Second Five-Year Plan. He developed the \u2018Mahalanobis Model\u2019 which emphasized the development of heavy industries and rapid industrialisation in India, for which he is also known as the \u2018Father of Indian Statistics\u2019."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **National Statistics Day**: June 29, the birth anniversary of Prof. P. C. Mahalanobis, is celebrated as National Statistics Day in India to honor his contributions to economic planning and statistical development."
+      }
+    ]
+  },
+  {
+    "id": "164",
+    "question_type": "standard",
+    "asked_in": "SSC CHSL TIER-I, 12/11/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Economic Planning & Institutions",
+    "sub_topic": "Planning Commission",
+    "question_text": "What was the primary function of Planning Commission of India?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "To control the inflation"
+      },
+      {
+        "option_value": "b",
+        "option_text": "To boost the foreign trade"
+      },
+      {
+        "option_value": "c",
+        "option_text": "To formulate and implement five year plans"
+      },
+      {
+        "option_value": "d",
+        "option_text": "To monitor the currency exchange system in India"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Planning Commission established on 15 March 1950 was a non-constitutional advisory body, whose main task was to assess the country\u2019s physical, capital, and human resources and prepare Five-Year Plans."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Institutional Shift**: The Planning Commission followed a highly centralized, top-down approach. It was replaced in 2015 by NITI Aayog (National Institution for Transforming India), which operates as a policy think-tank adopting a bottom-up, cooperative federalism approach."
+      }
+    ]
+  },
+  {
+    "id": "165",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 20/09/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Economic Planning & Institutions",
+    "sub_topic": "Trade Policy",
+    "question_text": "What was the primary aim of import substitution policy in India\u2019s early planning era?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Promote export-led growth"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Encourage foreign capital inflow"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Replace imports with domestic production"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Liberalise trade barriers"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The import substitution policy adopted during India\u2019s initial planning period (1950-1990), which is also known as an \u2018inward-looking trade strategy\u2019, had the primary objective of producing goods within the country that were previously imported from abroad. Through this policy, the government aimed to achieve self-reliance."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Protectionism**: To enforce import substitution, India utilized heavy tariffs (taxes on imports) and strict quotas (quantitative restrictions on import volumes) to protect infant domestic industries from foreign competition."
+      }
+    ]
+  },
+  {
+    "id": "166",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 23/09/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Economic Planning & Institutions",
+    "sub_topic": "Five Year Plans",
+    "question_text": "The rolling plan concept was introduced during which Prime Minister\u2019s tenure?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Jawaharlal Nehru"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Indira Gandhi"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Morarji Desai"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Rajiv Gandhi"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Rolling Plan was started in 1978 during the Janata Party government under the tenure of Prime Minister Morarji Desai. For this, the Fifth Five-Year Plan of 1974\u201379 was terminated one year earlier. This plan remained in force from 1978 to 1980. Its concept was inspired by Gunnar Myrdal\u2019s book Asian Drama and was introduced in India by the then Deputy Chairman of the Planning Commission, D.T. Lakdawala."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Mechanism**: A rolling plan is highly flexible; it has three parts: a plan for the current year, a plan for a fixed number of years (e.g., 3-5 years) which is updated annually, and a long-term perspective plan (10-15 years)."
+      }
+    ]
+  },
+  {
+    "id": "167",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 24/09/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Economic Planning & Institutions",
+    "sub_topic": "Planning Commission",
+    "question_text": "The Planning Commission was established in which year?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "1947"
+      },
+      {
+        "option_value": "b",
+        "option_text": "1949"
+      },
+      {
+        "option_value": "c",
+        "option_text": "1950"
+      },
+      {
+        "option_value": "d",
+        "option_text": "1952"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "It was established by the Union Cabinet on 15 March 1950 through a resolution as a non-constitutional and advisory body. It was dissolved in August 2014, and in January 2015, NITI Aayog was constituted in its place."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Legal Status**: The Planning Commission was neither a constitutional body (not mentioned in the Constitution) nor a statutory body (not created by an Act of Parliament). It was created via an executive resolution of the Government of India."
+      }
+    ]
+  },
+  {
+    "id": "168",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 24/09/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Economic Planning & Institutions",
+    "sub_topic": "Five Year Plans",
+    "question_text": "According to Mahalanobis strategy, growth should primarily be driven by investment in:",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Agricultural inputs"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Consumer goods sector"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Capital goods sector"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Import-led services sector"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The P.C. Mahalanobis strategy considered investment in heavy industries and capital goods (such as steel, machinery, and electricity) essential for long-term economic development, so that \u201cmachines that make machines\u201d could be developed and dependence on imports could be reduced. This model emphasized future production capacity rather than short-term consumer benefits, and the public sector was given a leading role in the construction of steel plants and large dams."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Commanding Heights**: This strategy established state-owned enterprises at the 'commanding heights' of the economy, reserving basic and heavy industries exclusively for the public sector."
+      }
+    ]
+  },
+  {
+    "id": "169",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 23/09/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Economic Planning & Institutions",
+    "sub_topic": "Five Year Plans",
+    "question_text": "Which plan gave prominence to the Industrial Policy Resolution of 1956, emphasizing the \u2018commanding heights\u2019 doctrine?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "First Five Year Plan"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Second Five Year Plan"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Third Five Year Plan"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Fourth Five Year Plan"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Second Five Year Plan (1956 - 1961) was based on the Industrial Policy Resolution of 1956, which aimed to establish complete public sector control over the \u2018commanding heights\u2019 of the economy, i.e., critical infrastructure sectors. During this plan, priority was given to the development of heavy industries and basic infrastructure so that the country could be made self-reliant."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Three Schedules**: The IPR 1956 classified industries into three schedules: Schedule A (17 industries fully owned by State), Schedule B (12 industries progressively state-owned), and Schedule C (remaining industries left to private sector with licensing)."
+      }
+    ]
+  },
+  {
+    "id": "170",
+    "question_type": "statement_evaluation",
+    "asked_in": "SSC CGL TIER-I, 23/09/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Economic Planning & Institutions",
+    "sub_topic": "Five Year Plans",
+    "preamble": "Consider the following statements regarding the historical models of Five-Year Plans in India:",
+    "statements": [
+      {
+        "id": "I",
+        "text": "The objective of \u201cGrowth with Social Justice & Equality\u201d was introduced in the 10th Five-Year Plan."
+      },
+      {
+        "id": "II",
+        "text": "The first Five-Year Plan was based on the \u201cHarrod-Domar model\u201d."
+      }
+    ],
+    "question_text": "Which of the statements given above is/are correct?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Statement I is incorrect, Statement II is correct"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Both statements I and II are correct"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Both statements I and II are incorrect"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Statement I is correct, Statement II is incorrect"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The main objective of \u201cGrowth with Social Justice and Equality\u201d was presented in the Ninth Five-Year Plan (1997\u20132002), whereas the Tenth Plan focused on doubling per capita income and reducing the poverty ratio. Therefore, Statement I is incorrect. Statement II is completely correct because the First Five-Year Plan (1951\u201356) was based on the Harrod\u2013Domar Model, which mainly focused on economic development through agriculture and investment."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Harrod-Domar Model**: This model emphasizes that economic growth rate depends on the level of savings and the capital-output ratio ($g = s/v$). In the First Plan, raising savings was prioritized to overcome capital bottlenecks."
+      }
+    ]
+  },
+  {
+    "id": "171",
+    "question_type": "statement_evaluation",
+    "asked_in": "SSC Stenographer 07/08/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Economic Planning & Institutions",
+    "sub_topic": "Five Year Plans",
+    "preamble": "Consider the following statements about historical Five-Year Plans in India:",
+    "statements": [
+      {
+        "id": "I",
+        "text": "The Sixth Five-Year Plan aimed at income growth and modernization of technology through various schemes."
+      },
+      {
+        "id": "II",
+        "text": "The Third Five-Year Plan failed due to various factors such as wars, rupee devaluation and food crisis."
+      }
+    ],
+    "question_text": "Which of the above statements is/are correct?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Both statements I and II are incorrect"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Statement I is correct, Statement II is incorrect"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Statement I is incorrect, Statement II is correct"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Both statements I and II are correct"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Sixth Five-Year Plan (1980\u201385) focused on \u2018Garibi Hatao\u2019 (removal of poverty) through various programmes, along with the modernisation of basic infrastructure and technological self-reliance. Earlier, the Third Five-Year Plan (1961\u201366) failed to achieve its targets due to the India\u2013China War, the India\u2013Pakistan War, and a severe drought. After the failure of the Third Plan, the government announced the \u2018Plan Holiday\u2019, and the rupee was devalued in 1966."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Rupee Devaluation (1966)**: In June 1966, under heavy balance of payments pressure and IMF advice, the Indian Rupee was devalued by 36.5% against the US Dollar to boost sliding exports after the 1965 war and drought."
+      }
+    ]
+  },
+  {
+    "id": "172",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII 02/08/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Economic Planning & Institutions",
+    "sub_topic": "Five Year Plans",
+    "question_text": "The first Five-Year Plan of India was launched in which year?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "1947"
+      },
+      {
+        "option_value": "b",
+        "option_text": "1950"
+      },
+      {
+        "option_value": "c",
+        "option_text": "1951"
+      },
+      {
+        "option_value": "d",
+        "option_text": "1955"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "First Five-Year Plan was launched in April 1951 and lasted until 1956. Based on the Harrod-Domar model, its primary focus was agricultural development, as the country was struggling with food crises and problems arising from Partition."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Target Achievement**: The First Plan was highly successful, achieving a growth rate of 3.6% against a target of 2.1%, mainly due to good monsoons and high crop yields."
+      }
+    ]
+  },
+  {
+    "id": "173",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII 31/07/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Economic Planning & Institutions",
+    "sub_topic": "Five Year Plans",
+    "question_text": "Which Five-year plan is also called Mahalanobis plan?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "First Five Year Plan"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Second Five Year Plan"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Third Five Year Plan"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Fifth Five Year Plan"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Second Five-Year Plan is known as the Mahalanobis Plan. Developed by P.C. Mahalanobis, the primary objective of this model was to achieve economic growth through heavy industries and rapid industrialisation."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Basic Industry Priority**: The plan prioritized capital goods sectors over consumer goods sectors, arguing that domestic machinery production capacity is the key bottleneck to long-term investment and output growth."
+      }
+    ]
+  },
+  {
+    "id": "174",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII 30/07/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Economic Planning & Institutions",
+    "sub_topic": "Five Year Plans",
+    "question_text": "The \u2018Mahalanobis Committee\u2019 was primarily associated with which Five-Year Plan in India?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "First Five-Year Plan"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Second Five-Year Plan"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Third Five-Year Plan"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Fourth Five-Year Plan"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Mahalanobis Committee was associated with the Second Five Year Plan (1956\u201361). This model prioritized heavy industries and industrialization. Its objective was to make India economically self-reliant by increasing domestic production and laying the foundation for long-term growth."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Inequality Assessment**: Aside from planning models, the Mahalanobis Committee on Distribution of Income and Levels of Living was set up in 1960 to investigate whether the first two plans had concentrated economic power."
+      }
+    ]
+  },
+  {
+    "id": "175",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII 02/08/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Economic Planning & Institutions",
+    "sub_topic": "Industrial Financing",
+    "question_text": "Which of the following played a key role in financing industrial projects during the Fifth Five-Year Plan in 1974 \u2013 1978?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Reserve Bank of India (RBI)"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Industrial Development Bank of India (IDBI)"
+      },
+      {
+        "option_value": "c",
+        "option_text": "State Bank of India (SBI)"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Export-Import Bank of India (EXIM Bank)"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "During the Fifth Five-Year Plan (1974-1978), the Industrial Development Bank of India (IDBI) played a key role in providing long-term loans for industrial development and large-scale projects. In the year 1976, IDBI was separated from the RBI and brought under the full ownership of the Central Government, enabling it to function with greater autonomy as the apex institution for the country\u2019s industrial financing."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **IDBI Transfer (1976)**: Initially set up as a wholly-owned subsidiary of RBI in 1964, its direct transfer to the Government of India in February 1976 enabled it to coordinate development financial institutions (DFIs) independently."
+      }
+    ]
+  },
+  {
+    "id": "176",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII 31/07/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Economic Planning & Institutions",
+    "sub_topic": "Five Year Plans",
+    "question_text": "Which of the following sectors received major attention in the 7th Five-Year Plan for creating more jobs?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Heavy industries"
+      },
+      {
+        "option_value": "b",
+        "option_text": "IT sector"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Small and Cottage industries"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Services sector"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The main slogan of the Seventh Five-Year Plan (1985-1990) was \u2018Food, Work, and Productivity\u2019. To generate more employment opportunities, priority was given to the development of Small-scale and Cottage Industries, as these sectors are labour-intensive."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Labor Absorption**: While heavy industries require massive capital inputs and have low labor absorption, Small-Scale Industries (SSIs) utilize labor-intensive techniques, making them ideal for rural employment generation."
+      }
+    ]
+  },
+  {
+    "id": "177",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII 30/07/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Economic Planning & Institutions",
+    "sub_topic": "Five Year Plans",
+    "question_text": "Who was the Finance Minister of India when the First Five-Year Plan was introduced?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Morarji Desai"
+      },
+      {
+        "option_value": "b",
+        "option_text": "C.D. Deshmukh"
+      },
+      {
+        "option_value": "c",
+        "option_text": "T.T. Krishnamachari"
+      },
+      {
+        "option_value": "d",
+        "option_text": "John Matha"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "C.D. Deshmukh was the Finance Minister during the First Five-Year Plan (1951). He was also the first Indian Governor of the Reserve Bank of India (RBI). John Matha presented the first budget of Republican India, but he had resigned before the commencement of the Plan."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Dual Legacy**: Sir Chintaman Dwarkanath Deshmukh served as the RBI Governor (1943-1949) and Union Finance Minister (1950-1956), overseeing both the transition of central banking and early planned capital allocation."
+      }
+    ]
+  },
+  {
+    "id": "178",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII 29/07/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Economic Planning & Institutions",
+    "sub_topic": "Five Year Plans",
+    "question_text": "The Monopolies and Restrictive Trade Practices (MRTP) Act was introduced during the ____ Five-Year Plan period,",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "First"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Third"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Fourth"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Seventh"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The MRTP Act was passed in 1969, which falls during the tenure of the Fourth Five-Year Plan (1969-1974). It was implemented to prevent the concentration of economic power and to control monopolies. It was later replaced by the Competition Act, 2002."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Monopoly Control**: Under the MRTP Act, firms with assets exceeding Rs. 20 crore (later raised) required prior government permission for expansions, mergers, or acquisitions, a central pillar of licensing controls."
+      }
+    ]
+  },
+  {
+    "id": "179",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII 28/07/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Economic Planning & Institutions",
+    "sub_topic": "Five Year Plans",
+    "question_text": "The District Industries Centers (DICs) were established during _____ the Five-Year Plan.",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Fifth"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Sixth"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Seventh"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Eighth"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The District Industries Centre (DIC) was established on May 1, 1978, during the Fifth Five-Year Plan (1974\u201379), under the Industrial Policy of 1977. Its primary objective is to provide assistance to MSMEs and small-scale industries in rural and semi-urban areas, promote local entrepreneurship, and facilitate employment generation."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Single Window**: DICs were designed as single-window focal points at the district level to provide all services and facilities to rural entrepreneurs, including raw material supply, credit facilitation, and machinery procurement."
+      }
+    ]
+  },
+  {
+    "id": "180",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII 25/07/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Economic Planning & Institutions",
+    "sub_topic": "Five Year Plans",
+    "question_text": "The National Rural Employment Programme (NREP) was initiated in the _____ Five-Year Plan,",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Fifth"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Sixth"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Seventh"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Eighth"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The National Rural Employment Programme (NREP) was launched in October 1980 by the then Prime Minister Indira Gandhi, and it became a regular programme from April 1981. This programme was initiated during the Sixth Five-Year Plan (1980-85)."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Eradication Strategy**: The NREP aimed to tackle rural unemployment and underemployment directly by creating community assets (roads, schools) in rural areas, replacing the earlier Food for Work Programme."
+      }
+    ]
+  },
+  {
+    "id": "181",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII 24/07/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Economic Planning & Institutions",
+    "sub_topic": "Five Year Plans",
+    "question_text": "Which of the following foreign countries assisted India in the establishment of heavy industries during the Second Five-Year Plan?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "USA, Japan, and Uk"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Soviet Union, UK, and West Germany"
+      },
+      {
+        "option_value": "c",
+        "option_text": "China and Bangladesh"
+      },
+      {
+        "option_value": "d",
+        "option_text": "France and New Zealand"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Second Five Year Plan (1956\u20131961) was based on the Mahalanobis model, which aimed at rapid industrialisation and the development of heavy industries. During the initial industrial expansion, India received technical and financial cooperation from the Soviet Union, Britain, and West Germany, which laid the foundation for heavy industries in the country. Through this cooperation, the Bhilai, Rourkela, and Durgapur steel plants were established."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Steel Plant Linkages**:\n  - **Bhilai Steel Plant** (Chhattisgarh): Assisted by the **Soviet Union** (USSR).\n  - **Rourkela Steel Plant** (Odisha): Assisted by **West Germany** (Krupp and Demag).\n  - **Durgapur Steel Plant** (West Bengal): Assisted by the **United Kingdom** (UK)."
+      }
+    ]
+  },
+  {
+    "id": "182",
+    "question_type": "standard",
+    "asked_in": "SSC CHSL TIER-I, 30/11/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Economic Planning & Institutions",
+    "sub_topic": "Five Year Plans",
+    "question_text": "On whose ideas was the second five year plan based?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Chaudhari Charan Singh"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Sardar Vallabh Bhai Patel"
+      },
+      {
+        "option_value": "c",
+        "option_text": "K Kamraj"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Prasanta Chandra Mahalanobis"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Second Five-Year Plan (1956\u20131961) of India was based on the ideas and model of the famous Indian statistician, Prasanta Chandra Mahalanobis. This plan is also known as the \u2018Mahalanobis Model\u2019, which laid primary emphasis on the development of heavy industries and rapid industrialization instead of agriculture."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Four-Sector Model**: Mahalanobis developed a mathematical four-sector economic model that allocated investment capital among investment-goods industries, factory consumer goods, household/cottage industries, and agricultural/service sectors."
+      }
+    ]
+  },
+  {
+    "id": "183",
+    "question_type": "standard",
+    "asked_in": "SSC CHSL TIER-I, 30/11/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Economic Planning & Institutions",
+    "sub_topic": "Five Year Plans",
+    "question_text": "In India, the second five year plan ended in which year?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "1950"
+      },
+      {
+        "option_value": "b",
+        "option_text": "1955"
+      },
+      {
+        "option_value": "c",
+        "option_text": "1961"
+      },
+      {
+        "option_value": "d",
+        "option_text": "1972"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "India\u2019s Second Five Year Plan concluded in 1961, with its time period spanning from 1956 to 1961. This plan was based on the model of the famous economist P.C. Mahalanobis and its primary focus was on the development of heavy industries and rapid industrialisation."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Growth Target**: The plan targeted an annual GDP growth rate of 4.5% and achieved an actual growth rate of 4.27%, representing a solid performance despite a foreign exchange crunch in 1957-58."
+      }
+    ]
+  },
+  {
+    "id": "184",
+    "question_type": "standard",
+    "asked_in": "SSC CPO TIER-I, 09/12/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Economic Planning & Institutions",
+    "sub_topic": "Five Year Plans",
+    "question_text": "Which of the following five year plan of India started in 1969?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "First"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Second"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Fourth"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Sixth"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Fourth Five-Year Plan of India was launched in 1969, which lasted until 1974 and was based on the \u2018Gadgil Formula\u2019. Started after three \u2018Plan Holidays\u2019 from 1966 to 1969, the main objective of this plan was \u201cGrowth with Stability\u201d and the \u201cProgressive achievement of self-reliance\u201d."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Gadgil Formula**: This formula determined the allocation of central plan assistance among states, giving 60% weight to population, 10% to per capita tax effort, 10% to state per capita income, and 10% to special state problems."
+      }
+    ]
+  },
+  {
+    "id": "185",
+    "question_type": "statement_evaluation",
+    "asked_in": "SSC CPO TIER-I, 09/12/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Economic Planning & Institutions",
+    "sub_topic": "Five Year Plans",
+    "preamble": "Consider the economic challenges faced by India in the early 1990s:",
+    "statements": [
+      {
+        "id": "I",
+        "text": "Worsening balance of payment position."
+      },
+      {
+        "id": "II",
+        "text": "Rising debt burden."
+      }
+    ],
+    "question_text": "Which of the following was the key issue during launch of eighth five year plan of India?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Only I"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Only II"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Both I and II"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Neither I nor II"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "During the launch of India\u2019s Eighth Five-Year Plan (1992\u20131997), the country was grappling with severe economic challenges such as a serious Balance of Payments (BoP) crisis and an increasing foreign debt burden. Due to these adverse conditions, this plan could only begin with a delay of two years from its scheduled time (1990)."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Plan Delay (1990-1992)**: Political instability at the Center and the 1991 balance of payments crisis delayed the Eighth Plan. Instead, two Annual Plans were implemented in 1990-91 and 1991-92."
+      }
+    ]
+  },
+  {
+    "id": "186",
+    "question_type": "standard",
+    "asked_in": "SSC CHSL TIER - I, 29/11/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Economic Planning & Institutions",
+    "sub_topic": "Five Year Plans",
+    "question_text": "Which of the following five year plan of India commenced at a time when the global economy was going through a second financial crisis?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "First"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Third"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Fourth"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Twelfth"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "India\u2019s Twelfth Five Year Plan (2012 \u2013 2017) was launched at a time when the global economy was struggling with the Eurozone debt crisis and instability arising after the 2008 global financial crisis. Due to this external economic slowdown, the growth target of the Twelfth Plan was reduced from the initial 9% to 8%."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **The Final Plan**: The Twelfth Five-Year Plan was the final Five-Year Plan of India. Its central theme was **\u201cFaster, More Inclusive and Sustainable Growth\u201d**."
+      }
+    ]
+  },
+  {
+    "id": "187",
+    "question_type": "statement_evaluation",
+    "asked_in": "SSC CHSL TIER - I, 29/11/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Economic Planning & Institutions",
+    "sub_topic": "Five Year Plans",
+    "preamble": "Consider the historical bottlenecks that impacted early Indian agricultural and planned expansion:",
+    "statements": [
+      {
+        "id": "I",
+        "text": "Indo-Pakistan Conflict."
+      },
+      {
+        "id": "II",
+        "text": "Two successive years of drought."
+      }
+    ],
+    "question_text": "What was the reason for the disruption in Third five year Plan?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Only I"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Only II"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Both I and II"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Neither I nor II"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The main reason for the disruption in the Third Five-Year Plan (1961-1966) was the Indo-Pakistan conflict (1965) and the severe drought that occurred for two consecutive years (1965-66) during the same period. Due to these crises, resources had to be diverted from developmental activities toward defense, as a result of which this plan failed to achieve its targets."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Plan Shocks**: The Third Plan was also impacted by the Sino-Indian War of 1962. This trilogy of crises (1962 war, 1965 war, and 1965-66 drought) completely exhausted public reserves, forcing the declaration of the 1966-69 Plan Holiday."
+      }
+    ]
+  },
+  {
+    "id": "188",
+    "question_type": "standard",
+    "asked_in": "SSC CHSL TIER-I, 28/11/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Economic Planning & Institutions",
+    "sub_topic": "Five Year Plans",
+    "question_text": "The planning in the real sense began with______ five year plan in India.",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "second"
+      },
+      {
+        "option_value": "b",
+        "option_text": "fifth"
+      },
+      {
+        "option_value": "c",
+        "option_text": "eighth"
+      },
+      {
+        "option_value": "d",
+        "option_text": "tenth"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "In real terms, planning in India began with the Second Five-Year Plan (1956-1961), as it presented a clear long-term framework for industrial development. This plan was based on the P.C. Mahalanobis Model, which focused on rapid industrialisation through the development of basic and heavy industries."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Structural Pivot**: While the First Plan was an emergency plan focusing on agricultural rehabilitation, the Second Plan was a structural pivot that introduced a formal macroeconomic model to steer the economy's long-term growth path."
+      }
+    ]
+  },
+  {
+    "id": "189",
+    "question_type": "standard",
+    "asked_in": "SSC CHSL TIER - I, 27/11/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Economic Planning & Institutions",
+    "sub_topic": "Five Year Plans",
+    "question_text": "The ninth five year plan of India was launched in\u2013.",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "1985"
+      },
+      {
+        "option_value": "b",
+        "option_text": "1992"
+      },
+      {
+        "option_value": "c",
+        "option_text": "1997"
+      },
+      {
+        "option_value": "d",
+        "option_text": "2003"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "India\u2019s Ninth Five-Year Plan was launched in 1997, covering the period from 1997 to 2002. The primary objective of this plan was to ensure \u2018growth with social justice and equality\u2019, with a special focus on infrastructure and agricultural development."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Target vs Actual**: The Ninth Plan targeted an annual GDP growth rate of 6.5% but achieved an actual growth rate of 5.35%, primarily due to the 1997 East Asian financial crisis and agricultural monsoonal changes."
+      }
+    ]
+  },
+  {
+    "id": "190",
+    "question_type": "standard",
+    "asked_in": "SSC CHSL TIER-I, 24/11/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Economic Planning & Institutions",
+    "sub_topic": "Five Year Plans",
+    "question_text": "Who among the following was the chairman of the planning commission under fourth five year plan?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Indira Gandhi"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Pitambar Pant"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Gulzarilal Nanda"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Morarji Desai"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "During the Fourth Five-Year Plan (1969\u20131974), Indira Gandhi was the Chairperson of the Planning Commission, as the Prime Minister of India serves as the ex-officio Chairperson of this body. During the tenure of this plan, the goals of \u2018growth with stability\u2019 and \u2018self-reliance\u2019 were set; additionally, the nationalization of 14 major banks also took place in 1969 during this period."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Historical context**: This plan was notable for intense structural shifts, including the 1969 Bank Nationalization and the 1971 Indo-Pak war (which led to the birth of Bangladesh), causing a massive influx of refugees and severe strain on plan resources."
+      }
+    ]
+  }
+]

@@ -304,6 +304,8 @@ def load_questions():
 
     print("=" * 60)
     print("Import complete.")
+    
+    return inserted, len(skipped), len(questions)
 
 
 # ============================================================

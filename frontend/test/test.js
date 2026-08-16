@@ -145,12 +145,13 @@ async function init() {
 
   if (!testId) { redirectHome("Invalid test URL."); return; }
 
+  let testData;
   try {
     const res = await fetch(`/api/tests/${testId}`);
     if (!res.ok) throw new Error("Failed to fetch test data");
-    const data = await res.json();
+    testData = await res.json();
     
-    if (!data.isMockTest) {
+    if (!testData.isMockTest) {
       quizModeBtn.style.display = "none";
     }
   } catch (err) {
@@ -163,25 +164,20 @@ async function init() {
 
   if (modeParam === "analysis" && attemptParam) {
     // ANALYSIS MODE — load existing attempt
-    await initAnalysisMode(attemptParam);
+    await initAnalysisMode(attemptParam, testData);
   } else {
     // NORMAL MODE — fresh or retake
-    await initNormalMode();
+    await initNormalMode(testData);
   }
 }
 
 // ── Normal mode ───────────────────────────────────────────────
 
-async function initNormalMode() {
+async function initNormalMode(fetchedData) {
   activeMode = "normal";
 
-  // Fetch questions
-  let fetchedData;
-  try {
-    const res = await fetch(`/api/tests/${testId}`);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    fetchedData = await res.json();
-  } catch (err) {
+  // Use the test data fetched in init()
+  if (!fetchedData) {
     redirectHome("Could not load this test.");
     return;
   }
@@ -215,19 +211,15 @@ async function initNormalMode() {
 
 // ── Analysis mode ─────────────────────────────────────────────
 
-async function initAnalysisMode(attemptParamId) {
+async function initAnalysisMode(attemptParamId, questionsData) {
   activeMode = "analysis";
   attemptId  = attemptParamId;
 
-  // Fetch questions and saved attempt in parallel
-  let questionsData, attemptData;
+  // Fetch saved attempt
+  let attemptData;
   try {
-    const [qRes, aRes] = await Promise.all([
-      fetch(`/api/tests/${testId}`),
-      fetch(`/api/attempts/${attemptId}`),
-    ]);
-    if (!qRes.ok || !aRes.ok) throw new Error("Load failed");
-    questionsData = await qRes.json();
+    const aRes = await fetch(`/api/attempts/${attemptId}`);
+    if (!aRes.ok) throw new Error("Load failed");
     attemptData   = await aRes.json();
   } catch (err) {
     redirectHome("Could not load the test or attempt.");
@@ -633,10 +625,11 @@ function renderQuestionContent(el, q) {
       });
       el.appendChild(ol);
     }
-    if (c.sub_question) {
+    const subQ = c.sub_question || c.text;
+    if (subQ) {
       const sq = document.createElement("p");
       sq.className = "q-sub-question";
-      sq.textContent = c.sub_question;
+      sq.textContent = subQ;
       el.appendChild(sq);
     }
 
@@ -784,11 +777,10 @@ function renderExplanation(q) {
   if (Array.isArray(blocks) && blocks.length) {
     blocks.forEach(block => {
       if (block.type === "text") {
-        const p = document.createElement("p");
-        p.className = "exp-text-block";
-        p.style.whiteSpace = "pre-wrap";
-        p.textContent = block.content;
-        expContent.appendChild(p);
+        const div = document.createElement("div");
+        div.className = "exp-text-block markdown-body";
+        div.innerHTML = DOMPurify.sanitize(marked.parse(block.content));
+        expContent.appendChild(div);
 
       } else if (block.type === "table") {
         const table = document.createElement("table");
@@ -820,16 +812,14 @@ function renderExplanation(q) {
         expContent.appendChild(table);
       }
     });
-    return;
+  } else if (q.explanation) {
+    const div = document.createElement("div");
+    div.className = "exp-text-block markdown-body";
+    div.innerHTML = DOMPurify.sanitize(marked.parse(q.explanation));
+    expContent.appendChild(div);
   }
 
-  // Legacy fallback
-  if (q.explanation) {
-    const p = document.createElement("p");
-    p.style.whiteSpace = "pre-wrap";
-    p.textContent = q.explanation;
-    expContent.appendChild(p);
-  }
+  if (window.renderMath) window.renderMath(expContent);
 }
 
 // ============================================================
@@ -953,6 +943,7 @@ function loadQuestion() {
   }
 
   renderPalette();
+  if (window.renderMath) window.renderMath();
 }
 
 function selectAnswer(key) {
@@ -1220,15 +1211,27 @@ async function confirmSubmit() {
   });
 }
 
+function checkCorrectness(q, ans) {
+  if (ans === null || ans === undefined) return false;
+  if (Array.isArray(ans)) return JSON.stringify(ans) === q.correctAnswer;
+  return ans === q.correctAnswer;
+}
+
 async function submitAttempt() {
-  const answers = questions.map((q, i) => ({
-    questionId:       q.questionId,
-    selectedAnswer:   userAnswers[i],
-    isCorrect:        userAnswers[i] !== null && userAnswers[i] === q.correctAnswer,
-    wasMarkedReview:  everMarked[i],
-    isWatchOut:       isWatchOut[i],
-    timeSpentSeconds: questionTimeSpent[i],
-  }));
+  const answers = questions.map((q, i) => {
+    let ans = userAnswers[i];
+    if (Array.isArray(ans)) {
+      ans = JSON.stringify(ans);
+    }
+    return {
+      questionId:       q.questionId,
+      selectedAnswer:   ans,
+      isCorrect:        checkCorrectness(q, userAnswers[i]),
+      wasMarkedReview:  everMarked[i],
+      isWatchOut:       isWatchOut[i],
+      timeSpentSeconds: questionTimeSpent[i],
+    };
+  });
 
   const payload = {
     testId,

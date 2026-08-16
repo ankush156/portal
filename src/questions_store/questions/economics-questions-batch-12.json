@@ -1,0 +1,1195 @@
+[
+  {
+    "id": "631",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII 26/07/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Important Indices",
+    "sub_topic": "Welfare Indicators",
+    "question_text": "Which of the following is NOT typically considered a factor in the World Happiness Index?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Economic status"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Social support"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Sports performance"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Freedom to make life choices"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "A country\u2019s sports performance is not considered a basis for the \u2018Happiness Index\u2019 released by the World Happiness Report. The Happiness Index primarily ranks countries based on six variables: social support, income (GDP per capita), healthy life expectancy, freedom to make life choices, generosity, and perception/absence of corruption."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Mnemonic for WHR Pillars**: **S-I-L-F-G-C** (Social support, Income, Life expectancy, Freedom, Generosity, Corruption perception).\n- **Data Source**: Evaluates subjective well-being across over 140 nations utilizing survey sample measurements from the Gallup World Poll."
+      }
+    ]
+  },
+  {
+    "id": "632",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII 29/07/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Important Indices",
+    "sub_topic": "Welfare Indicators",
+    "question_text": "Which of the following social factors is explicitly evaluated in the World Happiness Index?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Currency exchange stability"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Trust in relationships and social support"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Tax collection rate"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Level of industrialization"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The six key factors of the World Happiness Index are GDP per capita, social support (measured as trust in relationships and having someone to count on in times of trouble), healthy life expectancy, freedom to make life choices, generosity, and perception of corruption."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Social Support Question**: The social support metric is assessed by asking respondents: 'If you were in trouble, do you have relatives or friends you can count on to help you when you need them, or not?'"
+      }
+    ]
+  },
+  {
+    "id": "633",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII 30/07/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Important Indices",
+    "sub_topic": "Welfare Indicators",
+    "question_text": "What does the Happiness Index primarily measure?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "National aggregate income"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Industrial growth rate"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Subjective well-being"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Demographic population density"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Happiness Index of the \u2018World Happiness Report\u2019 measures the personal life satisfaction and subjective well-being of citizens, primarily based on surveys from the Gallup World Poll. It does not rely solely on economic data but uses the Cantril Ladder method, where people evaluate their lives on a scale of 0 to 10."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Subjective Well-being (SWB)**: Prioritizes citizens' self-reported emotional state and life evaluation over objective economic outputs (like GDP), urging a transition towards citizen-centric policy-making."
+      }
+    ]
+  },
+  {
+    "id": "634",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII 02/08/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Important Indices",
+    "sub_topic": "Business Environment",
+    "question_text": "According to the Economist Intelligence Unit (EIU), which country showed the most significant improvement in its business environment over the past 20 years?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "India"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Vietnam"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Romania"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Serbia"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Over the last two decades, Vietnam strengthened its manufacturing sector and adopted liberal policies for foreign investment. According to the EIU report, it has emerged as a major global manufacturing hub in South-East Asia."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Investment Magnet Factors**: Vietnam's rapid upward trajectory was driven by free trade agreements (FTAs), low labor costs, regulatory streamlining, and its strategic position in global electronic supply chains."
+      }
+    ]
+  },
+  {
+    "id": "635",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII 24/07/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Important Indices",
+    "sub_topic": "Welfare Indicators",
+    "question_text": "Which of the following is NOT one of the nine domains measured by the Gross National Happiness (GNH) index of Bhutan?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Health"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Ecological diversity and resilience"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Broadband internet speed"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Psychological well-being"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Internet speed is not included in the domains measured by the Happiness Index. The measurement of the Happiness Index (Gross National Happiness - GNH) is primarily based on 9 domains which include psychological well-being, health, education, cultural diversity and resilience, time use, good governance, community vitality, ecological diversity and resilience (environment), and living standards."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **9 GNH Domains**: 1. Psychological Well-being, 2. Health, 3. Education, 4. Time Use, 5. Cultural Diversity and Resilience, 6. Good Governance, 7. Community Vitality, 8. Ecological Diversity and Resilience, 9. Living Standards."
+      }
+    ]
+  },
+  {
+    "id": "636",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII 26/07/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Important Indices",
+    "sub_topic": "Welfare Indicators",
+    "question_text": "What is the main focus of the World Happiness Index?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Tracking decadal population growth"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Measuring subjective happiness and well-being"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Calculating central government tax income"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Checking secondary school performance indicators"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The World Happiness Report is an annual report released by the Sustainable Development Solutions Network (SDSN) since 2012. It ranks happiness in more than 140 countries based on people\u2019s self-assessment (Cantril Ladder question) using data from the Gallup World Poll. Its primary goal is to include happiness and well-being in government policy to measure social progress."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Milestone Launch**: The first World Happiness Report was released on April 1, 2012, following the UN High-Level Meeting on 'Well-being and Happiness: Defining a New Economic Paradigm' sponsored by Bhutan."
+      }
+    ]
+  },
+  {
+    "id": "637",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII 28/07/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Important Indices",
+    "sub_topic": "Welfare Indicators",
+    "question_text": "Which organization publishes the annual \u2018World Happiness Report\u2019 that ranks countries based on their citizens\u2019 happiness levels?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "United Nations Development Programme (UNDP)"
+      },
+      {
+        "option_value": "b",
+        "option_text": "World Health Organization (WHO)"
+      },
+      {
+        "option_value": "c",
+        "option_text": "United Nations Sustainable Development Solutions Network (SDSN)"
+      },
+      {
+        "option_value": "d",
+        "option_text": "World Economic Forum (WEF)"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The World Happiness Report is published by the United Nations Sustainable Development Solutions Network (SDSN). The ranking of countries is based on six factors: GDP per capita, social support, healthy life expectancy, freedom to make life choices, generosity, and perception of corruption."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **SDSN Mandate**: Operating under the auspices of the UN Secretary-General, SDSN mobilizes scientific and technical expertise from academia, civil society, and the private sector to promote practical solutions for Sustainable Development Goals (SDGs)."
+      }
+    ]
+  },
+  {
+    "id": "638",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII 01/08/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Important Indices",
+    "sub_topic": "Business Environment",
+    "question_text": "Which organization publishes the Ease of Doing Business (EODB) report?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "International Monetary Fund (IMF)"
+      },
+      {
+        "option_value": "b",
+        "option_text": "World Bank Group"
+      },
+      {
+        "option_value": "c",
+        "option_text": "World Trade Organization (WTO)"
+      },
+      {
+        "option_value": "d",
+        "option_text": "United Nations Development Programme (UNDP)"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Ease of Doing Business (EoDB) report was an initiative of the World Bank Group that assessed the regulatory environment in 190 countries. Due to data irregularities, it was discontinued in 2021 and has been replaced by the \u2018Business Ready\u2019 (B-READY) report."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **B-READY Launch**: Following the suspension of EODB, the World Bank introduced the Business Ready (B-READY) framework, reflecting a more comprehensive and balanced model evaluating private sector development."
+      }
+    ]
+  },
+  {
+    "id": "639",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII 02/08/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Important Indices",
+    "sub_topic": "Business Environment",
+    "question_text": "What does a high score in the Ease of Doing Business (EODB) index indicate?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "A highly complex and restrictive regulatory system"
+      },
+      {
+        "option_value": "b",
+        "option_text": "An environment characterized by extreme tax levels"
+      },
+      {
+        "option_value": "c",
+        "option_text": "A simpler, more friendly regulatory environment for businesses"
+      },
+      {
+        "option_value": "d",
+        "option_text": "An economy heavily dependent on public sector employment"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Ease of Doing Business (EoDB) is an index that measures how simple or complex it is to follow business regulations in a country. A high score indicates a business-friendly regulatory system, where obtaining licenses, paying taxes, and enforcing contracts is straightforward."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **10 Core Indicators**: EODB evaluated 10 indicators: Starting a business, Dealing with construction permits, Getting electricity, Registering property, Getting credit, Protecting minority investors, Paying taxes, Trading across borders, Enforcing contracts, and Resolving insolvency."
+      }
+    ]
+  },
+  {
+    "id": "640",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII 01/08/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Important Indices",
+    "sub_topic": "Welfare Indicators",
+    "question_text": "What is the ranking of India in the World Happiness Report 2025 published in March 2025?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "109th"
+      },
+      {
+        "option_value": "b",
+        "option_text": "118th"
+      },
+      {
+        "option_value": "c",
+        "option_text": "126th"
+      },
+      {
+        "option_value": "d",
+        "option_text": "144th"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "India is ranked 118th out of 147 countries in the 2025 report, showing an improvement from the 126th rank in 2024."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Trend Analysis**: India's improvement (from 126th to 118th) is driven by increased digitization of welfare services, financial inclusion expansion, and slightly improved social support perceptions, though it remains lower than several South Asian neighbors."
+      }
+    ]
+  },
+  {
+    "id": "641",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII 01/08/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Important Indices",
+    "sub_topic": "Human Development Index",
+    "question_text": "What does the acronym HDI stand for in economic development?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Human Development Indicator"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Human Demographic Index"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Human Development Index"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Human Distribution Index"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The full form of HDI is the Human Development Index. It was developed in 1990 by economists Mahbub-ul-Haq and Amartya Sen to measure a country\u2019s progress based on people\u2019s standard of living rather than just GDP."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Formula Design**: HDI is calculated as the geometric mean of three normalized indices: Life Expectancy Index (health), Education Index (mean and expected years of schooling), and GNI Per Capita Index (standard of living)."
+      }
+    ]
+  },
+  {
+    "id": "642",
+    "question_type": "standard",
+    "asked_in": "SSC CHSL TIER - I, 29/11/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Important Indices",
+    "sub_topic": "Subnational Innovation",
+    "question_text": "The India Innovation Index is jointly released by NITI Aayog and which other organization?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Institute for Competitiveness"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Council of Scientific & Industrial Research (CSIR)"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Ministry of Education"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Reserve Bank of India"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The India Innovation Index is jointly released by NITI Aayog and the Institute for Competitiveness. This index ranks states and union territories based on their innovation performance, using pillars such as \u2018Enablers\u2019 and \u2018Performance\u2019."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Pillar Framework**:\n  - **Enablers (5 pillars)**: Human Capital, Investment, Knowledge Workers, Business Environment, Safety and Legal Environment.\n  - **Performance (2 pillars)**: Knowledge Output, Knowledge Diffusion."
+      }
+    ]
+  },
+  {
+    "id": "643",
+    "question_type": "standard",
+    "asked_in": "SSC CHSL TIER - I, 26/11/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Important Indices",
+    "sub_topic": "Subnational Fiscal Health",
+    "question_text": "The Fiscal Health Index (FHI) 2025, which ranks 18 major Indian states on their financial performance, has been released by which organization?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "NITI Aayog"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Reserve Bank of India"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Ministry of Finance"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Fourteenth Finance Commission"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Fiscal Health Index (FHI) 2025, released by NITI Aayog (based on data from the financial year 2022-23), is a comprehensive evaluation of the financial performance of Indian states. In this index, states are ranked based on five critical sub-indices, such as quality of expenditure, revenue collection, and debt sustainability. A total of 18 major states have been included in this assessment."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **FHI Objectives**: Highlights fiscal deficits, debt-to-GSDP ratios, and tax self-reliance, driving states to introduce robust fiscal reforms and check unproductive revenue expenditure."
+      }
+    ]
+  },
+  {
+    "id": "644",
+    "question_type": "standard",
+    "asked_in": "SSC PHASE XIII  24/07/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Important Indices",
+    "sub_topic": "Subnational SDG Progress",
+    "question_text": "What is the primary function of the Sustainable Development Goals (SDGs) India Index published by NITI Aayog?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Measuring national foreign trade performance"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Ranking Indian states/UTs on their progress toward global SDGs"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Monitoring public sector enterprises disinvestment targets"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Reporting on the quarterly outcomes of monetary policies"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The SDG India Index, released by NITI Aayog, measures the progress of India\u2019s States and Union Territories toward achieving the 17 Sustainable Development Goals (SDGs) set by the United Nations. Based on their scores, states are divided into four categories: Aspirant, Performer, Front Runner, and Achiever."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Classification Categories**: States are scored between 0 and 100:\n  - **Aspirant**: 0\u201349\n  - **Performer**: 50\u201364\n  - **Front Runner**: 65\u201399\n  - **Achiever**: 100."
+      }
+    ]
+  },
+  {
+    "id": "645",
+    "question_type": "assertion_reason",
+    "asked_in": "SSC CGL TIER-I, 20/09/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Important Indices",
+    "sub_topic": "Human Development Index",
+    "preamble": "Read the below statements marked as Assertion (A) and Reason (R). Mark the correct options:",
+    "assertion": "The Human Development Index (HDI) can increase even if income drops.",
+    "reason": "Improvements in life expectancy and education can offset income decline.",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Both A and R are true, and R is the correct explanation of A"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Both A and R are true, but R is not the correct explanation of A"
+      },
+      {
+        "option_value": "c",
+        "option_text": "A is true, but R is false"
+      },
+      {
+        "option_value": "d",
+        "option_text": "A is false, but R is true"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "There are three main dimensions of the Human Development Index (HDI): health (life expectancy), education and standard of living (per capita income). Since HDI is an average of these three, if a country\u2019s income declines, but there is significant improvement in health facilities and literacy rates, the overall HDI score can increase. Thus, Reason (R) is true and is the correct explanation of Assertion (A)."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Average Method**: The UNDP calculates HDI using the geometric mean of the three dimensions. The use of geometric mean ensures that poor performance in one dimension is not fully hidden by high performance in another."
+      }
+    ]
+  },
+  {
+    "id": "646",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER - I, 18/09/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Important Indices",
+    "sub_topic": "Global Trade Logistics",
+    "question_text": "Which new element was incorporated in the 2023 edition of the Logistics Performance Index (LPI)?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "It evaluates only land-based transport systems"
+      },
+      {
+        "option_value": "b",
+        "option_text": "It ranks countries based on tourism potential"
+      },
+      {
+        "option_value": "c",
+        "option_text": "It includes indicators measuring trade speed using big data"
+      },
+      {
+        "option_value": "d",
+        "option_text": "It excludes lower-income economies from the analysis"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "In the seventh edition of the Logistics Performance Index (LPI) 2023, \u2018Big Data\u2019 has been used for the first time. It includes new indicators that measure the speed of trade and the efficiency of the supply chain through data obtained from the actual tracking of ships, air cargo, and postal packages, making traditional survey-based assessments more accurate."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **LPI Framework**: Published biennially by the World Bank. Evaluates 6 indicators: Customs, Infrastructure, International Shipments, Logistics Competence, Tracking & Tracing, and Timeliness."
+      }
+    ]
+  },
+  {
+    "id": "647",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-II 18/01/2026",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Important Indices",
+    "sub_topic": "Human Development Index",
+    "question_text": "Which indicators are used to measure the \u2018Knowledge\u2019 dimension of the Human Development Index?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Mean years of schooling and Expected years of schooling"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Student-to-teacher ratio in secondary education"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Number of universities and research publications"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Adult literacy rate and primary school enrollment"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Human Development Index (HDI) is released by the United Nations Development Programme (UNDP). To measure its \u2018knowledge\u2019 dimension, two specific indicators are used: Mean Years of Schooling (reflects the average number of years spent in school by adults aged 25 years or older) and Expected Years of Schooling (estimate of the total potential years a child is expected to spend in school from the age of entry)."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Dimension Limits**: The minimum and maximum limits used for normalization in HDI are:\n  - **Mean years of schooling**: Min 0, Max 15.\n  - **Expected years of schooling**: Min 0, Max 18."
+      }
+    ]
+  },
+  {
+    "id": "648",
+    "question_type": "assertion_reason",
+    "asked_in": "SSC CGL TIER - I, 17/09/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Important Indices",
+    "sub_topic": "Human Development Index",
+    "preamble": "Read the below statements marked as Assertion (A) and Reason (R). Mark the correct options:",
+    "assertion": "Human Development Index (HDI) in India improved significantly post-2010.",
+    "reason": "The methodology was revised globally to include inequality-adjusted Human Development Index (IHDI).",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Both A and R are true, and R is the correct explanation of A"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Both A and R are true, but R is not the correct explanation of A"
+      },
+      {
+        "option_value": "c",
+        "option_text": "A is true, but R is false"
+      },
+      {
+        "option_value": "d",
+        "option_text": "A is false, but R is true"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "India\u2019s Human Development Index (HDI) has improved since 2010 due to growth in education, health, and per capita income, making Assertion (A) true. In the year 2010, a new methodology for the Inequality-adjusted HDI (IHDI) was introduced by the UNDP; therefore, Reason (R) is also true. However, the improvement in India\u2019s score is primarily due to domestic development and social welfare schemes, rather than just the revision in the calculation methodology. Therefore, R is not the correct explanation of A."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **IHDI Introduction**: Launched in the 20th anniversary Human Development Report (2010) to adjust GNI, education, and life expectancy indices for internal distribution inequalities, discount-scoring unequal societies."
+      }
+    ]
+  },
+  {
+    "id": "649",
+    "question_type": "assertion_reason",
+    "asked_in": "SSC CGL TIER-I, 12/09/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Government Schemes",
+    "sub_topic": "Food Portability",
+    "preamble": "Read the below statements marked as Assertion (A) and Reason (R). Mark the correct options:",
+    "assertion": "The One Nation One Ration Card (ONORC) ensures portability of food grains.",
+    "reason": "It uses Aadhaar-enabled biometric authentication.",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Both A and R are true, and R is the correct explanation of A"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Both A and R are true, but R is not the correct explanation of A"
+      },
+      {
+        "option_value": "c",
+        "option_text": "A is true, but R is false"
+      },
+      {
+        "option_value": "d",
+        "option_text": "A is false, but R is true"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The \u201cOne Nation One Ration Card (ONORC)\u201d scheme ensures the portability of food grains across the country so that beneficiaries can receive rations from any state. This system is linked to Aadhaar-enabled Biometric Authentication (AeBA), which verifies the identity. Since AeBA is the primary enabler of portability, R is the correct explanation of A."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **National Portability Loop**: Integrates Fair Price Shops (FPS) with electronic Point of Sale (ePoS) terminals, allowing migrant NFSA cardholders to withdraw food grains anywhere in India, checking double-entitlements."
+      }
+    ]
+  },
+  {
+    "id": "650",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 12/09/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Government Schemes",
+    "sub_topic": "Farmer Pension",
+    "question_text": "What is the age range for farmers to enrol in the Pradhan Mantri Kisan Maandhan Yojana (PM-KMY)?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "18-30 years"
+      },
+      {
+        "option_value": "b",
+        "option_text": "18-40 years"
+      },
+      {
+        "option_value": "c",
+        "option_text": "21-45 years"
+      },
+      {
+        "option_value": "d",
+        "option_text": "25-50 years"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Small and marginal farmers between the age of 18 to 40 years can enroll in the Pradhan Mantri Kisan Maandhan Yojana (PM-KMY). They receive a monthly pension of 3,000 rupees at the age of 60 years. The farmer has to make a contribution of 55-200 rupees per month, and the Central Government provides an equal matching contribution."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Voluntary Pension Scheme**: Managed by Life Insurance Corporation of India (LIC) as pension fund manager. Features a family pension option where the spouse gets 50% of the pension upon the farmer's death."
+      }
+    ]
+  },
+  {
+    "id": "651",
+    "question_type": "assertion_reason",
+    "asked_in": "SSC CGL TIER-I, 12/09/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Government Schemes",
+    "sub_topic": "Air Connectivity",
+    "preamble": "Read the below statements marked as Assertion (A) and Reason (R). Mark the correct options:",
+    "assertion": "UDAN Scheme improves regional air connectivity.",
+    "reason": "It provides financial viability gap funding to airlines.",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Both A and R are true, and R is the correct explanation of A"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Both A and R are true, but R is not the correct explanation of A"
+      },
+      {
+        "option_value": "c",
+        "option_text": "A is true, but R is false"
+      },
+      {
+        "option_value": "d",
+        "option_text": "A is false, but R is true"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The objective of the UDAN (Ude Desh ka Aam Nagrik) scheme is to enhance regional air connectivity and provide affordable air services. For this purpose, the government provides Viability Gap Funding (VGF) to airlines so that they can operate flights at lower fares. This VGF directly subsidizes fare limits; thus, R is the correct explanation of A."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **VGF Levy Mechanism**: Funded via a nominal levy on scheduled flights operating on major routes, redirecting capital to support underserved airports (RCDF - Regional Connectivity Fund)."
+      }
+    ]
+  },
+  {
+    "id": "652",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 14/09/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Government Schemes",
+    "sub_topic": "Organic Farming",
+    "question_text": "Which of the following schemes is implemented to promote organic farming in India?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "PM-KMY (Pradhan Mantri Kisan Maandhan Yojana)"
+      },
+      {
+        "option_value": "b",
+        "option_text": "PKVY (Paramparagat Krishi Vikas Yojana)"
+      },
+      {
+        "option_value": "c",
+        "option_text": "SHC (Soil Health Card Scheme)"
+      },
+      {
+        "option_value": "d",
+        "option_text": "ATMA (Agricultural Technology Management Agency)"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Paramparagat Krishi Vikas Yojana (PKVY) was launched in 2015 by the Ministry of Agriculture and Farmers Welfare. It is a sub-component of the National Mission for Sustainable Agriculture (NMSA). Its objective is to encourage farmers to adopt organic farming, so that dependence on chemical fertilizers and pesticides is reduced."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Cluster Certification Approach**: Promotes organic farming through cluster adoption (minimum 50 acres/20 hectares) and PGS (Participatory Guarantee System) certification, offering financial support of Rs. 50,000 per hectare over three years."
+      }
+    ]
+  },
+  {
+    "id": "653",
+    "question_type": "assertion_reason",
+    "asked_in": "SSC CGL TIER-I, 14/09/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Government Schemes",
+    "sub_topic": "Single Window",
+    "preamble": "Read the below statements marked as Assertion (A) and Reason (R). Mark the correct options:",
+    "assertion": "The National Single Window System (NSWS) supports investor clearances.",
+    "reason": "It works as an independent, separate Ministry under the Government of India.",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Both A and R are true, and R is the correct explanation of A"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Both A and R are true, but R is not the correct explanation of A"
+      },
+      {
+        "option_value": "c",
+        "option_text": "A is true, but R is false"
+      },
+      {
+        "option_value": "d",
+        "option_text": "A is false, but R is true"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The objective of the National Single Window System (NSWS) is to provide an integrated online platform for investors, where they can obtain necessary industrial approvals and clearances from various ministries and states, making Assertion (A) true. However, it is not an independent ministry; rather, it functions under the Department for Promotion of Industry and Internal Trade (DPIIT), Ministry of Commerce and Industry. Thus, Reason (R) is false."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Clearance Aggregation**: Built as an overarching digital interface, NSWS eliminates redundant application fields across 32 Central departments and over 14 State boards, providing a single-point KYC loop."
+      }
+    ]
+  },
+  {
+    "id": "654",
+    "question_type": "statement_evaluation",
+    "asked_in": "SSC CGL TIER-I, 15/09/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Government Schemes",
+    "sub_topic": "Telemedicine",
+    "preamble": "Consider the following statements about the eSanjeevani telemedicine initiative:",
+    "statements": [
+      {
+        "id": "1",
+        "text": "The eSanjeevani OPD enables remote doctor-to-patient consultations for citizens via online mode from their homes."
+      },
+      {
+        "id": "2",
+        "text": "The eSanjeevani AB-HWC model connects rural health centers with specialists through doctor-to-doctor consultations."
+      }
+    ],
+    "question_text": "Which of the statements given above is/are correct?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Only 1 is correct"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Only 2 is correct"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Both 1 and 2 are correct"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Neither 1 nor 2 is correct"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "e-Sanjeevani is a comprehensive telemedicine initiative in which \u2018e-Sanjeevani OPD\u2019 provides online medical consultation directly to citizens from the comfort of their homes, making Statement 1 correct. The \u2018e-Sanjeevani AB-HWC\u2019 model connects health centers in rural areas with specialists through doctor-to-doctor consultation, making Statement 2 also correct. Both statements are correct."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Implementing Architecture**: Managed by the Ministry of Health and Family Welfare (MoHFW). eSanjeevani represents the world's largest government-run telemedicine network, bridging rural tertiary healthcare divides."
+      }
+    ]
+  },
+  {
+    "id": "655",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 15/09/2025 (Shift-02)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Government Schemes",
+    "sub_topic": "Irrigation Slogan",
+    "question_text": "The slogan \u201cHar Khet Ko Pani\u201d belongs to which of the following government schemes?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Paramparagat Krishi Vikas Yojana (PKVY)"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Pradhan Mantri Fasal Bima Yojana (PMFBY)"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Pradhan Mantri Krishi Sinchayee Yojana (PMKSY)"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Rashtriya Krishi Vikas Yojana (RKVY)"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The slogan \u201cHar Khet Ko Pani\u201d is related to the Pradhan Mantri Krishi Sinchayee Yojana (PMKSY), which aims to provide irrigation facilities to all farms and promote the efficient use of water. The Pradhan Mantri Fasal Bima Yojana provides financial security and insurance cover to farmers in case of crop failure due to natural calamities."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **PMKSY Components**: Includes *Accelerated Irrigation Benefit Programme (AIBP)*, *PMKSY-Har Khet Ko Pani (HKKP)* (expanding command areas), and *PMKSY-Per Drop More Crop* (promoting micro-irrigation)."
+      }
+    ]
+  },
+  {
+    "id": "656",
+    "question_type": "assertion_reason",
+    "asked_in": "SSC CGL TIER-I, 15/09/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Government Schemes",
+    "sub_topic": "Land Records",
+    "preamble": "Read the below statements marked as Assertion (A) and Reason (R). Mark the correct options:",
+    "assertion": "The SVAMITVA scheme provides property cards using drone technology.",
+    "reason": "It covers both rural and urban inhabited areas across India.",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Both A and R are true, and R is the correct explanation of A"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Both A and R are true, but R is not the correct explanation of A"
+      },
+      {
+        "option_value": "c",
+        "option_text": "A is true, but R is false"
+      },
+      {
+        "option_value": "d",
+        "option_text": "A is false, but R is true"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The SVAMITVA scheme uses drone technology to demarcate inhabited land in rural areas and provides \u2018Property Cards\u2019 (called 'Gharoni' or property deeds) to villagers for their homes; hence, Assertion (A) is true. This scheme is primarily meant only for rural India (Gram Panchayats) and not for urban areas; hence, Reason (R) is false."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Legal Leverage**: SVAMITVA (Survey of Villages Abadi and Mapping with Improvised Technology in Village Areas) is a Central Sector Scheme of the Ministry of Panchayati Raj, creating clear land titles that allow rural citizens to leverage homes as financial assets."
+      }
+    ]
+  },
+  {
+    "id": "657",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER - I, 18/09/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Government Schemes",
+    "sub_topic": "Crop Insurance Focus",
+    "question_text": "Which of the following schemes or initiatives is conceptually different from the others in terms of its agricultural or industrial-centric focus?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "National Single Window System (NSWS)"
+      },
+      {
+        "option_value": "b",
+        "option_text": "LEADS (Logistics Ease Across Different States)"
+      },
+      {
+        "option_value": "c",
+        "option_text": "PM Gati Shakti National Master Plan"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Pradhan Mantri Fasal Bima Yojana (PMFBY)"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "NSWS, LEADS, and Gati Shakti primarily focus on industrial infrastructure, logistics, and ease of doing business. In contrast, PMFBY (Pradhan Mantri Fasal Bima Yojana) is an insurance safety net for the agricultural sector, which makes it conceptually different from the other three industrial-centric initiatives."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Infrastructure vs Welfare**: While options (a), (b), and (c) represent regulatory, physical, and digital supply-chain infrastructure enablers, option (d) is a direct micro-welfare crop risk-mitigation tool."
+      }
+    ]
+  },
+  {
+    "id": "658",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER - I, 18/09/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Government Schemes",
+    "sub_topic": "Innovation Ecosystem",
+    "question_text": "The \u201cAtal Innovation Mission (AIM)\u201c is NITI Aayog's flagship initiative to promote innovation and entrepreneurship. Which of the following is a primary school-level component under AIM?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Skill India Centers"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Startup India Seed Fund Scheme"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Atal Tinkering Labs (ATLs)"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Pradhan Mantri Kaushal Vikas Yojana (PMKVY)"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Atal Tinkering Labs (ATL) is a flagship component of the Atal Innovation Mission (AIM) under NITI Aayog, which focuses on developing a mindset of innovation and problem-solving among students in schools. Skill India and PMKVY are initiatives of the Ministry of Skill Development, while the Startup India Seed Fund falls under the Ministry of Commerce and Industry."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Academic-Level Pipeline**: ATLs nurture young minds at school level (classes 6-12) through hands-on STEM kits, whereas *Atal Incubation Centres (AICs)* support university and startup-level entrepreneurs."
+      }
+    ]
+  },
+  {
+    "id": "659",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 20/09/2025 (Shift-03)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Government Schemes",
+    "sub_topic": "Farmer Pension Scheme",
+    "question_text": "Under the Pradhan Mantri Kisan Maandhan Yojana (PM-KMY), how much monthly pension is provided to eligible small and marginal farmers after they reach the age of 60?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "Rs. 1,000"
+      },
+      {
+        "option_value": "b",
+        "option_text": "Rs. 2,000"
+      },
+      {
+        "option_value": "c",
+        "option_text": "Rs. 3,000"
+      },
+      {
+        "option_value": "d",
+        "option_text": "Rs. 5,000"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "The Pradhan Mantri Kisan Maandhan Yojana (PM-KMY) is a Central Government pension scheme for small and marginal farmers (aged 18\u201340 years), which was launched on 12 September, 2019. It provides a monthly pension of Rs. 3,000 after the age of 60 years. Farmers make a monthly contribution ranging from Rs. 55 to Rs. 200, depending on their age, and the government makes an equal matching contribution, which provides financial security in old age."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Scheme Safety Nets**: Administered by PFRDA and implemented via LIC. If the pensioner dies, the surviving spouse receives exactly 50% as a family pension (Rs. 1,500/month), provided they are not already a beneficiary."
+      }
+    ]
+  },
+  {
+    "id": "660",
+    "question_type": "standard",
+    "asked_in": "SSC CGL TIER-I, 21/09/2025 (Shift-01)",
+    "subject": "GS",
+    "sub_subject": "Economics",
+    "topic": "Government Schemes",
+    "sub_topic": "Rural Roads Habitations",
+    "question_text": "Under the Pradhan Mantri Gram Sadak Yojana (PMGSY), rural road connectivity is provided to unconnected habitations exceeding which of the following population thresholds in plain areas?",
+    "options_json": [
+      {
+        "option_value": "a",
+        "option_text": "1,000 persons"
+      },
+      {
+        "option_value": "b",
+        "option_text": "500 persons"
+      },
+      {
+        "option_value": "c",
+        "option_text": "250 persons"
+      },
+      {
+        "option_value": "d",
+        "option_text": "100 persons"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Pradhan Mantri Gram Sadak Yojana (PMGSY) was launched in December 2000, with the primary objective of providing all-weather road connectivity in rural areas. This scheme specifically focuses on connecting unconnected rural habitations with a population of more than 500 (in plain areas) or more than 250 (in hilly, desert, tribal, and backward areas)."
+      },
+      {
+        "type": "text",
+        "content": "### AI Enhancement\n- **Unified Funding Changes**: Initially launched as a 100% Central Sector Scheme, its funding pattern was modified to a 60:40 share between the Centre and States (90:10 for North Eastern and Himalayan states) starting from 2015-16."
+      }
+    ]
+  }
+]

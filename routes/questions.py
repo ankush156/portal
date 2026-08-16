@@ -89,6 +89,7 @@ def edit_question_route(question_id: str, request: EditQuestionRequest):
             request.options_json,
             request.explanation_json
         )
+        conn.commit()
         return {"success": True}
 
 @router.delete("/questions/{question_id}")

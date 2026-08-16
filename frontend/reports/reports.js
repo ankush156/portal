@@ -31,10 +31,11 @@ function renderQuestionContent(el, q) {
       });
       el.appendChild(ol);
     }
-    if (c.sub_question) {
+    const subQ = c.sub_question || c.text;
+    if (subQ) {
       const sq = document.createElement("p");
       sq.className = "q-sub-question";
-      sq.textContent = c.sub_question;
+      sq.textContent = subQ;
       el.appendChild(sq);
     }
 
@@ -196,44 +197,55 @@ async function fetchReports() {
 
 function renderReports() {
   reportsList.innerHTML = '';
-  
+
   if (reports.length === 0) {
-    reportsList.innerHTML = `<div class="loading-state"><p>No ${currentTab} reports found.</p></div>`;
+    const empty = document.createElement('div');
+    empty.className = 'loading-state';
+    const emptyP = document.createElement('p');
+    emptyP.textContent = `No ${currentTab} reports found.`;
+    empty.appendChild(emptyP);
+    reportsList.appendChild(empty);
     return;
   }
 
   reports.forEach(r => {
     const card = document.createElement('div');
     card.className = 'report-card';
-    
-    // Check if options exist to prevent errors, though they should
+
+    // --- Header (safe DOM construction — no innerHTML for user data) ---
+    const header = document.createElement('div');
+    header.className = 'report-header';
+    const meta = document.createElement('div');
+    meta.className = 'report-meta';
+
+    const reasonSpan = document.createElement('span');
+    reasonSpan.className = 'report-reason';
+    reasonSpan.textContent = r.reason;          // textContent — safe
+
     const dateStr = new Date(r.created_at).toLocaleString();
-    
-    card.innerHTML = `
-      <div class="report-header">
-        <div class="report-meta">
-          <span class="report-reason">${r.reason}</span>
-          <span class="report-date">${dateStr} | Report ID: ${r.report_id.split('-')[0]}...</span>
-        </div>
-      </div>
-      
-      ${r.comments ? `<div class="report-comments">"${r.comments}"</div>` : ''}
-      
-      <div class="question-preview" id="preview-${r.report_id}">
-      </div>
-      
-      <div class="report-actions">
-        <button class="btn btn-primary" onclick="openEditModal('${r.report_id}')">Edit Question</button>
-        <button class="btn btn-danger" onclick="deleteQuestion('${r.question_id}')">Delete Question</button>
-        ${currentTab === 'pending' ? `<button class="btn btn-success" onclick="markSolved('${r.report_id}')">Mark as Solved</button>` : ''}
-      </div>
-    `;
-    
-    reportsList.appendChild(card);
-    
-    // Inject the structured question into the preview container
-    const previewContainer = card.querySelector(`#preview-${r.report_id}`);
-    
+    const dateSpan = document.createElement('span');
+    dateSpan.className = 'report-date';
+    dateSpan.textContent = `${dateStr} | Report ID: ${r.report_id.split('-')[0]}...`;
+
+    meta.appendChild(reasonSpan);
+    meta.appendChild(dateSpan);
+    header.appendChild(meta);
+    card.appendChild(header);
+
+    // --- Optional comments (safe) ---
+    if (r.comments) {
+      const commentsDiv = document.createElement('div');
+      commentsDiv.className = 'report-comments';
+      commentsDiv.textContent = `"${r.comments}"`; // textContent — safe
+      card.appendChild(commentsDiv);
+    }
+
+    // --- Question preview ---
+    const previewContainer = document.createElement('div');
+    previewContainer.className = 'question-preview';
+    previewContainer.id = `preview-${r.report_id}`;
+    card.appendChild(previewContainer);
+
     const qTextDiv = document.createElement('div');
     qTextDiv.className = 'q-text';
     renderQuestionContent(qTextDiv, r);
@@ -243,6 +255,34 @@ function renderReports() {
     qOptionsDiv.className = 'q-options';
     renderOptionsPreview(qOptionsDiv, r);
     previewContainer.appendChild(qOptionsDiv);
+
+    // --- Actions (IDs are UUIDs from the server — safe to inline) ---
+    const actions = document.createElement('div');
+    actions.className = 'report-actions';
+
+    const editBtn = document.createElement('button');
+    editBtn.className = 'btn btn-primary';
+    editBtn.textContent = 'Edit Question';
+    editBtn.addEventListener('click', () => openEditModal(r.report_id));
+
+    const deleteBtn = document.createElement('button');
+    deleteBtn.className = 'btn btn-danger';
+    deleteBtn.textContent = 'Delete Question';
+    deleteBtn.addEventListener('click', () => deleteQuestion(r.question_id, r.report_id));
+
+    actions.appendChild(editBtn);
+    actions.appendChild(deleteBtn);
+
+    if (currentTab === 'pending') {
+      const solveBtn = document.createElement('button');
+      solveBtn.className = 'btn btn-success';
+      solveBtn.textContent = 'Mark as Solved';
+      solveBtn.addEventListener('click', () => markSolved(r.report_id));
+      actions.appendChild(solveBtn);
+    }
+
+    card.appendChild(actions);
+    reportsList.appendChild(card);
   });
 }
 
@@ -252,15 +292,15 @@ const advancedEditMode = document.getElementById('advanced-edit-mode');
 const editJsonText = document.getElementById('edit-json-text');
 const editJsonCorrectAns = document.getElementById('edit-json-correct-ans');
 
-toggleJsonBtn.addEventListener('change', (e) => {
-  if (e.target.checked) {
-    simpleEditMode.style.display = 'none';
-    advancedEditMode.style.display = 'block';
-  } else {
-    simpleEditMode.style.display = 'block';
-    advancedEditMode.style.display = 'none';
-  }
-});
+// Single source of truth for toggling edit mode — used by both the
+// checkbox listener and openEditModal to avoid duplicated display logic.
+function setEditMode(isJson) {
+  toggleJsonBtn.checked = isJson;
+  simpleEditMode.style.display = isJson ? 'none' : 'block';
+  advancedEditMode.style.display = isJson ? 'block' : 'none';
+}
+
+toggleJsonBtn.addEventListener('change', (e) => setEditMode(e.target.checked));
 
 function openEditModal(reportId) {
   const report = reports.find(r => r.report_id === reportId);
@@ -294,15 +334,7 @@ function openEditModal(reportId) {
   editJsonText.value = JSON.stringify(jsonRep, null, 2);
 
   // Auto-switch to JSON mode if it's a complex question type
-  if (report.question_type && report.question_type !== 'standard') {
-    toggleJsonBtn.checked = true;
-    simpleEditMode.style.display = 'none';
-    advancedEditMode.style.display = 'block';
-  } else {
-    toggleJsonBtn.checked = false;
-    simpleEditMode.style.display = 'block';
-    advancedEditMode.style.display = 'none';
-  }
+  setEditMode(report.question_type && report.question_type !== 'standard');
   
   editModal.classList.add('open');
 }
@@ -373,14 +405,20 @@ btnSaveEdit.addEventListener('click', async () => {
   }
 });
 
-async function deleteQuestion(questionId) {
+async function deleteQuestion(questionId, reportId) {
   if (!confirm("Are you sure you want to delete this question? It will no longer appear in future tests.")) return;
   
   try {
     const res = await fetch(`/api/questions/${questionId}`, { method: 'DELETE' });
     if (res.ok) {
+      // Also mark the associated report as solved so it doesn't linger as orphaned
+      if (reportId) {
+        await fetch(`/api/reports/${reportId}/solve`, { method: 'PATCH' });
+      }
       alert("Question deleted.");
       fetchReports();
+    } else {
+      alert("Failed to delete question.");
     }
   } catch (err) {
     alert("Error deleting question.");
@@ -392,6 +430,8 @@ async function markSolved(reportId) {
     const res = await fetch(`/api/reports/${reportId}/solve`, { method: 'PATCH' });
     if (res.ok) {
       fetchReports();
+    } else {
+      alert("Failed to mark report as solved. Please try again.");
     }
   } catch (err) {
     alert("Error marking report as solved.");

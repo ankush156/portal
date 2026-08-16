@@ -1,0 +1,3531 @@
+[
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "271",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER - I, 19/09/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Global Peace Index",
+            "question_text": "According to the Global Peace Index 2024, what is the role of Positive Peace in the context of violent conflict and economic instability?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "It measures the number of conflicts per country"
+                },
+                {
+                    "id": "b",
+                    "text": "It predicts military expenditure trend"
+                },
+                {
+                    "id": "c",
+                    "text": "It identifies structural factors that promote peace and can forecast declines in peacefulness"
+                },
+                {
+                    "id": "d",
+                    "text": "It calculates the percentage of GDP lost due to war"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Positive peace is not merely the absence of violence, but it refers to those institutions, attitudes, and structures that create and sustain a peaceful society. According to the Global Peace Index (GPI) 2024, countries with high levels of positive peace are more economically stable and have a better capacity to predict a decline in violent conflicts."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Positive Peace Index**: Positive Peace is defined by eight pillars: well-functioning government, sound business environment, equitable distribution of resources, acceptance of the rights of others, good relations with neighbors, free flow of information, high levels of human capital, and low levels of corruption."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "272",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER-I, 12/09/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Global Firepower Index",
+            "question_text": "What is a key factor assessed in the Global Firepower Military Strength Ranking 2025?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Economic Stability"
+                },
+                {
+                    "id": "b",
+                    "text": "Cultural Influence"
+                },
+                {
+                    "id": "c",
+                    "text": "Defense Budget"
+                },
+                {
+                    "id": "d",
+                    "text": "Healthcare Spending"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "In the Global Firepower Military Strength Ranking 2025, the evaluation of countries involves key factors such as manpower, weaponry, defense budget, technology, and geographical location. India has maintained its fourth position in the 2025 ranking."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Global Firepower methodology**: It utilizes over 60 individual factors to determine a given nation's PowerIndex ('PwrIndx') score, where a score of 0.0000 is the theoretical perfect score."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "273",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER-I, 12/09/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Global Cities Index",
+            "question_text": "According to the Global Cities Index 2025 by Oxford Economics, which two cities retained their top positions?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Tokyo and Beijing"
+                },
+                {
+                    "id": "b",
+                    "text": "London and New York"
+                },
+                {
+                    "id": "c",
+                    "text": "Paris and Rome"
+                },
+                {
+                    "id": "d",
+                    "text": "Berlin and Moscow"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "In the Global Cities Index 2025 released by Oxford Economics, New York has maintained the first position and London has maintained the second position. This index evaluates 1000 major cities of the world on five criteria— Economy, Human Capital, Quality of Life, Environment, and Governance."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Index Parameters**: The five categories are weighted differently: Economy (30%), Human Capital (30%), Quality of Life (15%), Environment (15%), and Governance (10%)."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "274",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER-I, 12/09/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Global Peace Index",
+            "question_text": "According to the Global Peace Index 2024, which of the following statements correctly reflects global peace trends since 2008?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "All three GPI domains have steadily improved since 2008."
+                },
+                {
+                    "id": "b",
+                    "text": "The average country score has improved by 4.5% since 2008."
+                },
+                {
+                    "id": "c",
+                    "text": "Ongoing Conflict and Safety & Security have deteriorated, while Militarisation has improved."
+                },
+                {
+                    "id": "d",
+                    "text": "The number of countries showing improvement exceeds those showing deterioration."
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to the Global Peace Index (GPI) 2024 report, there has been a trend of decline in global peace since 2008. Specifically, the situation has deteriorated in two dimensions, namely “Ongoing Conflict and Societal Safety and Security,” while there was some improvement in the area of “Militarisation”."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Structural Deterioration**: Since 2008, the global average peacefulness has deteriorated by 2.44%, driven by rising conflicts, internal political instability, and geopolitical polarizations."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "275",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER-I, 13/09/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Global Gender Gap Index",
+            "question_text": "The Global Gender Gap Report primarily measures disparities between genders in which key areas?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Politics, Economy, Health, Education"
+                },
+                {
+                    "id": "b",
+                    "text": "Income, Wealth, Land, Technology"
+                },
+                {
+                    "id": "c",
+                    "text": "Crime, Law, Justice, Security"
+                },
+                {
+                    "id": "d",
+                    "text": "Environment, Climate, Water, Food"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Global Gender Gap Report, released by the World Economic Forum, measures gender inequality in four key areas: political empowerment, economic participation and opportunity, educational attainment, and health and survival."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Key Sub-indices**:\n  1. **Economic Participation & Opportunity** (salaries, leadership roles)\n  2. **Educational Attainment** (literacy, enrollment levels)\n  3. **Health & Survival** (sex ratio, life expectancy)\n  4. **Political Empowerment** (ministerial posts, seats in parliament)"
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "276",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER-I, 13/09/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Energy Transition Index",
+            "question_text": "According to the 2025 Energy Transition Index, which of the following is a key priority for enhancing energy system flexibility and integrating renewables?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Expanding fossil fuel subsidies"
+                },
+                {
+                    "id": "b",
+                    "text": "Building more centralized coal-fired plants"
+                },
+                {
+                    "id": "c",
+                    "text": "Modernizing and digitalizing power grids and storage systems"
+                },
+                {
+                    "id": "d",
+                    "text": "Increasing oil imports for energy security"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to the Energy Transition Index (ETI) released by the World Economic Forum (WEF), modernizing the grid is essential to successfully integrate renewable energy (such as solar and wind). Since solar and wind energy are intermittent, smart grids and energy storage systems are required to make the energy system flexible."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Grid Modernization**: Renewable integration requires advanced demand-response systems, high-voltage direct current (HVDC) transmission, and chemical/battery energy storage system (BESS) capacity."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "277",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER-I, 13/09/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Energy Transition Index",
+            "question_text": "The Global Energy Transition Index 2025 is released by which international organization?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "IRENA"
+                },
+                {
+                    "id": "b",
+                    "text": "IEA"
+                },
+                {
+                    "id": "c",
+                    "text": "World Economic Forum"
+                },
+                {
+                    "id": "d",
+                    "text": "UNDP"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Energy Transition Index is released by the World Economic Forum (WEF). This index assesses the current performance of energy systems of various countries and their readiness to move towards secure and sustainable energy in the future."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **WEF Index**: The ETI ranks countries on their 'system performance' (energy security, equity, environmental sustainability) and 'transition readiness' (policy, capital, infrastructure, consumer participation)."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "278",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER-I, 14/09/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Corruption Perceptions Index",
+            "question_text": "According to the 2024 Corruption Perceptions Index (CPI) findings, how does corruption most directly undermine global climate action?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "By weakening financial markets in developing countries"
+                },
+                {
+                    "id": "b",
+                    "text": "By discouraging public participation in environmental protests"
+                },
+                {
+                    "id": "c",
+                    "text": "By diverting climate funds and allowing undue influence over environmental policies"
+                },
+                {
+                    "id": "d",
+                    "text": "By increasing competition among fossil fuel companies"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to the Corruption Perceptions Index (CPI) 2024, corruption hinders global climate action through the misuse of climate funds and conflicts of interest that influence environmental policies. It reduces the efficiency of green projects through the misappropriation of funds and promotes decisions that prioritize private gain over environmental conservation."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Climate Governance Risks**: Corruption degrades climate finance flows (loss of aid value) and enables illegal lobbying by fossil fuel interests, weakening emission-reduction regulations and targets."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "279",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER-I, 14/09/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Travel and Tourism Development Index",
+            "question_text": "Based on the 2024 Travel and Tourism Development Index (TTDI), which of the following best describes global trends in tourism development conditions?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Low-income countries dominate the top 30 scorers"
+                },
+                {
+                    "id": "b",
+                    "text": "Most of the top 30 TTDI scorers are high-income economies from Europe and Asia-Pacific"
+                },
+                {
+                    "id": "c",
+                    "text": "The Americas and MENA account for more than half of the top 30 rankings"
+                },
+                {
+                    "id": "d",
+                    "text": "Developing economies have surpassed high-income countries in tourism infrastructure"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "In the Travel and Tourism Development Index (TTDI) 2024 published by the World Economic Forum, 26 out of the top 30 countries are high-income economies, of which 19 are from Europe and 7 are from the Asia-Pacific region."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **TTDI Metrics**: The index evaluates five pillars: enabling environment, travel & tourism policy/enabling conditions, infrastructure, travel & tourism demand drivers, and travel & tourism sustainability."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "280",
+            "question_type": "assertion_reason",
+            "asked_in": "SSC CGL TIER-I, 15/09/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Ease of Doing Business",
+            "preamble": "Mark the correct option as per competitive exam standards:",
+            "assertion": "Global Ease of Doing Business (EoDB) indicators excluded informal sectors.",
+            "reason": "Informal enterprises are difficult to measure consistently across nations.",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Both A and R are true, and R is the correct explanation of A"
+                },
+                {
+                    "id": "b",
+                    "text": "Both A and R are true, but R is not the correct explanation of A"
+                },
+                {
+                    "id": "c",
+                    "text": "A is true, but R is false"
+                },
+                {
+                    "id": "d",
+                    "text": "A is false, but R is true"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The World Bank’s ‘Ease of Doing Business’ (EODB) standards primarily focus on medium and small enterprises in the formal sector and do not include informal sectors. Therefore, statement (A) is true. The informal economy is unorganized, making it extremely difficult to achieve uniform measurement and comparison of its data across different countries. Therefore, reason (R) is true, and it is also the correct explanation of statement (A)."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Informality in developing nations**: Informal firms constitute more than 80% of employment in developing countries like India. Excluding them represents a major analytical gap in standard business indices."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "281",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER-I, 15/09/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Corruption Perceptions Index",
+            "question_text": "What does a lower score on the Corruption Perception Index (e.g., closer to 0) indicate?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Less corruption"
+                },
+                {
+                    "id": "b",
+                    "text": "More corruption"
+                },
+                {
+                    "id": "c",
+                    "text": "Higher transparency"
+                },
+                {
+                    "id": "d",
+                    "text": "Better governance"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "A low score indicates that there is heavy bribery, misuse of public funds, and a significant lack of transparency in the public sector of that country. The Corruption Perceptions Index (CPI) uses a scale from 0 to 100, where a score near 0 indicates a “highly corrupt” situation and a score near 100 indicates a “very clean” image."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Index Scale**: Score 0 = Highly Corrupt; Score 100 = Highly Clean. Denmark and Finland consistently top the list as the cleanest nations, while Somalia and Syria rank at the bottom."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "282",
+            "question_type": "assertion_reason",
+            "asked_in": "SSC CGL TIER - I, 16/09/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "World Happiness Report",
+            "preamble": "Mark the correct option as per competitive exam standards:",
+            "assertion": "India’s rank in the Global Happiness Index is lower than most South Asian neighbours.",
+            "reason": "India’s GDP per capita is the lowest in South Asia.",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Both A and R are true, and R is the correct explanation of A"
+                },
+                {
+                    "id": "b",
+                    "text": "Both A and R are true, but R is not the correct explanation of A"
+                },
+                {
+                    "id": "c",
+                    "text": "A is true, but R is false"
+                },
+                {
+                    "id": "d",
+                    "text": "A is false, but R is true"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to the latest data from the World Happiness Report, India’s ranking is often lower than neighboring countries like Nepal, Bhutan, and Sri Lanka; therefore, Assertion (A) is true. India’s per capita GDP is not the lowest in South Asia (Afghanistan’s GDP is significantly lower than India’s); therefore, Reason (R) is false."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Paradox of Happiness**: Despite robust macroeconomic GDP growth rates, India's low happiness index ranking is attributed to factors like urban-rural divides, social support deficits, and subjective anxieties."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "283",
+            "question_type": "assertion_reason",
+            "asked_in": "SSC CGL TIER - I, 16/09/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "World Happiness Report",
+            "preamble": "Mark the correct option as per competitive exam standards:",
+            "assertion": "The Happiness Index includes political freedom and social support.",
+            "reason": "The Index is published by the UNDP.",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Both A and R are true, and R is the correct explanation of A"
+                },
+                {
+                    "id": "b",
+                    "text": "Both A and R are true, but R is not the correct explanation of A"
+                },
+                {
+                    "id": "c",
+                    "text": "A is true, but R is false"
+                },
+                {
+                    "id": "d",
+                    "text": "A is false, but R is true"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "To prepare the World Happiness Report, parameters such as political freedom, social support, life expectancy, and GDP per capita are used; therefore, Assertion (A) is true. This index is published by the UN-SDSN (United Nations Sustainable Development Solutions Network) and not by the UNDP; therefore, Reason (R) is false."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Publishing Body**: The World Happiness Report is released annually around March 20th (International Day of Happiness) by the UN Sustainable Development Solutions Network (SDSN)."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "284",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER - I, 17/09/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Index of Economic Freedom",
+            "question_text": "A key component evaluated by the 2025 Index of Economic Freedom concerning “Government Size” is:",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Public Education Funding"
+                },
+                {
+                    "id": "b",
+                    "text": "Government Spending Levels"
+                },
+                {
+                    "id": "c",
+                    "text": "National Defense Expenditures"
+                },
+                {
+                    "id": "d",
+                    "text": "Foreign Aid Contributions"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "In the Index of Economic Freedom 2025, under the “Size of Government” component, government spending, taxation, and the extent of state-owned enterprises are evaluated. This index is published by The Heritage Foundation, and it includes four main areas: Rule of Law, Size of Government, Regulatory Efficiency, and Open Markets."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Government Size Pillar**: Government Spending (along with Tax Burden and Fiscal Health) constitutes this pillar. Excess government spending is seen as a drain on private capital and economic freedom in this index's methodology."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "285",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER - I, 17/09/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "World Competitiveness Index",
+            "question_text": "Which Swiss-based business school is known for publishing the annual World Competitiveness Index?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "University of Geneva School"
+                },
+                {
+                    "id": "b",
+                    "text": "IMD Business School"
+                },
+                {
+                    "id": "c",
+                    "text": "ETH Zurich Institute"
+                },
+                {
+                    "id": "d",
+                    "text": "University of St. Gallen"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The annual World Competitiveness Index is published by the ‘World Competitiveness Center’ of the Switzerland-based IMD Business School. Since 1989, this index has been comparing the economies of countries based on their ability to maintain and manage their competitiveness."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **IMD Methodology**: Focuses on four major factors: economic performance, government efficiency, business efficiency, and infrastructure. It combines hard statistical data with survey inputs from executives."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "286",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER - I, 17/09/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Global Peace Index",
+            "question_text": "The 2025 Global Peace Index indicates that global peacefulness has generally shown a:",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Consistent upward trend"
+                },
+                {
+                    "id": "b",
+                    "text": "Gradual downward trend"
+                },
+                {
+                    "id": "c",
+                    "text": "Significant improvement"
+                },
+                {
+                    "id": "d",
+                    "text": "Stable and unchanging state"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to the ‘Global Peace Index 2025’ (19th edition) released by the Institute for Economics and Peace (IEP), a decline of 0.36% in global peace has been recorded. This reflects a trend of gradual decline due to increasing militarisation, internal conflicts, and geopolitical tensions."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Deteriorating Peace**: Since 2008, global peacefulness has deteriorated in 11 of the 17 years. Conflicts in Ukraine, the Middle East, and parts of Africa have driven the most severe declines in the GPI."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "287",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER - I, 19/09/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Energy Transition Index",
+            "question_text": "According to the 2025 Energy Transition Index, which factor is crucial for attracting long-term investment in energy transition?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "High electricity tariffs"
+                },
+                {
+                    "id": "b",
+                    "text": "Adaptive and stable policy frameworks"
+                },
+                {
+                    "id": "c",
+                    "text": "Rapid Fossil fuel subsidies"
+                },
+                {
+                    "id": "d",
+                    "text": "Deregulated industrial zones"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to the World Economic Forum (WEF) 2025 Energy Transition Index, adaptive and stable policy frameworks are the most significant for long-term investment. This stability provides security to investors and creates a favorable environment to attract the heavy capital and technical innovation required for clean energy projects."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Capital Flows**: Energy transition is capital-intensive. Investor confidence depends directly on policy visibility, clear decarbonization pathways, and standard legal frameworks."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "288",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER-I, 20/09/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Logistics Performance Index",
+            "question_text": "The Logistics Performance Index (LPI) primarily evaluates a country’s effectiveness in facilitating:",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Financial Market Stability"
+                },
+                {
+                    "id": "b",
+                    "text": "Trade and Transport Logistics"
+                },
+                {
+                    "id": "c",
+                    "text": "Agricultural Productivity"
+                },
+                {
+                    "id": "d",
+                    "text": "Cybersecurity Infrastructure"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Logistics Performance Index (LPI) is an interactive benchmarking tool that helps countries identify the challenges and opportunities they face in their trade logistics performance. It primarily evaluates factors such as the efficiency of the clearance process, the quality of trade- and transport-related infrastructure, and the ease of arranging shipments. This index is published by the World Bank every two years."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Logistics Indicators**: LPI comprises six parameters: Customs, Infrastructure, International Shipments, Logistics Quality & Competence, Tracking & Tracing, and Timeliness."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "289",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER-I, 22/09/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Global Gender Gap Index",
+            "question_text": "According to the Global Gender Gap Report 2025, which region currently leads in closing its overall gender gap?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "North American Economies"
+                },
+                {
+                    "id": "b",
+                    "text": "European Union Nations"
+                },
+                {
+                    "id": "c",
+                    "text": "East Asian Countries"
+                },
+                {
+                    "id": "d",
+                    "text": "Latin American Regions"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to the Global Gender Gap Report 2025, the Northern America region leads in making the most significant progress toward closing its overall gender gap."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Regional Comparison**: While Europe has many individual top-performing countries (like Iceland, Norway), Northern America (US & Canada) collectively leads as a region in closing the overall index gap, particularly in educational and economic participation metrics."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "290",
+            "question_type": "assertion_reason",
+            "asked_in": "SSC CGL TIER-I, 22/09/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Ease of Doing Business",
+            "preamble": "Mark the correct option as per competitive exam standards:",
+            "assertion": "Ease of Doing Business (EoDB) report by World Bank was discontinued in 2021.",
+            "reason": "Allegations of data manipulation prompted the suspension.",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Both A and R are true, and R is the correct explanation of A"
+                },
+                {
+                    "id": "b",
+                    "text": "Both A and R are true, but R is not the correct explanation of A"
+                },
+                {
+                    "id": "c",
+                    "text": "A is true, but R is false"
+                },
+                {
+                    "id": "d",
+                    "text": "A is false, but R is true"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The World Bank discontinued the Ease of Doing Business (EODB) report in September 2021 due to serious allegations of data manipulation and irregularities (in the 2018 and 2020 reports). In its place, the World Bank has launched a new framework called B-READY (Business Ready) to assess the business environment."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **The Transition**: The new **Business Ready (B-READY)** framework focuses on a more balanced approach, evaluating not just regulatory burden but also public services and actual operational outcomes."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "291",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER-I, 23/09/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Global Peace Index",
+            "question_text": "Which country has consistently been ranked as the world’s most peaceful country in the Global Peace Index?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "New Zealand"
+                },
+                {
+                    "id": "b",
+                    "text": "Denmark"
+                },
+                {
+                    "id": "c",
+                    "text": "Iceland"
+                },
+                {
+                    "id": "d",
+                    "text": "Switzerland"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Iceland has been considered the most peaceful country in the world continuously since 2008. Iceland has also maintained its top position in the Global Peace Index of 2025. India is at the 115th position in this index, which shows a slight improvement compared to the previous year (116th position)."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Peaceful Attributes**: Iceland's peace is supported by low crime rates, lack of military expenditure, minimal social conflict, and highly cohesive social welfare institutions."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "292",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER-I, 23/09/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "World Competitiveness Index",
+            "question_text": "The World Competitiveness Index primarily assesses a country’s ability to:",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Attract tourists"
+                },
+                {
+                    "id": "b",
+                    "text": "Create and maintain an environment for enterprises to compete"
+                },
+                {
+                    "id": "c",
+                    "text": "Innovation in cultural heritage"
+                },
+                {
+                    "id": "d",
+                    "text": "Conserve natural resources"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The World Competitiveness Index is published by IMD and it assesses a country’s ability to allow businesses to thrive and generate prosperity. This index has been published since 1989; it goes beyond GDP to also measure political-social dimensions based on four factors: economic performance, government efficiency, business efficiency, and infrastructure."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Competitiveness Definition**: Competitive nations manage their human, capital, and environmental resources efficiently to ensure a high quality of life and long-term industrial output."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "293",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER-I, 23/09/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Sustainable Development Goals",
+            "question_text": "The UN Sustainable Development Report 2024 primarily tracks progress towards which global goals?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Millennium Development Goals"
+                },
+                {
+                    "id": "b",
+                    "text": "Sustainable Development Goals"
+                },
+                {
+                    "id": "c",
+                    "text": "Environmental Protection Goals"
+                },
+                {
+                    "id": "d",
+                    "text": "Strategic Poverty Reduction Targets"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The United Nations Sustainable Development Report 2024 primarily tracks the progress of the 17 Sustainable Development Goals (SDGs), which were adopted in 2015 under the 2030 Agenda. According to the report, by 2024, only 16-17% of the targets are on track, while the progress of the remaining goals has been slow or reversed due to COVID-19, climate change, and global conflicts. This includes a total of 17 goals and 169 specific targets."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **SDG Horizon**: With 2030 as the deadline, major gaps exist in SDG 13 (Climate Action), SDG 15 (Life on Land), and SDG 10 (Reduced Inequalities), prompting calls for reformed global funding mechanisms."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "294",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER-I, 24/09/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Index of Economic Freedom",
+            "question_text": "The Index of Economic Freedom 2025 is published by which conservative think tank?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Cato Institute"
+                },
+                {
+                    "id": "b",
+                    "text": "Heritage Foundation"
+                },
+                {
+                    "id": "c",
+                    "text": "American Enterprise Institute"
+                },
+                {
+                    "id": "d",
+                    "text": "Brookings Institution"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Index of Economic Freedom is an annual report published since 1995 by The Heritage Foundation, located in Washington, D.C., and it measures the freedom of trade, investment, and property rights in countries. In 2025, India is ranked 128th in this index and has been placed in the ‘mostly unfree’ category, while Singapore, Switzerland, and Ireland are in the top positions."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Economic Freedom Score**: The index scores nations from 0 to 100. Over 80 = Free; 70-79.9 = Mostly Free; 60-69.9 = Moderately Free; 50-59.9 = Mostly Unfree; Below 50 = Repressed."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "295",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER-I, 24/09/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Environmental Performance Index",
+            "question_text": "Which universities collaborate to produce the Environmental Performance Index (EPI)?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Harvard & Stanford"
+                },
+                {
+                    "id": "b",
+                    "text": "Yale & Columbia"
+                },
+                {
+                    "id": "c",
+                    "text": "Oxford & Cambridge"
+                },
+                {
+                    "id": "d",
+                    "text": "MIT & Caltech"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Environmental Performance Index (EPI) is a ranking released by Yale and Columbia University, which assesses 180 countries across 58 indicators in 11 categories (such as air quality, water, biodiversity, climate). In the 2024 EPI, India ranked 176th; despite an improvement from 180th in 2022, the performance remained weak due to coal dependency and high emissions."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **EPI Impact**: Focuses on two major objectives: environmental health (reducing pollution burdens on humans) and ecosystem vitality (protecting natural resource systems and biodiversity)."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "296",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER-I, 24/09/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Corruption Perceptions Index",
+            "question_text": "The Corruption Perception Index (CPI) 2024 is released by which global civil society organization?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "World Bank"
+                },
+                {
+                    "id": "b",
+                    "text": "Transparency International"
+                },
+                {
+                    "id": "c",
+                    "text": "UNODC"
+                },
+                {
+                    "id": "d",
+                    "text": "OECD"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Corruption Perceptions Index (CPI) 2024 is released by Transparency International and has been published annually since 1995. This global civil society organization ranks 180 countries/territories based on their perceived levels of public sector corruption on a scale of 0 (highly corrupt) to 100 (very clean)."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Transparency International**: Based in Berlin, Germany, it is a non-governmental organization that works to combat global corruption and prevent criminal activities associated with bribery and state capture."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "297",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER-I, 25/09/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Climate Change Performance Index",
+            "question_text": "Which entity/entities publish the Climate Change Performance Index 2025?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "UNEP"
+                },
+                {
+                    "id": "b",
+                    "text": "IPCC"
+                },
+                {
+                    "id": "c",
+                    "text": "Germanwatch, NewClimate Institute, and CAN International"
+                },
+                {
+                    "id": "d",
+                    "text": "WWF and Conservation International"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Germanwatch, NewClimate Institute, and Climate Action Network International jointly publish the Climate Change Performance Index (CCPI). It assesses the climate protection efforts of countries. It includes criteria such as greenhouse gas emissions, renewable energy, energy use, and climate policy."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **CCPI Weights**: The score is calculated based on four categories: GHG Emissions (40% weightage), Renewable Energy (20%), Energy Use (20%), and Climate Policy (20%)."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "298",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER-I, 25/09/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "World Press Freedom Index",
+            "question_text": "A higher ranking in the World Press Freedom Index indicates:",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "More government control over media"
+                },
+                {
+                    "id": "b",
+                    "text": "Greater journalistic freedom"
+                },
+                {
+                    "id": "c",
+                    "text": "Increased media censorship"
+                },
+                {
+                    "id": "d",
+                    "text": "Lower public trust in media"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "A high ranking in the World Press Freedom Index (such as Norway, Finland) indicates greater freedom of the press. This ranking is issued by Reporters Without Borders (RSF). The World Press Freedom Index is based on press freedom, safety of journalists, legal framework, and media diversity. A low ranking (such as North Korea, China) indicates media control and censorship."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **RSF Index**: Headquartered in Paris, Reporters Sans Frontières (RSF) compiles this index annually based on five contextual indicators: political context, legal framework, economic context, sociocultural context, and safety."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "299",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER-I, 26/09/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Logistics Performance Index",
+            "question_text": "The Logistics Performance Index (LPI) is published by which international organization?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "World Bank"
+                },
+                {
+                    "id": "b",
+                    "text": "IMF"
+                },
+                {
+                    "id": "c",
+                    "text": "WTO"
+                },
+                {
+                    "id": "d",
+                    "text": "UNCTAD"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Logistics Performance Index (LPI) is an index published by the World Bank that measures the trade logistics (logistics efficiency) of countries based on 6 key dimensions (customs, infrastructure, shipment arrangements, logistics services, tracking, and timeliness)."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Sub-indices Framework**: Focuses on helping countries identify the bottlenecks in supply chain connectivity. India ranked 38th in the 2023 edition, showing progress in port digitalization and customs reforms."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "300",
+            "question_type": "standard",
+            "asked_in": "SSC CPO TIER-I, 09/12/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "World Happiness Report",
+            "question_text": "What is a key factor considered in the World Happiness Report’s ranking?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Military Strength"
+                },
+                {
+                    "id": "b",
+                    "text": "GDP per capita"
+                },
+                {
+                    "id": "c",
+                    "text": "Internet Speed"
+                },
+                {
+                    "id": "d",
+                    "text": "Forest Cover"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "In the World Happiness Report, GDP per capita is considered a key economic factor for determining the rankings of countries. This report is primarily based on six variables: GDP per capita, social support, healthy life expectancy, freedom to make life choices, generosity, and perception of corruption."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **The Six Pillars**: GDP per capita, Social Support, Healthy Life Expectancy, Freedom, Generosity, and Absence of Corruption (perceptions of corruption) are the standard independent variables analyzed to explain variations in self-reported life satisfaction."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "301",
+            "question_type": "standard",
+            "asked_in": "SSC CPO TIER-I, 09/12/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Index of Economic Freedom",
+            "question_text": "Which of these is a pillar assessed by the Index of Economic Freedom?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Social Welfare Programs"
+                },
+                {
+                    "id": "b",
+                    "text": "Government Spending"
+                },
+                {
+                    "id": "c",
+                    "text": "Environmental Regulations"
+                },
+                {
+                    "id": "d",
+                    "text": "Artistic Freedom"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Government spending is an important component in the Index of Economic Freedom, which reflects the size of the government and its level of intervention in the economy. This index ranks countries based on 12 indicators, which are categorized into four pillars—Rule of Law, Government Size, Regulatory Efficiency, and Open Markets. It is published annually by ‘The Heritage Foundation’."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Index structure**: The 12 quantitative and qualitative factors are: property rights, government integrity, judicial effectiveness, tax burden, government spending, fiscal health, business freedom, labor freedom, monetary freedom, trade freedom, investment freedom, and financial freedom."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "302",
+            "question_type": "standard",
+            "asked_in": "SSC CPO TIER-I, 09/12/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "World Happiness Report",
+            "question_text": "The World Happiness Report primarily relies on which type of data?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Objective economic indicators only"
+                },
+                {
+                    "id": "b",
+                    "text": "Subjective life evaluations and well-being measures"
+                },
+                {
+                    "id": "c",
+                    "text": "Environmental sustainability metrics"
+                },
+                {
+                    "id": "d",
+                    "text": "Military strength and geopolitical stability"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The World Happiness Report is primarily based on subjective life evaluation and well-being measures, where people self-assess their happiness on a scale of 0-10. The World Happiness Report is published by the United Nations Sustainable Development Solutions Network (UNSDSN)."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Subjective Well-being**: The report uses the Cantril ladder question: respondents are asked to think of a ladder, with the best possible life for them being a 10, and the worst possible life being a 0. They are then asked to rate their own current lives on that scale."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "303",
+            "question_type": "standard",
+            "asked_in": "SSC CPO TIER-I, 09/12/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Energy Transition Index",
+            "question_text": "What is a primary focus area of the Global Energy Transition Index?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Nuclear energy development"
+                },
+                {
+                    "id": "b",
+                    "text": "Fossil fuel production"
+                },
+                {
+                    "id": "c",
+                    "text": "Energy security, sustainability, and equity"
+                },
+                {
+                    "id": "d",
+                    "text": "Space exploration technology"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Energy Transition Index (ETI) released by the World Economic Forum (WEF) primarily assesses the performance of countries’ energy systems and their readiness for future challenges. This index is based on a systematic framework focusing on three key dimensions: energy security, environmental sustainability, and energy equity."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **The Energy Triangle**: These three dimensions are known as the Energy Triangle. Transition readiness is supported by enabling factors like capital, regulations, and innovative technologies."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "304",
+            "question_type": "standard",
+            "asked_in": "SSC CPO TIER-I, 10/12/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Climate Change Performance Index",
+            "question_text": "The Climate Change Performance Index (CCPI) 2025 evaluates countries based on their performance in which of the following areas?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "GHG Emissions, Renewable Energy, Energy Use, Climate Policy"
+                },
+                {
+                    "id": "b",
+                    "text": "Carbon Sequestration, Water Conservation, Biodiversity, Pollution Control"
+                },
+                {
+                    "id": "c",
+                    "text": "Disaster Preparedness, Adaptation Strategies, Mitigation Funding, Policy Implementation"
+                },
+                {
+                    "id": "d",
+                    "text": "Green Buildings, Sustainable Transport, Waste Management, Carbon Taxes"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Climate Change Performance Index (CCPI) assesses the climate mitigation performance of countries based on GHG emissions, renewable energy, energy use, and climate policy. In CCPI 2025, India ranked 10th, while the top 3 positions remained vacant as no country’s performance was “very high,” and Denmark stood at the fourth position."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **No Top Performer**: The index leaves the first three ranks empty because no country is currently on a path compatible with the Paris Agreement goal to limit global warming to 1.5°C."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "305",
+            "question_type": "standard",
+            "asked_in": "SSC CPO TIER-I, 11/12/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Ease of Doing Business",
+            "question_text": "Which of these is NOT a parameter in the Ease of Doing Business (EoDB) index?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Starting a business"
+                },
+                {
+                    "id": "b",
+                    "text": "Getting electricity"
+                },
+                {
+                    "id": "c",
+                    "text": "Military spending"
+                },
+                {
+                    "id": "d",
+                    "text": "Paying taxes"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The World Bank’s Ease of Doing Business (EoDB) index assesses only the regulatory and procedural aspects related to business. Therefore, military expenditure is not included in it, as it is related to national security and not to the ease of business operations."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **The Ten Parameters**: Starting a Business, Dealing with Construction Permits, Getting Electricity, Registering Property, Getting Credit, Protecting Minority Investors, Paying Taxes, Trading across Borders, Enforcing Contracts, and Resolving Insolvency."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "306",
+            "question_type": "standard",
+            "asked_in": "SSC CPO TIER-I, 11/12/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Human Development Index",
+            "question_text": "The “capability approach” as applied to the Human Development Index (HDI) has been criticized for:",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Being too focused on economic factors."
+                },
+                {
+                    "id": "b",
+                    "text": "Being difficult to operationalize and measure."
+                },
+                {
+                    "id": "c",
+                    "text": "Ignoring life expectancy."
+                },
+                {
+                    "id": "d",
+                    "text": "Overemphasizing educational data."
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The main criticism of the ‘capability approach’ of HDI is that intangible capabilities such as freedom, self-respect, and life-choices are difficult to measure. As a result, they could not be directly included in the index, leaving HDI limited to only a few narrow indicators like health, education, and income."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Amartya Sen's Framework**: Amartya Sen's capability approach argues that development should expand what people can do and be. Operationalizing this mathematically is highly complex, which is why HDI simplifies it into three basic proxies."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "307",
+            "question_type": "standard",
+            "asked_in": "SSC CPO TIER-I, 11/12/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "World Competitiveness Index",
+            "question_text": "Which organization publishes the World Competitiveness Ranking?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "World Bank"
+                },
+                {
+                    "id": "b",
+                    "text": "IMF"
+                },
+                {
+                    "id": "c",
+                    "text": "IMD"
+                },
+                {
+                    "id": "d",
+                    "text": "World Economic Forum"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The World Competitiveness Ranking is released annually by the International Institute for Management Development (IMD), in which countries are assessed based on economic performance, government and business efficiency, and infrastructure. In the year 2025, India ranked 41st among 69 countries, while Switzerland remained in the first position."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Global Leadership**: Switzerland is followed by Singapore and Denmark in the top ranks. IMD evaluates competitiveness using 300+ indicators reflecting how nations manage their total resources."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "308",
+            "question_type": "standard",
+            "asked_in": "SSC CPO TIER-I, 12/12/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Human Development Index",
+            "question_text": "What does “expected years of schooling” measure?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "The total number of years of schooling received by individuals over their lifetimes."
+                },
+                {
+                    "id": "b",
+                    "text": "The average number of years of schooling received by people ages 25 and older."
+                },
+                {
+                    "id": "c",
+                    "text": "The number of years a child of school-entering age is expected to spend in school."
+                },
+                {
+                    "id": "d",
+                    "text": "The projected past years of schooling of the labor force."
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Expected Years of Schooling measures the number of years a child of school-entrance age is expected to spend at school throughout their life, if prevailing patterns of age-specific enrolment rates persist. It reflects future educational prospects and is an important indicator used to measure the Human Development Index (HDI)."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Education Index**: The Education component of HDI is the arithmetic mean of two indicators: Mean Years of Schooling (for adults aged 25+) and Expected Years of Schooling (for children of school-entering age)."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "309",
+            "question_type": "standard",
+            "asked_in": "SSC CPO TIER-I, 12/12/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Human Development Index",
+            "question_text": "A substantial limitation of the Human Development Index (HDI) is its inability to capture:",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Economic growth."
+                },
+                {
+                    "id": "b",
+                    "text": "Life expectancy."
+                },
+                {
+                    "id": "c",
+                    "text": "Educational attainment."
+                },
+                {
+                    "id": "d",
+                    "text": "Social inequality and income distribution."
+                }
+            ],
+            "correct_answer": "d",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The main limitation of the Human Development Index (HDI) is that it only reflects national averages (health, education, income), but does not take into account inequality and unequal distribution of income within society. It fails to highlight the deep gap between the rich and the poor within a country or the discrimination in access to the benefits of development."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Inequality-adjusted HDI**: To address this limitation, the UNDP introduced the **Inequality-adjusted Human Development Index (IHDI)** in 2010, which discounts the average value of each dimension according to its level of inequality."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "310",
+            "question_type": "standard",
+            "asked_in": "SSC CPO TIER-I, 13/12/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "World Happiness Report",
+            "question_text": "What is the primary dependent variable in the Happiness Index analysis?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "GDP growth"
+                },
+                {
+                    "id": "b",
+                    "text": "Population density"
+                },
+                {
+                    "id": "c",
+                    "text": "Mental health rates"
+                },
+                {
+                    "id": "d",
+                    "text": "Life satisfaction"
+                }
+            ],
+            "correct_answer": "d",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "In the analysis of the Happiness Index, ‘life satisfaction’ is the primary dependent variable, which is measured through the Cantril Ladder question. Other factors such as GDP and social support are independent variables that affect life satisfaction."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Variable Distinction**: While subjective 'life satisfaction' is what the index measures (dependent), variables like GDP per capita, social support, healthy life expectancy, freedom, generosity, and corruption perceptions are used to explain (independent) those scores."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "311",
+            "question_type": "statement_evaluation",
+            "asked_in": "SSC CPO TIER-I, 13/12/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Human Development Index",
+            "preamble": "Consider the following statements regarding HDI and MPI index calculations:",
+            "statements": [
+                {
+                    "id": "1",
+                    "text": "The Human Development Index (HDI) is based on life expectancy and standard of living only."
+                },
+                {
+                    "id": "2",
+                    "text": "Life expectancy at birth is taken into account to measure health in HDI."
+                },
+                {
+                    "id": "3",
+                    "text": "Multi Dimensional Poverty Index (MPI) measures health and education only."
+                },
+                {
+                    "id": "4",
+                    "text": "Child mortality and nutrition are taken into account to measure health in MPI."
+                }
+            ],
+            "question_text": "Which of the statements given above are CORRECT?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "1, 2 and 4 only"
+                },
+                {
+                    "id": "b",
+                    "text": "3 and 4 only"
+                },
+                {
+                    "id": "c",
+                    "text": "2 and 4 only"
+                },
+                {
+                    "id": "d",
+                    "text": "1, 2 and 3 only"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Life expectancy at birth is used to measure the health dimension of HDI, and in the health dimension of MPI, child mortality and nutrition are considered the primary indicators. Therefore, statements 2 and 4 are correct. HDI includes not only life expectancy and standard of living but also education (mean and expected years of schooling). Similarly, MPI measures not only health and education but also the standard of living. Therefore, statements 1 and 3 are incorrect."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Parameters Mapping**:\n  - **HDI**: Health (Life Expectancy), Education (Schooling Years), Standard of Living (GNI per capita).\n  - **MPI**: Health (Nutrition, Child Mortality), Education (Years of Schooling, Attendance), Living Standards (Cooking fuel, Sanitation, Water, Electricity, Housing, Assets)."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "312",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 12/11/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Global Findex Database",
+            "question_text": "Which index in 2025 highlighted that account ownership in India has reached 89% since 2011?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Global Findex 2025"
+                },
+                {
+                    "id": "b",
+                    "text": "Fiscal Health Index 2025"
+                },
+                {
+                    "id": "c",
+                    "text": "Gross Financial Index 2025"
+                },
+                {
+                    "id": "d",
+                    "text": "National Strategy for Financial Education"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to the World Bank’s ‘Global Findex 2025’ report, account ownership in India has increased from 35% in 2011 to 89% in 2024-25. The main credit for this rapid growth is given to financial inclusion initiatives like the ‘Pradhan Mantri Jan Dhan Yojana’ (PMJDY) and the expansion of digital banking."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Financial Inclusion Leap**: This represents one of the fastest expansions of banking access globally, driven largely by public infrastructure (Jan Dhan-Aadhaar-Mobile or JAM Trinity) and UPI-based digital retail networks."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "313",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 12/11/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "World Happiness Report",
+            "question_text": "India is ranked______ in the World Happiness Report published in March 2025.",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "95th"
+                },
+                {
+                    "id": "b",
+                    "text": "126th"
+                },
+                {
+                    "id": "c",
+                    "text": "118th"
+                },
+                {
+                    "id": "d",
+                    "text": "111th"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The World Happiness Report is released by the United Nations Sustainable Development Solutions Network, which ranks countries based on happiness levels. It is based on 6 factors such as social support, GDP per capita, healthy life expectancy, freedom, generosity, and perception of corruption. India has been ranked 118th in the World Happiness Report 2025 published in March 2025."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Rank Trends**: India's rank improved slightly to 118th in 2025 from 126th in the 2024 report, indicating slight marginal positive shifts in subjective satisfaction parameters."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "314",
+            "question_type": "statement_evaluation",
+            "asked_in": "SSC CHSL TIER-I, 13/11/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "MoSPI Reports",
+            "preamble": "Consider the following statements regarding publications of MoSPI in India:",
+            "statements": [
+                {
+                    "id": "I",
+                    "text": "The Periodic Labour Force Survey (PLFS) is released by the National Statistical Office (NSO) under MoSPI."
+                },
+                {
+                    "id": "II",
+                    "text": "The Monthly Infrastructure Performance Review Report is released by the IPMD division of MoSPI."
+                }
+            ],
+            "question_text": "Which of the above statements is/are correct?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Only I"
+                },
+                {
+                    "id": "b",
+                    "text": "Only II"
+                },
+                {
+                    "id": "c",
+                    "text": "Both I and II"
+                },
+                {
+                    "id": "d",
+                    "text": "Neither I nor II"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The National Statistical Office (NSO) under MoSPI releases the Periodic Labour Force Survey (PLFS), which aims to regularly assess employment-unemployment indicators (LFPR, WPR, UR); meanwhile, the Monthly Infrastructure Performance Review Report is released by the IPMD division of MoSPI, which monitors the production and target achievement of 11 major infrastructure sectors (electricity, coal and steel etc.)."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **MoSPI Framework**: The Ministry of Statistics and Programme Implementation (MoSPI) has two wings: Statistics (NSO) and Programme Implementation (IPMD, which monitors central projects of Rs. 150 crore and above)."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "315",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 14/11/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Financial Inclusion Index",
+            "question_text": "In India, the RBI's Financial Inclusion Index has how many sub-indices?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Two"
+                },
+                {
+                    "id": "b",
+                    "text": "Three"
+                },
+                {
+                    "id": "c",
+                    "text": "Four"
+                },
+                {
+                    "id": "d",
+                    "text": "Five"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "In August 2021, the RBI introduced an index with a score of 0–100 to measure financial inclusion in the country, which is based on three sub-indices as follows- (i) Access (35%) – banking infrastructure, (ii) Usage (45%) – actual consumption of services, and (iii) Quality (20%) – effectiveness of services, financial literacy and consumer protection."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Sub-indices Weights**: Access (35%), Usage (45%), and Quality (20%). Quality is the most innovative part, tracking financial literacy, consumer grievances, and safety of transactions."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "316",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 14/11/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Global Innovation Index",
+            "question_text": "What was India’s rank in the Global Innovation Index 2024?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "46th"
+                },
+                {
+                    "id": "b",
+                    "text": "19th"
+                },
+                {
+                    "id": "c",
+                    "text": "61st"
+                },
+                {
+                    "id": "d",
+                    "text": "39th"
+                }
+            ],
+            "correct_answer": "d",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Global Innovation Index (GII) is released by the World Intellectual Property Organization (WIPO). In 2024, India secured the 39th position in the list of 133 countries."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Consistent Rise**: India's rank has risen consistently from 81st in 2015 to 39th in 2024, reflecting growth in ICT services exports, VC investment deals, and venture ecosystem scaling."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "317",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 14/11/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Financial Inclusion Index",
+            "question_text": "RBI’s Financial Inclusion Index has risen to_________ in 2025.",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "67"
+                },
+                {
+                    "id": "b",
+                    "text": "73"
+                },
+                {
+                    "id": "c",
+                    "text": "54"
+                },
+                {
+                    "id": "d",
+                    "text": "41"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "By March 2025, the Financial Inclusion Index has reached 67, primarily due to banking access in rural areas and the increasing use of digital transactions (UPI)."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Index Metric**: FI-index captures information on various aspects of financial inclusion in a single value ranging between 0 and 100, where 0 represents complete financial exclusion and 100 indicates full financial inclusion."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "318",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 19/11/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Export Preparedness Index",
+            "question_text": "The Export Preparedness Index in India is based on how many pillars?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Two"
+                },
+                {
+                    "id": "b",
+                    "text": "Four"
+                },
+                {
+                    "id": "c",
+                    "text": "Six"
+                },
+                {
+                    "id": "d",
+                    "text": "Eight"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Export Preparedness Index (EPI) released by NITI Aayog is primarily based on four pillars: Policy, Business Ecosystem, Export Ecosystem, and Export Performance."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **EPI Pillars**: These 4 pillars comprise 11 sub-pillars, analyzing state-level export policies, trade facilitation infrastructures, business-friendly regulations, and actual export growth."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "319",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 20/11/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "District Hospital Index",
+            "question_text": "District Hospital Index published by NITI Aayog is based on how many Key Performance Indicators?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Four"
+                },
+                {
+                    "id": "b",
+                    "text": "Five"
+                },
+                {
+                    "id": "c",
+                    "text": "Seven"
+                },
+                {
+                    "id": "d",
+                    "text": "Ten"
+                }
+            ],
+            "correct_answer": "d",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The District Hospital Index, published by NITI Aayog in collaboration with the Ministry of Health and Family Welfare, is based on a total of 10 key performance indicators. These indicators conduct a comprehensive assessment of the operational capacity of hospitals, clinical services (such as the availability of doctors/nurses per bed), and the quality of service delivery."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Ten KPIs**: Indicators include bed occupancy rate, availability of specialists, ratio of nurses to beds, diagnostic services availability, outpatient/inpatient volume, and surgical productivity."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "320",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 21/11/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Henley Passport Index",
+            "question_text": "As per the Henley Passport Index 2025, what is India’s rank in passport strength?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "77th"
+                },
+                {
+                    "id": "b",
+                    "text": "65th"
+                },
+                {
+                    "id": "c",
+                    "text": "85th"
+                },
+                {
+                    "id": "d",
+                    "text": "92nd"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "In the Henley Passport Index 2025, India ranked 77th. This index is released by Henley & Partners. Now, Indian citizens have achieved visa-free or visa-on-arrival access to 59 countries."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Passport Strength**: The index compares the visa-free access of 199 different passports to 227 travel destinations. Highly ranked passports (like Singapore) allow visa-free entry to over 190 countries."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "321",
+            "question_type": "statement_evaluation",
+            "asked_in": "SSC CHSL TIER-I, 21/11/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Export Preparedness Index",
+            "preamble": "Consider the following statements regarding NITI Aayog's Export Preparedness Index:",
+            "statements": [
+                {
+                    "id": "I",
+                    "text": "Export policy of a State is evaluated as a core pillar."
+                },
+                {
+                    "id": "II",
+                    "text": "Business environment of a State is evaluated as a core pillar."
+                }
+            ],
+            "question_text": "Choose the correct option:",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Only Statement I is a pillar"
+                },
+                {
+                    "id": "b",
+                    "text": "Only Statement II is a pillar"
+                },
+                {
+                    "id": "c",
+                    "text": "Neither I nor II is a pillar"
+                },
+                {
+                    "id": "d",
+                    "text": "Both I and II are actual pillars of this index"
+                }
+            ],
+            "correct_answer": "d",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Export Preparedness Index (EPI) released by NITI Aayog is based on four main pillars: Policy, Business Ecosystem, Export Ecosystem and Export Performance. Therefore, both the given options (I and II) are actual pillars of this index."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Sub-pillars Focus**: Statement I maps to the 'Policy' pillar (evaluating export strategies and institutional support). Statement II maps to the 'Business Ecosystem' pillar (evaluating infrastructure, regulatory climate, and credit access)."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "322",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 22/11/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Management Effectiveness Evaluation",
+            "question_text": "Which state topped in the Management effectiveness evaluation of protected areas for 2020-2025?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Sikkim"
+                },
+                {
+                    "id": "b",
+                    "text": "Tripura"
+                },
+                {
+                    "id": "c",
+                    "text": "Manipur"
+                },
+                {
+                    "id": "d",
+                    "text": "Kerala"
+                }
+            ],
+            "correct_answer": "d",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Kerala has emerged as the best performer in the Management Effectiveness Evaluation (MEE) for the period 2020–2025. High scores were awarded to Kerala’s protected areas for robust management, community participation, biodiversity conservation, and monitoring systems. Areas located in the Western Ghats, such as Periyar Tiger Reserve and Silent Valley National Park, exemplify the state’s strong conservation strategies."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **MEE Framework**: Adopted from the IUCN World Commission on Protected Areas (WCPA) framework, the MEE evaluates protected areas on design, planning, inputs, process, outputs, and conservation outcomes."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "323",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 24/11/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "SDG India Index",
+            "question_text": "Which index is the world’s first Government-led sub-national measure of SDG progress?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "SDG India Index"
+                },
+                {
+                    "id": "b",
+                    "text": "China Leading SDG Index"
+                },
+                {
+                    "id": "c",
+                    "text": "American Sustainable Index"
+                },
+                {
+                    "id": "d",
+                    "text": "SDG EU Index"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The SDG India Index is the world’s first government-led sub-national index, developed by NITI Aayog. This index measures the progress of India’s States and Union Territories in achieving the Sustainable Development Goals."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Competitive Federalism**: By publishing detailed scores (from 0 to 100) across 16 of the 17 SDGs, the index fosters healthy competition among Indian states to improve social and environmental outcomes."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "324",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 25/11/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "State Mining Readiness Index",
+            "question_text": "The State Mining Readiness Index in India has how many Key Indicators?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Four"
+                },
+                {
+                    "id": "b",
+                    "text": "Six"
+                },
+                {
+                    "id": "c",
+                    "text": "Eight"
+                },
+                {
+                    "id": "d",
+                    "text": "Ten"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "India’s State Mining Readiness Index (SMRI) primarily consists of 4 key indicators, which evaluate the performance of states for non-coal minerals: auction performance, early operationalization of mining, emphasis on exploration, and sustainable mining practices. This index is released by the Ministry of Mines to promote reforms and healthy competition in the mining sector."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Four Indicators Details**: (1) Auction Performance, (2) Exploration Effort, (3) Operational Readiness of auctioned leases, (4) Environmental and Sustainable Mining compliance."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "325",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 25/11/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Export Preparedness Index",
+            "question_text": "The first-ever Export Preparedness Index in India was launched in which of the following years?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "2018"
+                },
+                {
+                    "id": "b",
+                    "text": "2005"
+                },
+                {
+                    "id": "c",
+                    "text": "2015"
+                },
+                {
+                    "id": "d",
+                    "text": "2020"
+                }
+            ],
+            "correct_answer": "d",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "For the first time in India, the Export Preparedness Index (EPI) was launched by the NITI Aayog in August 2020. This index ranks states and union territories on the basis of their export performance and export ecosystem to promote healthy competition among states."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **EPI Objective**: Focuses on identifying regional export bottlenecks, leveraging state-specific strengths, and improving sub-national export capabilities to boost national trade volumes."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "326",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 26/11/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Human Development Index",
+            "question_text": "Which organization publishes the Human Development Report?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "UNDP"
+                },
+                {
+                    "id": "b",
+                    "text": "IMF"
+                },
+                {
+                    "id": "c",
+                    "text": "World Bank"
+                },
+                {
+                    "id": "d",
+                    "text": "World Economic Forum"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Human Development Report is published by the United Nations Development Programme (UNDP). It was first introduced in 1990 through the efforts of economists Mahbub-ul-Haq and Amartya Sen. This report ranks countries under the Human Development Index (HDI) on the basis of health (life expectancy), education, and standard of living (per capita GNI)."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **History of HDI**: Dr. Mahbub-ul-Haq (Pakistan) and Dr. Amartya Sen (India) created the HDI to shift the focus of development economics from national income accounting (GDP) to people-centric indicators."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "327",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 26/11/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "State Health Index",
+            "question_text": "State Health Index is an initiative of NITI Aayog, in collaboration with Ministry of Health and Family Welfare and with technical assistance from the_____.",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Institute for Competitiveness"
+                },
+                {
+                    "id": "b",
+                    "text": "CSIR"
+                },
+                {
+                    "id": "c",
+                    "text": "World Bank"
+                },
+                {
+                    "id": "d",
+                    "text": "Ministry of Earth Sciences"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The State Health Index is an annual initiative developed by NITI Aayog in collaboration with the Ministry of Health and Family Welfare and with technical assistance from the World Bank. This index ranks States and Union Territories based on their health outcomes and incremental performance to promote ‘cooperative and competitive federalism’."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Index Domains**: It is calculated based on 24 indicators grouped under three domains: Health Outcomes, Governance and Information, and Key Inputs/Processes."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "328",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER - I, 27/11/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Multidimensional Vulnerability Index",
+            "question_text": "Which organisation published the Multidimensional Vulnerability Index?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "United Nations"
+                },
+                {
+                    "id": "b",
+                    "text": "World Bank"
+                },
+                {
+                    "id": "c",
+                    "text": "NITI Aayog"
+                },
+                {
+                    "id": "d",
+                    "text": "World Economic Forum"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Multidimensional Vulnerability Index (MVI) is primarily developed and published by the United Nations (UN). Its objective is to conduct a multidimensional assessment of the economic, social, and environmental vulnerabilities of countries and to ensure financial assistance and concessional loans based on these vulnerabilities."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **SIDS Focus**: The MVI was developed specifically to address the structural vulnerabilities of Small Island Developing States (SIDS), which are highly vulnerable to climate change and external economic shocks."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "329",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER - I, 29/11/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "National Infrastructure Readiness Index",
+            "question_text": "National Infrastructure Readiness Index (NIRI) was launched in______.",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "September 2024"
+                },
+                {
+                    "id": "b",
+                    "text": "April 2024"
+                },
+                {
+                    "id": "c",
+                    "text": "August 2025"
+                },
+                {
+                    "id": "d",
+                    "text": "January 2025"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The National Infrastructure Readiness Index (NIRI) was released by NITI Aayog in September 2024 to evaluate the basic infrastructural capacities of the states. This index promotes competitive federalism among states based on key parameters such as logistics, connectivity, and digital infrastructure."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **NIRI Framework**: By benchmarking state-level infrastructure readiness, the index assists the private sector in making informed investment choices and helps states identify infrastructural deficits."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "330",
+            "question_type": "standard",
+            "asked_in": "SSC Stenographer 06/08/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "World Happiness Report",
+            "question_text": "What is a major difficulty in the data collection process for the Happiness Index across different countries?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Recording trade statistics accurately"
+                },
+                {
+                    "id": "b",
+                    "text": "Lack of financial resources for advertising"
+                },
+                {
+                    "id": "c",
+                    "text": "Language barriers in economic treaties"
+                },
+                {
+                    "id": "d",
+                    "text": "Ensuring consistent and uniform survey methods globally"
+                }
+            ],
+            "correct_answer": "d",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The biggest challenge in global data collection for the Happiness Index is maintaining uniformity and consistency in survey methodologies across various countries, because cultural differences affect the understanding of happiness and the comparability between countries and over the years."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Survey Limitations**: Gallup World Poll surveys approximately 1,000 residents per country. Sampling biases, translation variances of 'happiness' in local languages, and cultural response patterns are constant methodological hurdles."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "331",
+            "question_type": "standard",
+            "asked_in": "SSC Stenographer 06/08/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "World Happiness Report",
+            "question_text": "How many key variables are used in the World Happiness Report to explain happiness levels?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "6"
+                },
+                {
+                    "id": "b",
+                    "text": "4"
+                },
+                {
+                    "id": "c",
+                    "text": "10"
+                },
+                {
+                    "id": "d",
+                    "text": "8"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "In the World Happiness Report, 6 main factors are primarily used to measure and understand the level of happiness. These factors include Gross Domestic Product (GDP) per capita, social support, healthy life expectancy, freedom to make life choices, generosity, and perception of corruption."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **The Six Factors**: These 6 indicators explain about 75% of the variation in annual national average life evaluation scores across countries."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "332",
+            "question_type": "standard",
+            "asked_in": "SSC Stenographer 06/08/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "World Happiness Report",
+            "question_text": "Which of the following is NOT a direct outcome of using the Happiness Index?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Monitoring population growth"
+                },
+                {
+                    "id": "b",
+                    "text": "Creating education policies"
+                },
+                {
+                    "id": "c",
+                    "text": "Improving healthcare services"
+                },
+                {
+                    "id": "d",
+                    "text": "Designing citizen-centric governance"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Happiness Index primarily focuses on factors like quality of life, social support, and mental well-being; therefore, monitoring population growth is not its direct result or objective. Governments often use this index to improve policies such as education, health, and social security so that the overall satisfaction of citizens can be improved."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Policy Influence**: GNH and WHR are used to design 'happiness budgets' (e.g., in New Zealand, UAE, and Madhya Pradesh state in India) rather than demographic population control targets."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "333",
+            "question_type": "match_columns",
+            "asked_in": "SSC Stenographer 06/08/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Indexes Publishers",
+            "preamble": "Match the following Indexes with their respective Publishing Organizations:",
+            "columns": {
+                "column_a": [
+                    {
+                        "id": "A",
+                        "text": "Global Innovation Index"
+                    },
+                    {
+                        "id": "B",
+                        "text": "Global Hunger Index"
+                    },
+                    {
+                        "id": "C",
+                        "text": "Global Peace Index"
+                    },
+                    {
+                        "id": "D",
+                        "text": "Human Development Index (HDI)"
+                    }
+                ],
+                "column_b": [
+                    {
+                        "id": "1",
+                        "text": "United Nations Development Programme (UNDP)"
+                    },
+                    {
+                        "id": "2",
+                        "text": "World Intellectual Property Organization (WIPO)"
+                    },
+                    {
+                        "id": "3",
+                        "text": "Concern Worldwide and Welthungerhilfe"
+                    },
+                    {
+                        "id": "4",
+                        "text": "Institute for Economics and Peace (IEP)"
+                    }
+                ]
+            },
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "A – 3, B – 2, C – 1, D – 4"
+                },
+                {
+                    "id": "b",
+                    "text": "A – 4, B – 2, C – 3, D – 1"
+                },
+                {
+                    "id": "c",
+                    "text": "A – 2, B – 1, C – 3, D – 4"
+                },
+                {
+                    "id": "d",
+                    "text": "A – 2, B – 3, C – 4, D – 1"
+                }
+            ],
+            "correct_answer": "d",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "A. Global Innovation Index is published by the World Intellectual Property Organization (WIPO) (2).\nB. Global Hunger Index is prepared by Concern Worldwide and Welthungerhilfe (3).\nC. Global Peace Index is published by the Sydney-based Institute for Economics and Peace (IEP) (4).\nD. Human Development Index (HDI) is released by the United Nations Development Programme (UNDP) (1)."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Publishers Mnemonic**:\n  - **UNDP** = Human Development (HDI)\n  - **WIPO** = Innovation (GII)\n  - **IEP** = Peace (GPI)\n  - **Welthungerhilfe** = Hunger (GHI)"
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "334",
+            "question_type": "standard",
+            "asked_in": "SSC Stenographer 07/08/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "World Happiness Report",
+            "question_text": "Which year was the first World Happiness Report published?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "2012"
+                },
+                {
+                    "id": "b",
+                    "text": "2016"
+                },
+                {
+                    "id": "c",
+                    "text": "2010"
+                },
+                {
+                    "id": "d",
+                    "text": "2005"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The first World Happiness Report was released on 1 April, 2012. It was prepared with the support of a high-level meeting of the United Nations (UN), which recognised “well-being and happiness” as a new economic paradigm. Finland has remained at the top position in this report continuously for the past several years."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **UN Resolution**: The report was launched following the UN General Assembly Resolution 65/309 ('Happiness: towards a holistic approach to development') adopted in July 2011 on the initiative of Bhutan."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "335",
+            "question_type": "standard",
+            "asked_in": "SSC Stenographer 07/08/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Henley Passport Index",
+            "question_text": "What does a high rank in the Henley Passport Index indicate?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "High economic power"
+                },
+                {
+                    "id": "b",
+                    "text": "Strong military alliances provided to citizens"
+                },
+                {
+                    "id": "c",
+                    "text": "Greater visa-free or visa-on-arrival access for citizens"
+                },
+                {
+                    "id": "d",
+                    "text": "Easy access to foreign bank accounts"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "A higher rank in the Henley Passport Index indicates that the passport holders of that country can travel to the maximum number of countries without a visa or with visa-on-arrival. This ranking is based on the global data of the International Air Transport Association (IATA) and reflects a country’s global access and the strength of its diplomatic relations."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **IATA Database**: Henley & Partners utilizes data from the International Air Transport Association (IATA), which maintains the world's largest and most comprehensive database of travel information."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "336",
+            "question_type": "standard",
+            "asked_in": "SSC Stenographer 07/08/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "World Happiness Report",
+            "question_text": "How often is the World Happiness Report released?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Quarterly"
+                },
+                {
+                    "id": "b",
+                    "text": "Annually"
+                },
+                {
+                    "id": "c",
+                    "text": "Triennially"
+                },
+                {
+                    "id": "d",
+                    "text": "Biennially"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The World Happiness Report is released every year (once a year), which is usually published on 20 March on the occasion of the International Day of Happiness. This report is released by the United Nations Sustainable Development Solutions Network (SDSN), in which countries are ranked on the basis of factors such as GDP, social support, and life expectancy."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Decennial Milestone**: Having been published annually since 2012, the report tracks long-term shifts in national subjective well-being across the globe."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "337",
+            "question_type": "standard",
+            "asked_in": "SSC Stenographer 07/08/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "World Happiness Report",
+            "question_text": "Which of the following is a benefit of measuring happiness in a country?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Tracking crime rates"
+                },
+                {
+                    "id": "b",
+                    "text": "Improving economic statistics only"
+                },
+                {
+                    "id": "c",
+                    "text": "Understanding citizens’ mental and emotional well-being"
+                },
+                {
+                    "id": "d",
+                    "text": "Predicting election results"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The main advantage of measuring ‘well-being’ or happiness in a country is that it goes beyond only material indicators like GDP and helps in assessing the mental, social and emotional condition of citizens. It encourages policymakers to focus on human aspects such as health care, social security and work–life balance, which are not clearly reflected by economic development alone."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Beyond GDP**: While GDP tracks market activity, it neglects unpaid work, environmental degradation, inequality, and public mental distress. Measuring subjective well-being fills this critical data gap."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "338",
+            "question_type": "standard",
+            "asked_in": "SSC Stenographer 07/08/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Human Development Index",
+            "question_text": "What is used to measure the health dimension in HDI?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Life expectancy at birth"
+                },
+                {
+                    "id": "b",
+                    "text": "Infant mortality rate"
+                },
+                {
+                    "id": "c",
+                    "text": "Access to clean water"
+                },
+                {
+                    "id": "d",
+                    "text": "Nutritional status"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "In the Human Development Index (HDI), the health dimension is measured through life expectancy at birth, which shows how many years a newborn infant is expected to live on average. It reflects the combined impact of health facilities, sanitation and nutrition over time. The other two dimensions of HDI are education and standard of living."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **HDI Dimensions & Indicators**:\n  - **Health**: Life Expectancy at birth (ranges from 20 to 85 years in index formulation).\n  - **Education**: Mean Years of Schooling and Expected Years of Schooling.\n  - **Living Standards**: GNI per capita (PPP $)."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "339",
+            "question_type": "standard",
+            "asked_in": "SSC Stenographer 07/08/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Human Development Index",
+            "question_text": "Which of the following statements is incorrect regarding global indices as of July 2025?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "The World Happiness Report 2024 highlights social support, life expectancy, and GDP per capita as key variables."
+                },
+                {
+                    "id": "b",
+                    "text": "AQI consistently above 200 signals general health risks and requires urgent policy action."
+                },
+                {
+                    "id": "c",
+                    "text": "Despite being discontinued, the Ease of Doing Business report remains influential for investors assessing startup procedures."
+                },
+                {
+                    "id": "d",
+                    "text": "A rise in GNI per capita alone can significantly improve HDI, even with falling life expectancy and education."
+                }
+            ],
+            "correct_answer": "d",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Human Development Index (HDI) does not depend on income alone, rather it is a geometric mean of income along with health (life expectancy) and education. If there is a decline in education and life expectancy, then an increase in per capita income alone cannot make a significant improvement in the index because it is essential for all three dimensions of HDI to be balanced. Therefore, statement (d) is incorrect."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Geometric Mean Formulation**: In 2010, the UNDP switched from an arithmetic mean to a **geometric mean** ($\\\\text{HDI} = (I_{\\\\text{Health}} \\\\times I_{\\\\text{Education}} \\\\times I_{\\\\text{Income}})^{1/3}$) to calculate the overall HDI. This ensures that poor performance in health or education cannot be completely masked by high per capita GNI."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "340",
+            "question_type": "standard",
+            "asked_in": "SSC Stenographer 08/08/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Global Gender Gap Index",
+            "question_text": "If a country improves in the GGGR due to a policy mandating equal female representation on company boards, which GGGR dimension would be most directly impacted?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Educational Attainment"
+                },
+                {
+                    "id": "b",
+                    "text": "Health and Survival"
+                },
+                {
+                    "id": "c",
+                    "text": "Political Empowerment"
+                },
+                {
+                    "id": "d",
+                    "text": "Economic Participation and Opportunity"
+                }
+            ],
+            "correct_answer": "d",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "In the Global Gender Gap Report (GGGR), the dimension of ‘Economic Participation and Opportunity’ measures professional roles and leadership positions (such as the representation of women on company boards). Increasing women’s representation on boards reduces the gender gap in the category of senior officials and managers, which is an important component of this index."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Dimension Parameters**: Economic Participation and Opportunity comprises three major concepts: the participation gap (labor force participation), the remuneration gap (wage equality), and the advancement gap (ratio of women in senior, managerial, and technical positions)."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "341",
+            "question_type": "standard",
+            "asked_in": "SSC Stenographer 08/08/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "World Happiness Report",
+            "question_text": "What kind of approach does the Happiness Index encourage in governance?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Legalistic"
+                },
+                {
+                    "id": "b",
+                    "text": "Citizen-centric"
+                },
+                {
+                    "id": "c",
+                    "text": "Resource-based"
+                },
+                {
+                    "id": "d",
+                    "text": "Militaristic"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Happiness Index promotes a citizen-centric approach in the system of governance, as it prioritizes the mental well-being, health, and social security of people instead of only economic data (such as GDP). It motivates the governance to focus on how government policies are actually improving the quality of life and the level of satisfaction of the citizens."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Citizen-centric Metric**: Reorienting public policy towards subjective well-being (SWB) leads to increased focus on work-life balance, mental health counseling access, environmental protection, and cohesive social safety nets."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "342",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 24/07/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "World Happiness Report",
+            "question_text": "Which Asian country ranked as the happiest in the World Happiness Report 2025?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Singapore"
+                },
+                {
+                    "id": "b",
+                    "text": "Japan"
+                },
+                {
+                    "id": "c",
+                    "text": "Taiwan"
+                },
+                {
+                    "id": "d",
+                    "text": "South Korea"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Taiwan has been declared the happiest country in Asia in the World Happiness Report 2025. This report is released by the United Nations Sustainable Development Solutions Network and is based on indicators such as per capita income, social support, healthy life expectancy, generosity, freedom, and levels of corruption."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Asia Leaders**: Taiwan consistently ranks high due to solid social support structures, universal healthcare coverage, high digital inclusion, and robust civil freedoms."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "343",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 30/07/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Air Quality Index",
+            "question_text": "What is the main difference between air quality and the Air Quality Index (AQI)?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Air quality is a measure of noise pollution, while the Air Quality Index (AQI) is an index for public awareness."
+                },
+                {
+                    "id": "b",
+                    "text": "Air quality represents absolute pollution levels, while the Air Quality Index (AQI) is an index for public awareness."
+                },
+                {
+                    "id": "c",
+                    "text": "Air quality is only measured in cities, while the Air Quality Index (AQI) is an index for public awareness."
+                },
+                {
+                    "id": "d",
+                    "text": "Air quality is used for scientific research, while the Air Quality Index (AQI) is an index for public awareness."
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Air quality is the actual scientific measurement of the physical and chemical state of the air, whereas the AQI (Air Quality Index) represents complex data in a simple, numerical form so that the general public can easily understand pollution levels and health risks."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **AQI Scale**: Standardizes the concentrations of key criteria pollutants ($PM_{2.5}$, $PM_{10}$, $NO_2$, $SO_2$, $CO$, $O_3$, $NH_3$, $Pb$) into a single index value from 0 to 500, categorized into six colored health bands (Good, Satisfactory, Moderate, Poor, Very Poor, Severe)."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "344",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 02/08/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Human Development Index",
+            "question_text": "The concept of “human development ethics” challenges the Human Development Index (HDI) for its:",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Implicit assumptions about universal values and development goals."
+                },
+                {
+                    "id": "b",
+                    "text": "Over-reliance on economic data."
+                },
+                {
+                    "id": "c",
+                    "text": "Exclusion of military strength indicators."
+                },
+                {
+                    "id": "d",
+                    "text": "Lack of international trade analysis."
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The concept of “human development ethics” argues that development should not be limited only to statistical data (quantitative figures), but should also incorporate cultural diversity and ethical values. It challenges the HDI (Human Development Index) because the HDI considers certain fixed Western notions and universal values as the standard of progress, whereas the goals of development may vary based on local priorities and ethics."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Ethical Critiques**: Critics argue that standard index methodologies (like geometric means across education and health) assume identical preferences and trajectories across cultures, neglecting alternative local values (like collective community bonds or spiritual/ecological parameters)."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "345",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 29/08/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Environmental Performance Index",
+            "question_text": "What is the primary purpose of the 2024 Environmental Performance Index (EPI)?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "To evaluate GDP growth across developing nations"
+                },
+                {
+                    "id": "b",
+                    "text": "To offer a global ranking of environmental NGOs"
+                },
+                {
+                    "id": "c",
+                    "text": "To rank countries on environmental and climate performance"
+                },
+                {
+                    "id": "d",
+                    "text": "To list the most polluted cities"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The primary objective of the 2024 Environmental Performance Index (EPI) is to rank all nations (180 countries) based on their environmental health, ecosystem vitality, and climate change mitigation. It provides policymakers with a data-driven ‘scorecard’ to evaluate the effectiveness of their sustainability policies."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **EPI Policy Tool**: Published biennially, the EPI serves as a key tool for governments seeking to evaluate how close they are to meeting established environmental policy targets."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "346",
+            "question_type": "assertion_reason",
+            "asked_in": "SSC PHASE XIII 29/08/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Human Development Index",
+            "preamble": "Mark the correct option as per competitive exam standards:",
+            "assertion": "A country with a high Human Development Index may still have high multidimensional poverty.",
+            "reason": "Human Development Index is an average and doesn’t capture intra-country inequalities.",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Both A and R are true, and R is the correct explanation of A"
+                },
+                {
+                    "id": "b",
+                    "text": "Both A and R are true, but R is not the correct explanation of A"
+                },
+                {
+                    "id": "c",
+                    "text": "A is true, but R is false"
+                },
+                {
+                    "id": "d",
+                    "text": "A is false, but R is true"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Human Development Index (HDI) is an average measure of three dimensions: health, education, and income. Therefore, even if a country has a high HDI, multidimensional poverty can persist due to the unequal distribution of wealth and resources. Since HDI is an average index, it does not indicate whether the benefits of development have reached the lower strata of society, nor does it fully reflect the economic and social inequalities within a country."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Inequality Metric**: The gap between average human development (HDI) and actual experienced development by the poorest highlights the need to analyze Gini co-efficients alongside standard indexes."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "347",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 24/07/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "World Happiness Report",
+            "question_text": "How is the data for the Happiness Index collected?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Through satellite images"
+                },
+                {
+                    "id": "b",
+                    "text": "By measuring GDP only"
+                },
+                {
+                    "id": "c",
+                    "text": "Through self-reported surveys"
+                },
+                {
+                    "id": "d",
+                    "text": "By analyzing internet usage."
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The World Happiness Report is primarily based on data collected by the Gallup World Poll. In this survey, respondents are asked to rate their current life on a hypothetical ladder from 0 (worst possible life) to 10 (best possible life). This rating is called the self-reported score."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Gallup World Poll**: Surveys over 140 countries annually. The survey covers subjects like social support, personal freedom, health, and economic well-being through direct interviews."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "348",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 26/07/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "World Happiness Report",
+            "question_text": "Which of the following is NOT typically considered a factor in the Happiness Index?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Economic status"
+                },
+                {
+                    "id": "b",
+                    "text": "Social support"
+                },
+                {
+                    "id": "c",
+                    "text": "Sports performance"
+                },
+                {
+                    "id": "d",
+                    "text": "Perceptions of corruption"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "A country’s sports performance is not considered a basis for the ‘Happiness Index’ released by the World Happiness Report. The Happiness Index primarily ranks countries based on six variables: social support, income, health, freedom, generosity, and absence of corruption."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Excluded factors**: Factors like military power, territory size, or athletic successes do not directly enter the regressions used to model national happiness averages."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "349",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 29/07/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "World Happiness Report",
+            "question_text": "Which social factor is considered in the Happiness Index?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Currency value"
+                },
+                {
+                    "id": "b",
+                    "text": "Trust in relationships"
+                },
+                {
+                    "id": "c",
+                    "text": "Living Standard"
+                },
+                {
+                    "id": "d",
+                    "text": "Tax collection rate"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The six key factors of the World Happiness Index are GDP per capita, social support (trust in relationships), healthy life expectancy, freedom to make life choices, generosity, and perception of corruption."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Social Support**: This is measured by the national average response to the binary Gallup question: 'If you were in trouble, do you have relatives or friends you can count on to help you when you need them, or not?'"
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "350",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 30/07/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "World Happiness Report",
+            "question_text": "What does the Happiness Index primarily measure?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "National income"
+                },
+                {
+                    "id": "b",
+                    "text": "Industrial growth"
+                },
+                {
+                    "id": "c",
+                    "text": "Subjective well-being"
+                },
+                {
+                    "id": "d",
+                    "text": "Population density"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Happiness Index of the ‘World Happiness Report’ measures the personal life satisfaction and well-being of citizens, primarily based on surveys from the Gallup World Poll. It does not rely solely on economic data but uses the Cantril Ladder method, where people evaluate their lives on a scale of 0 to 10."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Subjective Well-being**: Refers to cognitive evaluations of life as a whole (life satisfaction), combined with affective measures (frequencies of experiencing positive and negative emotions daily)."
+                }
+            ]
+        }
+    }
+]

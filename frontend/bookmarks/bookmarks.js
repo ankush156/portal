@@ -146,7 +146,8 @@ function getQuestionContentHtml(q) {
       c.statements.forEach(s => html += `<li>${s.text}</li>`);
       html += `</ol>`;
     }
-    if (c.sub_question) html += `<p class="q-sub-question">${c.sub_question}</p>`;
+    const subQ = c.sub_question || c.text;
+    if (subQ) html += `<p class="q-sub-question">${subQ}</p>`;
   } else if (type === "match_columns") {
     if (c.text) html += `<p class="q-preamble">${c.text}</p>`;
     const td = c.table_data;

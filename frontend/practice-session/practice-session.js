@@ -257,10 +257,11 @@ function renderQuestionContent(el, q) {
       });
       el.appendChild(ol);
     }
-    if (c.sub_question) {
+    const subQ = c.sub_question || c.text;
+    if (subQ) {
       const sq = document.createElement("p");
       sq.className = "q-sub-question";
-      sq.textContent = c.sub_question;
+      sq.textContent = subQ;
       el.appendChild(sq);
     }
 
@@ -396,11 +397,10 @@ function renderExplanation(q) {
   if (Array.isArray(blocks) && blocks.length) {
     blocks.forEach(block => {
       if (block.type === "text") {
-        const p = document.createElement("p");
-        p.className = "exp-text-block";
-        p.style.whiteSpace = "pre-wrap";
-        p.textContent = block.content;
-        expContent.appendChild(p);
+        const div = document.createElement("div");
+        div.className = "exp-text-block markdown-body";
+        div.innerHTML = DOMPurify.sanitize(marked.parse(block.content));
+        expContent.appendChild(div);
       } else if (block.type === "table") {
         const table = document.createElement("table");
         table.className = "exp-table";
@@ -431,15 +431,14 @@ function renderExplanation(q) {
         expContent.appendChild(table);
       }
     });
-    return;
+  } else if (q.explanation) {
+    const div = document.createElement("div");
+    div.className = "exp-text-block markdown-body";
+    div.innerHTML = DOMPurify.sanitize(marked.parse(q.explanation));
+    expContent.appendChild(div);
   }
 
-  if (q.explanation) {
-    const p = document.createElement("p");
-    p.style.whiteSpace = "pre-wrap";
-    p.textContent = q.explanation;
-    expContent.appendChild(p);
-  }
+  if (window.renderMath) window.renderMath(expContent);
 }
 
 function loadQuestion() {

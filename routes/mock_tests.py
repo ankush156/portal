@@ -99,11 +99,30 @@ def ingest_mock_test(payload: IngestMockTestRequest):
             topic_id       = get_or_create_topic(conn, sub_subject_id, q.get("topic", "General"))
             sub_topic_id   = get_or_create_sub_topic(conn, topic_id, q.get("sub_topic", "General"))
 
+            # Build content_json if it was provided as flat fields (AI looseness)
+            content_json = q.get("content_json", {})
+            if not content_json:
+                if q.get("question_text"): content_json["text"] = q["question_text"]
+                if q.get("preamble"): content_json["preamble"] = q["preamble"]
+                if q.get("columns"): content_json["table_data"] = q["columns"]
+                if q.get("statements"): content_json["statements"] = q["statements"]
+                if q.get("assertion"): content_json["assertion"] = q["assertion"]
+                if q.get("reason"): content_json["reason"] = q["reason"]
+                if q.get("items"): content_json["items"] = q["items"]
+
             # Derive a text string for duplicate hashing / legacy column
             question_text = q.get("question")
-            content_json = q.get("content_json")
-            if not question_text and content_json:
-                question_text = content_json.get("text") or content_json.get("preamble") or content_json.get("assertion") or json.dumps(content_json)
+            
+            if not question_text:
+                question_text = (
+                    content_json.get("text") or 
+                    content_json.get("preamble") or 
+                    content_json.get("assertion")
+                )
+                
+            if not question_text:
+                # Ultimate fallback if no text field exists, use JSON string to prevent NoneType
+                question_text = json.dumps(content_json) if content_json else json.dumps(q)
 
             # 2. Skip if exact duplicate exists
             if question_exists(conn, sub_topic_id, question_text):
@@ -125,7 +144,7 @@ def ingest_mock_test(payload: IngestMockTestRequest):
                     "explanation":   q.get("explanation"),
                     "user_added_explanation": q.get("user_added_explanation"),
                     "question_type": q.get("question_type", "standard"),
-                    "content_json":  q.get("content_json"),
+                    "content_json":  content_json if content_json else None,
                     "options_json":  q.get("options_json"),
                     "explanation_json": q.get("explanation_json"),
                     "user_given_rating": q.get("user_given_rating", 15),

@@ -1,0 +1,3457 @@
+[
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "431",
+            "question_type": "standard",
+            "asked_in": "SSC Stenographer 08/08/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Infrastructure",
+            "question_text": "Which of the following is a key focus area of the PM Gati Shakti National Master Plan?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Multi-modal connectivity"
+                },
+                {
+                    "id": "b",
+                    "text": "Rural electrification"
+                },
+                {
+                    "id": "c",
+                    "text": "Agricultural subsidies"
+                },
+                {
+                    "id": "d",
+                    "text": "Urban development"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The main objective of the PM Gati Shakti National Master Plan is to bring 16 ministries onto a single digital platform and develop Multi-modal Connectivity for infrastructure projects, which reduces logistics cost. This scheme ensures seamless coordination among different modes of transport such as railways, roads, ports, and airports, thereby making the movement of goods and people more efficient."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Coordinated Infrastructure Planning**: It integrates planning across 16 infrastructure ministries (including railways and roads) under a unified digital GIS-based platform to minimize bottlenecks, reduce delays, and decrease overall logistics cost in India."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "432",
+            "question_type": "statement_evaluation",
+            "asked_in": "SSC Stenographer 08/08/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Textile Sector",
+            "preamble": "Consider the following statements about the PM MITRA Scheme:",
+            "statements": [
+                {
+                    "id": "1",
+                    "text": "It aims to establish integrated large-scale textile parks."
+                },
+                {
+                    "id": "2",
+                    "text": "It is implemented by the Ministry of Textiles."
+                },
+                {
+                    "id": "3",
+                    "text": "The scheme promotes synergy among textile value chain segments."
+                }
+            ],
+            "question_text": "Which of the statements given above are correct?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Only 1 and 3 are correct"
+                },
+                {
+                    "id": "b",
+                    "text": "Only 2 and 3 are correct"
+                },
+                {
+                    "id": "c",
+                    "text": "All 1, 2 and 3 are correct"
+                },
+                {
+                    "id": "d",
+                    "text": "None of the above"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The objective of the PM MITRA scheme is to integrate the entire value chain from spinning, weaving, processing and printing to garment manufacturing at one place by establishing 7 Mega Textile Parks. This scheme, operated by the Ministry of Textiles, is based on the concept of ‘5F’ (Farm to Fibre to Factory to Fashion to Foreign), which helps in reducing logistics costs and increasing the global competitiveness of India’s textile sector."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **5F Vision**: Farm $\\rightarrow$ Fibre $\\rightarrow$ Factory $\\rightarrow$ Fashion $\\rightarrow$ Foreign. This represents an end-to-end integration strategy to optimize value chain logistics and elevate Indian apparel manufacturing standards to match global scale."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "433",
+            "question_type": "standard",
+            "asked_in": "SSC Stenographer 08/08/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Agriculture support",
+            "question_text": "Which of the following schemes provides annual income support to farmers directly into their bank accounts?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "PM Fasal Bima Yojana"
+                },
+                {
+                    "id": "b",
+                    "text": "PM-KISAN"
+                },
+                {
+                    "id": "c",
+                    "text": "MGNREGA"
+                },
+                {
+                    "id": "d",
+                    "text": "PM Jan Dhan Yojana"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Under the PM-Kisan Samman Nidhi Yojana, financial assistance of `6,000 per year is provided to eligible farmer families, which is sent directly to their bank accounts (DBT) in three equal installments of `2,000. This is a fully Central Sector Scheme aimed at helping small and marginal farmers meet their agricultural needs and domestic expenses."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Direct Benefit Transfer (DBT)**: PM-KISAN bypasses intermediate layers by utilizing Aadhaar-enabled payments. This direct cash injection acts as crucial working capital for farmers, allowing them to purchase seeds, fertilizers, and inputs without turning to high-interest informal credit."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "434",
+            "question_type": "standard",
+            "asked_in": "SSC Stenographer 08/08/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Child Welfare",
+            "question_text": "Which of the following is the central objective of the Saksham Anganwadi and Poshan 2.0 scheme?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Strengthening early childhood care and nutrition delivery systems"
+                },
+                {
+                    "id": "b",
+                    "text": "Food security through MSP"
+                },
+                {
+                    "id": "c",
+                    "text": "Urban health surveillance"
+                },
+                {
+                    "id": "d",
+                    "text": "Providing skill-based employment"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Saksham Anganwadi and Poshan 2.0 is an integrated nutrition support programme, which aims to address the challenges of malnutrition and improve Early Childhood Care (ECC). This scheme specifically focuses on improving the health and nutritional status of pregnant women, lactating mothers, and children under the age of 6 years."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Integrated Nutrition Framework**: Consolidates several maternal/child support initiatives. It aims to reduce child wasting, stunting, and anemia rates through technological upgrades (like the Poshan Tracker app) and higher quality dietary inputs."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "435",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 24/07/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Education Scholarships",
+            "question_text": "Which government scheme aims to provide financial assistance to meritorious students from economically weaker sections for pursuing higher education?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "National Means-cum-Merit Scholarship Scheme (NMMSS)"
+                },
+                {
+                    "id": "b",
+                    "text": "Central Sector Scheme of Scholarship for College and University Students"
+                },
+                {
+                    "id": "c",
+                    "text": "Pradhan Mantri Uchchatar Shiksha Abhiyan (PM-USHA)"
+                },
+                {
+                    "id": "d",
+                    "text": "Namami Gange Programme"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Central Sector Scheme of Scholarship for College and University Students aims to provide financial assistance to meritorious students from economically weaker sections to pursue their studies at the undergraduate and postgraduate levels. This scheme helps in reducing the dropout rate and encourages talented students to continue their higher education."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Promoting Tertiary Enrolment**: Helps EWS and underprivileged students overcome financial barriers in higher education. This directly supports the national goal of increasing the Gross Enrolment Ratio (GER) in universities and professional institutes."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "436",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 25/07/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Affordable Housing",
+            "question_text": "Which government scheme aims to provide affordable housing to the urban poor and economically weaker sections?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Atal Mission for Rejuvenation and Urban Transformation (AMRUT)"
+                },
+                {
+                    "id": "b",
+                    "text": "Pradhan Mantri Awas Yojana - Urban (PMAY-U)"
+                },
+                {
+                    "id": "c",
+                    "text": "Smart Cities Mission"
+                },
+                {
+                    "id": "d",
+                    "text": "Deendayal Antyodaya Yojana-National Urban Livelihoods Mission (DAY-NULM)"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Pradhan Mantri Awas Yojana- Urban (PMAY-U) has been launched to provide affordable housing to the urban poor and Economically Weaker Sections (EWS). The scheme focuses on subsidy-based home loans, infrastructure improvement, and the construction of pucca houses for the poor, which helps in reducing urban poverty and homeless."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Housing for All**: PMAY-U operates through four verticals: Credit Linked Subsidy Scheme (CLSS), In-Situ Slum Redevelopment (ISSR), Affordable Housing in Partnership (AHP), and Beneficiary Led Construction (BLC) to systematically cover varied urban housing deficits."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "437",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 25/07/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Indirect Taxes",
+            "question_text": "The one nation, one tax initiative in India refers to:",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Income Tax"
+                },
+                {
+                    "id": "b",
+                    "text": "Corporate Tax"
+                },
+                {
+                    "id": "c",
+                    "text": "Goods and Services Tax (GST)"
+                },
+                {
+                    "id": "d",
+                    "text": "Import Duties"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The “One Nation, One Tax” initiative in India refers to the Goods and Services Tax (GST). Implemented on July 1, 2017, GST is a comprehensive, multi-stage, destination-based tax that has replaced several indirect taxes across the country."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Tax Harmonization**: Subsuming multiple central and state indirect levies under the GST framework dismantled inter-state trade barriers, created a unified common market, and reduced the cascading effect of taxation (tax-on-tax)."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "438",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 28/07/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Clean Energy Access",
+            "question_text": "Which government scheme aims to provide clean cooking fuel, such as LPG, to women from Below Poverty Line (BPL) families?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "National Food Security Act (NFSA)"
+                },
+                {
+                    "id": "b",
+                    "text": "Pradhan Mantri Ujjwala Yojana (PMUY)"
+                },
+                {
+                    "id": "c",
+                    "text": "Deendayal Upadhyaya Gram Jyoti Yojana (DDUGJY)"
+                },
+                {
+                    "id": "d",
+                    "text": "National Rural Health Mission (NRHM)"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Pradhan Mantri Ujjwala Yojana (PMUY), launched on May 1, 2016, by the Ministry of Petroleum and Natural Gas, provides deposit-free LPG connections to women from poor BPL (Below Poverty Line) families. The primary objective of this scheme is to protect women’s health, provide clean fuel (LPG), and reduce diseases caused by smoke from traditional cooking fuels."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Maternal Health & Clean Fuel**: Replaces hazardous solid fuels (firewood, dry dung) that cause indoor air pollution and chronic respiratory diseases. Promoting LPG access is a milestone in gender empowerment and environment-friendly home solutions."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "439",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 29/07/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Social Security & Employment",
+            "question_text": "Which government scheme aims to provide a social safety net by guaranteeing wage employment to rural households whose adult members volunteer to do unskilled manual work?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Pradhan Mantri Gram Sadak Yojana (PMGSY)"
+                },
+                {
+                    "id": "b",
+                    "text": "Mahatma Gandhi National Rural Employment Guarantee Act (MGNREGA)"
+                },
+                {
+                    "id": "c",
+                    "text": "National Rural Livelihoods Mission (NRLM)"
+                },
+                {
+                    "id": "d",
+                    "text": "Deendayal Antyodaya Yojana-National Rural Livelihoods Mission (DAY-NRLM)"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "MGNREGA provides 100 days of unskilled manual labor employment per year to the adults of rural households. MGNREGA was launched in 2005 as NREGA (National Rural Employment Guarantee Act). Later, on October 2, 2009 (effective 2010), it was renamed MGNREGA in honor of Mahatma Gandhi. Subsequently, in December 2025, its name was changed to Viksit Bharat - Ram Ji, and the number of guaranteed employment days was increased to 125."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Rural Livelihood Guarantee**: A demand-driven legally backed social security framework. Under the 2025 restructuring (Viksit Bharat - VB G RAM G), the guaranteed workdays were expanded to 125, strengthening the rural economy and household spending capacity."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "440",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 30/07/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Health Infrastructure",
+            "question_text": "Which government scheme aims to provide affordable and quality healthcare through a network of primary health centers and other facilities?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Ayushman Bharat Health Infrastructure Mission (PM-ABHIM)"
+                },
+                {
+                    "id": "b",
+                    "text": "Pradhan Mantri Swasthya Suraksha Yojana (PMSSY)"
+                },
+                {
+                    "id": "c",
+                    "text": "National Rural Health Mission (NHM)"
+                },
+                {
+                    "id": "d",
+                    "text": "Janani Shishu Suraksha Karyakram (JSSK)"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Ayushman Bharat Health Infrastructure Mission (PM-ABHIM) was launched in 2021. Its objective is to provide affordable and quality healthcare by strengthening primary, secondary, and tertiary care services and creating a network of Primary Health Centres (PHCs) and Block Public Health Units in both rural and urban areas."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Primary Healthcare Network**: A crucial step to strengthen wellness centers and blocks across India. It focuses on diagnostic capacities, disease surveillance networks, and early epidemic response setups at both district and metropolitan levels."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "441",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 31/07/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Crop Insurance",
+            "question_text": "Which government scheme aims to provide insurance coverage for crop losses due to natural calamities and pests?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "National Food Security Mission (NFSM)"
+                },
+                {
+                    "id": "b",
+                    "text": "Pradhan Mantri Krishi Sinchayee Yojana (PMKSY)"
+                },
+                {
+                    "id": "c",
+                    "text": "Pradhan Mantri Fasal Bima Yojana (PMFBY)"
+                },
+                {
+                    "id": "d",
+                    "text": "Rashtriya Krishi Vikas Yojana"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Pradhan Mantri Fasal Bima Yojana (PMFBY) (launched 18 February 2016) provides financial assistance in the event of crop failure due to natural calamities and pests. It provides comprehensive insurance cover to farmers at very low premium rates to ensure their income stability."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Agricultural Financial Safety Net**: PMFBY cushions farmers against yield shortfalls caused by drought, flood, pests, or localized calamities. By keeping farmer premium contributions extremely low (1.5% for Rabi, 2% for Kharif, 5% for commercial), it reduces agrarian distress and encourages tech adoption."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "442",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 02/08/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Innovation Ecosystem",
+            "question_text": "Which government initiative focuses on promoting innovation and providing support to startups in India?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Digital India"
+                },
+                {
+                    "id": "b",
+                    "text": "Startup India"
+                },
+                {
+                    "id": "c",
+                    "text": "Skill India Mission"
+                },
+                {
+                    "id": "d",
+                    "text": "Atal Innovation Mission"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Startup India initiative was launched on January 16, 2016. Its primary objective is to promote startup culture in India, encourage innovation, and create a strong ecosystem."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Strengthening Entrepreneurship**: Startup India provides regulatory simplification, tax holidays, patent application funding, and capital assistance via dedicated seed funding schemes to help early-stage ventures scale and generate high-value technology employment."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "443",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 24/07/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Women Empowerment",
+            "question_text": "Which government official announced the Ladli Behna Yojana?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Prime Minister Narendra Modi"
+                },
+                {
+                    "id": "b",
+                    "text": "Chief Minister Shivraj Singh Chouhan"
+                },
+                {
+                    "id": "c",
+                    "text": "Governor Mangubhai Patel"
+                },
+                {
+                    "id": "d",
+                    "text": "Finance Minister Nirmala Sitharaman"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The famous ‘Mukhyamantri Ladli Behna Yojana’ of Madhya Pradesh was announced by the then Chief Minister Shivraj Singh Chouhan on January 28, 2023, to make women economically independent. Through this, financial assistance (DBT) is sent directly to the bank accounts of eligible sisters every month."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Sub-national Welfare Model**: Represents MP's pioneering cash transfer model for married women. It aims to elevate female health, nutrition, and financial autonomy within the household by guaranteeing a monthly baseline cash support."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "444",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 24/07/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Women Empowerment",
+            "question_text": "Who is eligible for the Ladli Behna Yojana?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Women above 21 years of age"
+                },
+                {
+                    "id": "b",
+                    "text": "Women below 18 years of age"
+                },
+                {
+                    "id": "c",
+                    "text": "Women belonging to urban households"
+                },
+                {
+                    "id": "d",
+                    "text": "Women employed in government jobs"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Madhya Pradesh government’s ‘Ladli Behna Yojana’ is for married women (including widows, divorcees, and deserted women) between the ages of 21 to 60 years, whose family’s annual income is less than `2.5 lakh."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Targeting Matrix**: The scheme strictly targets lower-income household married women (21–60 age group). It purposefully excludes income tax payers and government-employed households to ensure resources are channelled to underprivileged groups."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "445",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 25/07/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Agriculture support",
+            "question_text": "Which of the following schemes aims to provide assured income support to small and marginal farmers?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Pradhan Mantri Fasal Bima Yojana"
+                },
+                {
+                    "id": "b",
+                    "text": "Paramparagat Krishi Vikas Yojana"
+                },
+                {
+                    "id": "c",
+                    "text": "Pradhan Mantri Krishi Sinchayee Yojana"
+                },
+                {
+                    "id": "d",
+                    "text": "Pradhan Mantri Kisan Samman Nidhi"
+                }
+            ],
+            "correct_answer": "d",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Through the Pradhan Mantri Kisan Samman Nidhi (PM-KISAN) scheme, the government provides an assured income support of `6,000 per year to farmers. This amount is deposited directly into bank accounts, helping small farmers with agricultural investments and meeting their daily needs."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Income Cushioning**: An unconditional cash transfer mechanism. Providing guaranteed basic financial support prevents desperate sales of harvests and helps farmers manage input expenditures before each cropping season."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "446",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 28/07/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Women in Agriculture",
+            "question_text": "What is the primary goal of the Mahila Kisan Sashaktikaran Pariyojana (MKSP) under NRLM?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "To promote women in agriculture"
+                },
+                {
+                    "id": "b",
+                    "text": "To provide free seeds to farmers"
+                },
+                {
+                    "id": "c",
+                    "text": "To build irrigation facilities"
+                },
+                {
+                    "id": "d",
+                    "text": "To promote organic farming"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Mahila Kisan Sashaktikaran Pariyojana (MKSP) is a sub-component of the Deendayal Antyodaya Yojana-National Rural Livelihoods Mission (DAY-NRLM), launched in 2010-11. Its primary objective is to empower rural women by increasing their participation and productivity in agriculture, promoting sustainable agro-ecological practices, and recognizing them as small farmers."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Empowering Women Farmers**: Since women perform a massive portion of agricultural field labor in India but lack structural recognition and land ownership, MKSP systematically creates skills, upgrades sustainable farm practices, and organizes women into clusters to improve their economic standing."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "447",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 28/07/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Rural Livelihoods",
+            "question_text": "What is the key focus of NRLM (National Rural Livelihood Mission)?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Formation of Self-Help Groups (SHGs)"
+                },
+                {
+                    "id": "b",
+                    "text": "Providing free food grains"
+                },
+                {
+                    "id": "c",
+                    "text": "Building rural roads"
+                },
+                {
+                    "id": "d",
+                    "text": "Promoting urban employment"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The National Rural Livelihoods Mission (NRLM), now known as Deendayal Antyodaya Yojana (DAY-NRLM), was launched in June 2011 by the Ministry of Rural Development, Government of India. This mission empowers rural women by organizing them into Self-Help Groups (SHGs) and providing them with financial inclusion, skill development, and diverse livelihood opportunities."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Micro-Enterprise Engine**: Focuses on community-led poverty alleviation. Organizing rural poor women into SHGs and federating them into village-level organizations helps build collective bargaining power, financial security, and links them to formal bank credit."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "448",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 29/07/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Child Nutrition",
+            "question_text": "Which organization supports meal distribution under the PM POSHAN scheme in some areas?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "UNICEF"
+                },
+                {
+                    "id": "b",
+                    "text": "Akshaya Patra Foundation"
+                },
+                {
+                    "id": "c",
+                    "text": "WHO"
+                },
+                {
+                    "id": "d",
+                    "text": "NITI Aayog"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "In India, specifically under the ‘PM POSHAN Shakti Nirman’ (formerly known as the Mid-Day Meal Scheme), the Akshaya Patra Foundation partners with the government to assist in large-scale food preparation and distribution."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Public-Private Partnership**: Akshaya Patra utilizes state-of-the-art centralized kitchens to prepare hygienic, nutritious hot cooked meals. This robust partnership supports school attendance and fights childhood malnutrition across multiple states."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "449",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 30/07/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Social Security",
+            "question_text": "The Atal Pension Yojana (APY) aims to provide pension benefits to which segment of the population?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Government employees"
+                },
+                {
+                    "id": "b",
+                    "text": "Senior citizens only"
+                },
+                {
+                    "id": "c",
+                    "text": "Unorganized sector workers"
+                },
+                {
+                    "id": "d",
+                    "text": "Corporate executives"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Atal Pension Yojana (APY) is a government-backed, secure pension scheme for workers in the unorganized sector, providing a guaranteed monthly pension of Rs.1,000–Rs.5,000 to citizens aged 18–40 years after they reach 60. This scheme, managed by PFRDA, is open to all bank account holders except income tax payers."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Informal Sector Security**: Designed to extend post-retirement pension benefits to the unorganized workforce (like agricultural laborers, domestic workers, and artisans). Subscribers get co-contribution support from the government, with a guaranteed corpus return to the nominee upon demise."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "450",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 31/07/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Food Security",
+            "question_text": "What is the aim of launching the ‘One Nation, One Ration Card’ scheme?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Unifying the voter list across states"
+                },
+                {
+                    "id": "b",
+                    "text": "Providing universal access to subsidized foodgrains"
+                },
+                {
+                    "id": "c",
+                    "text": "Creating a uniform syllabus for schools"
+                },
+                {
+                    "id": "d",
+                    "text": "Providing a single tax system across India"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The ‘One Nation, One Ration Card’ scheme aims to provide universal access to subsidized food grains to migrant workers and their families in any part of the country. It ensures flexibility and transparency in the Public Distribution System (PDS) through technological means."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Inter-State Portability**: Employs electronic Point of Sale (ePoS) machines with Aadhaar biometric authentication. Migrants can withdraw their entitled food rations from any Fair Price Shop (FPS) nationwide, addressing nutritional security during internal migration."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "451",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 02/08/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Artisans support",
+            "question_text": "What is the eligibility criterion for artisans under the PM Vishwakarma Yojana?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Must belong to urban areas"
+                },
+                {
+                    "id": "b",
+                    "text": "Must be engaged in traditional crafts"
+                },
+                {
+                    "id": "c",
+                    "text": "Must have a minimum income of `5 lakh"
+                },
+                {
+                    "id": "d",
+                    "text": "Must be employed in government services"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "PM Vishwakarma Yojana is primarily for those traditional artisans who work with hands and tools on a self-employment basis. Its objective is to refine their skills and provide them with affordable loans up to `3 lakh and modern toolkits."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Traditional Trades Scope**: Targets 18 specific traditional occupations (e.g., carpenters, potters, blacksmiths, cobblers). It integrates them into the formal economy by offering skill certification, stipend support, toolkit e-vouchers, and collateral-free credit at a highly subsidized rate (5%)."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "452",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 29/08/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Clean Cooking Access",
+            "question_text": "Which of the following is a flagship scheme aimed at providing free LPG connections to women from BPL households?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "PM-KISAN"
+                },
+                {
+                    "id": "b",
+                    "text": "Ujjwala Yojana"
+                },
+                {
+                    "id": "c",
+                    "text": "Swachh Bharat Abhiyan"
+                },
+                {
+                    "id": "d",
+                    "text": "Ayushman Bharat"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Pradhan Mantri Ujjwala Yojana (PMUY) was launched by the Government of India in May 2016. Its main objective is to provide free LPG connections in the name of women from BPL (Below Poverty Line) households to free them from traditional smoky fuels (such as firewood, coal, and dung cakes)."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Feminist Infrastructure Policy**: PMUY enforces connection registration exclusively in the name of adult female household members. This promotes female asset ownership and alleviates health burdens associated with rural firewood gathering."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "453",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 15/11/2023",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Tribal Welfare",
+            "question_text": "Which scheme focuses on the development of Particularly Vulnerable Tribal Groups (PVTGs) through targeted interventions?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Pradhan Mantri Janjati Adivasi Nyaya Maha Abhiyan (PM-JANMAN)"
+                },
+                {
+                    "id": "b",
+                    "text": "Shyama Prasad Mukherji Rurban Mission"
+                },
+                {
+                    "id": "c",
+                    "text": "Vanbandhu Kalyan Yojana"
+                },
+                {
+                    "id": "d",
+                    "text": "National Rural Livelihood Mission"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "PM-JANMAN is a significant Central Sector Scheme launched on November 15, 2023. With a budget of over Rs.24,104 crore, the scheme is dedicated to the socio-economic upliftment of 75 Particularly Vulnerable Tribal Groups (PVTGs) located across 18 States and 1 Union Territory."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Socio-Economic Saturation**: Implements a highly coordinated inter-ministerial strategy across 9 ministries to ensure 11 critical interventions (including pucca houses, piped water, solar lighting, mobile medical units, and telecom connectivity) saturate 100% of PVTG habitations."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "454",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 24/07/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Universal Health Coverage",
+            "question_text": "What is the main goal of the Ayushman Bharat scheme?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "To provide free education"
+                },
+                {
+                    "id": "b",
+                    "text": "To provide affordable healthcare"
+                },
+                {
+                    "id": "c",
+                    "text": "To promote agriculture"
+                },
+                {
+                    "id": "d",
+                    "text": "To improve transportation"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The main objective of the Ayushman Bharat Yojana is to provide affordable and accessible healthcare to the economically weaker sections. It was started in the year 2018, and under it, eligible families receive a health insurance of `5 lakh per year, which can be spent on hospitalization in secondary and tertiary hospitals for the treatment of serious illnesses."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Preventing Out-of-Pocket Expenditure**: Ayushman Bharat (specifically PM-JAY) is the world's largest government-funded health insurance scheme, shielding vulnerable households from catastrophic healthcare debts arising from secondary and tertiary hospital treatments."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "455",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 24/07/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Sanitation",
+            "question_text": "Which key goal does the Swachh Bharat Mission focus on?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Digital literacy"
+                },
+                {
+                    "id": "b",
+                    "text": "Clean drinking water"
+                },
+                {
+                    "id": "c",
+                    "text": "Sanitation and hygiene"
+                },
+                {
+                    "id": "d",
+                    "text": "Skill development"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The primary goal of the Swachh Bharat Mission is to improve overall sanitation and personal hygiene across the country. Its main objectives are to make India Open Defecation Free (ODF), streamline solid waste management, and create awareness among citizens regarding cleanliness. This scheme was launched on 2 October 2014."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Sanitation Revolution**: SBM represents a paradigm shift from build-centric sanitation to behavioral change. It successfully declared India ODF through community mobilization, and its current phase (SBM 2.0) targets 'ODF Plus' status through scientific solid and liquid waste recycling setups."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "456",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 24/07/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Entrepreneurship support",
+            "question_text": "Which group primarily benefits from the Stand-Up India Scheme?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Foreign investors"
+                },
+                {
+                    "id": "b",
+                    "text": "Large corporations"
+                },
+                {
+                    "id": "c",
+                    "text": "Government employees"
+                },
+                {
+                    "id": "d",
+                    "text": "Women and SC/ST entrepreneurs"
+                }
+            ],
+            "correct_answer": "d",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Launched by the Government of India on 5 April 2016, the main objective of the Stand-Up India Scheme is to promote entrepreneurship among women and the SC/ST categories. Under this scheme, every bank branch provides loans ranging from `10 lakh to `1 crore to at least one Scheduled Caste/Scheduled Tribe and one woman borrower to help them start their new business."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Inclusive Banking Mandate**: Explicitly designs credit-access loops for marginalized communities. By making greenfield project funding mandatory for bank branches, Stand-Up India acts as a major economic force multiplier for SC, ST, and female business founders."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "457",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 25/07/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Clean Energy Access",
+            "question_text": "Who is eligible to receive benefits under the Pradhan Mantri Ujjwala Yojana (PMUY) scheme?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "All households"
+                },
+                {
+                    "id": "b",
+                    "text": "Women from BPL households"
+                },
+                {
+                    "id": "c",
+                    "text": "Senior citizens"
+                },
+                {
+                    "id": "d",
+                    "text": "Farmers"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Pradhan Mantri Ujjwala Yojana, launched in May 2016, is specifically designed for women (18+) from BPL families to provide them with clean cooking fuel (LPG) and free them from the smoke of wood and coal. Under this scheme, the government provides financial assistance of `1600 per connection. The connection is issued only in the name of the adult woman of the household."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Targeting Matrix**: Employs SECC-2011 and updated ration-card lists to verify BPL families. The scheme provides a financial support framework covering connection fees, regulator expenses, and gas hose pipes, ensuring zero upfront installation costs for poor households."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "458",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 25/07/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Entrepreneurship support",
+            "question_text": "Which of the following is a key feature of the Stand-Up India scheme?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Collateral-free loans"
+                },
+                {
+                    "id": "b",
+                    "text": "Loans for green energy projects"
+                },
+                {
+                    "id": "c",
+                    "text": "Loans for real estate development"
+                },
+                {
+                    "id": "d",
+                    "text": "Loans for export businesses"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Stand-Up India Scheme was launched on 5 April 2016. This scheme aims to encourage Scheduled Caste (SC), Scheduled Tribe (ST), and women entrepreneurs to set up their enterprises. Under this, loans ranging from `10 lakh to `1 crore are provided. Banks do not demand any collateral or physical property under this scheme."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Credit Guarantee Buffer**: Solves the core challenge of asset-deficit founders. To ease bank risk aversion, the scheme is backed by the Credit Guarantee Scheme for Stand-Up India (CGSSI), making collateral-free greenfield loans structurally viable."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "459",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 25/07/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Universal Health Coverage",
+            "question_text": "What does the Ayushman Bharat Yojana provide to eligible citizens?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Free education"
+                },
+                {
+                    "id": "b",
+                    "text": "Health insurance coverage"
+                },
+                {
+                    "id": "c",
+                    "text": "Subsidized housing"
+                },
+                {
+                    "id": "d",
+                    "text": "Agricultural subsidies"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Ayushman Bharat Scheme (PM-JAY) provides health insurance coverage of up to `5 lakh per eligible family per year, ensuring cashless treatment facilities in secondary and tertiary level hospitals. This scheme is primarily designed to provide security to nearly 12 crore socio-economically backward families against heavy expenses incurred during the treatment of serious illnesses."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Socio-Economic Saturation**: Targets beneficiaries using SECC-2011 criteria. It provides paperless and cashless medical hospitalization benefits, covering pre- and post-hospitalization diagnostic fees, medicines, and medical care across empanelled hospitals."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "460",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 25/07/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Agriculture support",
+            "question_text": "Under the PM-KISAN Yojana, how much financial assistance is provided to eligible farmers annually?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "`3,000"
+                },
+                {
+                    "id": "b",
+                    "text": "`6,000"
+                },
+                {
+                    "id": "c",
+                    "text": "`10,000"
+                },
+                {
+                    "id": "d",
+                    "text": "`5,000"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Under the Pradhan Mantri Kisan Samman Nidhi (PM-KISAN) scheme, the Government of India provides direct financial assistance of `6,000 per year to eligible farmer families. This amount is sent directly to farmers’ bank accounts (via DBT) in three equal installments of `2,000 each, helping them meet agricultural investments and domestic needs."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Basic Income Security**: Functioning since December 2018, PM-KISAN provides uniform cash transfers to all land-holding farmer families across the country, acting as a crucial safety cushion against volatile crop prices and climate shocks."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "461",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 26/07/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Fertilizer Policy",
+            "question_text": "What is the primary objective of the PM-PRANAM Scheme, 2023, approved by the Cabinet Committee on Economic Affairs?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "To subsidize the cost of chemical fertilizers for marginal farmers"
+                },
+                {
+                    "id": "b",
+                    "text": "To incentivize states/UTs for reducing chemical fertilizer usage and promoting sustainability"
+                },
+                {
+                    "id": "c",
+                    "text": "To distribute organic farming kits directly to farmers across India"
+                },
+                {
+                    "id": "d",
+                    "text": "To enhance fertilizer production capacity in public sector undertakings"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The primary objective of the PM-PRANAM scheme is to encourage states to promote the balanced use of chemical fertilizers and adopt alternative fertilizers (organic and bio-fertilizers). Under this scheme, the government provides 50 percent of the savings from chemical fertilizer subsidies as a grant to the respective state to promote sustainability in agriculture."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Fiscal and Ecological Balance**: Capped under the PM-PRANAM (Programme for Restoration, Awareness, Nourishment and Amelioration of Mother Earth) parameters, 70% of the returned grant can be used for asset creation (such as biogas plants) to directly promote alternative nutrient sourcing."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "462",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 26/07/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Financial Inclusion",
+            "question_text": "What type of accounts are opened under the PMJDY scheme?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Fixed Deposit Accounts"
+                },
+                {
+                    "id": "b",
+                    "text": "Savings Accounts"
+                },
+                {
+                    "id": "c",
+                    "text": "Current Accounts"
+                },
+                {
+                    "id": "d",
+                    "text": "Recurring Deposit Accounts"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Pradhan Mantri Jan Dhan Yojana was launched on 28 August 2014. Under this, zero-balance savings accounts are opened with the primary objective of connecting every household in the country to the banking system. These accounts empower the economically weaker sections of society with facilities like government subsidies through Direct Benefit Transfer (DBT), insurance cover, and overdraft."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **No-Frills Accounts**: Also known as basic savings bank deposit (BSBD) accounts, they mandate zero minimum balance. They offer free RuPay debit cards, a built-in `2 lakh accident insurance cover, and situational overdraft limits to check local moneylender dependence."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "463",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 26/07/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Child Welfare",
+            "question_text": "Which issue does the Beti Bachao Beti Padhao Yojana primarily address?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Women’s employment"
+                },
+                {
+                    "id": "b",
+                    "text": "Child marriage"
+                },
+                {
+                    "id": "c",
+                    "text": "Gender-based discrimination"
+                },
+                {
+                    "id": "d",
+                    "text": "Female literacy and welfare"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The ‘Beti Bachao, Beti Padhao’ (BBBP) scheme was launched by Prime Minister Narendra Modi on 22 January 2015 from Panipat, Haryana. Its main objectives are to improve the declining Child Sex Ratio (CSR), eliminate gender-based discrimination, and ensure the education and empowerment of the girl child. It is a joint initiative operated by the Ministries of Women and Child Development, Health, and Education."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Gender-Skew Correctives**: Designed to reverse deep-seated social bias against girls. The initiative targets districts with extremely skewed sex ratios at birth, combining communication campaigns with community tracking to ensure female survival, health, and secondary education completion."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "464",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 26/07/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Rural Infrastructure",
+            "question_text": "What is the primary goal of the Jal Jeevan Mission?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "River conservation"
+                },
+                {
+                    "id": "b",
+                    "text": "Irrigation system modernization"
+                },
+                {
+                    "id": "c",
+                    "text": "Providing piped drinking water to households"
+                },
+                {
+                    "id": "d",
+                    "text": "Groundwater recharge"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Jal Jeevan Mission was launched on 15 August 2019. Its primary goal under the ‘Har Ghar Jal’ campaign is to ensure pure drinking water through pipes to all rural households by 2024."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Piped Drinking Water**: Under the mission, a minimum of 55 liters per capita per day (lpcd) of potable drinking water is supplied to each rural household through Functional Household Tap Connections (FHTCs). It utilizes graywater reuse systems to conserve aquifers."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "465",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 28/07/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Affordable Housing",
+            "question_text": "Which scheme focuses on providing housing for all by 2022?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Pradhan Mantri Awas Yojana"
+                },
+                {
+                    "id": "b",
+                    "text": "Pradhan Mantri Ujjwala Yojana"
+                },
+                {
+                    "id": "c",
+                    "text": "Jan Dhan Yojana"
+                },
+                {
+                    "id": "d",
+                    "text": "Skill India"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Pradhan Mantri Awas Yojana (PMAY) was launched on 25 June 2015. The main goal was to provide permanent (pukka) houses to the homeless and slum dwellers by 2022 under the ‘Housing for All’ scheme. The scheme is divided into two categories: PMAY-U (Urban) and PMAY-G (Gramin/Rural)."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Assets and Empowerment**: PMAY-G has restructured rural housing by providing financial transfers of `1.2 lakh (plain areas) and `1.3 lakh (hilly/difficult terrain) directly to beneficiaries, mandating joint or female ownership of the pukka assets."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "466",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 28/07/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Infrastructure Coordination",
+            "question_text": "Which ministry is responsible for implementing the PM Gati Shakti National Master Plan?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Ministry of Finance"
+                },
+                {
+                    "id": "b",
+                    "text": "Ministry of Road Transport and Highways"
+                },
+                {
+                    "id": "c",
+                    "text": "Ministry of Commerce and Industry"
+                },
+                {
+                    "id": "d",
+                    "text": "Ministry of Railways"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The PM Gati Shakti Scheme was launched on 13 October 2021. It is implemented by the Ministry of Commerce and Industry. Its objective is to reduce India’s logistics costs and interconnect various modes of transport through an integrated approach. It is a digital platform that brings together 16 ministries for infrastructure development."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Nodal Agency**: The Logistics Division under the Department for Promotion of Industry and Internal Trade (DPIIT), Ministry of Commerce and Industry, serves as the nodal coordinating agency to ensure integrated master plans."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "467",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 28/07/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Financial Inclusion",
+            "question_text": "What is the primary objective of the Pradhan Mantri Jan Dhan Yojana (PMJDY)?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Providing free healthcare"
+                },
+                {
+                    "id": "b",
+                    "text": "Financial inclusion for all citizens"
+                },
+                {
+                    "id": "c",
+                    "text": "Employment generation"
+                },
+                {
+                    "id": "d",
+                    "text": "Promoting rural industries"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Pradhan Mantri Jan Dhan Yojana was launched on 28 August 2014, with the slogan “Mera Khata, Bhagya Vidhata”. Its main pillars include: financial inclusion, access to banking facilities (at least one zero-balance savings account per family), financial literacy, and a safety net (accident insurance of `2 lakh and an overdraft facility of `10,000 for account holders)."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Direct Benefit Saturation**: PMJDY created the foundation for JAM trinity (Jan Dhan-Aadhaar-Mobile) integration, ensuring leak-proof Direct Benefit Transfer (DBT) of various central and state subventions into rural household savings."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "468",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 28/07/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Urban Infrastructure",
+            "question_text": "Which are the sectors have been targeted for improvements by GOI’s AMRUT scheme?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Rural employment"
+                },
+                {
+                    "id": "b",
+                    "text": "Urban infrastructure"
+                },
+                {
+                    "id": "c",
+                    "text": "Agricultural productivity"
+                },
+                {
+                    "id": "d",
+                    "text": "Renewable energy"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The AMRUT (Atal Mission for Rejuvenation and Urban Transformation) scheme was launched in June 2015. Its primary objective is to strengthen urban infrastructure, especially in basic facilities such as urban transport, water supply, and sewerage management."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Urban Renewal Index**: Focuses on 500 select cities to guarantee basic services (tap water, sewerage, green spaces) for urban poor. It integrates with PMAY-U to provide sustainable public utility systems."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "469",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 29/07/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Ecology & Climate change",
+            "question_text": "What is the main objective of the ‘Amrit Dharohar’ scheme launched in 2023?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "River conservation"
+                },
+                {
+                    "id": "b",
+                    "text": "Wetland ecosystem protection"
+                },
+                {
+                    "id": "c",
+                    "text": "Wildlife protection"
+                },
+                {
+                    "id": "d",
+                    "text": "Air pollution control"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The primary objective of the ‘Amrit Dharohar’ scheme is to promote the conservation of Ramsar sites (wetlands) in India and protect the ‘climate ecosystem’ while maintaining their ecological significance. This scheme focuses on enhancing biodiversity, carbon stocks, and tourism opportunities for local communities through the optimal use of wetlands over the next three years."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Eco-Tourism & Bio-Conservation**: Focuses on community-based tourism and sustainable livelihoods around Ramsar sites. Wetlands act as key carbon sinks and bio-diversity buffers, and protecting them is crucial for climate change adaptation."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "470",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 29/07/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Digital India",
+            "question_text": "Which program was launched to make India a global leader in digital technology?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Make in India"
+                },
+                {
+                    "id": "b",
+                    "text": "Digital India"
+                },
+                {
+                    "id": "c",
+                    "text": "Skill india"
+                },
+                {
+                    "id": "d",
+                    "text": "Startup India"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Digital India programme was launched on 1 July 2015. The main objective of this programme is “Power to Empower”. Its three key vision areas are: Digital infrastructure as a utility to every citizen; Governance and services on demand; Digital empowerment of citizens."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Digital Infrastructure Utility**: Transformed delivery mechanisms in public and financial services. Platforms like UPI (Unified Payments Interface), DigiLocker, and Umang have brought deep digitization to the grassroots level, making e-governance paperless, cashless, and transparent."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "471",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 29/07/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Clean Energy Access",
+            "question_text": "Which Indian government scheme aims to provide free LPG connections to below-poverty-line families?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Ujjwala Yojana"
+                },
+                {
+                    "id": "b",
+                    "text": "Ayushman Bharat"
+                },
+                {
+                    "id": "c",
+                    "text": "Pradhan Mantri Kisan Samman Nidhi"
+                },
+                {
+                    "id": "d",
+                    "text": "PM Jan Dhan Yojana"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Pradhan Mantri Ujjwala Yojana (PMUY) was launched on 1 May 2016. Its objective is to provide clean cooking fuel (LPG) to women from poor households (BPL) to protect them from diseases caused by smoke from firewood and coal."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Health and Clean Fuel Linkage**: By offering a cleaner, more efficient energy option, PMUY dramatically reduces the risk of respiratory diseases and lung damage in rural women. It helps meet SDG-5 (Gender Equality) and SDG-7 (Affordable and Clean Energy)."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "472",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 30/07/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Health ID",
+            "question_text": "The National Digital Health Mission’s (NDHM) primary aim is to create a unique_______ for every Indian citizen.",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Vaccine ID"
+                },
+                {
+                    "id": "b",
+                    "text": "Health ID"
+                },
+                {
+                    "id": "c",
+                    "text": "Aadhaar ID"
+                },
+                {
+                    "id": "d",
+                    "text": "Disease Registry"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "ABHA (Ayushman Bharat Health Account) is the current name for the Health ID. Vaccine ID was primarily used for COVID-19 vaccination through the CoWIN portal. Aadhar ID is a general identity card based on biometric data. Disease Registry is created to collect data on specific diseases (e.g., Cancer Registry)."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **ABHA Account**: The 14-digit ABHA ID acts as a digital health locker. It enables citizens to store, access, and share clinical records (prescriptions, diagnostic tests, discharge summaries) with medical specialists seamlessly across empanelled healthcare facilities."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "473",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 31/07/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Street Vendors",
+            "question_text": "The PM SVANidhi scheme provides micro-credit facilities to_______",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Street vendors"
+                },
+                {
+                    "id": "b",
+                    "text": "Small farmers"
+                },
+                {
+                    "id": "c",
+                    "text": "Rural artisans"
+                },
+                {
+                    "id": "d",
+                    "text": "Fishermen"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The full name of the PM SVANidhi scheme is ‘Prime Minister Street Vendor’s AtmaNirbhar Nidhi’. It was launched on June 1, 2020, by the Ministry of Housing and Urban Affairs to provide collateral-free working capital loans of `10,000 to `50,000 to street vendors affected by COVID-19."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Informal Credit Protection**: Incorporates interest subventions (7%) and cash-back incentives on digital transactions. It enables vendors to build a credit score, qualifying them for larger subsequent loan brackets (`20,000 and `50,000) upon timely repayment."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "474",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 02/08/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Poverty Alleviation",
+            "question_text": "What was the primary focus of the Antyodaya Program launched in 1977?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Provide employment to rural youth"
+                },
+                {
+                    "id": "b",
+                    "text": "Uplift the poorest sections of society"
+                },
+                {
+                    "id": "c",
+                    "text": "Promote industrial growth"
+                },
+                {
+                    "id": "d",
+                    "text": "Reduce fiscal deficit"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The term ‘Antyodaya’ means “upliftment of the last person.” This programme was first launched in Rajasthan in 1977. Its objective was to identify the ‘poorest of the poor’ families and make them self-reliant."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Targeting the Bottom of the Pyramid**: The Gandhian philosophy of Antyodaya focuses directly on the lowest strata of society. It prioritizes rural families lacking basic assets and income streams to provide them with customized livelihood and subsidised food packages."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "475",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 01/08/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Nutrition",
+            "question_text": "_______ aims to reduce malnutrition and improve nutritional outcomes in children, pregnant women, and lactating mothers.",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Mid-Day Meal Scheme"
+                },
+                {
+                    "id": "b",
+                    "text": "PM Matru Vandana Yojana"
+                },
+                {
+                    "id": "c",
+                    "text": "Pradhan Mantri Fasal Bima Yojana"
+                },
+                {
+                    "id": "d",
+                    "text": "POSHAN Abhiyaan"
+                }
+            ],
+            "correct_answer": "d",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Launched on March 8, 2018 (International Women’s Day), ‘POSHAN Abhiyaan’ aims to improve nutritional levels by addressing problems like malnutrition, anemia, and low birth weight among children (0-6 years), adolescent girls, pregnant women, and lactating mothers. It was launched by Prime Minister Narendra Modi from Jhunjhunu district, Rajasthan, and is operated under the Ministry of Women and Child Development."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Multi-Sectoral Nutrition Mission**: Targets reducing stunting, under-nutrition, anemia, and low birth weight. It coordinates efforts across health, drinking water, and child development ministries using real-time monitoring and Poshan Tracker dashboards."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "476",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 01/08/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Universal Health Coverage",
+            "question_text": "Which national initiative aims to prevent and control noncommunicable diseases such as diabetes and hypertension?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Mission Indradhanush"
+                },
+                {
+                    "id": "b",
+                    "text": "National Digital Health Mission"
+                },
+                {
+                    "id": "c",
+                    "text": "Pradhan Mantri Jan Arogya Yojana"
+                },
+                {
+                    "id": "d",
+                    "text": "National Programme for Prevention and Control of NCDs"
+                }
+            ],
+            "correct_answer": "d",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The National Programme for Prevention and Control of NCDs (NP-NCDs), operated by the Ministry of Health and Family Welfare, works towards the prevention, early diagnosis, and treatment of diseases like diabetes and hypertension. Originally launched in 2010 as NPCDCS, it was renamed to NP-NCDs in 2023."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Focus on Lifestyle Diseases**: NP-NCDs establishes diagnostic clinics at the district and community health levels. Screenings of common non-communicable diseases (diabetes, hypertension, cancers) are integrated into primary health centers to check long-term treatment costs."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "477",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 01/08/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Artisans support",
+            "question_text": "The PM Vishwakarma scheme provides financial assistance and skill training to ______",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Farmers"
+                },
+                {
+                    "id": "b",
+                    "text": "Artisans and craftsmen"
+                },
+                {
+                    "id": "c",
+                    "text": "Street vendors"
+                },
+                {
+                    "id": "d",
+                    "text": "Women entrepreneurs"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "On September 17, 2023 (on the occasion of Vishwakarma Jayanti), Prime Minister Narendra Modi launched the PM Vishwakarma Yojana to provide skill development, modern tools, and subsidized loans to traditional artisans and craftspeople. This scheme empowers people associated with 18 different types of traditional occupations (such as carpenters, blacksmiths, potters, etc.)."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Artisan Value Chain**: Integrates traditional workmanship with contemporary market standards. By offering identity registration, advanced skill certification, tool vouchers, and low-interest bank linkages, it ensures traditional art remains economically viable."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "478",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER - I, 29/11/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Social Security",
+            "question_text": "SPREE 2025 is a special initiative aimed at______ under the Employees’ State Insurance (ESI) Act.",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "providing housing support to middle-income families"
+                },
+                {
+                    "id": "b",
+                    "text": "expanding social security coverage"
+                },
+                {
+                    "id": "c",
+                    "text": "launching health insurance for gig workers"
+                },
+                {
+                    "id": "d",
+                    "text": "extending pension benefits to state"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "SPREE is a special initiative launched by the Employees’ State Insurance Corporation (ESIC). Its main objective is to bring those employers and employees under the ambit of the ESI ecosystem who are not yet registered under it, so that social security coverage can be extended."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Scheme Portability**: Consolidates health and disability coverage under the ESI platform. It registers unregistered manufacturing and utility workers to guarantee insurance, sickness benefit, and family medical care."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "479",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 19/11/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Pension Schemes",
+            "question_text": "Unified Pension Scheme (UPS), launched in_______ by Ministry of Finance, offers an alternative to the new pension system for central government employees.",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "August 2024"
+                },
+                {
+                    "id": "b",
+                    "text": "October 2024"
+                },
+                {
+                    "id": "c",
+                    "text": "December 2024"
+                },
+                {
+                    "id": "d",
+                    "text": "February 2024"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Unified Pension Scheme (UPS) was approved by the Ministry of Finance in August 2024, and is effective from 1 April 2025. This scheme provides a guarantee of 50% of the average basic pay of the last 12 months as an assured pension to government employees, provided they have completed a minimum of 25 years of service."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Assured Pension**: UPS bridges the predictability of the old pension scheme with the fiscal sustainability of the national pension system. It mandates inflation indexing (via dearness relief) and provides a minimum guaranteed pension of `10,000 per month."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "480",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER-I, 13/09/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Bilateral Forums",
+            "question_text": "What initiative was launched in 2021 under India’s BRICS Presidency to boost cross-border startup collaboration and innovation?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "BRICS Innovation Pact"
+                },
+                {
+                    "id": "b",
+                    "text": "BRICS Startup Forum"
+                },
+                {
+                    "id": "c",
+                    "text": "BRICS SME Exchange"
+                },
+                {
+                    "id": "d",
+                    "text": "BRICS Economic Dialogue"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "During India’s BRICS chairship in 2021, the “BRICS Startup Forum” was launched. Its objective is to promote cross-border startup collaboration, innovation, and strengthen investment and technical partnerships among the member nations."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Multilateral Venture Alignment**: Promotes investor matching and market-access pathways for tech entrepreneurs within Brazil, Russia, India, China, and South Africa, fostering cooperative development."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "481",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER - I, 17/09/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Ease of Doing Business",
+            "question_text": "Which of the following describes the purpose of the National Single Window System (NSWS) portal launched by the Ministry of Commerce & Industry?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "To streamline pension disbursal mechanisms for unorganized workers"
+                },
+                {
+                    "id": "b",
+                    "text": "To facilitate industrial clearances and approvals through a single digital platform"
+                },
+                {
+                    "id": "c",
+                    "text": "To monitor school enrollments across states using Aadhaar linkage"
+                },
+                {
+                    "id": "d",
+                    "text": "To centralize water quality testing across urban and rural regions"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The National Single Window System (NSWS) is a digital portal launched by the Ministry of Commerce and Industry. Its objective is to enable investors to obtain all necessary government clearances and approvals from a single place."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Single Window Clearances**: Acts as an integrated platform that brings together central and state-level regulatory approvals (environmental, tax, registration) onto a unified dashboard, drastically accelerating company setup cycles."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "482",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER-I, 22/09/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Inclusive Spaces",
+            "question_text": "What initiative in Visakhapatnam aims to provide an inclusive space for differently abled children?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Smart School Initiative"
+                },
+                {
+                    "id": "b",
+                    "text": "Solar Post Light Project"
+                },
+                {
+                    "id": "c",
+                    "text": "All-Abilities Park"
+                },
+                {
+                    "id": "d",
+                    "text": "Children Play Haven"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "In Visakhapatnam, this initiative is named the ‘All Abilities Park’. Objective: To create a space for specially-abled children (Divyangjan) for play and social participation without discrimination. This park has been developed by the GVMC under the Smart Cities Mission."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Urban Inclusivity**: Incorporates specialized play gear, tactile pathways, and sensory zones designed for wheelchair and visually-impaired children, illustrating local spatial development models under smart-city guidelines."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "483",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER-I, 22/09/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Digital India",
+            "question_text": "Which government initiative aims to provide a unified platform for citizens to access various government services online?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "DigiLocker"
+                },
+                {
+                    "id": "b",
+                    "text": "UMANG (Unified Mobile Application for New-age Governance)"
+                },
+                {
+                    "id": "c",
+                    "text": "MyGov"
+                },
+                {
+                    "id": "d",
+                    "text": "National e-Governance Plan (NEGP)"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "UMANG (Unified Mobile Application for New-age Governance) app is a “single window” platform developed by MeitY (Ministry of Electronics and Information Technology) and NeGD (National e-Governance Division). It provides various central, state, and local government services such as Aadhaar, PAN, EPFO, and gas booking on a single app. It was launched in November 2017 under the Digital India initiative and is available in 13 Indian languages."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Consolidated App Delivery**: Drastically cuts search and download friction for public services. Combining EPF deposits, crop details, tax forms, and utility bills on a single app promotes seamless administrative access."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "484",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER-I, 14/10/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Agriculture support",
+            "question_text": "PM-KISAN mobile app helps in:",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Soil testing"
+                },
+                {
+                    "id": "b",
+                    "text": "Payment tracking"
+                },
+                {
+                    "id": "c",
+                    "text": "Weather updates"
+                },
+                {
+                    "id": "d",
+                    "text": "Fertilizer application"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The PM-KISAN mobile app is the official app of the Government of India, which provides all information and facilities related to the Pradhan Mantri Kisan Samman Nidhi scheme to small and marginal farmers on a single platform. The primary objective of the PM-KISAN mobile app is to enable farmers to check their instalment/payment status (whether released or not, date, account, and name-Aadhaar-bank details)."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Transparency in Cash Transfers**: Farmers can verify subvention transfers, rectify bank account details, and complete self-eKYC (Aadhaar authentication) using built-in face recognition technology directly on their smartphones."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "485",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 14/11/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Services Exports",
+            "question_text": "Service Export from India Scheme was launched in which of the following year?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "2015"
+                },
+                {
+                    "id": "b",
+                    "text": "2017"
+                },
+                {
+                    "id": "c",
+                    "text": "2011"
+                },
+                {
+                    "id": "d",
+                    "text": "2008"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Service Exports from India Scheme (SEIS) was launched on 1 April 2015 under the Foreign Trade Policy (FTP) 2015-20. Its main objective is to encourage the export of services from India and make them globally competitive. Under this scheme, exporters are provided duty credit ‘scrips’ ranging from 3% to 7% based on the net foreign exchange earned by them."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Promoting Invisible Exports**: Service sectors like IT, medical, and architecture generate significant foreign currency. Offering trade scrips that can be used to offset import custom duties encourages companies to diversify service exports."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "486",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 22/11/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Women Empowerment",
+            "question_text": "In 2025, Shri Jayant Chaudhary launched_______, a Women Entrepreneurship Programme.",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Mahila Samridhi Yojana"
+                },
+                {
+                    "id": "b",
+                    "text": "Udyogini"
+                },
+                {
+                    "id": "c",
+                    "text": "Stree Shakti"
+                },
+                {
+                    "id": "d",
+                    "text": "Swavalambini"
+                }
+            ],
+            "correct_answer": "d",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Shri Jayant Chaudhary, Union Minister of State (Independent Charge) for Skill Development and Entrepreneurship, launched the ‘Swavalambini’ program in March 2025. This is a comprehensive initiative aimed at empowering women entrepreneurs. The program specifically focuses on providing vocational training, financial assistance, and market access to women so that they can become self-reliant."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Empowering Women Entrepreneurs**: Focuses on rural and semi-urban female founders, combining vocational skills (tailoring, food processing, digital design) with micro-credit linkages to promote independent livelihoods."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "487",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 29/08/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Poverty Alleviation",
+            "question_text": "Which program was launched in 1975 to address rural poverty in India?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Integrated Rural Development Program (IRDP)"
+                },
+                {
+                    "id": "b",
+                    "text": "Minimum Needs Program"
+                },
+                {
+                    "id": "c",
+                    "text": "Twenty Point Program"
+                },
+                {
+                    "id": "d",
+                    "text": "Employment Guarantee Scheme"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Twenty Point Programme (TPP) was launched by the then Prime Minister Indira Gandhi in 1975. Its primary goal was to improve the living standards of people below the poverty line. The programme aimed to reduce economic inequality, increase agricultural productivity, and uplift the rural poor through land reforms."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Targeting Rural Poverty**: An early milestone in poverty alleviation that brought focused administrative tracking across 20 parameters, laying the groundwork for integrated rural development policies."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "488",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 14/11/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Industrial Policy",
+            "question_text": "Which of the following is NOT the primary goal of Production Linked Incentive (PLI) scheme?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "To attract substantial investments"
+                },
+                {
+                    "id": "b",
+                    "text": "To incorporate advanced technology"
+                },
+                {
+                    "id": "c",
+                    "text": "To ensure operational efficiency"
+                },
+                {
+                    "id": "d",
+                    "text": "To increase government regulation significantly"
+                }
+            ],
+            "correct_answer": "d",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The objective of the PLI scheme is to make India a global manufacturing hub, which involves attracting adequate investment, bringing in advanced technology, and increasing operational efficiency; its goal is not to increase government intervention, but to give autonomy to the private sector."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Market-Based Incentives**: Unlike old subventions, PLI offers cash incentives calculated strictly as a percentage of *incremental sales* of domestically made goods, rewarding efficient production rather than mere asset setup."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "489",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 19/11/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Digital India",
+            "question_text": "‘AI Kiran’ in India is a pioneering initiative co-led by the _____.",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Office of the Principal Scientific Adviser"
+                },
+                {
+                    "id": "b",
+                    "text": "NITI Aayog"
+                },
+                {
+                    "id": "c",
+                    "text": "Confederation of Indian Industry"
+                },
+                {
+                    "id": "d",
+                    "text": "National Association of Software and Service Companies"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "In India, ‘AI Kiran’ is a pioneering initiative co-led by the Office of the Principal Scientific Adviser. Its primary objective is to promote the safe and inclusive application of Large Language Models (LLM) and Generative AI (GenAI) in critical sectors such as healthcare, agriculture, and education."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **AI Governance**: Targets standardizing foundational datasets and establishing localized guidelines for GenAI tools, aiming for technology benefits to flow ethically across local Indian sectors."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "490",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER-I, 16/09/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Exports Infrastructure",
+            "question_text": "What is the primary aim of TIES?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Export infra development"
+                },
+                {
+                    "id": "b",
+                    "text": "Cold storage for dairy"
+                },
+                {
+                    "id": "c",
+                    "text": "PMFBY support"
+                },
+                {
+                    "id": "d",
+                    "text": "Drug pricing regulation"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The primary objective of the TIES (Trade Infrastructure for Export Scheme) is to develop and improve export-related infrastructure in States and Union Territories to boost India’s exports. It was launched in 2017 by the Ministry of Commerce and Industry (Department of Commerce)."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Export Ecosystem Support**: Funds border checking units, dry ports, and testing laboratories in states to streamline trade clearance and help local goods meet international sanitary standards."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "491",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER - I, 27/11/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Ecology & Climate change",
+            "question_text": "The Aravalli Green wall Project covers which of the following states?\n1. Delhi\n2. Haryana\n3. Rajasthan\n4. Gujarat",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "All 1, 2, 3 and 4"
+                },
+                {
+                    "id": "b",
+                    "text": "Only 1 and 3"
+                },
+                {
+                    "id": "c",
+                    "text": "Only 2 and 4"
+                },
+                {
+                    "id": "d",
+                    "text": "Only 1, 2 and 3"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Aravalli Green Wall Project is a major initiative launched in 2023 by the Union Ministry of Environment. Its objective is to develop a green belt 1,400 km long and 5 km wide across the states of Delhi, Haryana, Rajasthan, and Gujarat. The project focuses on restoring wasteland, combating desertification, and maintaining ecological balance."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Halting Desertification**: Designed to act as a physical and ecological barrier against the eastward expansion of the Thar Desert, protecting local water tables and regional soils from degradation."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "492",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 12/11/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Geospatial Planning",
+            "question_text": "Announced in the Union Budget 2025-26, what is the primary objective of the National Geospatial Mission?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "To create and manage an integrated geospatial infrastructure for governance and development"
+                },
+                {
+                    "id": "b",
+                    "text": "To promote satellite launch services for private companies"
+                },
+                {
+                    "id": "c",
+                    "text": "To provide free GPS services to rural areas"
+                },
+                {
+                    "id": "d",
+                    "text": "To monitor climate change patterns through satellite data"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to the Union Budget 2025-26, the primary objective of the National Geospatial Mission is to create an integrated geospatial data infrastructure to empower governance, planning, and sustainable development. This mission focuses on enhancing the efficiency of public services and digitally strengthening the decision-making process through accurate mapping and data analysis."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Geospatial Infrastructure**: Leverages high-resolution 3D spatial mapping and digital registry databases. The integrated platform empowers district administrations to map resources and monitor agricultural and infrastructure setups with high accuracy."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "493",
+            "question_type": "standard",
+            "asked_in": "SSC Stenographer 07/08/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Social Reformers",
+            "question_text": "Shobhana Ranade’s legacy as a Gandhian is most closely aligned with which contemporary governance initiative?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Startup India"
+                },
+                {
+                    "id": "b",
+                    "text": "National Education Policy 2020"
+                },
+                {
+                    "id": "c",
+                    "text": "Gaganyaan Mission"
+                },
+                {
+                    "id": "d",
+                    "text": "Cleanliness, rural self-reliance, and women empowerment"
+                }
+            ],
+            "correct_answer": "d",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Shobhana Ranade (Padma Bhushan awardee) was a well-known Gandhian social worker, who devoted her entire life to the ideals of Mahatma Gandhi, especially to cleanliness, rural self-reliance, and women empowerment."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Social Welfare Blueprints**: Gandhian models directly inspire present rural and maternal missions like Swachh Bharat and DAY-NRLM, emphasizing bottom-up, community-led, and female-centered resource generation."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "494",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 24/11/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Skill Development",
+            "question_text": "In May 2025, Prime Minister Shri Narendra Modi has approved the setting up of_______ National Centres of Excellence for Skilling as a Centrally Sponsored Scheme.",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "5"
+                },
+                {
+                    "id": "b",
+                    "text": "10"
+                },
+                {
+                    "id": "c",
+                    "text": "8"
+                },
+                {
+                    "id": "d",
+                    "text": "3"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "In May 2025, Prime Minister Narendra Modi approved the establishment of five National Centres of Skill Excellence under a Centrally Sponsored Scheme to promote high-level skill training in the country. The objective of these centres is to make India the ‘Skill Capital of the World’ by providing world-class training to youth in accordance with emerging technologies and the needs of modern industries."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Advanced Technology Skilling**: Focuses on advanced skilling in fields like Artificial Intelligence (AI), robotics, green hydrogen, and advanced computing, aiming to boost India's global technical competitiveness."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "495",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER-I, 26/09/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Women Empowerment",
+            "question_text": "Which government initiative aims to empower women through skill development and providing support for entrepreneurship?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Beti Bachao Beti Padhao"
+                },
+                {
+                    "id": "b",
+                    "text": "Mahila Shakti Kendra Scheme"
+                },
+                {
+                    "id": "c",
+                    "text": "Pradhan Mantri Mudra Yojana (PMMY)"
+                },
+                {
+                    "id": "d",
+                    "text": "National Mission for Empowerment of Women"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Mahila Shakti Kendra (MSK) scheme was launched in 2017 by the Ministry of Women and Child Development, with the objective of empowering rural women through skill development, digital literacy, and entrepreneurship. The scheme was evaluated by NITI Aayog in 2020 and was discontinued from April 2022. Its objectives have now been merged into ‘Mission Shakti’."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Integration into Mission Shakti**: While MSK functioned as a standalone convergence scheme supporting female literacy and skills, its core objectives are now fully integrated into the 'Samarthya' vertical of Mission Shakti to improve delivery efficiency."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "496",
+            "question_type": "standard",
+            "asked_in": "SSC Stenographer 08/08/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Nodal Ministries",
+            "question_text": "Which of the following pairs is Incorrectly matched?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Swadesh Darshan - Ministry of Culture"
+                },
+                {
+                    "id": "b",
+                    "text": "PM MITRA - Ministry of Textiles"
+                },
+                {
+                    "id": "c",
+                    "text": "Beti Bachao Beti Padhao - Ministry of Women & Child Dev."
+                },
+                {
+                    "id": "d",
+                    "text": "PM JANMAN - Ministry of Tribal Affairs"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Swadesh Darshan has been launched not by the Ministry of Culture, but by the Ministry of Tourism to develop theme-based tourist circuits in India. The objective of ‘Swadesh Darshan’ is to improve the tourism infrastructure of the country, whereas the Ministry of Culture primarily works towards the conservation of heritage and the promotion of art."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Tourism and Livelihoods**: Swadesh Darshan represents India's strategy to develop theme-based destinations (Buddhist, spiritual, coastal circuits), fostering massive community employment under 'Vocal for Local'."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "497",
+            "question_type": "standard",
+            "asked_in": "SSC Stenographer 08/08/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Universal Health Coverage",
+            "question_text": "What is the aim of the Ayushman Bharat scheme?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Clean drinking water for all"
+                },
+                {
+                    "id": "b",
+                    "text": "Health insurance for the poor"
+                },
+                {
+                    "id": "c",
+                    "text": "Free education to children"
+                },
+                {
+                    "id": "d",
+                    "text": "Housing for the poor"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Ayushman Bharat – Pradhan Mantri Jan Arogya Yojana (PM-JAY) 2018 aims to provide health insurance coverage of `5 lakh per family per year to poor and vulnerable families. It is the world’s largest government-funded health scheme, which provides cashless treatment for secondary and tertiary care during hospitalisation."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Universal Health Coverage Index**: Supports the target of universal health coverage by ensuring cashless, paperless access for over 12 crore poor and vulnerable families, significantly decreasing the rate of medical-debt-induced poverty."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "498",
+            "question_type": "standard",
+            "asked_in": "SSC Stenographer 08/08/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Nodal Ministries",
+            "question_text": "Which of the following pairs is correctly matched regarding scheme and its implementing ministry?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "PM-JANMAN - Ministry of Rural Development"
+                },
+                {
+                    "id": "b",
+                    "text": "Samarth Scheme - Ministry of Textiles"
+                },
+                {
+                    "id": "c",
+                    "text": "Mission Shakti - Ministry of Home Affairs"
+                },
+                {
+                    "id": "d",
+                    "text": "PM MITRA - Ministry of Agriculture"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The correctly matched pair is Samarth Scheme – Ministry of Textiles, because this scheme has been launched for skill development and capacity building in the textile sector. In contrast, ‘PM-JANMAN’ is operated by the Ministry of Tribal Affairs and ‘Mission Shakti’ by the Ministry of Women and Child Development."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Institutional Alignment Matrix**:\n  - **Samarth**: Ministry of Textiles (skilling in organized textile segment).\n  - **PM-JANMAN**: Ministry of Tribal Affairs (PVTG overall welfare).\n  - **Mission Shakti**: Ministry of Women & Child Development (female safety and empowerment)."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "499",
+            "question_type": "standard",
+            "asked_in": "SSC Stenographer 07/08/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Tourism Sector",
+            "question_text": "Which of the following pairs is correctly matched?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Mission Shakti - Startup grants for rural men"
+                },
+                {
+                    "id": "b",
+                    "text": "PM-AJAY - Railway safety in backward areas"
+                },
+                {
+                    "id": "c",
+                    "text": "Swadesh Darshan 2.0 - Theme-based tourism circuits"
+                },
+                {
+                    "id": "d",
+                    "text": "PM-JANMAN - Urban housing for tribals"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Swadesh Darshan 2.0 scheme has been launched by the Ministry of Tourism to develop sustainable and responsible theme-based tourist destinations in India, which aims to generate employment in the tourism sector through ‘Vocal for Local’. Mission Shakti is for safety and empowerment of women, PM-AJAY for the welfare of Scheduled Castes (SC), and PM-JANMAN for PVTGs."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Theme-Based Tourism**: Swadesh Darshan 2.0 shifts focus to destination-centric and responsible tourism, empowering local communities by developing micro-enterprise clusters around cultural and ecological circuits."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "500",
+            "question_type": "standard",
+            "asked_in": "SSC Stenographer 07/08/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Child Welfare",
+            "question_text": "What is the main focus of the Beti Bachao Beti Padhao (BBBP) scheme launched in 2015?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Housing for women"
+                },
+                {
+                    "id": "b",
+                    "text": "Financial inclusion for widows"
+                },
+                {
+                    "id": "c",
+                    "text": "Girl child survival & education"
+                },
+                {
+                    "id": "d",
+                    "text": "Promoting rural entrepreneurship"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The main objective of the Beti Bachao Beti Padhao (BBBP) scheme is to stop the declining Child Sex Ratio (CSR) and to ensure the survival, protection and education of the girl child. It is a joint initiative of the Ministry of Women and Child Development, the Ministry of Health and Family Welfare, and the Ministry of Education. It was initially launched in 100 districts where the condition of the sex ratio was a matter of concern."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Unified Social Drive**: Targets inter-sectoral action on gender bias. Its objectives are realized by preventing female foeticide, protecting the girl child, and guaranteeing high school retention for women across designated districts."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "501",
+            "question_type": "standard",
+            "asked_in": "SSC Stenographer 07/08/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Automotive Scrappage",
+            "question_text": "Which government scheme aims to phase out unfit and polluting vehicles from India’s roads to reduce emissions and boost automotive industry recycling?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Smart City Mission"
+                },
+                {
+                    "id": "b",
+                    "text": "Voluntary Vehicle Fleet Modernisation Programme"
+                },
+                {
+                    "id": "c",
+                    "text": "National Electric Mobility Mission Plan"
+                },
+                {
+                    "id": "d",
+                    "text": "Pradhan Mantri Gramin Sadak Yojana"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Vehicle Fleet Modernisation Programme (V-VMP), also known as the Vehicle Scrappage Policy, aims to systematically remove old and polluting vehicles from the roads. Under this policy, commercial vehicles older than 15 years and private vehicles older than 20 years are removed from the roads if they fail the mandatory fitness test, which helps in reducing pollution."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Circular Economy Alignment**: Promotes the recycling of automotive raw materials (steel, copper, aluminum). Phasing out outdated, low-fuel-efficiency engines helps reduce imports of crude oil and lowers vehicular emissions."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "502",
+            "question_type": "standard",
+            "asked_in": "SSC Stenographer 07/08/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "State Reorganisation",
+            "question_text": "The Aspirational Districts Programme (ADP) focuses on:",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Enhancing development in underdeveloped districts"
+                },
+                {
+                    "id": "b",
+                    "text": "Improving governance in urban areas"
+                },
+                {
+                    "id": "c",
+                    "text": "Developing industrial clusters in backward regions"
+                },
+                {
+                    "id": "d",
+                    "text": "Providing subsidies to small-scale industries"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Aspirational District Programme (ADP) was launched by NITI Aayog in January 2018, with the main objective of accelerating development in 112 of India’s most underdeveloped districts. The programme focuses on 49 key indicators related to health, education, agriculture and basic infrastructure. The performance of districts is ranked monthly by promoting “competitive and cooperative federalism” among them."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Decentralized Convergence**: The program coordinates central and state resources at the block and district levels. Utilizing real-time data monitoring and competitive state rankings drives local administrative efficiency in backward zones."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "503",
+            "question_type": "standard",
+            "asked_in": "SSC Stenographer 06/08/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Sanitation",
+            "question_text": "What was the objective of the Swachh Bharat Abhiyan?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Achieving universal sanitation coverage"
+                },
+                {
+                    "id": "b",
+                    "text": "Promoting digital payments"
+                },
+                {
+                    "id": "c",
+                    "text": "Providing rural housing"
+                },
+                {
+                    "id": "d",
+                    "text": "Creating jobs in the rural sector"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Swachh Bharat Abhiyan was launched on 2 October 2014 with the main objective of achieving universal sanitation coverage and making India ‘Open Defecation Free’ (ODF). This mission was not only focused on the construction of toilets, but its goal was also to raise the health and sanitation standards of citizens by improving solid and liquid waste management."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Cleanliness Framework**: Restructured the solid waste management landscape. SBM combined toilet construction with village-level sanitation committees and mass-media public campaigns, leading to improved indicators for public hygiene."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "504",
+            "question_type": "standard",
+            "asked_in": "SSC Stenographer 06/08/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Maritime Cooperation",
+            "question_text": "Which pair is correctly matched with India’s geopolitical interest?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Ashgabat Agreement - Partnership with BIMSTEC"
+                },
+                {
+                    "id": "b",
+                    "text": "Kaladan Project - Links to Iran"
+                },
+                {
+                    "id": "c",
+                    "text": "Ladakh Corridor - Access to Africa"
+                },
+                {
+                    "id": "d",
+                    "text": "SAGAR Policy - Maritime ties in the Indian Ocean"
+                }
+            ],
+            "correct_answer": "d",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "‘SAGAR’ (Security and Growth for All in the Region) is a strategic initiative of India, whose objective is to strengthen maritime security and cooperation in the Indian Ocean region. Other options are incorrect because the Ashgabat Agreement is related to Central Asia, the Kaladan Project to Myanmar, and the Ladakh Corridor has no direct geopolitical relation with Africa. This policy reflects India’s commitment toward ‘Neighborhood First’ and maritime security."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Maritime Geopolitical Pivot**: SAGAR emphasizes mutual security, humanitarian assistance, disaster response (HADR), and clean blue-economy resource usage with littoral states in the Indian Ocean, safeguarding strategic trade lanes."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "505",
+            "question_type": "standard",
+            "asked_in": "SSC Stenographer 06/08/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Road Network",
+            "question_text": "Name the organization that made the Golden Quadrilateral Project connecting major cities of India feasible?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "National Highways Authority of India (NHAI)"
+                },
+                {
+                    "id": "b",
+                    "text": "Indian Railways"
+                },
+                {
+                    "id": "c",
+                    "text": "Ministry of Urban Development"
+                },
+                {
+                    "id": "d",
+                    "text": "Border Roads Organization (BRO)"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The ‘Golden Quadrilateral’ project was implemented by NHAI (National Highways Authority of India). It is an autonomous body under the Ministry of Road Transport and Highways. It was planned in 1999 by the then Prime Minister Atal Bihari Vajpayee, and official construction began in 2001."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **National Corridor Connectivity**: Feasible under NHAI management. It integrated India's four major metropolitan centers (Delhi, Mumbai, Chennai, Kolkata), creating high-speed transport highways that transformed domestic supply chains."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "506",
+            "question_type": "standard",
+            "asked_in": "SSC Stenographer 06/08/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Textile Sector",
+            "question_text": "The PM-MITRA scheme is focused on which of the following objectives?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Expanding petroleum retail chains"
+                },
+                {
+                    "id": "b",
+                    "text": "Enhancing textile exports and setting up large textile parks"
+                },
+                {
+                    "id": "c",
+                    "text": "Creating rail-based infrastructure hubs"
+                },
+                {
+                    "id": "d",
+                    "text": "Providing smart classrooms in rural"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The main objective of the PM-MITRA scheme is to establish India as a global hub for textile manufacturing and exports, under which seven state-of-the-art ‘Mega Textile Parks’ are being set up across the country. This scheme is based on the “5F” vision (Farm to Fibre to Factory to Fashion to Foreign), which reduces logistics costs by integrating the entire value chain such as spinning, weaving, and processing at a single location."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Mega Textile Parks Integration**: Solves fragmented value chain segments by housing spinning, weaving, fabric dyeing, and garment manufacturing inside 7 master parks, leveraging advanced industrial utility facilities and reducing production times."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "507",
+            "question_type": "standard",
+            "asked_in": "SSC Stenographer 06/08/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Education Policy",
+            "question_text": "Which major reform was introduced in the National Education Policy (NEP), 2020?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Replacement of the 10 + 2 system with a 5 + 3 + 3 + 4 structure"
+                },
+                {
+                    "id": "b",
+                    "text": "Elimination of private schools"
+                },
+                {
+                    "id": "c",
+                    "text": "Compulsory Sanskrit education"
+                },
+                {
+                    "id": "d",
+                    "text": "Mandatory board exams for all grades"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Under the National Education Policy (NEP) 2020, a major change has been made in the school education structure. Replacing the traditional 10 + 2 system, a new 5 + 3 + 3 + 4 structure has been implemented, which is based on the stages of cognitive development of children."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Cognitive Curricular Redesign**: The 5+3+3+4 structure includes: Foundational Stage (5 years, ages 3-8), Preparatory Stage (3 years, ages 8-11), Middle Stage (3 years, ages 11-14), and Secondary Stage (4 years, ages 14-18) to align teaching methods with childhood developmental biology."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "508",
+            "question_type": "standard",
+            "asked_in": "SSC Stenographer 06/08/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "State Reorganisation",
+            "question_text": "The Aspirational Districts Programme (ADP) focuses on:",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Developing industrial clusters in backward regions"
+                },
+                {
+                    "id": "b",
+                    "text": "Providing subsidies to small-scale industries"
+                },
+                {
+                    "id": "c",
+                    "text": "Improving governance in urban areas"
+                },
+                {
+                    "id": "d",
+                    "text": "Enhancing development in underdeveloped districts"
+                }
+            ],
+            "correct_answer": "d",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Aspirational Districts Programme (ADP) was launched by NITI Aayog in January 2018, with the primary objective to accelerate development in 112 most underdeveloped districts of India and bring them into the mainstream. This programme focuses on progress in 5 key socio-economic themes such as health, education, agriculture and water resources, financial inclusion and basic infrastructure."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Block-Level Saturation**: Leverages collaborative governance. By appointing central Prabhari Officers and utilizing monthly delta rankings, ADP pushes backward regions to optimize local health, agricultural, and financial systems."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "509",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER-I, 26/09/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Rural Infrastructure",
+            "question_text": "The “Jal Jeevan Mission” aims to provide functional household tap connections (FHTCs) to all rural households by 2024. Which of the following is a key challenge in achieving this ambitious goal?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Lack of sufficient funding allocation for the mission"
+                },
+                {
+                    "id": "b",
+                    "text": "Ensuring the long-term sustainability of water sources and the quality of water supplied"
+                },
+                {
+                    "id": "c",
+                    "text": "Limited participation of local communities in the planning and implementation process"
+                },
+                {
+                    "id": "d",
+                    "text": "Absence of a robust monitoring"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Jal Jeevan Mission (JJM) was announced by the Government of India on 15 August 2019. Its primary objective is to provide Functional Household Tap Connections (FHTC) to all rural households in the country by 2024. Depletion of groundwater, turbidity, seasonal availability, and the lack of reliable sources in rural areas significantly impact the 2024 target of the mission."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Sustainability Bottlenecks**: Solving water-source depletion is the primary operational challenge. Implementing community-led rainwater harvesting and greywater recharge systems is essential to ensure taps do not run dry during dry seasons."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "510",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER-I, 20/09/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Government Schemes",
+            "sub_topic": "Digital India",
+            "question_text": "Which government initiative primarily focuses on improving learning outcomes and digital literacy in schools across India?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Swachh Bharat Abhiyan"
+                },
+                {
+                    "id": "b",
+                    "text": "Digital India Mission"
+                },
+                {
+                    "id": "c",
+                    "text": "PM Gati Shakti National Master Plan"
+                },
+                {
+                    "id": "d",
+                    "text": "PM e-VIDYA"
+                }
+            ],
+            "correct_answer": "d",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The PM e-VIDYA initiative was launched in May 2020 under the ‘Atmanirbhar Bharat Abhiyan’, with the main objective of promoting digital literacy for school students and improving learning outcomes. It provides multi-modal education through DIKSHA, TV channels (Swayam Prabha), and radio."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Multi-Modal Learning Delivery**: Focuses on bridging the rural-urban digital divide by broadcasting curriculum-based school lessons through dedicated television channels and regional radio channels to ensure education access during disruptions."
+                }
+            ]
+        }
+    }
+]

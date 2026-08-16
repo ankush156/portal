@@ -1,0 +1,1305 @@
+[
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "781",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER-I, 21/09/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Language Demographics",
+            "question_text": "Which of the following is the second most spoken language in India as per the Census 2011?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Marathi"
+                },
+                {
+                    "id": "b",
+                    "text": "Bengali"
+                },
+                {
+                    "id": "c",
+                    "text": "Telugu"
+                },
+                {
+                    "id": "d",
+                    "text": "Tamil"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to the Census 2011, Bengali is the second most spoken language in India, with approximately 8.03% of the total population speaking it. Hindi remains the most spoken language with 43.63% speakers, while Marathi is the third (6.86%), Telugu is the fourth (6.7%), and Tamil is the fifth (5.7%)."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Scheduled Languages**: Under the 8th Schedule of the Indian Constitution, 22 languages are officially recognized. The 2011 Census indicates that Scheduled Languages are spoken by 96.71% of the total population."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "782",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER-I, 22/09/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "State Literacy Extremes",
+            "question_text": "According to the Census 2011, which of the following states recorded the second lowest literacy rate in India?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Rajasthan"
+                },
+                {
+                    "id": "b",
+                    "text": "Arunachal Pradesh"
+                },
+                {
+                    "id": "c",
+                    "text": "Jharkhand"
+                },
+                {
+                    "id": "d",
+                    "text": "Bihar"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "As per the 2011 Census, Bihar recorded the lowest literacy rate in the country at 61.80%. Arunachal Pradesh recorded the second lowest literacy rate at 65.38%, followed closely by Rajasthan at 66.11% and Jharkhand at 66.41%. On the other end, Kerala recorded the highest literacy rate at 94.00%."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Gender Literacy Gap**: The national literacy rate was 74.04% (82.14% for males and 65.46% for females). Rajasthan had the lowest female literacy rate at 52.12%, highlighting massive regional gender gaps."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "783",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER-I, 22/09/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Birth and Death Rates",
+            "question_text": "What is the primary difference between Crude Birth Rate (CBR) and General Fertility Rate (GFR)?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "CBR is calculated per 100 people, while GFR is per 10,000 people"
+                },
+                {
+                    "id": "b",
+                    "text": "CBR relates births to the total mid-year population, while GFR relates births only to the female population of reproductive age"
+                },
+                {
+                    "id": "c",
+                    "text": "CBR includes only live births, while GFR includes both live and stillbirths"
+                },
+                {
+                    "id": "d",
+                    "text": "There is no mathematical difference; both terms are used interchangeably"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Crude Birth Rate (CBR) is calculated as the number of live births in a year per 1,000 of the total mid-year population. General Fertility Rate (GFR) is a more refined measure, calculated as the number of live births per 1,000 women of childbearing age (typically defined as 15–49 years). This is because the total population includes males, children, and elderly females who do not contribute to births."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Mathematical Formulas**:\n  - $\\text{CBR} = \\frac{\\text{Total Births}}{\\text{Total Mid-Year Population}} \\times 1,000$\n  - $\\text{GFR} = \\frac{\\text{Total Births}}{\\text{Total Number of Females (15-49 years)}} \\times 1,000$\n- GFR is a far more accurate gauge of reproductive behavior than CBR."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "784",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER-I, 23/09/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Spatial Population Distribution",
+            "question_text": "Which of the following physical factors is the primary driver of high population density in the Northern Plains of India?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "High altitude and cool climate"
+                },
+                {
+                    "id": "b",
+                    "text": "Flat, fertile alluvial soils and abundant water resources"
+                },
+                {
+                    "id": "c",
+                    "text": "Rich mineral deposits and heavy industrialization"
+                },
+                {
+                    "id": "d",
+                    "text": "Large tracts of evergreen forests and timber resources"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Northern Plains of India (covering Punjab, Haryana, Uttar Pradesh, Bihar, and West Bengal) are characterized by flat, fertile alluvial terrains formed by the Indus, Ganga, and Brahmaputra river systems. This makes the region highly suitable for intensive agriculture, supporting dense settlements historically. In contrast, hilly, forested, and desert terrains have much lower population carrying capacities."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Physiographic carrying capacity**: Flat terrain reduces infrastructure costs, fertile soils double agricultural productivity, and perennial rivers provide irrigation. This combination created a historical cradle for civilizations, resulting in contemporary density extremes like Bihar (1,102) and West Bengal (1,028)."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "785",
+            "question_type": "statement_evaluation",
+            "asked_in": "SSC CGL TIER-I, 23/09/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Census 2011 Literacy Details",
+            "preamble": "Consider the following statements regarding literacy definitions and metrics in Census 2011:",
+            "statements": [
+                {
+                    "id": "I",
+                    "text": "A person who can read but cannot write is classified as literate in the census."
+                },
+                {
+                    "id": "II",
+                    "text": "Children below the age of 7 years are excluded from literacy calculations, even if they are able to read and write."
+                }
+            ],
+            "question_text": "Which of the statements given above is/are correct?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Only I is correct"
+                },
+                {
+                    "id": "b",
+                    "text": "Only II is correct"
+                },
+                {
+                    "id": "c",
+                    "text": "Both I and II are correct"
+                },
+                {
+                    "id": "d",
+                    "text": "Neither I nor II is correct"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "To be classified as literate, a person must be able to BOTH read and write with understanding in any language. A person who can only read but cannot write is classified as illiterate; thus, Statement I is incorrect. By census convention, children below the age of 7 years are automatically treated as illiterate, regardless of their actual abilities, which makes Statement II correct."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Effective Literacy Rate**: Calculated as the percentage of literates in the population aged 7 years and above:\n  $$\\text{Effective Literacy Rate} = \\frac{\\text{Literates (7+ years)}}{\\text{Total Population (7+ years)}} \\times 100$$\n- This differs from crude literacy rate, which divides by the total population."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "786",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER-I, 24/09/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Urbanization Milestones",
+            "question_text": "Which of the following is the largest urban agglomeration in India according to Census 2011?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Greater Mumbai UA"
+                },
+                {
+                    "id": "b",
+                    "text": "Delhi UA"
+                },
+                {
+                    "id": "c",
+                    "text": "Kolkata UA"
+                },
+                {
+                    "id": "d",
+                    "text": "Chennai UA"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to the 2011 Census, Greater Mumbai was the largest Urban Aggerlomeration (UA) in India with a population of 18.4 million. Delhi UA was the second largest (16.3 million), followed by Kolkata UA (14.1 million). Chennai, Bengaluru, and Hyderabad followed in lower tiers of mega-cities."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Urban Agglomeration (UA)**: An Urban Agglomeration is a continuous urban spread constituting a town and its adjoining outgrowths (OGs), or two or more physically contiguous towns together with or without contiguous outgrowths. It must have a minimum population of 20,000 as per census guidelines."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "787",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER-I, 24/09/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "State Urbanization",
+            "question_text": "Which of the following states recorded the lowest level of urbanization in India as per Census 2011?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Bihar"
+                },
+                {
+                    "id": "b",
+                    "text": "Himachal Pradesh"
+                },
+                {
+                    "id": "c",
+                    "text": "Assam"
+                },
+                {
+                    "id": "d",
+                    "text": "Odisha"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "As per the 2011 Census, Himachal Pradesh was the least urbanized state in India, with only 10.03% of its population living in urban areas (meaning 89.97% of its population is rural). Bihar was the second least urbanized state at 11.29%, and Assam was third at 14.10%. Nationally, the average urbanization rate stood at 31.16%."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Urbanization Contrast**: While Himachal Pradesh is at the lowest end (10.03%), Goa is the most urbanized state at 62.17%, followed by Mizoram at 52.11% and Tamil Nadu at 48.40%."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "788",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER-I, 25/09/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Sex Ratio Details",
+            "question_text": "Among the following Union Territories, which one recorded the highest sex ratio as per Census 2011?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Delhi"
+                },
+                {
+                    "id": "b",
+                    "text": "Puducherry"
+                },
+                {
+                    "id": "c",
+                    "text": "Chandigarh"
+                },
+                {
+                    "id": "d",
+                    "text": "Lakshadweep"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to Census 2011, Puducherry recorded the highest sex ratio among all Union Territories in India at 1,037 females per 1,000 males. Lakshadweep was second at 946. On the opposite end of the spectrum, Daman and Diu recorded the lowest sex ratio among UTs (and overall in India) at 618."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **UT Sex Ratios**: Puducherry is unique among UTs for having more females than males. This is attributed to positive historical social parameters and higher female literacy levels."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "789",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER-I, 25/09/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Child Sex Ratio",
+            "question_text": "What was the national Child Sex Ratio (0–6 years) recorded in the 2011 Census?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "927"
+                },
+                {
+                    "id": "b",
+                    "text": "919"
+                },
+                {
+                    "id": "c",
+                    "text": "943"
+                },
+                {
+                    "id": "d",
+                    "text": "908"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The national Child Sex Ratio (CSR) for the 0-6 years age bracket was recorded at 919 females per 1,000 males in the 2011 Census. This was a significant decline from the 927 recorded in the 2001 Census, raising national concerns and prompting targeted social campaigns."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **CSR Extremes (2011)**:\n  - **Highest State**: Mizoram (970), followed by Meghalaya (970).\n  - **Lowest State**: Haryana (834), reflecting deep-seated regional imbalances and gender skewness."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "790",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER-I, 25/09/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "State Population Sizes",
+            "question_text": "According to the Census 2011, which of the following is the second most populous state in India?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Maharashtra"
+                },
+                {
+                    "id": "b",
+                    "text": "Bihar"
+                },
+                {
+                    "id": "c",
+                    "text": "West Bengal"
+                },
+                {
+                    "id": "d",
+                    "text": "Andhra Pradesh"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to the 2011 Census, Uttar Pradesh is the most populous state in India (~199.8 million, or 16.51% of the total population). Maharashtra is the second most populous state (~112.3 million, or 9.28%), followed by Bihar (~104 million, or 8.6%) and West Bengal (~91.2 million, or 7.54%)."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Population Weights**: The top four states (UP, Maharashtra, Bihar, and West Bengal) collectively account for over 40% of India's total population, creating massive regional weights in terms of demographic planning and electoral representation."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "791",
+            "question_type": "standard",
+            "asked_in": "SSC CPO TIER-I, 09/12/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Scheduled Castes Demographics",
+            "question_text": "Which state has the highest absolute population of Scheduled Castes (SC) in India as per Census 2011?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Punjab"
+                },
+                {
+                    "id": "b",
+                    "text": "Uttar Pradesh"
+                },
+                {
+                    "id": "c",
+                    "text": "West Bengal"
+                },
+                {
+                    "id": "d",
+                    "text": "Tamil Nadu"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "As per the 2011 Census, Uttar Pradesh has the highest absolute population of Scheduled Castes (SC) in the country, numbering approximately 41.3 million (accounting for 20.7% of the state's total population). West Bengal is second with 18.4 million."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **SC Percentage vs Absolute**: While UP has the highest *absolute* SC population, Punjab has the highest *percentage* of SC population relative to its total state population, at 31.94%, followed by Himachal Pradesh at 25.19%."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "792",
+            "question_type": "standard",
+            "asked_in": "SSC CPO TIER-I, 09/12/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Scheduled Tribes Demographics",
+            "question_text": "Which of the following states/UTs has NO notified Scheduled Tribe (ST) population as per Census 2011?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Himachal Pradesh"
+                },
+                {
+                    "id": "b",
+                    "text": "Odisha"
+                },
+                {
+                    "id": "c",
+                    "text": "Punjab"
+                },
+                {
+                    "id": "d",
+                    "text": "Goa"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to the 2011 Census, there are no notified Scheduled Tribes (ST) in Punjab, Haryana, Chandigarh, Delhi, and Puducherry. These regions are completely excluded from ST schedules."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **ST Geographic Exclusions**: No ST communities are notified in Punjab and Haryana, which matches their historical migration and demographic trajectories. Conversely, Lakshadweep (94.8%) and Mizoram (94.4%) have the highest proportions of ST population."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "793",
+            "question_type": "standard",
+            "asked_in": "SSC CPO TIER-I, 10/12/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Census History",
+            "question_text": "Who was the first Census Commissioner of India during the first synchronous census of 1881?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "W. W. Hunter"
+                },
+                {
+                    "id": "b",
+                    "text": "W. C. Plowden"
+                },
+                {
+                    "id": "c",
+                    "text": "Herbert Risley"
+                },
+                {
+                    "id": "d",
+                    "text": "J. H. Hutton"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "W. C. Plowden was the first Census Commissioner of India, presiding over the first synchronous and complete decennial census of 1881. Prior to this, partial and non-synchronous efforts were carried out between 1867 and 1872 under various administrative heads."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Administrative Legacy**: Plowden standardized the questionnaires across all provinces to make spatial data aggregation possible. Later, Herbert Risley (1901) introduced controversial caste classifications, which shaped colonial sociological studies."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "794",
+            "question_type": "standard",
+            "asked_in": "SSC CPO TIER-I, 10/12/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Working Age Population",
+            "question_text": "Which age group is officially defined as the 'working-age population' (or economically active population) in India?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "15 to 59 years"
+                },
+                {
+                    "id": "b",
+                    "text": "18 to 60 years"
+                },
+                {
+                    "id": "c",
+                    "text": "15 to 64 years"
+                },
+                {
+                    "id": "d",
+                    "text": "21 to 58 years"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "In demographic and economic analysis in India, the 'working-age population' is defined as individuals between 15 and 59 years of age. Those below 15 years are 'children' and those aged 60 and above are 'elderly/aged', both of whom are considered economically dependent. International conventions (like the UN or World Bank) often define working age as 15 to 64 years, but India's national planning frameworks strictly adhere to the 15-59 bracket."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Demographic Dividend**: The bulge in the 15-59 age group relative to dependent brackets represents India's demographic dividend. This creates a temporary historical window where the dependency ratio is at its lowest, boosting potential savings and economic growth."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "795",
+            "question_type": "assertion_reason",
+            "asked_in": "SSC CPO TIER-I, 11/12/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Demographic Divestment",
+            "preamble": "Read the below statements marked as Assertion (A) and Reason (R). Mark the correct options:",
+            "assertion": "A declining dependency ratio is always a sufficient condition to guarantee rapid economic growth.",
+            "reason": "A decline in the dependency ratio increases the proportion of the population that is in the working-age group.",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Both A and R are true, and R is the correct explanation of A"
+                },
+                {
+                    "id": "b",
+                    "text": "Both A and R are true, but R is not the correct explanation of A"
+                },
+                {
+                    "id": "c",
+                    "text": "A is true, but R is false"
+                },
+                {
+                    "id": "d",
+                    "text": "A is false, but R is true"
+                }
+            ],
+            "correct_answer": "d",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "A decline in the dependency ratio means the working-age population is expanding relative to dependents. While this provides a 'window of opportunity' (demographic dividend), it is NOT a sufficient condition to guarantee growth. Growth only occurs if this labor force is healthy, skilled, and absorbed into productive employment; without jobs, it can lead to unemployment and social unrest. Thus, Assertion (A) is false. The Reason (R) is correct as it accurately explains why the dependency ratio declines."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Dividend Capitalization**: Translating a demographic bulge into economic growth requires high public investment in health, quality education, vocational skilling, and labor-friendly economic reforms."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "796",
+            "question_type": "standard",
+            "asked_in": "SSC CPO TIER-I, 11/12/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Metropolitan Cities",
+            "question_text": "According to the Census of India, a 'Metropolitan City' is defined as an urban area having a minimum population of:",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "1 Lakh"
+                },
+                {
+                    "id": "b",
+                    "text": "10 Lakh (1 Million)"
+                },
+                {
+                    "id": "c",
+                    "text": "50 Lakh (5 Million)"
+                },
+                {
+                    "id": "d",
+                    "text": "5 Lakh"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to the Census of India, urban areas are classified into tiers. A 'Metropolitan City' (or Class I UA/City) is defined as having a population of 10 Lakh (1 Million) or more. Areas with a population of 50 Lakh (5 Million) or more are classified as 'Mega Cities' (such as Greater Mumbai, Delhi, and Kolkata)."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Census Classification Tiers**:\n  - **Class I Town/City**: Population $\\ge$ 1,00,000.\n  - **Metropolitan UA/City**: Population of 1 Million (10 Lakh) to 5 Million.\n  - **Mega UA/City**: Population exceeding 5 Million (50 Lakh).\n- As of Census 2011, there were 53 metropolitan cities in India, compared to 35 in 2001."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "797",
+            "question_type": "standard",
+            "asked_in": "SSC CPO TIER-I, 12/12/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Sex Ratio History",
+            "question_text": "In which decennial census of India did the sex ratio reach its lowest historical level?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "1991"
+                },
+                {
+                    "id": "b",
+                    "text": "2001"
+                },
+                {
+                    "id": "c",
+                    "text": "1971"
+                },
+                {
+                    "id": "d",
+                    "text": "1981"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The overall sex ratio of India has shown a secular decline since 1901 (where it stood at 972). It reached its lowest historical level of 927 females per 1,000 males in the 1991 Census. Since then, it has recovered slightly, rising to 933 in 2001 and reaching 943 in the 2011 Census."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Historical Sex Ratio Curve**: The lowest dip to 927 in 1991 was a severe trigger for welfare policy shifts. This led to increased regulation of prenatal diagnostic technologies (PCPNDT Act, 1994) to combat female foeticide."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "798",
+            "question_type": "standard",
+            "asked_in": "SSC CPO TIER-I, 12/12/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Density Extremes UTs",
+            "question_text": "Which Union Territory recorded the lowest population density in India as per Census 2011?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Lakshadweep"
+                },
+                {
+                    "id": "b",
+                    "text": "Andaman and Nicobar Islands"
+                },
+                {
+                    "id": "c",
+                    "text": "Dadra and Nagar Haveli"
+                },
+                {
+                    "id": "d",
+                    "text": "Daman and Diu"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to the 2011 Census, the Andaman and Nicobar Islands recorded the lowest population density among all Union Territories in India, at 46 persons per square kilometer. In contrast, NCT of Delhi recorded the highest population density among all states/UTs at 11,320 persons per square kilometer."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **UT Density Contrast**: Andaman and Nicobar's low density of 46 is due to its vast forested tracts, hilly terrain, and isolated island geography. Delhi's density of 11,320 is due to extreme urbanization and rapid inward migration."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "799",
+            "question_type": "standard",
+            "asked_in": "SSC CPO TIER-I, 13/12/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Population Density States",
+            "question_text": "Which of the following states recorded the second highest population density in India as per Census 2011?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Kerala"
+                },
+                {
+                    "id": "b",
+                    "text": "West Bengal"
+                },
+                {
+                    "id": "c",
+                    "text": "Uttar Pradesh"
+                },
+                {
+                    "id": "d",
+                    "text": "Tamil Nadu"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to the 2011 Census, Bihar has the highest population density among all states at 1,106 persons per square kilometer. West Bengal is the second densest state at 1,028 persons per square kilometer, followed by Kerala at 860 and Uttar Pradesh at 829."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Density Shift**: In the 2001 Census, West Bengal was the densest state in India. However, due to higher fertility and population growth in Bihar over the decade, Bihar overtook West Bengal in 2011, establishing a new density extreme."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "800",
+            "question_type": "standard",
+            "asked_in": "SSC CPO TIER-I, 13/12/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "District Demographics",
+            "question_text": "Which district in India was recorded as the most populous district as per the Census 2011?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "North 24 Parganas"
+                },
+                {
+                    "id": "b",
+                    "text": "Thane"
+                },
+                {
+                    "id": "c",
+                    "text": "Bengaluru Urban"
+                },
+                {
+                    "id": "d",
+                    "text": "Pune"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "As per the 2011 Census, Thane district in Maharashtra was the most populous district in India, with a population of 1.1 crore (11 million). North 24 Parganas in West Bengal was the second most populous district with a population of 1.0 crore (10 million)."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Subsequent Division**: Following the 2011 Census, Thane district was bifurcated in August 2014 to carve out the new Palghar district, reducing Thane's absolute administrative size."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "801",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 24/11/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Census History",
+            "question_text": "In which year was the first non-synchronous, partial population census conducted in India under colonial rule?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "1881"
+                },
+                {
+                    "id": "b",
+                    "text": "1872"
+                },
+                {
+                    "id": "c",
+                    "text": "1865"
+                },
+                {
+                    "id": "d",
+                    "text": "1891"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The first non-synchronous, partial census of India was conducted in 1872 under the governor-generalship of Lord Mayo. This was not a uniform or simultaneous exercise across all regions, but rather a collection of local counts. The first complete, synchronous decennial census was established later in 1881 under Lord Ripon."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Census Evolution**: The 1872 exercise served as an experimental baseline, proving the feasibility of vast logistical counting in India. From 1881 onwards, a synchronous census has been conducted every 10 years without interruption (until the disruption of the 2021 decennial cycle)."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "802",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 24/11/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Demographic Phase III",
+            "question_text": "In the demographic history of India, the period 1951–1981 is officially referred to as the phase of:",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Stagnant population growth"
+                },
+                {
+                    "id": "b",
+                    "text": "Steady population growth"
+                },
+                {
+                    "id": "c",
+                    "text": "Population explosion"
+                },
+                {
+                    "id": "d",
+                    "text": "High-declining growth rate"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The period from 1951 to 1981 in India is characterized as Phase III (the phase of Population Explosion). During this time, the average annual growth rate reached an all-time high of 2.2%. This explosion was driven by a rapid fall in the mortality rate due to improved medical services, sanitation, and food security, while birth rates remained stubbornly high."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Demographic Phases Overview**:\n  - **Phase I (1901-1921)**: Period of stagnant growth (birth & death rates both high).\n  - **Phase II (1921-1951)**: Period of steady growth (mortality begins to fall).\n  - **Phase III (1951-1981)**: Period of population explosion (steep decline in mortality; high fertility).\n  - **Phase IV (Post-1981)**: Period of high growth with definite signs of slowing down (both birth and death rates falling)."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "803",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 25/11/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Rural Population Percentage",
+            "question_text": "What percentage of India's total population was recorded as rural in the 2011 Census?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "68.84%"
+                },
+                {
+                    "id": "b",
+                    "text": "72.19%"
+                },
+                {
+                    "id": "c",
+                    "text": "31.16%"
+                },
+                {
+                    "id": "d",
+                    "text": "65.50%"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to Census 2011, approximately 68.84% of India's total population lived in rural areas, while 31.16% lived in urban areas. In absolute terms, this represents 83.3 crore rural inhabitants and 37.7 crore urban inhabitants out of the total 121.08 crore population."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Structural Transition**: Despite rapid urbanization, India remains predominantly rural. However, the urban growth rate (31.8%) was significantly higher than the rural growth rate (12.3%) over the 2001-2011 decade, indicating rapid rural-to-urban migration patterns."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "804",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 25/11/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Life Expectancy at Birth",
+            "question_text": "What was the average Life Expectancy at Birth in India recorded at the time of Independence (1947)?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Approx. 32 years"
+                },
+                {
+                    "id": "b",
+                    "text": "Approx. 45 years"
+                },
+                {
+                    "id": "c",
+                    "text": "Approx. 50 years"
+                },
+                {
+                    "id": "d",
+                    "text": "Approx. 55 years"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "At the time of India's independence in 1947, the average life expectancy at birth was extremely low, standing at approximately 32 years. This was due to high infant mortality rates, recurring famines, epidemics (like malaria, cholera, and smallpox), and a severe lack of public health infrastructure."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Developmental Curve**: By Census 2011, India's average life expectancy at birth rose to 66.1 years (and crossed 70 years in projections by 2024-25). This massive rise reflects successful immunization drives, eradication of major epidemics, and improved nutritional safety nets."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "805",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 25/11/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Literacy Gap States",
+            "question_text": "Which state recorded the highest gender gap in literacy rate as per the 2011 Census?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Bihar"
+                },
+                {
+                    "id": "b",
+                    "text": "Rajasthan"
+                },
+                {
+                    "id": "c",
+                    "text": "Uttar Pradesh"
+                },
+                {
+                    "id": "d",
+                    "text": "Madhya Pradesh"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to the 2011 Census, Rajasthan recorded the highest gender gap in literacy in India, standing at 27.1 percentage points (male literacy was 79.2% while female literacy was extremely low at 52.1%). Bihar had the second lowest female literacy rate (51.5%), but its gender gap was slightly lower than Rajasthan's."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Gender Skew in Education**: The wide gap of 27.1% in Rajasthan is a reflection of deep-seated historical and cultural barriers against female education in rural pockets. Conversely, Kerala has the lowest gender gap in literacy (~2.2%)."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "806",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 26/11/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "UT Literacy Extremes",
+            "question_text": "Which Union Territory in India recorded the lowest literacy rate as per Census 2011?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Dadra and Nagar Haveli"
+                },
+                {
+                    "id": "b",
+                    "text": "Daman and Diu"
+                },
+                {
+                    "id": "c",
+                    "text": "Andaman and Nicobar Islands"
+                },
+                {
+                    "id": "d",
+                    "text": "Puducherry"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "As per the 2011 Census, Dadra and Nagar Haveli recorded the lowest literacy rate among all Union Territories in India at 76.24%. On the opposite end, Lakshadweep recorded the highest literacy rate among UTs at 91.85%."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **UT Literacy Profiles**: Dadra and Nagar Haveli's lower literacy rate relative to other UTs is primarily attributed to a higher concentration of rural tribal populations (Scheduled Tribes), which historically faced lower educational access."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "807",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 26/11/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Census Cost",
+            "question_text": "The census operations in India are conducted under which of the following legal frameworks?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "The Census Act, 1948"
+                },
+                {
+                    "id": "b",
+                    "text": "The Representation of the People Act, 1951"
+                },
+                {
+                    "id": "c",
+                    "text": "The National Population Registry Regulations, 2003"
+                },
+                {
+                    "id": "d",
+                    "text": "The Registration of Births and Deaths Act, 1969"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Census operations in India are conducted under the provisions of the Census Act, 1948. This central legislation empowers the government to appoint a Census Commissioner and registers field staff, making it legally binding for citizens to answer census questions truthfully, while guaranteeing absolute confidentiality of the individual data collected."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Legal Guarantees**: The Census Act, 1948, ensures that individual information collected during the census is strictly confidential and cannot be used as evidence in any court of law, encouraging honest disclosures."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "808",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 26/11/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Language Speakers",
+            "question_text": "Which of the following is the third most spoken language in India as per the Census 2011?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Marathi"
+                },
+                {
+                    "id": "b",
+                    "text": "Telugu"
+                },
+                {
+                    "id": "c",
+                    "text": "Bengali"
+                },
+                {
+                    "id": "d",
+                    "text": "Tamil"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to the 2011 Census language data, Marathi is the third most spoken language in India, spoken by approximately 6.86% of the total population. Hindi remains first (43.63%), Bengali is second (8.03%), Telugu is fourth (6.70%), and Tamil is fifth (5.70%)."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Regional Spread**: Marathi's third-place position reflects its vast base in Maharashtra and neighboring border districts, overtaking Telugu which held the third spot in several previous census cycles."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "809",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 30/07/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Demographic Phase IV",
+            "question_text": "In India's demographic history, which period is characterized by high growth with definite signs of slowing down (Phase IV)?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "1901 to 1921"
+                },
+                {
+                    "id": "b",
+                    "text": "1921 to 1951"
+                },
+                {
+                    "id": "c",
+                    "text": "1951 to 1981"
+                },
+                {
+                    "id": "d",
+                    "text": "Post-1981 (1981 to 2011)"
+                }
+            ],
+            "correct_answer": "d",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The period following 1981 (Phase IV, up to 2011) is characterized as a phase of high growth with definite signs of slowing down. Although the absolute population increased significantly, the decadal growth rate declined steadily from its peak of 24.66% (1971–1981) to 21.54% (1981–1991), 21.34% (1991–2001), and down to 17.70% in the 2001–2011 decade."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Slowing Down Dynamics**: This decline is driven by a steady fall in the Crude Birth Rate (CBR) resulting from rising female literacy, urbanization, and widespread adoption of family planning measures, signaling India's progressive entry into Stage 4 of the DTM."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "810",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII 31/07/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "State Literacy Rates",
+            "question_text": "Which of the following states recorded the highest female literacy rate in India as per Census 2011?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Mizoram"
+                },
+                {
+                    "id": "b",
+                    "text": "Kerala"
+                },
+                {
+                    "id": "c",
+                    "text": "Tripura"
+                },
+                {
+                    "id": "d",
+                    "text": "Goa"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to the 2011 Census, Kerala recorded the highest female literacy rate in India at 92.12% (with an overall literacy rate of 94.00%). Mizoram recorded the second highest female literacy rate at 89.27% (overall literacy rate of 91.33%)."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Socio-Educational Progress**: Kerala's high female literacy is a cumulative result of historical social reforms, active missionary and state education policies, and maternal family structures (marumakkathayam) that historically valued female agency."
+                }
+            ]
+        }
+    }
+]

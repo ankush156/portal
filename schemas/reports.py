@@ -17,14 +17,14 @@ class ReportResponse(BaseModel):
     solved_at: Optional[datetime]
     
     # Joined question details
-    question: str
-    option_a: str
-    option_b: str
-    option_c: str
-    option_d: str
-    correct_answer: str
-    explanation: Optional[str]
-    question_type: str = "standard"
+    question: Optional[str] = ""
+    option_a: Optional[str] = ""
+    option_b: Optional[str] = ""
+    option_c: Optional[str] = ""
+    option_d: Optional[str] = ""
+    correct_answer: Optional[str] = ""
+    explanation: Optional[str] = None
+    question_type: Optional[str] = "standard"
     content_json: Json[dict | list] | dict | list | None = None
     options_json: Json[list] | list | None = None
     explanation_json: Json[list] | list | None = None

@@ -1,0 +1,1422 @@
+[
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "751",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 21/11/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Historical Census",
+            "question_text": "The first complete census of an Indian city was conducted in__________.",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "1830"
+                },
+                {
+                    "id": "b",
+                    "text": "1810"
+                },
+                {
+                    "id": "c",
+                    "text": "1840"
+                },
+                {
+                    "id": "d",
+                    "text": "1820"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The census conducted in Dhaka (now in Bangladesh) by Henry Walter in 1830 is considered the first complete and systematic census of any Indian city. It collected data on demographic characteristics of the population such as sex, age, and households, which laid the foundation for the history of modern census in India."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Henry Walter (1830)**: Often referred to as the 'Father of Indian Census' at the local level. The Dhaka survey recorded the exact population, occupations, and dwelling structures of the city using standard household schedules."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "752",
+            "question_type": "statement_evaluation",
+            "asked_in": "SSC CHSL TIER-I, 21/11/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Socio-Economic Caste Census",
+            "preamble": "In India, the Socio-Economic and Caste Census (SECC) 2011 was conducted by which of the following ministries?",
+            "statements": [
+                {
+                    "id": "I",
+                    "text": "Ministry of Rural Development"
+                },
+                {
+                    "id": "II",
+                    "text": "Ministry of Housing and Urban Affairs"
+                }
+            ],
+            "question_text": "Choose the correct option:",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Only I"
+                },
+                {
+                    "id": "b",
+                    "text": "Only II"
+                },
+                {
+                    "id": "c",
+                    "text": "Both I and II"
+                },
+                {
+                    "id": "d",
+                    "text": "Neither I nor II"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "SECC 2011 was conducted by the Ministry of Rural Development for rural areas and by the Ministry of Housing and Urban Poverty Alleviation (now the Ministry of Housing and Urban Affairs) for urban areas. This census was conducted to collect caste-based data for the first time since 1931 and to identify households below the poverty line."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Administrative Division**: While the Registrar General and Census Commissioner of India (Ministry of Home Affairs) conducted the Caste Census part, rural and urban poverty profiling was executed by the Ministry of Rural Development and Ministry of Housing & Urban Affairs respectively."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "753",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 22/11/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Historical Literacy",
+            "question_text": "What was the literacy rate of India as per census 1951?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "18.33%"
+                },
+                {
+                    "id": "b",
+                    "text": "28.33%"
+                },
+                {
+                    "id": "c",
+                    "text": "10.33%"
+                },
+                {
+                    "id": "d",
+                    "text": "9.33%"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to the 1951 Census (the first census of independent India), the total literacy rate in India was only 18.33%. In this, the male literacy rate was recorded at 27.16%, while the female literacy rate was a very low 8.86%. According to the 2011 Census, India’s literacy rate has risen to 74.04%."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **1951 Literacy Disparity**: The extreme gender gap in 1951 literacy (27.16% male vs. 8.86% female) reflected historical educational bottlenecks. By 2011, the gap narrowed significantly with male literacy at 82.14% and female literacy at 65.46%."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "754",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 22/11/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Socio-Economic Caste Census",
+            "question_text": "As per India’s Socio Economic and Caste Census (SECC) 2011, the total households in the country (Rural plus Urban) was________ crores.",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "24.49"
+                },
+                {
+                    "id": "b",
+                    "text": "27.97"
+                },
+                {
+                    "id": "c",
+                    "text": "11.97"
+                },
+                {
+                    "id": "d",
+                    "text": "31.28"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to the data of the Socio-Economic and Caste Census (SECC) 2011, the total number of households in India was recorded as 24.49 crore. Out of these, 17.97 crore households lived in rural areas and 6.52 crore households lived in urban areas. This census was the first caste-based enumeration conducted in India since 1931."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Household Classification**: Out of the 24.49 crore total households surveyed, the high rural proportion (approx. 73.4%) highlights that the socio-demographic structure of the Indian workforce remained overwhelmingly rural at the start of the 2010s."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "755",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 22/11/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Socio-Economic Caste Census",
+            "question_text": "How many total districts were covered in the India’s Socio Economic and Caste Census (SECC) 2011 survey?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "640"
+                },
+                {
+                    "id": "b",
+                    "text": "680"
+                },
+                {
+                    "id": "c",
+                    "text": "750"
+                },
+                {
+                    "id": "d",
+                    "text": "730"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Socio-Economic and Caste Census (SECC) 2011 of India was conducted across all 640 districts of the country. Its primary objective was to assess the economic status of various social groups in order to ensure that the benefits of government schemes reach the intended beneficiaries."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Survey Coverage**: Aligned with the 2011 decennial Census district count of 640. It used paperless handheld electronic devices across 640 districts, making it the first large-scale paperless demographic survey in India."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "756",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 24/11/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Demographic History",
+            "question_text": "The period from________ is referred to as a stagnant or stationary phase of growth of India’s population.",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "1901-1921"
+                },
+                {
+                    "id": "b",
+                    "text": "1921-1941"
+                },
+                {
+                    "id": "c",
+                    "text": "1911-1931"
+                },
+                {
+                    "id": "d",
+                    "text": "1891-1921"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The period from 1901-1921 in India is known as the stagnant or stationary phase of population growth, as both birth rate and death rate were very high during this period. Especially in the decade of 1911-1921, due to famines and epidemics (such as influenza), India recorded a negative population growth rate (-0.31%), which is referred to as the stagnation before the ‘Year of the Great Divide’ (1921) in statistical history."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Phase I (1901-1921)**: Characterized by high birth and death rates keeping net growth minimal. Malthusian checks such as famines, plague, malaria, and the 1918 influenza pandemic actively restricted natural population expansion."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "757",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 24/11/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Census 2011 State Extremes",
+            "question_text": "According to the Census 2011, which state had a negative growth rate in decadal population?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Nagaland"
+                },
+                {
+                    "id": "b",
+                    "text": "Mizoram"
+                },
+                {
+                    "id": "c",
+                    "text": "Goa"
+                },
+                {
+                    "id": "d",
+                    "text": "Assam"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to the 2011 Census, Nagaland was the only state that recorded a negative decadal population growth rate of -0.58%. This was a rare occurrence in India’s statistical history, as in the 2001 Census, the same state had shown the highest growth rate (64.53%) in the country."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Nagaland Growth Trajectory**: The negative growth (-0.58%) recorded in 2011 is widely attributed to the correction of previous over-reporting in the 2001 Census (64.53%), following the digitization and biometric verification of local registries."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "758",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 25/11/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Demographic Projections",
+            "question_text": "According to the Report of the Technical Group on Population Projections (July 2020), India’s elderly population is expected to reach_______ million by 2031.",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "103.4"
+                },
+                {
+                    "id": "b",
+                    "text": "91.4"
+                },
+                {
+                    "id": "c",
+                    "text": "113.4"
+                },
+                {
+                    "id": "d",
+                    "text": "193.4"
+                }
+            ],
+            "correct_answer": "d",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to the report of the Technical Group on Population Projections (July 2020), the number of elderly (60 years and above) in India is projected to increase from 103.8 million in 2011 to 193.4 million by 2031. This increase is occurring due to improvements in health services and rising life expectancy."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Ageing Demographics**: The projected jump of 60+ individuals from 103.8 million (2011) to 193.4 million (2031) shifts India's demographic discourse, indicating that a rising dependency ratio will eventually succeed the current youth dividend era."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "759",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 25/11/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Demographic History",
+            "question_text": "The decades________ are referred to as the period of steady population growth.",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "1921-1951"
+                },
+                {
+                    "id": "b",
+                    "text": "1921-1941"
+                },
+                {
+                    "id": "c",
+                    "text": "1911-1931"
+                },
+                {
+                    "id": "d",
+                    "text": "1931-1981"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "In the demographic history of India, the period of 1921-1951 is known as the phase of steady population growth, because during this time, the death rate began to decline due to improvements in health services. The year 1921 is called the ‘Year of the Great Divide’ because after this, India’s population recorded a continuous positive growth."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Phase II (1921-1951)**: Steady demographic growth driven by gradual declines in the crude death rate due to better control over recurring epidemics (cholera, plague) and improvements in sanitation, while crude birth rates remained high."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "760",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 25/11/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Demographic History",
+            "question_text": "During 1911-1921, what kind of population growth was recorded in India?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "High population growth"
+                },
+                {
+                    "id": "b",
+                    "text": "Negative population growth"
+                },
+                {
+                    "id": "c",
+                    "text": "Steady population growth"
+                },
+                {
+                    "id": "d",
+                    "text": "Population explosion"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "In the demographic history of India, the decade of 1911-1921 was the only period when a negative growth rate of -0.31% was recorded in the population. The main reasons for this were the First World War, severe famines, and the ‘Influenza Pandemic’ of 1918 (Spanish Flu), which claimed millions of lives. For this reason, the year 1921 is called the ‘Year of the Great Divide’ in the history of Indian population."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **The Negative Decade**: The -0.31% negative growth rate translated to an absolute population loss of about 0.77 million people, marking the final major historic Malthusian correction in India's demographic timeline."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "761",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER - I, 29/11/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Population Density",
+            "question_text": "What was the density of India in per square km as per census 1951?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "77"
+                },
+                {
+                    "id": "b",
+                    "text": "97"
+                },
+                {
+                    "id": "c",
+                    "text": "117"
+                },
+                {
+                    "id": "d",
+                    "text": "157"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to the first census of independent India in 1951, the population density of India was 117 persons per square km. This figure reflects the initial demographic situation of the country after independence, which increased to 382 persons per square km by the 2011 Census."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Density Expansion**: The rise from 117 (1951) to 382 (2011) represents a more than 3-fold increase in spatial crowding, reflecting the tremendous population expansion of Phases II and III."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "762",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 30/11/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Demographic Projections",
+            "question_text": "As per MOSPI report of 2024, sex ratio of India by 2036 will be_______.",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "952"
+                },
+                {
+                    "id": "b",
+                    "text": "972"
+                },
+                {
+                    "id": "c",
+                    "text": "932"
+                },
+                {
+                    "id": "d",
+                    "text": "982"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to the “Women and Men in India 2024” report released by the Ministry of Statistics and Programme Implementation (MoSPI), India’s sex ratio (number of females per 1000 males) is projected to increase from 943 in the year 2011 to 952 by 2036. This positive change reflects improvements in health services and increasing awareness toward gender equality."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Gender Alignment**: The expected shift to 952 females per 1,000 males by 2036 aligns with long-term improvements in female life expectancy at birth, which has begun to outpace male life expectancy due to targeted maternal-child healthcare."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "763",
+            "question_type": "standard",
+            "asked_in": "SSC Stenographer 06/08/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Census 2011 UT Extremes",
+            "question_text": "Which Union Territory has the highest population density as per Census 2011?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Chandigarh"
+                },
+                {
+                    "id": "b",
+                    "text": "Puducherry"
+                },
+                {
+                    "id": "c",
+                    "text": "Lakshadweep"
+                },
+                {
+                    "id": "d",
+                    "text": "Delhi"
+                }
+            ],
+            "correct_answer": "d",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to the Census of 2011, the population density of Delhi is the highest among all the states and union territories of India, where 11,320 persons reside per square kilometre. In contrast, Chandigarh is in second place, with a population density of 9,258 persons per square kilometre."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **UT Density Disparities**: Delhi (11,320) and Chandigarh (9,258) represent extreme urban agglomerations. The highest state density, by contrast, is Bihar at 1,106 persons per sq km, illustrating the unique urban centralization of Union Territories."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "764",
+            "question_type": "standard",
+            "asked_in": "SSC Stenographer 06/08/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Population Pyramid",
+            "question_text": "What shape does a population pyramid take for a rapidly growing population?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Inverted triangle shape"
+                },
+                {
+                    "id": "b",
+                    "text": "Circular shape"
+                },
+                {
+                    "id": "c",
+                    "text": "Triangular shape"
+                },
+                {
+                    "id": "d",
+                    "text": "Rectangular shape"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The pyramid of countries with a rapidly growing population is triangular (wide base and narrow top), because the birth rate there is very high, resulting in the largest proportion of children and young people in the total population. For example, this structure is seen in countries like Nigeria or Bangladesh."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Triangular Pyramid**: Indicates a young demographic profile with high fertility rates. As birth rates decline, the base narrows, transitioning into a beehive shape (stable population) or a tapered column (declining population)."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "765",
+            "question_type": "statement_evaluation",
+            "asked_in": "SSC Stenographer 06/08/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Demographic Concepts",
+            "preamble": "Consider the following statements regarding demographic indicators and migration:",
+            "statements": [
+                {
+                    "id": "I",
+                    "text": "Birth rate measures the number of children born per 1000 people annually."
+                },
+                {
+                    "id": "II",
+                    "text": "Pull factors include opportunities that attract people to new regions."
+                },
+                {
+                    "id": "III",
+                    "text": "Death rate is always higher than birth rate globally."
+                },
+                {
+                    "id": "IV",
+                    "text": "Push factors can include civil unrest and lack of jobs."
+                }
+            ],
+            "question_text": "Which of the statements given above are CORRECT?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "I and III only"
+                },
+                {
+                    "id": "b",
+                    "text": "II and III only"
+                },
+                {
+                    "id": "c",
+                    "text": "I, II, and IV only"
+                },
+                {
+                    "id": "d",
+                    "text": "All of the above"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The standard definition of birth rate is the number of live births per 1000 persons (Statement I). In theories of migration, ‘pull factors’ (such as better opportunities) attract people to new areas (Statement II), while ‘push factors’ (such as unemployment or civil unrest) force them to leave (Statement IV). Death rate is not always higher than birth rate (population growth occurs because birth rate exceeds death rate), making Statement III incorrect."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Demographic Balancing Equation**: Population change is mathematically expressed as: $\\text{Population Change} = (\\text{Births} - \\text{Deaths}) + (\\text{Immigrants} - \\text{Emigrants})$. Natural increase is positive when births exceed deaths."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "766",
+            "question_type": "standard",
+            "asked_in": "SSC Stenographer 06/08/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Social Groups Demographics",
+            "question_text": "Which Indian Union Territory has the most Scheduled Castes?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Delhi"
+                },
+                {
+                    "id": "b",
+                    "text": "Chandigarh"
+                },
+                {
+                    "id": "c",
+                    "text": "Ladakh"
+                },
+                {
+                    "id": "d",
+                    "text": "Lakshadweep"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to the 2011 Census, the population of Scheduled Castes (SC) in Delhi is the highest among all Union Territories. A large part of Delhi’s total population belongs to this category. In two Union Territories of India, Lakshadweep and Andaman and Nicobar Islands, no Scheduled Caste (SC) person resides (primarily Scheduled Tribes are found there)."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **SC UT Demographics**: Delhi possesses the highest absolute number of Scheduled Castes among UTs, while Chandigarh has the highest percentage of Scheduled Castes to total population (18.9%) among all UTs."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "767",
+            "question_type": "standard",
+            "asked_in": "SSC Stenographer 07/08/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Demographic History",
+            "question_text": "In which decade did India experience a negative growth rate in population?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "1901 – 1911"
+                },
+                {
+                    "id": "b",
+                    "text": "1931 – 1941"
+                },
+                {
+                    "id": "c",
+                    "text": "2001 – 2011"
+                },
+                {
+                    "id": "d",
+                    "text": "1911 – 1921"
+                }
+            ],
+            "correct_answer": "d",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "In India, during the decade 1911–1921, the population growth rate remained negative (-0.31%), which is known as the “Great Dividing Year” in the history of Indian demography. The main reasons for this decline were the First World War, famine, and the 1918 Influenza Pandemic (Spanish Flu), due to which the death rate became higher than the birth rate."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **The Great Divide**: The year 1921 marks the boundary because prior to 1921, population growth was erratic and checked by natural disasters; after 1921, the population grew steadily and progressively."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "768",
+            "question_type": "standard",
+            "asked_in": "SSC Stenographer 07/08/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Demographic Theories",
+            "question_text": "Which of the following statements best captures the essence of Malthus’ theory?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "The natural imbalance between food supply and population growth leads to unavoidable hardships unless population is controlled."
+                },
+                {
+                    "id": "b",
+                    "text": "Voluntary checks on population are more effective than natural calamities in curbing overpopulation."
+                },
+                {
+                    "id": "c",
+                    "text": "Population grows in arithmetic progression, while food production grows geometrically."
+                },
+                {
+                    "id": "d",
+                    "text": "Agricultural production can grow faster than population with technological innovations."
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to Thomas Malthus’s theory, population increases at a geometric rate, while food supply increases only at an arithmetic rate. As a result, a permanent imbalance develops between the two. If this growth is not controlled by moral restraint or disasters, it gives rise to natural checks such as famine, disease, and war."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Malthusian Trap**: Represents a state where population growth outpaces agricultural production, driving society back to subsistence levels. Malthus outlined two checks: 'preventive' (delayed marriage, moral restraint) and 'positive' (wars, epidemics, famine)."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "769",
+            "question_type": "statement_evaluation",
+            "asked_in": "SSC Stenographer 07/08/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Rural-Urban Trends",
+            "preamble": "Consider the following statements regarding India’s rural and urban population trends from 1901 to 2011:",
+            "statements": [
+                {
+                    "id": "I",
+                    "text": "The rural population has consistently increased in absolute numbers."
+                },
+                {
+                    "id": "II",
+                    "text": "The percentage share of rural population in total population has steadily declined."
+                },
+                {
+                    "id": "III",
+                    "text": "Urban population first exceeded 100 million in 1981."
+                }
+            ],
+            "question_text": "Choose the correct option:",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Only I and II are correct"
+                },
+                {
+                    "id": "b",
+                    "text": "All of the above statements are correct"
+                },
+                {
+                    "id": "c",
+                    "text": "Only I and III are correct"
+                },
+                {
+                    "id": "d",
+                    "text": "Only II and III are correct"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Between 1901 and 2011, the absolute number of the rural population continued to increase (due to overall population growth), although its percentage share in the total population (which was 89.2% in 1901) continuously declined to 68.8% in 2011 (due to urbanization). India’s urban population crossed the 100 million mark for the first time in the 1981 Census (159.4 million). All three statements are correct."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Rural-Urban Demographic Shift**: While the percentage of the rural population declined from 89.2% (1901) to 68.8% (2011), the absolute rural population rose from ~213 million to ~833 million, highlighting massive absolute spatial growth."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "770",
+            "question_type": "statement_evaluation",
+            "asked_in": "SSC Stenographer 07/08/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Sex Ratio",
+            "preamble": "Which of the following factors contributes to the low child sex ratio in some economically developed Northern states of India?",
+            "statements": [
+                {
+                    "id": "1",
+                    "text": "Increased accessibility to prenatal sex-determination methods"
+                },
+                {
+                    "id": "2",
+                    "text": "High levels of female literacy and empowerment"
+                },
+                {
+                    "id": "3",
+                    "text": "Societal preference for male children in inheritance and family support"
+                },
+                {
+                    "id": "4",
+                    "text": "Strengthened enforcement of gender-equal policies"
+                }
+            ],
+            "question_text": "Choose the correct option:",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "2 and 3"
+                },
+                {
+                    "id": "b",
+                    "text": "2 and 4"
+                },
+                {
+                    "id": "c",
+                    "text": "1 and 3"
+                },
+                {
+                    "id": "d",
+                    "text": "1 and 4"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The main reason for the low child sex ratio in the economically developed northern states of India (like Punjab and Haryana) is the misuse of technical progress (such as prenatal sex determination through ultrasound) (Statement 1) combined with deeply rooted preference for a male heir in inheritance (Statement 3). female literacy (Statement 2) and gender-equal policies (Statement 4) would theoretically improve the sex ratio, not lower it."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **The Paradox of Development**: Economically advanced regions with high per-capita incomes historically demonstrated lower child sex ratios due to the affordability and penetration of private prenatal diagnostic clinics, bypassing the legal barriers of the PCPNDT Act, 1994."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "771",
+            "question_type": "standard",
+            "asked_in": "SSC Stenographer 07/08/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Census 2011 State Extremes",
+            "question_text": "Which of the following states has the lowest population in India, according to the 2011 Census of India?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Maharashtra"
+                },
+                {
+                    "id": "b",
+                    "text": "Odisha"
+                },
+                {
+                    "id": "c",
+                    "text": "Punjab"
+                },
+                {
+                    "id": "d",
+                    "text": "West Bengal"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to the Census of 2011, among the given options, Punjab has the lowest population (about 2.77 crore), whereas Maharashtra is the state with the highest population in this list (about 11.23 crore). In the entire country, Sikkim is the state with the absolute lowest population (about 6.1 lakh)."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Comparative Demographics**: Relative population sizing is critical for competitive exams. The populations of the options are roughly: Maharashtra (~112m), West Bengal (~91m), Odisha (~41m), and Punjab (~27.7m)."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "772",
+            "question_type": "standard",
+            "asked_in": "SSC Stenographer 07/08/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Demographic History",
+            "question_text": "Which of the following correctly matches the population growth phase in India with its key characteristic?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Phase IV (Post – 1981) - Sudden increase in fertility rate due to migration"
+                },
+                {
+                    "id": "b",
+                    "text": "Phase III (1951 – 1981) - Population explosion caused by falling death rate and high fertility"
+                },
+                {
+                    "id": "c",
+                    "text": "Phase I (1901 – 1921) - Rapid population explosion due to low mortality and high fertility"
+                },
+                {
+                    "id": "d",
+                    "text": "Phase II (1921 – 1951) - High mortality rate and declining birth rate"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Phase III (1951-1981) in India is known as the phase of population explosion, caused by a steep fall in mortality rates due to rapid development, while fertility rates remained high. Phase I (1901-1921) was stagnant, Phase II (1921-1951) was steady growth, and Phase IV (Post-1981) is characterized by a gradually declining growth rate."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Four Phases of Growth**:\n  - **Phase I (1901-21)**: Stagnant/Stationary (High Birth & Death).\n  - **Phase II (1921-51)**: Steady Growth (Birth high, Death declining).\n  - **Phase III (1951-81)**: Population Explosion (Birth high, Death falling rapidly).\n  - **Phase IV (Post-1981)**: Declining Growth Rate (Birth falling, Death low and stable)."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "773",
+            "question_type": "standard",
+            "asked_in": "SSC Stenographer 08/08/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Census 2011 State Extremes",
+            "question_text": "Which state has the lowest population in India as per Census 2011?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Manipur"
+                },
+                {
+                    "id": "b",
+                    "text": "Arunachal Pradesh"
+                },
+                {
+                    "id": "c",
+                    "text": "Sikkim"
+                },
+                {
+                    "id": "d",
+                    "text": "Mizoram"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to the Census of 2011, Sikkim is the least populous state of India, with a total population of about 6.1 lakh. Sikkim is also the second smallest state in terms of area after Goa."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Absolute Sizing**: Sikkim (~6.1 Lakhs) and Mizoram (~1.09 million) are the two least populous states. Among UTs, Lakshadweep has the lowest population overall (~64,473)."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "774",
+            "question_type": "standard",
+            "asked_in": "SSC Stenographer 08/08/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Social Groups Demographics",
+            "question_text": "According to Census 2011 which Indian State/UT has no Scheduled Tribe?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Kerala"
+                },
+                {
+                    "id": "b",
+                    "text": "Goa"
+                },
+                {
+                    "id": "c",
+                    "text": "Puducherry"
+                },
+                {
+                    "id": "d",
+                    "text": "Chhattisgarh"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to the Census of 2011, there is no Scheduled Tribe (ST) community listed in the Union Territory of Puducherry. Apart from Puducherry, Punjab, Haryana, Chandigarh, and Delhi are other states and UTs where no Scheduled Tribe was recorded in the Census of 2011."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **ST-Exempt Zones**: Scheduled Tribes are legally notified under Article 342. No ST communities are notified in Punjab, Haryana, Chandigarh, Delhi, and Puducherry."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "775",
+            "question_type": "statement_evaluation",
+            "asked_in": "SSC PHASE XIII 24/07/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Social Groups Demographics",
+            "preamble": "Consider the following statements regarding adolescent nutrition in India:",
+            "statements": [
+                {
+                    "id": "I",
+                    "text": "A significant number of adolescent girls in India suffer from anaemia."
+                },
+                {
+                    "id": "II",
+                    "text": "The diet available to adolescents in India is generally rich in all nutrients."
+                }
+            ],
+            "question_text": "Choose the correct option:",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Only Statement I is correct"
+                },
+                {
+                    "id": "b",
+                    "text": "Only Statement II is correct"
+                },
+                {
+                    "id": "c",
+                    "text": "Both Statements I and II are correct"
+                },
+                {
+                    "id": "d",
+                    "text": "Neither Statement I nor Statement II is correct"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The rate of anaemia among adolescent girls in India is very high due to poor dietary habits, iron deficiency, and physiological changes, making Statement I correct. The diet of Indian adolescents often lacks micronutrients (iron, vitamins, zinc), reflecting an unbalanced diet rather than one rich in all nutrients, making Statement II incorrect."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Adolescent Anaemia**: Affects over 50% of adolescent girls in India (as per NFHS-5 data). The government addresses this through the Weekly Iron and Folic Acid Supplementation (WIFS) programme under the National Health Mission."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "776",
+            "question_type": "statement_evaluation",
+            "asked_in": "SSC PHASE XIII 25/07/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Migration Factors",
+            "preamble": "Consider the following statements regarding migration and urban growth in India:",
+            "statements": [
+                {
+                    "id": "I",
+                    "text": "Rural-to-urban migration is a major contributor to urban growth in India."
+                },
+                {
+                    "id": "II",
+                    "text": "Better job opportunities and education facilities in cities attract migrants."
+                }
+            ],
+            "question_text": "Choose the correct option:",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Only I"
+                },
+                {
+                    "id": "b",
+                    "text": "Only II"
+                },
+                {
+                    "id": "c",
+                    "text": "Both I and II are correct"
+                },
+                {
+                    "id": "d",
+                    "text": "Neither I nor II is correct"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Rural-to-urban migration plays a key role in urban development and growth in India (Statement I). People move towards cities in search of better employment, education, and civic amenities, which act as pull factors drawing them to urban areas (Statement II). Both statements are correct."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Urbanization Drivers**: Rural-to-urban migration accounts for about 20-22% of total urban population growth in India, with the rest driven by natural increase (births minus deaths) and the reclassification of rural areas as census towns."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "777",
+            "question_type": "statement_evaluation",
+            "asked_in": "SSC PHASE XIII 28/07/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Demographic Concepts",
+            "preamble": "Consider the following statements regarding demographic rate calculations:",
+            "statements": [
+                {
+                    "id": "I",
+                    "text": "Death rates and birth rates are always reported as absolute numbers."
+                },
+                {
+                    "id": "II",
+                    "text": "These rates are based on the total number of events, not relative to population size."
+                }
+            ],
+            "question_text": "Choose the correct option:",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Only I"
+                },
+                {
+                    "id": "b",
+                    "text": "Only II"
+                },
+                {
+                    "id": "c",
+                    "text": "Both I and II are correct"
+                },
+                {
+                    "id": "d",
+                    "text": "Neither I nor II is correct"
+                }
+            ],
+            "correct_answer": "d",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Birth rate and death rate are expressed as relative rates (per 1000 population in a year) rather than in absolute numbers, which makes Statement I incorrect. These rates are specifically designed to be relative to the population size to allow comparison across different regions and time, making Statement II incorrect."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Crude Rate Equations**: Crude Birth Rate ($CBR = \\frac{B}{P} \\times 1000$) and Crude Death Rate ($CDR = \\frac{D}{P} \\times 1000$). Expressing them relative to the mid-year population ($P$) normalizes size differences."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "778",
+            "question_type": "statement_evaluation",
+            "asked_in": "SSC PHASE XIII 29/07/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Social Groups Demographics",
+            "preamble": "Consider the following statements regarding adolescent demographics in India:",
+            "statements": [
+                {
+                    "id": "I",
+                    "text": "Adolescents constitute nearly one-fifth of India’s total population."
+                },
+                {
+                    "id": "II",
+                    "text": "Adolescents are grouped in the age bracket of 10 to 19 years."
+                }
+            ],
+            "question_text": "Choose the correct option:",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Only Statement I is correct"
+                },
+                {
+                    "id": "b",
+                    "text": "Only Statement II is correct"
+                },
+                {
+                    "id": "c",
+                    "text": "Both Statements I and II are correct"
+                },
+                {
+                    "id": "d",
+                    "text": "Neither Statement I nor Statement II is correct"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to the Census of India (2011), adolescents constitute about 20% (one-fifth) of India’s total population (Statement I). Both the World Health Organization (WHO) and the Government of India classify individuals in the age group of 10 to 19 years as adolescents (Statement II). Both statements are correct."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Youth Capital**: India has one of the largest adolescent populations in the world (approx. 253 million). Proper health, skilling, and education interventions for this group are paramount to optimizing the demographic dividend."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "779",
+            "question_type": "statement_evaluation",
+            "asked_in": "SSC PHASE XIII 30/07/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Demographic Transition Theory",
+            "preamble": "Consider the following statements regarding India’s current demographic transition phase:",
+            "statements": [
+                {
+                    "id": "I",
+                    "text": "India has completed its demographic transition as both death and birth rates have declined equally."
+                },
+                {
+                    "id": "II",
+                    "text": "In India, although mortality rates have reduced, the birth rate remains comparatively high."
+                }
+            ],
+            "question_text": "Choose the correct option:",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Only I"
+                },
+                {
+                    "id": "b",
+                    "text": "Only II"
+                },
+                {
+                    "id": "c",
+                    "text": "Both I and II are correct"
+                },
+                {
+                    "id": "d",
+                    "text": "Neither I nor II is correct"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "India is currently passing through a phase of demographic transition, but has not completed it yet, making Statement I incorrect. Improvements in health services have led to a sharp decline in the death rate, but the birth rate still remains relatively high (Statement II), resulting in continued population growth."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Late Stage II / Early Stage III**: India is transitioning into Stage III, where fertility rates are declining but remain above replacement level in several large states, leading to a momentum-driven population increase."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "780",
+            "question_type": "statement_evaluation",
+            "asked_in": "SSC PHASE XIII 31/07/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Social Groups Demographics",
+            "preamble": "Consider the following statements regarding nutritional requirements during adolescence:",
+            "statements": [
+                {
+                    "id": "I",
+                    "text": "Poor nutrition among adolescents can result in stunted growth and deficiency diseases."
+                },
+                {
+                    "id": "II",
+                    "text": "Proper diet plays a critical role in the healthy development of adolescents."
+                }
+            ],
+            "question_text": "Choose the correct option:",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Only I"
+                },
+                {
+                    "id": "b",
+                    "text": "Only II"
+                },
+                {
+                    "id": "c",
+                    "text": "Both I and II are correct"
+                },
+                {
+                    "id": "d",
+                    "text": "Neither I nor II is correct"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Adolescence is a period of rapid physical growth and development. If the diet is unbalanced or poor, it can lead to stunted growth and nutritional deficiency diseases (Statement I). A proper, balanced diet is highly critical for supporting healthy cognitive and physical development (Statement II). Both statements are correct."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Growth Acceleration**: Adolescence is the second most rapid growth phase in a human's life cycle. Deficiencies in macronutrients and micronutrients (especially calcium, iron, and vitamin A) during this period lead to irreversible developmental delays."
+                }
+            ]
+        }
+    }
+]

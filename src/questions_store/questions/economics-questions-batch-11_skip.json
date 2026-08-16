@@ -1,0 +1,1294 @@
+[
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "601",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 22/11/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Industry",
+            "sub_topic": "Committee Recommendations",
+            "question_text": "The Deepak Parekh Committee was constituted by the Government of India in which of the following years to suggest financing and policy interventions in affordable housing?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "2008"
+                },
+                {
+                    "id": "b",
+                    "text": "2001"
+                },
+                {
+                    "id": "c",
+                    "text": "2005"
+                },
+                {
+                    "id": "d",
+                    "text": "2011"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Deepak Parekh Committee was constituted by the Government of India in 2008 to suggest measures for financing and policy interventions in affordable housing. This committee presented significant recommendations to encourage private investment for infrastructure development and to address the housing shortage in urban areas."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Housing Finance Framework**: The committee highlighted key constraints in the housing sector, particularly the lack of long-term funding and high transaction costs, recommending PPP (Public-Private Partnership) models and capital market access to unlock low-cost financing."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "602",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER - I, 26/11/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Industry",
+            "sub_topic": "Village and Small Scale Industries",
+            "question_text": "The Village and Small-scale Industries Committee (popularly known as the Karve Committee) was formed in which of the following years?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "1948"
+                },
+                {
+                    "id": "b",
+                    "text": "1953"
+                },
+                {
+                    "id": "c",
+                    "text": "1955"
+                },
+                {
+                    "id": "d",
+                    "text": "1982"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Karve Committee, also known as the 'Village and Small-scale Industries Committee', was constituted in 1955. This committee recommended the use of small-scale industries for promoting rural development, as they are labour-intensive."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Industrial Focus**: The Karve Committee (1955) argued that rural industrialisation using small-scale and cottage industries was crucial for balanced regional development and employment generation, laying the foundation for reserving certain products exclusively for the small-scale sector under the early Plans."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "603",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER - I, 29/11/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Industry",
+            "sub_topic": "Public Sector Enterprises",
+            "question_text": "The Government of India introduced the 'Navratna' scheme in which of the following years to identify and support high-performing CPSEs?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "2001"
+                },
+                {
+                    "id": "b",
+                    "text": "1993"
+                },
+                {
+                    "id": "c",
+                    "text": "1999"
+                },
+                {
+                    "id": "d",
+                    "text": "1997"
+                }
+            ],
+            "correct_answer": "d",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Government of India introduced the 'Navratna' scheme in 1997 to provide greater autonomy to Central Public Sector Enterprises (CPSEs) and to make them globally competitive. Under this scheme, 9 companies were initially identified, which were granted significant financial independence in investments up to Rs. 1000 crore and other operational matters without prior government approval."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Autonomy Framework**: Navratna status grants a PSU the power to invest up to Rs. 1,000 crore or 15% of its net worth in a single project without central cabinet approval, facilitating faster decision-making and international competitive alignment."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "604",
+            "question_type": "standard",
+            "asked_in": "SSC Stenographer 06/08/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Industry",
+            "sub_topic": "Industrial Policy",
+            "question_text": "The Industrial Policy Resolution of 1948, the first official industrial policy of independent India, primarily aimed at:",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Privatizing strategic heavy industries"
+                },
+                {
+                    "id": "b",
+                    "text": "Developing agriculture as a primary industry"
+                },
+                {
+                    "id": "c",
+                    "text": "Opening up foreign trade in all sectors"
+                },
+                {
+                    "id": "d",
+                    "text": "Establishing a mixed economic system"
+                }
+            ],
+            "correct_answer": "d",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Industrial Policy Resolution of 1948 was the first official policy of independent India, which laid the foundation of a 'mixed economy' and made the role of the public sector mandatory in strategic industries such as defense and atomic energy. The main objective of this policy was to keep the command of economic development in the hands of the government so that the private and public sectors could together contribute to nation-building."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Mixed Economy Model**: This landmark resolution delineated the respective roles of the State and private enterprise in industrial development, dividing industries into four categories: State Monopoly, Mixed Sector (State and Private), Controlled Private Sector, and Private Sector."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "605",
+            "question_type": "assertion_reason",
+            "asked_in": "SSC CGL TIER - I, 16/09/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Industry",
+            "sub_topic": "Industrial Policy",
+            "preamble": "Read the below statements marked as Assertion (A) and Reason (R). Mark the correct option:",
+            "assertion": "The Industrial Policy Resolution (IPR) 1956 created an industrial classification into Schedules A, B, and C.",
+            "reason": "This classification was implemented to identify sectors for exclusive state control, joint public-private operations, and private sector operation respectively.",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Both A and R are true, and R is the correct explanation of A"
+                },
+                {
+                    "id": "b",
+                    "text": "Both A and R are true, but R is not the correct explanation of A"
+                },
+                {
+                    "id": "c",
+                    "text": "A is true, but R is false"
+                },
+                {
+                    "id": "d",
+                    "text": "A is false, but R is true"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Industrial Policy Resolution (IPR), 1956 classified industries into Schedule A, B and C. Its objective was to identify industries for exclusive state control, joint (state and private) sector, and the private sector. Assertion (A) and Reason (R) are both correct, and the reason explains the classification."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **IPR 1956 Schedules**:\n  - **Schedule A**: 17 industries reserved exclusively for the public sector (defense, atomic energy, iron & steel, heavy machinery).\n  - **Schedule B**: 12 industries progressively state-owned but open to private participation (fertilizers, synthetic rubber, road & sea transport).\n  - **Schedule C**: Remaining industries open to private initiative but regulated under licensing frameworks."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "606",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 19/11/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Industry",
+            "sub_topic": "Regulatory Frameworks",
+            "question_text": "In which of the following years was the Competition Act passed by the Parliament in India to replace the old MRTP Act?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "1998"
+                },
+                {
+                    "id": "b",
+                    "text": "2004"
+                },
+                {
+                    "id": "c",
+                    "text": "2000"
+                },
+                {
+                    "id": "d",
+                    "text": "2002"
+                }
+            ],
+            "correct_answer": "d",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Indian Parliament passed the Competition Act in the year 2002, which replaced the old Monopolies and Restrictive Trade Practices Act (MRTP Act, 1969). Under this Act, the Competition Commission of India (CCI) was established, which keeps a check on the abuse of dominance and anti-competitive agreements in the market."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Shift in Paradigm**: Represents a crucial shift from *preventing monopolies* under the MRTP Act to *promoting healthy market competition* under the Competition Act 2002, focusing on checking anti-competitive agreements, abuse of dominant position, and regulating mergers and acquisitions."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "607",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 28/11/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Industry",
+            "sub_topic": "Industrial Policy",
+            "question_text": "Which of the following was/were the main focus areas of the Industrial Policy Statement of 1977?\nI. Decentralisation of industries\nII. Direct priority to small-scale and cottage industries",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Only I"
+                },
+                {
+                    "id": "b",
+                    "text": "Only II"
+                },
+                {
+                    "id": "c",
+                    "text": "Both I and II"
+                },
+                {
+                    "id": "d",
+                    "text": "Neither I nor II"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The main focus of the Industrial Policy Statement, 1977 was the decentralisation of industries and giving priority to small-scale and cottage industries, so that employment opportunities could be increased in rural areas. This policy, brought by the Janata Party government, introduced the concept of 'District Industries Centres', through which an attempt was made to shift industrial development from big cities to small towns."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Janata Party Reforms**: Focuses heavily on the 'tiny sector' and rural artisans. The establishment of District Industries Centres (DICs) aimed to provide all services and facilities to rural entrepreneurs under one roof at the district level."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "608",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 20/11/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Foreign Trade & International Institutions",
+            "sub_topic": "Trade Policy Tools",
+            "question_text": "The Merchandise Exports from India Scheme (MEIS) was launched in which of the following years under the Foreign Trade Policy?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "1998"
+                },
+                {
+                    "id": "b",
+                    "text": "2002"
+                },
+                {
+                    "id": "c",
+                    "text": "2019"
+                },
+                {
+                    "id": "d",
+                    "text": "2015"
+                }
+            ],
+            "correct_answer": "d",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Merchandise Exports from India Scheme (MEIS) was launched on 1 April, 2015 under the Foreign Trade Policy (FTP) 2015-20. The main objective of this scheme was to enhance the global competitiveness of Indian exporters by providing duty incentives on the export of various products. From 1 January, 2021, this scheme has been replaced by the RoDTEP scheme."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **WTO Compliance Transition**: MEIS was phased out because its direct export subsidies violated WTO guidelines. The replacement scheme, **RoDTEP** (Remission of Duties and Taxes on Exported Products), is compliant as it merely remits non-refundable embedded central, state, and local duties paid on inputs used in export production."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "609",
+            "question_type": "standard",
+            "asked_in": "SSC CPO TIER-I, 09/12/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Foreign Trade & International Institutions",
+            "sub_topic": "Special Economic Zones",
+            "question_text": "The first Export Processing Zone (EPZ) in India was set up in which of the following years?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "1949"
+                },
+                {
+                    "id": "b",
+                    "text": "1965"
+                },
+                {
+                    "id": "c",
+                    "text": "1984"
+                },
+                {
+                    "id": "d",
+                    "text": "1992"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "India’s first Export Processing Zone (EPZ) was established in 1965 at Kandla in Gujarat, which was not only India’s but also Asia’s first EPZ. The primary objective of establishing this zone was to earn foreign exchange, promote exports, and develop infrastructure for industrial development."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **SEZ Genesis**: Kandla's establishment as an EPZ pioneered trade zoning in Asia. It served as the precursor to the modern Special Economic Zones (SEZs) framework established under the SEZ Policy in 2000 and codified in the SEZ Act of 2005."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "610",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER - I, 17/09/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Foreign Trade & International Institutions",
+            "sub_topic": "Regional Cooperations",
+            "question_text": "At which BIMSTEC Summit was the Memorandum of Association (MoA) to set up the technology transfer facility in Colombo signed?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Third Summit"
+                },
+                {
+                    "id": "b",
+                    "text": "Fourth Summit"
+                },
+                {
+                    "id": "c",
+                    "text": "Fifth Summit"
+                },
+                {
+                    "id": "d",
+                    "text": "Sixth Summit"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Memorandum of Association (MoA) to establish the BIMSTEC Technology Transfer Facility in Colombo, Sri Lanka, was signed on March 30, 2022, during the Fifth BIMSTEC Summit. The Bay of Bengal Initiative for Multi-Sectoral Technical and Economic Cooperation (BIMSTEC) was established on June 6, 1997, with the signing of the Bangkok Declaration."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Regional Tech Hub**: The Technology Transfer Facility (TTF) in Colombo coordinates technology transfers, capacity building, and collaborative R&D across member states in key areas like agriculture, energy, and medical technologies."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "611",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER-I, 14/09/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Foreign Trade & International Institutions",
+            "sub_topic": "Regional Cooperations",
+            "question_text": "Which mechanism did India operationalize in 2024 to strengthen regional financial resilience and provide short-term liquidity support to member nations during forex crises?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "SAARC Development Fund Capital Expansion"
+                },
+                {
+                    "id": "b",
+                    "text": "SAARC Currency Swap Framework (2024–27)"
+                },
+                {
+                    "id": "c",
+                    "text": "SAARC Trade Insurance Scheme"
+                },
+                {
+                    "id": "d",
+                    "text": "SAARC Sovereign Credit Pool"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "To ensure regional financial stability, India has implemented the SAARC Currency Swap Framework (2024–27), under which the Reserve Bank of India (RBI) provides short-term liquidity support to SAARC countries. This mechanism is designed to provide financial security and resilience to member nations during foreign exchange crises."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Swap Facilities**: RBI operates this framework with a total pool of USD 2 billion, allowing SAARC member countries to draw concessions in USD, Euro, or INR to address temporary balance of payments distress and currency volatility."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "612",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER - I, 27/11/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Foreign Trade & International Institutions",
+            "sub_topic": "Export Orientation",
+            "question_text": "In India, projects having a minimum investment of Rs. _______ Crore in plant & machinery shall be considered for establishment under the Export Oriented Units (EOUs) scheme.",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "5"
+                },
+                {
+                    "id": "b",
+                    "text": "10"
+                },
+                {
+                    "id": "c",
+                    "text": "1"
+                },
+                {
+                    "id": "d",
+                    "text": "3"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Under the Export Oriented Units (EOUs) scheme in India, those projects are permitted which are committed to exporting their entire production. To attain the status of an EOU under this scheme, a minimum investment of 1 crore rupees in plant and machinery is mandatory."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **EOU Architecture**: Launched in 1981, the EOU scheme runs complementary to SEZ frameworks but offers spatial flexibility, allowing units to be established anywhere in India provided they maintain net positive foreign exchange (NFE) earnings."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "613",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 14/11/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "New Economic Policy (NEP) 1991",
+            "sub_topic": "Structural Reforms",
+            "question_text": "Which of the following was the primary purpose behind the establishment of the National Renewal Fund (NRF) in February 1992?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "To attract direct foreign investment in public infrastructure"
+                },
+                {
+                    "id": "b",
+                    "text": "To fund sovereign debt relief operations for debtor states"
+                },
+                {
+                    "id": "c",
+                    "text": "To provide assistance to cover the cost of retraining and redeployment of labour"
+                },
+                {
+                    "id": "d",
+                    "text": "To compensate states for revenues lost during fiscal integration"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The National Renewal Fund (NRF) was established in February 1992 during the Eighth Five-Year Plan. Its objective was to provide protection to workers affected by the economic reforms of 1991. This fund provided financial assistance to cover the cost of retraining and redeployment of labour."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Social Safety Net**: The NRF acted as a compensatory safety buffer during privatization and public sector restructuring, funding Voluntary Retirement Schemes (VRS), counseling, and skill training for displaced industrial labor."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "614",
+            "question_type": "standard",
+            "asked_in": "SSC Stenographer 06/08/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Industry",
+            "sub_topic": "Corporate Reforms",
+            "question_text": "Which of the following best describes the primary purpose of the Insolvency and Bankruptcy Code (IBC) enacted in 2016?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "To regulate stock market investments"
+                },
+                {
+                    "id": "b",
+                    "text": "To promote foreign direct investment"
+                },
+                {
+                    "id": "c",
+                    "text": "To simplify the process of resolving financial distress in businesses"
+                },
+                {
+                    "id": "d",
+                    "text": "To provide protection for startups from financial harassment"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Insolvency and Bankruptcy Code (IBC), 2016 was implemented to resolve disputes related to the debts of failed businesses and companies within a fixed time limit (180-330 days). Its main objective is to accelerate the recovery of bad loans (NPA), attempt to revive debt-ridden companies, and ultimately promote 'Ease of Doing Business' in India."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Resolution Timelines**: The IBC consolidated a fragmented legal landscape (SICA, SARFAESI, CDR) into a unified statutory code. It mandates a time-bound Corporate Insolvency Resolution Process (CIRP) of 180 days (extendable to 330 days maximum, including litigation) managed by the National Company Law Tribunal (NCLT)."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "615",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER - I, 16/09/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Industry",
+            "sub_topic": "Industrial Promotion",
+            "question_text": "Which of the following departments manages the GIS-based India Industrial Land Bank (IILB)?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Ministry of Mines"
+                },
+                {
+                    "id": "b",
+                    "text": "Ministry of Power"
+                },
+                {
+                    "id": "c",
+                    "text": "Department for Promotion of Industry and Internal Trade (DPIIT)"
+                },
+                {
+                    "id": "d",
+                    "text": "Ministry of Agriculture and Farmers Welfare"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The India Industrial Land Bank (IILB) is a GIS-based platform that provides information about industrial parks, land availability, and infrastructure across the country. It is not managed by the Ministry of Mines, but by the Department for Promotion of Industry and Internal Trade (DPIIT), Ministry of Commerce and Industry."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **GIS Land Bank Integration**: IILB serves as a centralized, one-stop repository of industrial land listings, integrating GIS maps, connectivity metrics, drainage resources, and utilities data to facilitate fast-track industrial setups for international and domestic investors."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "616",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER-I, 12/09/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Global Indices",
+            "question_text": "According to the Global Cities Index 2025 by Oxford Economics, which two cities retained their top positions?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Tokyo and Beijing"
+                },
+                {
+                    "id": "b",
+                    "text": "London and New York"
+                },
+                {
+                    "id": "c",
+                    "text": "Paris and Rome"
+                },
+                {
+                    "id": "d",
+                    "text": "Berlin and Moscow"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "In the Global Cities Index 2025 released by Oxford Economics, New York has maintained the first position and London has maintained the second position. This index evaluates 1000 major cities of the world on five criteria—Economy, Human Capital, Quality of Life, Environment, and Governance."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Benchmarking Parameters**: Oxford Economics evaluates global cities on multidimensional pillars where New York typically scores perfect marks in the *Economy* and *Human Capital* pillars, while London excels in *Quality of Life* and *Governance*."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "617",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER-I, 15/09/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Global Indices",
+            "question_text": "What does a lower score on the Corruption Perceptions Index (e.g., closer to 0) indicate?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Less corruption"
+                },
+                {
+                    "id": "b",
+                    "text": "More corruption"
+                },
+                {
+                    "id": "c",
+                    "text": "Higher transparency"
+                },
+                {
+                    "id": "d",
+                    "text": "Better governance"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "A low score indicates that there is heavy bribery, misuse of public funds, and a significant lack of transparency in the public sector of that country. The Corruption Perceptions Index (CPI) uses a scale from 0 to 100, where a score near 0 indicates a 'highly corrupt' situation and a score near 100 indicates a 'very clean' image."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Index Methodology**: Published annually by **Transparency International** (headquartered in Berlin). It aggregates data from multiple independent institutional surveys evaluating perceived public sector corruption, rather than actual prosecutions."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "618",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER-I, 22/09/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Global Gender Gap",
+            "question_text": "According to the Global Gender Gap Report 2025, which region currently leads in closing its overall gender gap?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "North American Economies"
+                },
+                {
+                    "id": "b",
+                    "text": "European Union Nations"
+                },
+                {
+                    "id": "c",
+                    "text": "East Asian Countries"
+                },
+                {
+                    "id": "d",
+                    "text": "Latin American Regions"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to the Global Gender Gap Report 2025, the Northern America region leads in making the most significant progress toward closing its overall gender gap."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Four Core Dimensions**: The Global Gender Gap Index, published annually by the **World Economic Forum (WEF)**, measures gender disparities across: Educational Attainment, Health and Survival, Economic Participation and Opportunity, and Political Empowerment."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "619",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER-I, 25/09/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Environmental Performance",
+            "question_text": "Which of the following organizations publish the Climate Change Performance Index (CCPI)?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "United Nations Environment Programme (UNEP)"
+                },
+                {
+                    "id": "b",
+                    "text": "Intergovernmental Panel on Climate Change (IPCC)"
+                },
+                {
+                    "id": "c",
+                    "text": "Germanwatch & NewClimate Institute"
+                },
+                {
+                    "id": "d",
+                    "text": "World Wide Fund for Nature (WWF)"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Germanwatch, NewClimate Institute, and Climate Action Network International jointly publish the Climate Change Performance Index (CCPI). It assesses the climate protection efforts of countries. It includes criteria such as greenhouse gas emissions, renewable energy, energy use, and climate policy."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Assessment Weightage**: The CCPI compares 63 countries and the EU (covering 90%+ of global greenhouse emissions) across four categories: Greenhouse Gas Emissions (40% weight), Renewable Energy (20%), Energy Use (20%), and Climate Policy (20%)."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "620",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 21/11/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Passport Power Rankings",
+            "question_text": "As per the Henley Passport Index 2025, what is India's rank in passport strength?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "77th"
+                },
+                {
+                    "id": "b",
+                    "text": "65th"
+                },
+                {
+                    "id": "c",
+                    "text": "85th"
+                },
+                {
+                    "id": "d",
+                    "text": "91st"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "In the Henley Passport Index 2025, India ranked 77th. This index is released by Henley & Partners. Indian citizens have visa-free or visa-on-arrival access to 59 countries."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Ranking Rationale**: The index is based on exclusive data from the International Air Transport Association (IATA), measuring the number of destinations a passport holder can access without a prior visa, serving as a key indicator of geopolitical integration."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "621",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 25/11/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Subnational Readiness",
+            "question_text": "How many key indicators form the basis of India's sub-national State Mining Readiness Index (SMRI) released by the Ministry of Mines?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "4"
+                },
+                {
+                    "id": "b",
+                    "text": "6"
+                },
+                {
+                    "id": "c",
+                    "text": "8"
+                },
+                {
+                    "id": "d",
+                    "text": "10"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "India’s State Mining Readiness Index (SMRI) primarily consists of 4 key indicators, which evaluate the performance of states for non-coal minerals: auction performance, early operationalization of mining, emphasis on exploration, and sustainable mining practices. This index is released by the Ministry of Mines to promote reforms and healthy competition in the mining sector."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Pillars Breakdown**: Designed under cooperative federalism, the SMRI encourages state mineral departments to expedite concession clearances, leverage digital maps, and implement sustainable reclamation norms to unlock mining's sectoral share in GVA."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "622",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 12/11/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Financial Inclusion",
+            "question_text": "Which index in 2025 highlighted that bank account ownership in India has reached 89%, showing massive progress since 2011?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Global Findex 2025"
+                },
+                {
+                    "id": "b",
+                    "text": "Fiscal Health Index 2025"
+                },
+                {
+                    "id": "c",
+                    "text": "Gross Financial Index 2025"
+                },
+                {
+                    "id": "d",
+                    "text": "National Strategy for Financial Education"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to the World Bank’s ‘Global Findex 2025’ report, account ownership in India has increased from 35% in 2011 to 89% in 2024-25. The main credit for this rapid growth is given to financial inclusion initiatives like the ‘Pradhan Mantri Jan Dhan Yojana’ (PMJDY) and the expansion of digital banking."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Financial Inclusion Leap**: Highlights the successful deployment of Jan Dhan-Mobile-Aadhaar (JAM) trinity. The Global Findex survey tracks how adults in over 140 economies use financial services, particularly focusing on digital transactions and gender-gap reductions in access to formal credit."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "623",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 14/11/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Financial Inclusion",
+            "question_text": "The Financial Inclusion Index (FI-Index) introduced by the RBI in August 2021 is based on how many sub-indices?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "2"
+                },
+                {
+                    "id": "b",
+                    "text": "3"
+                },
+                {
+                    "id": "c",
+                    "text": "4"
+                },
+                {
+                    "id": "d",
+                    "text": "5"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "In August 2021, the RBI introduced an index with a score of 0–100 to measure financial inclusion in the country, which is based on three sub-indices as follows- (i) Access (35%) – banking infrastructure, (ii) Usage (45%) – actual consumption of services, and (iii) Quality (20%) – effectiveness of services, financial literacy and consumer protection."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **RBI FI-Index Trends**: The index features no base year; it reflects the cumulative progress of all stakeholder efforts over time. By March 2025, the index score had risen to **67** (up from 56.4 in March 2022), signaling a structural shift toward digital banking and rural access."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "624",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER - I, 29/11/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Subnational Innovation",
+            "question_text": "The India Innovation Index is jointly released by NITI Aayog and which of the following organizations?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Institute for Competitiveness"
+                },
+                {
+                    "id": "b",
+                    "text": "Council of Scientific and Industrial Research (CSIR)"
+                },
+                {
+                    "id": "c",
+                    "text": "Ministry of Education"
+                },
+                {
+                    "id": "d",
+                    "text": "Reserve Bank of India"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The India Innovation Index is jointly released by NITI Aayog and the Institute for Competitiveness. This index ranks states and union territories based on their innovation performance, using pillars such as ‘Enablers’ and ‘Performance’."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Index Framework**: Dual-pillar structure:\n  - **Enablers**: Human Capital, Investment, Knowledge Workers, Business Environment, Safety & Legal Environment.\n  - **Performance**: Knowledge Output, Knowledge Diffusion."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "625",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER - I, 26/11/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Subnational Health and Fiscal Performance",
+            "question_text": "The Fiscal Health Index (FHI) 2025, which evaluates the financial and debt sustainability of 18 major Indian states, has been released by which of the following organizations?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "NITI Aayog"
+                },
+                {
+                    "id": "b",
+                    "text": "Reserve Bank of India"
+                },
+                {
+                    "id": "c",
+                    "text": "Ministry of Finance"
+                },
+                {
+                    "id": "d",
+                    "text": "Fifteenth Finance Commission"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The Fiscal Health Index (FHI) 2025, released by NITI Aayog (based on data from the financial year 2022-23), is a comprehensive evaluation of the financial performance of Indian states. In this index, states are ranked based on five critical sub-indices, such as quality of expenditure, revenue collection, and debt sustainability. A total of 18 major states have been included in this assessment."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Sub-Indices Pillars**: Measures states' fiscal discipline based on criteria like: fiscal deficit as % of GSDP, debt-to-GSDP ratios, tax revenue growth, capital expenditure outlays, and interest burden ratios, checking states' exposure to fiscal distress."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "626",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII  24/07/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Subnational Development Goals",
+            "question_text": "Which of the following is recognized as the world's first government-led sub-national index tracking Sustainable Development Goals?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "SDG India Index"
+                },
+                {
+                    "id": "b",
+                    "text": "China Leading SDG Index"
+                },
+                {
+                    "id": "c",
+                    "text": "American Sustainable Index"
+                },
+                {
+                    "id": "d",
+                    "text": "SDG EU Index"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The SDG India Index is the world’s first government-led sub-national index, developed by NITI Aayog. This index measures the progress of India’s States and Union Territories in achieving the Sustainable Development Goals."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Classification Thresholds**: Based on their SDG scores (0-100), states are categorized into:\n  - **Aspirant**: Score 0–49\n  - **Performer**: Score 50–64\n  - **Front Runner**: Score 65–99\n  - **Achiever**: Score 100"
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "627",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER - I, 18/09/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Global Trade Logistics",
+            "question_text": "Which new element was incorporated in the 2023 edition of the Logistics Performance Index (LPI) published by the World Bank?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "It evaluates only land-based transport systems"
+                },
+                {
+                    "id": "b",
+                    "text": "It ranks countries based on tourism potential"
+                },
+                {
+                    "id": "c",
+                    "text": "It includes indicators measuring trade speed using big data"
+                },
+                {
+                    "id": "d",
+                    "text": "It excludes lower-income economies from the analysis"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "In the seventh edition of the Logistics Performance Index (LPI) 2023, ‘Big Data’ has been used for the first time. It includes new indicators that measure the speed of trade and the efficiency of the supply chain through data obtained from the actual tracking of ships, air cargo, and postal packages, making traditional survey-based assessments more accurate."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **KPI Indicators**: Measures container dwell time, port turnaround time, and customs clearance speeds. Utilizing granular tracking data minimizes the reliance on subjective survey opinions, providing investors with reliable transaction-level visibility."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "628",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER - I, 29/11/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Subnational Infrastructure Readiness",
+            "question_text": "In which of the following months was the National Infrastructure Readiness Index (NIRI) launched by NITI Aayog to evaluate states' infrastructural capacities?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "September 2024"
+                },
+                {
+                    "id": "b",
+                    "text": "April 2024"
+                },
+                {
+                    "id": "c",
+                    "text": "August 2025"
+                },
+                {
+                    "id": "d",
+                    "text": "January 2025"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The National Infrastructure Readiness Index (NIRI) was released by NITI Aayog in September 2024 to evaluate the basic infrastructural capacities of the states. This index promotes competitive federalism among states based on key parameters such as logistics, connectivity, and digital infrastructure."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Competitive Benchmarking**: Evaluates states across transport networks (roads, rail, ports), power generation reliability, digital broadband density, and industrial zoning to guide centralized capital allocations under schemes like PM Gati Shakti."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "629",
+            "question_type": "standard",
+            "asked_in": "SSC Stenographer 07/08/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Welfare Indicators",
+            "question_text": "Which year was the first World Happiness Report published following the UN's recognition of well-being as a new economic paradigm?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "2012"
+                },
+                {
+                    "id": "b",
+                    "text": "2016"
+                },
+                {
+                    "id": "c",
+                    "text": "2010"
+                },
+                {
+                    "id": "d",
+                    "text": "2005"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The first World Happiness Report was released on 1 April, 2012. It was prepared with the support of a high-level meeting of the United Nations (UN), which recognised “well-being and happiness” as a new economic paradigm. Finland has remained at the top of this report for several years."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Release Frequency**: Issued **annually** on March 20, coinciding with the International Day of Happiness. The report is published by the United Nations Sustainable Development Solutions Network (SDSN), ranking 140+ countries on subjective well-being."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "630",
+            "question_type": "standard",
+            "asked_in": "SSC PHASE XIII  24/07/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Important Indices",
+            "sub_topic": "Welfare Indicators",
+            "question_text": "How is the primary data on life satisfaction for the World Happiness Report's ranking collected from different countries?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Through satellite images measuring light density"
+                },
+                {
+                    "id": "b",
+                    "text": "By calculating GNI per capita growth averages only"
+                },
+                {
+                    "id": "c",
+                    "text": "Through self-reported surveys using the Cantril Ladder scale"
+                },
+                {
+                    "id": "d",
+                    "text": "By analyzing social media search trend metrics"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The World Happiness Report is primarily based on data collected by the Gallup World Poll. In this survey, respondents are asked to rate their current life on a hypothetical ladder from 0 (worst possible life) to 10 (best possible life). This rating is called the self-reported score."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Cantril Ladder Scale**: An ordinal scale where the top of the ladder (10) represents the best possible life for the respondent, and the bottom (0) represents the worst. It measures subjective cognitive evaluation of life, separate from temporary emotional moods."
+                }
+            ]
+        }
+    }
+]

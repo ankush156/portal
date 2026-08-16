@@ -1,0 +1,1369 @@
+[
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "721",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER - I, 17/09/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Components of Population Change",
+            "question_text": "Which of the following is unrelated to the components of population change?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Births"
+                },
+                {
+                    "id": "b",
+                    "text": "Deaths"
+                },
+                {
+                    "id": "c",
+                    "text": "Migration"
+                },
+                {
+                    "id": "d",
+                    "text": "Employment"
+                }
+            ],
+            "correct_answer": "d",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The main components of population change are births, deaths, and migration. These three factors directly increase or decrease the total population of an area. Employment is not a component of population change; it is an economic factor that can influence population distribution and standard of living, but it is not directly involved in population growth or decline."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Mechanics of Change**: Population change at any given place is determined by the equation: $\\text{Population Change} = (\\text{Births} - \\text{Deaths}) + \\text{Net Migration}$. Births and deaths represent the natural components, while migration represents the induced component of population change."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "722",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER - I, 18/09/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Demographic Rates",
+            "question_text": "Which of the following statements best explains why age-specific rates are used in demography?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "They help identify regional literacy levels"
+                },
+                {
+                    "id": "b",
+                    "text": "They reflect age-wise variation in fertility or mortality"
+                },
+                {
+                    "id": "c",
+                    "text": "They show the economic condition of elderly people"
+                },
+                {
+                    "id": "d",
+                    "text": "They reduce the total number of indicators needed"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Age-specific rates are extremely important in demography because the probability of birth and death varies significantly at different stages of a person's life. Instead of taking the average of the total population, these rates provide a precise analysis of age-wise variation, clarifying the actual trends of fertility and mortality."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Age-Specific Fertility Rate (ASFR)**: Calculated as the number of live births to women in a specific age group (usually 5-year intervals like 15-19, 20-24, etc.) per 1,000 women in that age group in a given year. It avoids the distortions inherent in the Crude Birth Rate (CBR)."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "723",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER - I, 19/09/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Sex Ratio",
+            "question_text": "Which of the Indian States/Union Territories had the lowest sex ratio in 2011?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Haryana"
+                },
+                {
+                    "id": "b",
+                    "text": "Daman and Diu"
+                },
+                {
+                    "id": "c",
+                    "text": "Punjab"
+                },
+                {
+                    "id": "d",
+                    "text": "Dadra and Nagar Haveli"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to the 2011 Census, the lowest sex ratio in India was recorded in the Union Territory of Daman and Diu, where there were only 618 females per 1,000 males. Among the states, the lowest sex ratio was recorded in Haryana (879). Overall, considering both States and UTs together, it was lowest in Daman and Diu."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Demographic Contrast (2011)**:\n  - **Lowest Sex Ratio (UT & Overall)**: Daman & Diu (618 females per 1,000 males).\n  - **Lowest Sex Ratio (State)**: Haryana (879 females per 1,000 males).\n  - **Highest Sex Ratio (Overall & State)**: Kerala (1,084 females per 1,000 males)."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "724",
+            "question_type": "statement_evaluation",
+            "asked_in": "SSC CGL TIER-I, 23/09/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Census 2011 Religious Demographics",
+            "preamble": "Which of these statements are correct regarding the Census of India, 2011?",
+            "statements": [
+                {
+                    "id": "1",
+                    "text": "Muslims outnumber all other minorities in India, but they do not form a majority in any of the Indian states."
+                },
+                {
+                    "id": "2",
+                    "text": "Christian population is distributed mostly in urban areas of India."
+                },
+                {
+                    "id": "3",
+                    "text": "Jains have a major concentration in the urban areas of Rajasthan, Gujarat and Maharashtra, while the Buddhists are concentrated mostly in Maharashtra."
+                }
+            ],
+            "question_text": "Choose the correct option:",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "1 and 3 only"
+                },
+                {
+                    "id": "b",
+                    "text": "3 only"
+                },
+                {
+                    "id": "c",
+                    "text": "2 and 3 only"
+                },
+                {
+                    "id": "d",
+                    "text": "1 and 2 only"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to the 2011 Census, Muslims are indeed the largest minority group in India (approx. 14.2% of the population), but they form a majority in the Union Territory of Lakshadweep and the state of Jammu and Kashmir. Thus, Statement 1 is incorrect. The Christian population is the second-largest religious minority group, but they are distributed mostly in rural areas, particularly in the North-East and parts of South India, making Statement 2 incorrect. Jains are highly urbanized and concentrated in Rajasthan, Gujarat, and Maharashtra, while Buddhists are concentrated mostly in Maharashtra, which makes Statement 3 correct."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Religious Minority Distribution (Census 2011)**:\n  - **Muslims**: 14.2% of the population, with majorities in Jammu & Kashmir (state) and Lakshadweep (UT).\n  - **Christians**: 2.3% of the population, higher concentration in rural parts of North-East states and Kerala.\n  - **Buddhists**: 0.7% of the population, with nearly 73% of India's total Buddhist population residing in Maharashtra, primarily due to the neo-Buddhist movement led by Dr. B.R. Ambedkar."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "725",
+            "question_type": "statement_evaluation",
+            "asked_in": "SSC CGL TIER-I, 24/09/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Population Pyramid",
+            "preamble": "Consider the following statements regarding the population growth and structure of India:",
+            "statements": [
+                {
+                    "id": "I",
+                    "text": "The population pyramid in India is broad at the base and top, and narrow in the middle."
+                },
+                {
+                    "id": "II",
+                    "text": "India has a large proportion of young population due to high birth rates and declining death rates."
+                }
+            ],
+            "question_text": "Which of the statements given above is/are correct?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Both statements I and II are correct"
+                },
+                {
+                    "id": "b",
+                    "text": "Both statements I and II are incorrect"
+                },
+                {
+                    "id": "c",
+                    "text": "Statement I is correct, Statement II is incorrect"
+                },
+                {
+                    "id": "d",
+                    "text": "Statement I is incorrect, Statement II is correct"
+                }
+            ],
+            "correct_answer": "d",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "India's population pyramid is wide at the base (indicating a large young cohort) and progressively narrows towards the top (older age groups), rather than being broad at the top and narrow in the middle. Therefore, Statement I is incorrect. Due to historically high birth rates and a continuously declining death rate, India possesses a very large proportion of young population. Therefore, Statement II is completely correct."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Demographic Dividend**: The wide base of India's population pyramid transitions into the working-age bracket (15–59 years), which constitutes approximately 60% of India's population as of the 2011 Census. This provides a temporary window of economic opportunity known as the demographic dividend, which is characterized by a low dependency ratio."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "726",
+            "question_type": "statement_evaluation",
+            "asked_in": "SSC CGL TIER-I, 26/09/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Demographic Transition Theory",
+            "preamble": "With reference to the theory of demographic transition, consider the following statements:",
+            "statements": [
+                {
+                    "id": "1",
+                    "text": "For the initial two stages of the demographic cycle, a high fertility rate and death rate would result in high population growth."
+                },
+                {
+                    "id": "2",
+                    "text": "In the third stage, both fertility and mortality factors would decline significantly."
+                },
+                {
+                    "id": "3",
+                    "text": "The demographic transition theory does not explicitly take into account the migration factor."
+                },
+                {
+                    "id": "4",
+                    "text": "Social and cultural factors can greatly affect the population, which can impact what the theory predicts."
+                }
+            ],
+            "question_text": "Which of the statements given above are CORRECT?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "1, 2 and 3 only"
+                },
+                {
+                    "id": "b",
+                    "text": "2, 3 and 4 only"
+                },
+                {
+                    "id": "c",
+                    "text": "1, 3 and 4 only"
+                },
+                {
+                    "id": "d",
+                    "text": "2 and 4 only"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "In the initial stage (Stage I) of the Demographic Transition Theory, population growth is low because both birth and death rates are high and almost equal. In Stage II, birth rates remain high while death rates decline sharply, resulting in high population growth (population explosion). Thus, Statement 1 is incorrect. In Stage III, both fertility (birth rates) and mortality (death rates) decline significantly, leading to low, stable population growth. Thus, Statement 2 is correct. The theory focuses strictly on natural population changes (births and deaths) and does not explicitly incorporate migration, making Statement 3 correct. Social and cultural factors heavily influence reproductive behavior, affecting the transition, which makes Statement 4 correct."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Demographic Transition Model (DTM)**:\n  - **Stage I**: High fluctuant birth and death rates; low growth (e.g. pre-industrial societies).\n  - **Stage II**: High birth rate, rapidly falling death rate; explosive growth (e.g. India from 1951 to 1981).\n  - **Stage III**: Falling birth rate, low death rate; decelerating growth (e.g. modern India).\n  - **Stage IV**: Low stable birth and death rates; near zero or negative growth (e.g. developed European nations)."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "727",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER-I, 26/09/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Age Structure",
+            "question_text": "What is the proportion of 'Juvenile Population' (0–14 years) in India as per the 2011 Census?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "29.33% of total population"
+                },
+                {
+                    "id": "b",
+                    "text": "30.76% of total population"
+                },
+                {
+                    "id": "c",
+                    "text": "27.64% of total population"
+                },
+                {
+                    "id": "d",
+                    "text": "33.54% of total population"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to the official data of the 2011 Census, the total population in the 0-14 year age group (Juvenile/Adolescent Population) in India was 29.33%, representing nearly 35.5 crore of the total population (121.09 crore). This young population represents the future human resources and demographic dividend potential of the country."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Broad Age Brackets (Census 2011)**:\n  - **0–14 years**: 29.33% (dependent juvenile group).\n  - **15–59 years**: 60.3% (productive working age group).\n  - **60+ years**: 8.6% (dependent elderly group)."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "728",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER-I, 14/10/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Demographic Rates",
+            "question_text": "In demographic terms, death rate is measured over which standard unit?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Per hundred people"
+                },
+                {
+                    "id": "b",
+                    "text": "Per year"
+                },
+                {
+                    "id": "c",
+                    "text": "Per ten thousand people"
+                },
+                {
+                    "id": "d",
+                    "text": "Per thousand people in a year"
+                }
+            ],
+            "correct_answer": "d",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "In demography, the Crude Death Rate (CDR) is measured as the number of deaths occurring in a particular population in a given year per 1,000 of the population. This relative rate allows for comparison of mortality trends across regions of different population sizes."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **CDR Formula**: $\\text{Crude Death Rate (CDR)} = \\frac{D}{P} \\times 1000$, where $D$ is the total number of deaths recorded in a year, and $P$ is the estimated mid-year population of that year."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "729",
+            "question_type": "standard",
+            "asked_in": "SSC CGL TIER-I, 26/09/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Population Density",
+            "question_text": "Which of the following best defines Population density in the context of India's demographic studies?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "The number of people living in urban areas of a state"
+                },
+                {
+                    "id": "b",
+                    "text": "The ratio of employed individuals to the total population"
+                },
+                {
+                    "id": "c",
+                    "text": "The number of persons per unit area of land"
+                },
+                {
+                    "id": "d",
+                    "text": "The total population of a country divided by its total income"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Population density refers to the average number of people living per square kilometer ($1\\text{ km}^2$) area of land. According to the 2011 Census, the average population density of India was 382 persons per sq km."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Formula & Spatial Variation**: Calculated as: $\\text{Population Density} = \\frac{\\text{Total Population}}{\\text{Total Area (in sq. km)}}$. As of the 2011 Census, Bihar is the most densely populated state with 1,106 persons per sq km, while Arunachal Pradesh is the least densely populated state with only 17 persons per sq km."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "730",
+            "question_type": "assertion_reason",
+            "asked_in": "SSC CPO TIER-I, 09/12/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Population Growth Rate",
+            "preamble": "Read the below statements marked as Assertion (A) and Reason (R). Mark the correct option:",
+            "assertion": "Annual growth rate reflects the pace at which population increases in a given year.",
+            "reason": "A 2% annual growth rate means two new persons are added per 100 persons in the base population.",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Both A and R are true, and R is the correct explanation of A"
+                },
+                {
+                    "id": "b",
+                    "text": "Both A and R are true, but R is not the correct explanation of A"
+                },
+                {
+                    "id": "c",
+                    "text": "A is true, but R is false"
+                },
+                {
+                    "id": "d",
+                    "text": "A is false, but R is true"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The annual growth rate measures the pace of population change, indicating the increase in population each year. Therefore, Assertion (A) is true. An annual rate of 2% means there is a net increase of 2 persons for every 100 persons, which explains the mathematical basis of calculating the annual percentage growth rate. Therefore, Reason (R) is true and correctly explains Assertion (A)."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Compound vs. Simple Growth**: While a 2% simple growth means 2 persons added per 100, population growth behaves like compound interest, meaning that even a low percentage growth rate results in a massive absolute addition to a large base population."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "731",
+            "question_type": "standard",
+            "asked_in": "SSC CPO TIER-I, 09/12/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Population Stabilization",
+            "question_text": "Which of the following statements correctly defines population stabilization?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "It refers to the stage where fertility becomes higher than mortality"
+                },
+                {
+                    "id": "b",
+                    "text": "It refers to zero birth rate"
+                },
+                {
+                    "id": "c",
+                    "text": "It occurs when the difference between birth rate and death rate is negligible"
+                },
+                {
+                    "id": "d",
+                    "text": "It indicates exponential growth of urban population"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Population stabilization is a stage when birth rates and death rates become almost equal, resulting in a stable total population size with negligible natural increase. In this situation, the Net Reproduction Rate (NRR) becomes equal to 1, and the natural growth rate reaches near zero. This represents the final stage of demographic transition."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Zero Population Growth (ZPG)**: Occurs when births plus immigration equal deaths plus emigration. Reaching Replacement Level Fertility (TFR of 2.1) is a prerequisite for population stabilization, though population momentum ensures that stabilization actually occurs several decades after reaching replacement fertility."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "732",
+            "question_type": "standard",
+            "asked_in": "SSC CPO TIER-I, 10/12/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Population Density",
+            "question_text": "According to Census 2011, which state had the lowest population density in India?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Sikkim"
+                },
+                {
+                    "id": "b",
+                    "text": "Nagaland"
+                },
+                {
+                    "id": "c",
+                    "text": "Arunachal Pradesh"
+                },
+                {
+                    "id": "d",
+                    "text": "Mizoram"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to the 2011 Census, Arunachal Pradesh had the lowest population density in India, with only 17 persons per square km. The primary reasons for this extremely sparse population are mountainous relief, dense forests, inaccessible terrain, and limited urbanization."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Physical Determinants**: Highly rugged terrain, high rainfall, and thick forest cover in Arunachal Pradesh act as major physical barriers to high-density human settlements, in contrast to the fertile alluvial plains of Northern India."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "733",
+            "question_type": "assertion_reason",
+            "asked_in": "SSC CPO TIER-I, 10/12/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Demographic Rates",
+            "preamble": "Read the below statements marked as Assertion (A) and Reason (R). Mark the correct option:",
+            "assertion": "The death rate measures the number of deaths per 100 people in a population.",
+            "reason": "Death rate helps track the health and mortality trends in a region.",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Both A and R are true, and R is the correct explanation of A"
+                },
+                {
+                    "id": "b",
+                    "text": "Both A and R are true, but R is not the correct explanation of A"
+                },
+                {
+                    "id": "c",
+                    "text": "A is true, but R is false"
+                },
+                {
+                    "id": "d",
+                    "text": "A is false, but R is true"
+                }
+            ],
+            "correct_answer": "d",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "In demographic studies, the Crude Death Rate is measured not per 100 people, but as the number of deaths per 1,000 people in a population in a year. Therefore, Assertion (A) is false. Data on death rates is critical for health officials to track mortality trends, understand the impact of diseases, and assess the effectiveness of medical facilities. Therefore, Reason (R) is correct."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Crude Rate Context**: The word 'Crude' signifies that the rate is calculated over the entire population without dividing it into sub-categories (like age or gender), which can sometimes mask structural variations (like a high elderly ratio inflating the death rate even in healthy societies)."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "734",
+            "question_type": "assertion_reason",
+            "asked_in": "SSC CPO TIER-I, 10/12/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Demographic Transition Theory",
+            "preamble": "Read the below statements marked as Assertion (A) and Reason (R). Mark the correct option:",
+            "assertion": "Improvements in nutrition and public health reduce mortality rates.",
+            "reason": "Lower mortality leads to an immediate fall in birth rates.",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Both A and R are true, and R is the correct explanation of A"
+                },
+                {
+                    "id": "b",
+                    "text": "Both A and R are true, but R is not the correct explanation of A"
+                },
+                {
+                    "id": "c",
+                    "text": "A is true, but R is false"
+                },
+                {
+                    "id": "d",
+                    "text": "A is false, but R is true"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Better nutrition, clean drinking water, and effective public health facilities (such as vaccination and medical services) control epidemics, which leads to a direct and rapid decline in the death rate. Therefore, Assertion (A) is true. However, a decline in the death rate does not immediately lead to a decline in the birth rate because reproductive behavior is tied to deeply ingrained social, cultural, and religious norms, which take generations to change. Therefore, Reason (R) is false."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Population Lag Effect**: The time lag between the sharp fall in mortality and the subsequent slow fall in birth rates is what causes the rapid expansion or 'explosion' phase of population growth in Stage II of the demographic transition."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "735",
+            "question_type": "standard",
+            "asked_in": "SSC CPO TIER-I, 11/12/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Population Density",
+            "question_text": "As per Census 2011, what was the population density of India?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "421 persons per sq km"
+                },
+                {
+                    "id": "b",
+                    "text": "394 persons per sq km"
+                },
+                {
+                    "id": "c",
+                    "text": "382 persons per sq km"
+                },
+                {
+                    "id": "d",
+                    "text": "324 persons per sq km"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to the official data of the 2011 Census, the population density of India was 382 persons per sq km. This represents an increase of 58 persons per sq km compared to the 2001 Census, where the population density was recorded at 324 persons per sq km."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Historical Density Trajectory**: India's population density has climbed steadily since independence: from 117 persons per sq km in 1951 to 382 persons per sq km in 2011, reflecting massive demographic pressure on the country's limited land resources."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "736",
+            "question_type": "standard",
+            "asked_in": "SSC CPO TIER-I, 11/12/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Urbanization",
+            "question_text": "Which of the following states had the highest level of urbanization in India as per the 2011 Census?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Kerala"
+                },
+                {
+                    "id": "b",
+                    "text": "Goa"
+                },
+                {
+                    "id": "c",
+                    "text": "Tamil Nadu"
+                },
+                {
+                    "id": "d",
+                    "text": "West Bengal"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to the 2011 Census, Goa was the most urbanized state in India, with 62.17% of its population residing in urban areas. Among states, Goa was followed by Mizoram (52.1%) and Tamil Nadu (48.4%)."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Urbanization Highlights (Census 2011)**:\n  - **Most Urbanized State**: Goa (62.17%).\n  - **Most Urbanized UT**: Delhi (97.5%), followed by Chandigarh (97.25%).\n  - **Least Urbanized State**: Himachal Pradesh (10%), followed by Bihar (11.3%)."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "737",
+            "question_type": "statement_evaluation",
+            "asked_in": "SSC CPO TIER-I, 11/12/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Population Growth Trajectory",
+            "preamble": "Consider the following statements regarding India's population growth since 1981:",
+            "statements": [
+                {
+                    "id": "1",
+                    "text": "The rate of population growth began to decline gradually after 1981."
+                },
+                {
+                    "id": "2",
+                    "text": "Birth rates continued to rise sharply in the 1990s."
+                },
+                {
+                    "id": "3",
+                    "text": "Despite declining growth rate, 182 million people were added in the 1990s."
+                }
+            ],
+            "question_text": "Which of the statements given above are CORRECT?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Only 1 and 2 are correct"
+                },
+                {
+                    "id": "b",
+                    "text": "Only 2 and 3 are correct"
+                },
+                {
+                    "id": "c",
+                    "text": "Only 1 and 3 are correct"
+                },
+                {
+                    "id": "d",
+                    "text": "All 1, 2 and 3 are correct"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Since 1981, the annual growth rate of India's population has begun to decline gradually due to increasing family planning and literacy, making Statement 1 correct. Birth rates did not rise sharply in the 1990s; they continued to fall, making Statement 2 incorrect. Despite this decline in the percentage growth rate, due to a massive base population, a record 182 million people were added to India's population during the decade of 1991–2001, making Statement 3 correct."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Base Population Momentum**: Even when the rate of population growth decreases (e.g. from 2.22% in 1971-81 down to 1.97% in 1991-2001), the absolute increase in population can still be larger because the growth rate is being applied to a much larger base population. This is known as demographic momentum."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "738",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 28/11/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Migration Factors",
+            "question_text": "Which of the following is NOT a push factor of migration?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Unemployment"
+                },
+                {
+                    "id": "b",
+                    "text": "Poor living conditions"
+                },
+                {
+                    "id": "c",
+                    "text": "Political turmoil"
+                },
+                {
+                    "id": "d",
+                    "text": "Better job opportunities"
+                }
+            ],
+            "correct_answer": "d",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Among the factors influencing migration, better job opportunities represent a 'pull factor' because they attract individuals to a new destination. In contrast, unemployment, poor living conditions, and political turmoil are 'push factors' because they compel individuals to leave their home region."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Push vs. Pull Factor Classification**:\n  - **Push Factors (Distress-driven)**: Lack of agricultural land, natural disasters, poverty, political instability, low wages, lack of educational/health infrastructure at the origin.\n  - **Pull Factors (Aspiration-driven)**: High urban wages, steady employment, better educational institutions, superior medical facilities, civic amenities at the destination."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "739",
+            "question_type": "standard",
+            "asked_in": "SSC CPO TIER-I, 12/12/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Population Density",
+            "question_text": "As per Census 2011, what was the population density of Bihar, the most densely populated state in India?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "918 persons/sq km"
+                },
+                {
+                    "id": "b",
+                    "text": "1029 persons/sq km"
+                },
+                {
+                    "id": "c",
+                    "text": "1102 persons/sq km"
+                },
+                {
+                    "id": "d",
+                    "text": "382 persons/sq km"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to the 2011 Census, Bihar is the state with the highest population density in India, with a density of 1102 (or 1106) persons per sq km. It surpassed West Bengal (1028 persons per sq km), which was at the top in the 2001 Census. At the national level, the average density of India is 382."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Density Rankings (Census 2011)**:\n  - **Bihar**: 1,102 (or 1,106) persons per sq km (Rank 1 among states).\n  - **West Bengal**: 1,028 persons per sq km (Rank 2 among states).\n  - **Kerala**: 860 persons per sq km (Rank 3 among states).\n  - **Uttar Pradesh**: 829 persons per sq km (Rank 4 among states)."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "740",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 12/11/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Demographic History",
+            "question_text": "What led to the decline in mortality rate in India during 1921-1951?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Second World War"
+                },
+                {
+                    "id": "b",
+                    "text": "Improved health and sanitation"
+                },
+                {
+                    "id": "c",
+                    "text": "Increase in birth rate"
+                },
+                {
+                    "id": "d",
+                    "text": "Artificial intelligence"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "After 1921, better control was achieved over deadly epidemics such as plague, cholera, and smallpox through improved public health, sanitation, and transport networks that facilitated quick food grain distribution during localized droughts. The year 1921 is known as the 'Year of the Great Divide' of Indian population because after this year, a continuous decline in the death rate and a continuous expansion of the population were recorded."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Great Divide (1921)**: Prior to 1921, India was in Stage I of demographic transition, where population growth was stagnant due to high fluctuant mortality (famines, pandemics). Post-1921, mortality declined while fertility remained high, pushing India into Stage II of steady, accelerated population growth."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "741",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 13/11/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Components of Population Change",
+            "question_text": "In the context of population change, if the birth rate is ______ than the death rate, the population will_________.",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "more, increase"
+                },
+                {
+                    "id": "b",
+                    "text": "more, decrease"
+                },
+                {
+                    "id": "c",
+                    "text": "less, increase"
+                },
+                {
+                    "id": "d",
+                    "text": "less, remain same"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Change in population depends on the natural growth rate, which is the difference between the birth rate and the death rate. If the birth rate is higher (more) than the death rate, the population increases; if it is lower, it decreases; and when both are equal, it leads to zero natural population growth."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Natural Population Growth Rate**: Calculated as the Crude Birth Rate minus the Crude Death Rate per 1,000. It does not account for migration, which represents the non-natural or induced component of overall population change."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "742",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 13/11/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Social Groups Demographics",
+            "question_text": "According to the 2011 Census, Scheduled Tribe (ST) individuals comprise what percentage of the total population in India?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "8.6%"
+                },
+                {
+                    "id": "b",
+                    "text": "5.5%"
+                },
+                {
+                    "id": "c",
+                    "text": "9.8%"
+                },
+                {
+                    "id": "d",
+                    "text": "12.2%"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to the 2011 Census of India, the population of Scheduled Tribes (ST) in India was 10.42 crore, which comprises 8.6% of the country's total population. In terms of absolute numbers, Madhya Pradesh has the highest ST population, while Lakshadweep (94.8%) and Mizoram (94.4%) have the highest percentages. Notably, the overall sex ratio of Scheduled Tribes is 990, which is significantly better than the national average of 943."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **ST Demographics Context**: Scheduled Tribes are defined under Article 342 of the Constitution. States like Punjab, Haryana, and Union Territories like Chandigarh, Delhi, and Puducherry do not have any declared Scheduled Tribe population as of the 2011 Census."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "743",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 14/11/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Components of Population Change",
+            "question_text": "There are mainly_______ main processes of change of population.",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "3"
+                },
+                {
+                    "id": "b",
+                    "text": "5"
+                },
+                {
+                    "id": "c",
+                    "text": "6"
+                },
+                {
+                    "id": "d",
+                    "text": "7"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "There are mainly three basic processes that determine population change in any geographical area:\n1. **Birth Rate**: The number of live births per thousand persons in a given year.\n2. **Death Rate**: The number of deaths per thousand persons in a given year.\n3. **Migration**: The physical movement of people across regional borders."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Natural vs. Net Growth**: Births and deaths are biological events that determine the 'natural increase' of a population. Migration is a socio-economic spatial process that determines 'net migration', which can be internal (inter-state) or international."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "744",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 14/11/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "National Population Policy",
+            "question_text": "The National Population Policy (NPP) 2000 aims to stabilize India’s population growth by which target year?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "2045"
+                },
+                {
+                    "id": "b",
+                    "text": "2050"
+                },
+                {
+                    "id": "c",
+                    "text": "2055"
+                },
+                {
+                    "id": "d",
+                    "text": "2060"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The National Population Policy (NPP) launched in February 2000 has a long-term objective of achieving a stable population by the target year 2045, consistent with the requirements of sustainable economic growth, social development, and environmental protection."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **NPP 2000 Objectives Timeline**:\n  - **Immediate**: Address unmet needs for contraception, health infrastructure, and health personnel.\n  - **Medium-term**: Bring Total Fertility Rate (TFR) down to replacement level (2.1) by 2010.\n  - **Long-term**: Achieve population stabilization by 2045."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "745",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 14/11/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Urbanization",
+            "question_text": "The level of urbanization in India in 2011 was_______.",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "31.16%"
+                },
+                {
+                    "id": "b",
+                    "text": "41.16%"
+                },
+                {
+                    "id": "c",
+                    "text": "21.16%"
+                },
+                {
+                    "id": "d",
+                    "text": "45.16%"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to the 2011 Census, the level of urbanization in India was 31.16% (or approximately 31%), meaning the remaining 68.84% of the population resided in rural areas. Notably, during the 2001–2011 decade, the growth rate of the urban population (31.8%) was significantly higher than the growth rate of the rural population (12.3%)."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Demographic Paradigm Shift**: The 2011 Census marked the first time since independence that the absolute increase in India's urban population (91.0 million) exceeded the absolute increase in its rural population (90.9 million), reflecting rapid spatial economic transition."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "746",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 18/11/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Sex Ratio",
+            "question_text": "As per the 2001 Census, what was the sex ratio of India?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "933"
+                },
+                {
+                    "id": "b",
+                    "text": "912"
+                },
+                {
+                    "id": "c",
+                    "text": "920"
+                },
+                {
+                    "id": "d",
+                    "text": "981"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Sex ratio is a major social indicator showing the number of females per 1,000 males. As per the 2001 Census, India's overall sex ratio was 933, which represented a slight improvement from the 1991 Census ratio of 927. By the 2011 Census, it rose further to 943."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Decadal Trajectory of Sex Ratio**:\n  - **1991**: 927 females per 1,000 males (historically low point).\n  - **2001**: 933 females per 1,000 males.\n  - **2011**: 943 females per 1,000 males."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "747",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 18/11/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "State Demographics",
+            "question_text": "Among the following, which state experienced a population of over 100 million (10 crore) as per the 2011 Census?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "West Bengal"
+                },
+                {
+                    "id": "b",
+                    "text": "Madhya Pradesh"
+                },
+                {
+                    "id": "c",
+                    "text": "Bihar"
+                },
+                {
+                    "id": "d",
+                    "text": "Rajasthan"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to the 2011 Census, the population of Bihar was more than 100 million (exactly 10.40 crore), making it the third most populous state in India. The populations of West Bengal (approx. 9.13 crore), Madhya Pradesh (approx. 7.26 crore), and Rajasthan (approx. 6.85 crore) were all below 100 million."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **100 Million+ Club (Census 2011)**: Only three Indian states had a population exceeding 100 million: Uttar Pradesh (19.98 crore), Maharashtra (11.23 crore), and Bihar (10.40 crore)."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "748",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 19/11/2025 (Shift-01)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Demographic Projections",
+            "question_text": "As per the MoSPI report of 2024, the female population of India by 2036 is projected to be what percentage of the total population?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "48.8%"
+                },
+                {
+                    "id": "b",
+                    "text": "41.8%"
+                },
+                {
+                    "id": "c",
+                    "text": "53.8%"
+                },
+                {
+                    "id": "d",
+                    "text": "51.8%"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to the Ministry of Statistics and Programme Implementation's (MoSPI) 'Women and Men in India 2024' report, due to improvements in health services and female survival rates, India's female population is projected to increase from 48.5% in 2011 to 48.8% by 2036. During this period, the overall sex ratio of the country is also expected to improve to 952."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Demographic Balance**: This projected shift reflects a steady decline in maternal mortality rates and an increase in female life expectancy, slowly correcting the historical biological imbalance of sex ratios in the country."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "749",
+            "question_type": "statement_evaluation",
+            "asked_in": "SSC CHSL TIER-I, 19/11/2025 (Shift-03)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Socio Economic Caste Census",
+            "preamble": "India's Socio-Economic and Caste Census (SECC) 2011 has a meaningful administrative use in which of the following initiatives?",
+            "statements": [
+                {
+                    "id": "I",
+                    "text": "Mahatma Gandhi National Rural Employment Guarantee Scheme (MGNREGA)"
+                },
+                {
+                    "id": "II",
+                    "text": "National Food Security Act (NFSA)"
+                }
+            ],
+            "question_text": "Choose the correct option:",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Only I"
+                },
+                {
+                    "id": "b",
+                    "text": "Only II"
+                },
+                {
+                    "id": "c",
+                    "text": "Both I and II"
+                },
+                {
+                    "id": "d",
+                    "text": "Neither I nor II"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "The data of the Socio-Economic and Caste Census (SECC) 2011 is extensively used by both Central and State governments for the accurate identification of beneficiaries for various social welfare schemes. Specifically, this household deprivation data has been made the primary basis for allocating work to backward households under MGNREGA and for identifying eligible beneficiary families for subsidized food grains under the National Food Security Act (NFSA) 2013."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Targeting Welfare**: SECC 2011 uses a paperless digital survey with multi-tiered deprivation parameters (e.g. households with no adult member aged 16-59, female-headed households with no adult male member, etc.) to replace the older, crude 'BPL card' system, preventing leaks and inclusion/exclusion errors in social schemes."
+                }
+            ]
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "id": "750",
+            "question_type": "standard",
+            "asked_in": "SSC CHSL TIER-I, 21/11/2025 (Shift-02)",
+            "subject": "GS",
+            "sub_subject": "Economics",
+            "topic": "Demography",
+            "sub_topic": "Religious Demographics",
+            "question_text": "Which religious community had the second-largest population in India as per Census 2011?",
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Christian"
+                },
+                {
+                    "id": "b",
+                    "text": "Sikh"
+                },
+                {
+                    "id": "c",
+                    "text": "Muslim"
+                },
+                {
+                    "id": "d",
+                    "text": "Buddhist"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "According to the 2011 Census of India, the population of the Muslim community was the second-largest religious group in India, comprising approximately 14.2% (17.22 crore) of the total population. After Hinduism (79.8%), they are the largest minority group in the country, while Christians (2.3%) are the third-largest group."
+                },
+                {
+                    "type": "text",
+                    "content": "### AI Enhancement\n- **Minority Rankings (Census 2011)**:\n  - **Muslims**: 14.2% (largest minority group).\n  - **Christians**: 2.3%.\n  - **Sikhs**: 1.7%.\n  - **Buddhists**: 0.7%.\n  - **Jains**: 0.37%."
+                }
+            ]
+        }
+    }
+]

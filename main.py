@@ -12,7 +12,7 @@ just add:
 to your existing entrypoint instead.
 
 Run locally with:
-    py -m uvicorn main:app --reload
+py -m uvicorn main:app --reload
 
 Then open http://127.0.0.1:8000/ in the browser - the frontend
 is served directly from this same app/port now, so home.js's
