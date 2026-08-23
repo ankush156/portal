@@ -1,4 +1,3 @@
-from pydantic import BaseModel
 from schemas import CamelModel
 from schemas.tests import QuestionOut
 
@@ -17,11 +16,15 @@ class GenerateMorePracticeRequest(CamelModel):
 
 class GenerateMorePracticeResponse(CamelModel):
     questions: list[QuestionOut]
+    has_more: bool = True  # False when the question pool is exhausted
 
 class PracticeAnswerItem(CamelModel):
     question_id: str
     selected_answer: str | None
-    is_correct: bool
+    # None = question was left unanswered; False = answered incorrectly.
+    # Keeping this Optional prevents unanswered questions from being
+    # counted as incorrect in practice history.
+    is_correct: bool | None = None
     time_spent_seconds: int
 
 class SubmitPracticeRequest(CamelModel):

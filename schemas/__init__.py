@@ -14,6 +14,7 @@ they're set as a route's response_model.
 from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict, Field, alias_generators, Json
+from typing import Literal
 
 
 class CamelModel(BaseModel):
@@ -73,21 +74,24 @@ class GenerateTestRequest(CamelModel):
     # bigger generated tests.
     question_count: int = Field(gt=0, le=100)
     
-    # Advanced Filters
-    difficulty: str | None = None
-    rating: str | None = None
+    # Advanced Filters — use Literal so invalid values are rejected with 422
+    # instead of silently falling through all if/elif chains.
+    difficulty: Literal["easy", "medium", "hard"] | None = None
+    rating: Literal["low", "medium", "high"] | None = None
     asked_in: str | None = None
     source: str | None = None
-    history: str | None = None
-    popularity: str | None = None
+    history: Literal["new", "seen", "wrong"] | None = None
+    popularity: Literal["low", "medium", "high"] | None = None
 
 
 class QuestionOut(CamelModel):
     question_id: str
     subject_id: int
-    sub_subject_id: int
-    topic_id: int
-    sub_topic_id: int
+    # These three are nullable in the DB — questions may not have a full
+    # hierarchy chain, so None is a valid value and must not crash Pydantic.
+    sub_subject_id: int | None = None
+    topic_id: int | None = None
+    sub_topic_id: int | None = None
 
     # Legacy flat fields (kept for backward compat)
     question: str

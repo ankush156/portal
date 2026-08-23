@@ -1,10 +1,9 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 from database.database import get_db_connection
 from database.revision import get_revision_questions
 from database.tests import create_test, insert_test_questions
-from schemas.revision import GenerateRevisionRequest
+from schemas.revision import GenerateRevisionRequest, GenerateRevisionQuestionsResponse
 from schemas.tests import GenerateTestResponse
-from schemas.practice import GenerateMorePracticeResponse
 
 router = APIRouter(prefix="/api", tags=["revision"])
 
@@ -23,6 +22,12 @@ def generate_revision_test(payload: GenerateRevisionRequest):
             limit=payload.question_count,
             exclude_question_ids=payload.exclude_question_ids
         )
+
+        if not questions:
+            raise HTTPException(
+                status_code=404,
+                detail="No attempted questions found for the selected date range and filters."
+            )
 
         test_id = create_test(
             conn,
@@ -48,7 +53,7 @@ def generate_revision_test(payload: GenerateRevisionRequest):
         questions=questions,
     )
 
-@router.post("/generate-revision-questions", response_model=GenerateMorePracticeResponse)
+@router.post("/generate-revision-questions", response_model=GenerateRevisionQuestionsResponse)
 def generate_revision_questions_endpoint(payload: GenerateRevisionRequest):
     with get_db_connection() as conn:
         questions = get_revision_questions(
@@ -63,4 +68,4 @@ def generate_revision_questions_endpoint(payload: GenerateRevisionRequest):
             limit=payload.question_count,
             exclude_question_ids=payload.exclude_question_ids
         )
-    return GenerateMorePracticeResponse(questions=questions)
+    return GenerateRevisionQuestionsResponse(questions=questions)

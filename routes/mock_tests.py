@@ -20,6 +20,7 @@ from database.mock_tests import (
     delete_mock_test,
 )
 from database.tests import create_test, insert_test_questions
+from database.attempts import get_test_attempts_history
 from database.models import (
     get_or_create_subject,
     get_or_create_sub_subject,
@@ -27,6 +28,7 @@ from database.models import (
     get_or_create_sub_topic,
     question_exists,
     insert_question,
+    get_existing_question_id,
 )
 
 
@@ -41,8 +43,8 @@ def list_mock_tests():
     with get_db_connection() as conn:
         tests = get_all_mock_tests(conn)
 
-    # Extract unique categories for tab bar
-    categories = sorted(set(t["category"] for t in tests))
+    # Filter out None before sorting to prevent TypeError in Python 3
+    categories = sorted(set(t["category"] for t in tests if t["category"]))
 
     return {
         "mock_tests": [
@@ -124,12 +126,17 @@ def ingest_mock_test(payload: IngestMockTestRequest):
                 # Ultimate fallback if no text field exists, use JSON string to prevent NoneType
                 question_text = json.dumps(content_json) if content_json else json.dumps(q)
 
-            # 2. Skip if exact duplicate exists
+            # Skip if exact duplicate exists
             if question_exists(conn, sub_topic_id, question_text):
                 # fetch existing question_id instead
-                from database.models import get_existing_question_id
                 qid = get_existing_question_id(conn, sub_topic_id, question_text)
             else:
+                correct_answer = q.get("correct_answer")
+                if not correct_answer:
+                    raise HTTPException(
+                        status_code=400,
+                        detail=f"Question #{questions.index(q) + 1} is missing the required 'correct_answer' field."
+                    )
                 qid = insert_question(conn, {
                     "subject_id":    subject_id,
                     "sub_subject_id": sub_subject_id,
@@ -140,7 +147,7 @@ def ingest_mock_test(payload: IngestMockTestRequest):
                     "option_b":      q.get("option_b", ""),
                     "option_c":      q.get("option_c", ""),
                     "option_d":      q.get("option_d", ""),
-                    "correct_answer": q["correct_answer"],
+                    "correct_answer": correct_answer,
                     "explanation":   q.get("explanation"),
                     "user_added_explanation": q.get("user_added_explanation"),
                     "question_type": q.get("question_type", "standard"),
@@ -229,6 +236,11 @@ def start_mock_test(mock_test_id: str):
 
         insert_test_questions(conn, test_id=test_id, question_ids=question_ids)
 
+        # Count how many times this mock test has been attempted so far
+        # so the frontend can show the correct attempt number (not always 1).
+        prior_attempts = get_test_attempts_history(conn, test_id, user_id=1)
+        next_attempt_no = len(prior_attempts) + 1
+
         conn.commit()
 
-    return {"test_id": test_id, "next_attempt_no": 1}
+    return {"test_id": test_id, "next_attempt_no": next_attempt_no}

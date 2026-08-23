@@ -33,7 +33,8 @@ class SubmitAttemptRequest(CamelModel):
     """
 
     test_id: str
-    user_id: int = 1
+    # user_id is intentionally NOT accepted from the client — it is
+    # set server-side so no user can spoof another user's submissions.
     started_at: str
     time_taken: int
     answers: list[AttemptAnswerIn]

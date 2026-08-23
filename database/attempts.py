@@ -368,14 +368,16 @@ def _compute_attempt_score(is_correct: bool, time_spent: int, subject_name: str)
 
 def update_question_scores(conn, answers: list[dict]) -> None:
     """
-    After a test submission, recalculate every answered question's
-    global `score` using a true running average and increment
-    `attempt_count`.
+    After a test submission, update every question that appeared in the test:
 
-    Formula:
+    - attempt_count  → incremented for ALL questions (answered or not).
+                       A question appearing in a test counts as an attempt.
+    - score          → recalculated only for ANSWERED questions using a
+                       running average. Unanswered questions carry no signal
+                       so their score is left unchanged.
+
+    Formula for answered questions:
         new_score = (old_score * old_count + attempt_score) / (old_count + 1)
-
-    Skips unanswered questions (selected_answer is None).
 
     Args:
         conn:    Active DB connection (already in a transaction).
@@ -383,17 +385,16 @@ def update_question_scores(conn, answers: list[dict]) -> None:
                  Must include: question_id, is_correct, time_spent_seconds,
                  selected_answer.
     """
-    # Only process questions that were actually answered
-    answered = [a for a in answers if a.get("selected_answer") is not None]
-    if not answered:
+    if not answers:
         return
 
-    question_ids = [a["question_id"] for a in answered]
-    fmt = ",".join(["%s"] * len(question_ids))
+    all_question_ids = [a["question_id"] for a in answers]
+    fmt = ",".join(["%s"] * len(all_question_ids))
 
     cursor = conn.cursor(dictionary=True)
     try:
-        # Fetch current score, attempt_count, and subject name in one shot
+        # Fetch current score, attempt_count, and subject for every question
+        # in the test — including unanswered ones.
         cursor.execute(
             f"""
             SELECT
@@ -405,36 +406,54 @@ def update_question_scores(conn, answers: list[dict]) -> None:
             JOIN subjects s ON q.subject_id = s.subject_id
             WHERE q.question_id IN ({fmt})
             """,
-            question_ids,
+            all_question_ids,
         )
         rows = {r["question_id"]: r for r in cursor.fetchall()}
 
-        # Build per-question update data
-        updates = []
-        for ans in answered:
+        # Two separate update lists:
+        #   score_updates  — answered questions: new score + new count
+        #   count_only_ids — unanswered questions: count++ only
+        score_updates  = []   # (new_score, new_count, question_id)
+        count_only_ids = []   # question_ids
+
+        for ans in answers:
             qid = ans["question_id"]
             if qid not in rows:
                 continue
             row = rows[qid]
-
-            attempt_score = _compute_attempt_score(
-                is_correct=ans["is_correct"],
-                time_spent=ans.get("time_spent_seconds", 0),
-                subject_name=row["subject_name"],
-            )
-
-            old_score = float(row["score"])
             old_count = int(row["attempt_count"])
-            new_score = round((old_score * old_count + attempt_score) / (old_count + 1), 2)
 
-            updates.append((new_score, old_count + 1, qid))
+            if ans.get("selected_answer") is not None:
+                # Answered: recalculate adaptive difficulty score
+                attempt_score = _compute_attempt_score(
+                    is_correct=ans["is_correct"],
+                    time_spent=ans.get("time_spent_seconds", 0),
+                    subject_name=row["subject_name"],
+                )
+                old_score = float(row["score"])
+                new_score = round(
+                    (old_score * old_count + attempt_score) / (old_count + 1), 2
+                )
+                score_updates.append((new_score, old_count + 1, qid))
+            else:
+                # Unanswered: only bump the counter
+                count_only_ids.append(qid)
 
-        # Bulk update
-        if updates:
+        # Bulk update answered questions (score + count)
+        if score_updates:
             cursor.executemany(
                 "UPDATE questions SET score = %s, attempt_count = %s WHERE question_id = %s",
-                updates,
+                score_updates,
             )
+
+        # Bulk update unanswered questions (count only)
+        if count_only_ids:
+            fmt2 = ",".join(["%s"] * len(count_only_ids))
+            cursor.execute(
+                f"UPDATE questions SET attempt_count = attempt_count + 1 WHERE question_id IN ({fmt2})",
+                count_only_ids,
+            )
+
         # conn is committed by the caller (route handler)
 
     finally:

@@ -158,10 +158,8 @@ def get_test_attempt_history(test_id: str):
         rows = get_test_attempts_history(conn, test_id, user_id=1)
 
     if not rows:
-        raise HTTPException(
-            status_code=404,
-            detail=f"No attempts found for test '{test_id}'.",
-        )
+        # A test with zero attempts is valid (just started); return empty list
+        return GetAttemptHistoryResponse(test_id=test_id, attempts=[])
 
     total = len(rows)
     # rows are newest-first; attempt_no is chronological (oldest=1)
@@ -189,16 +187,16 @@ def get_filters_metadata():
     """
     with get_db_connection() as conn:
         cursor = conn.cursor()
-        
-        cursor.execute("SELECT DISTINCT asked_in FROM questions WHERE asked_in IS NOT NULL AND asked_in != '' ORDER BY asked_in")
-        asked_in_list = [row[0] for row in cursor.fetchall()]
-        
-        cursor.execute("SELECT DISTINCT source FROM questions WHERE source IS NOT NULL AND source != '' ORDER BY source")
-        source_list = [row[0] for row in cursor.fetchall()]
-        
-        cursor.close()
-        
+        try:
+            cursor.execute("SELECT DISTINCT asked_in FROM questions WHERE asked_in IS NOT NULL AND asked_in != '' ORDER BY asked_in")
+            asked_in_list = [row[0] for row in cursor.fetchall()]
+
+            cursor.execute("SELECT DISTINCT source FROM questions WHERE source IS NOT NULL AND source != '' ORDER BY source")
+            source_list = [row[0] for row in cursor.fetchall()]
+        finally:
+            cursor.close()
+
     return {
         "asked_in": asked_in_list,
         "source": source_list
-    }
+    }

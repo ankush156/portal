@@ -61,7 +61,7 @@ def submit_attempt(payload: SubmitAttemptRequest):
         ) = insert_attempt(
             conn,
             test_id=payload.test_id,
-            user_id=payload.user_id,
+            user_id=1,  # enforced server-side, not taken from client
             started_at=payload.started_at,
             time_taken=payload.time_taken,
             answers=answers,
@@ -74,8 +74,6 @@ def submit_attempt(payload: SubmitAttemptRequest):
         update_question_scores(conn, answers)
         
         # Commit the updates since update_question_scores relies on the caller to commit
-        conn.commit()
-
         conn.commit()
 
     return SubmitAttemptResponse(

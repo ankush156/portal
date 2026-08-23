@@ -1,4 +1,4 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 from database.database import get_db_connection
 from database.practice import (
     create_practice_session, 
@@ -48,6 +48,7 @@ def generate_more_practice(payload: GenerateMorePracticeRequest):
 
     return GenerateMorePracticeResponse(
         questions=questions,
+        has_more=len(questions) > 0,
     )
 
 @router.post("/submit", response_model=SubmitPracticeResponse)
@@ -77,6 +78,9 @@ def get_practice_sessions():
 def get_practice_session(session_id: str):
     with get_db_connection() as conn:
         questions = get_practice_session_details(conn, session_id)
+
+    if questions is None:
+        raise HTTPException(status_code=404, detail=f"Practice session '{session_id}' not found.")
 
     return PracticeSessionDetailsResponse(
         session_id=session_id,

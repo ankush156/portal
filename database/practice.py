@@ -47,7 +47,8 @@ def get_more_practice_questions(conn, session_id, limit=25):
                 break
 
         if filter_column is None:
-            raise ValueError("Session has no hierarchy filters")
+            from fastapi import HTTPException
+            raise HTTPException(status_code=400, detail="Practice session has no hierarchy filters — cannot fetch questions.")
 
         query = f"""
             SELECT
@@ -141,8 +142,8 @@ def get_practice_sessions_history(conn, user_id):
                 ps.ended_at,
                 s.name AS subject_name,
                 COUNT(psq.question_id) AS total_questions,
-                SUM(CASE WHEN pa.is_correct = 1 THEN 1 ELSE 0 END) AS correct_count,
-                SUM(CASE WHEN pa.is_correct = 0 THEN 1 ELSE 0 END) AS incorrect_count,
+                SUM(CASE WHEN pa.is_correct = 1     THEN 1 ELSE 0 END) AS correct_count,
+                SUM(CASE WHEN pa.is_correct IS FALSE THEN 1 ELSE 0 END) AS incorrect_count,
                 SUM(pa.time_spent_seconds) AS total_time_seconds
             FROM practice_sessions ps
             LEFT JOIN subjects s ON ps.subject_id = s.subject_id
@@ -160,9 +161,19 @@ def get_practice_sessions_history(conn, user_id):
 def get_practice_session_details(conn, session_id):
     """
     Returns the questions and user answers for a completed practice session.
+    Returns None if the session_id doesn't exist (so the route can raise 404).
+    Returns [] if the session exists but has no questions yet.
     """
     cursor = conn.cursor(dictionary=True)
     try:
+        # Check session existence first so we can distinguish 404 from empty
+        cursor.execute(
+            "SELECT 1 FROM practice_sessions WHERE session_id = %s",
+            (session_id,)
+        )
+        if cursor.fetchone() is None:
+            return None
+
         query = """
             SELECT
                 q.question_id,

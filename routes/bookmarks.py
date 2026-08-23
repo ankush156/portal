@@ -60,7 +60,7 @@ def list_bookmarks(user_id: int = 1):
         bookmarks=[
             BookmarkOut(
                 question_id=row["question_id"],
-                created_at=row["created_at"].isoformat(),
+                created_at=row["created_at"].isoformat() if row["created_at"] else None,
             )
             for row in rows
         ]

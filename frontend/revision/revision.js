@@ -52,18 +52,21 @@ function resetBelow(level) {
 }
 
 subjectSelect.addEventListener("change", () => {
+  if (!hierarchyData) return;  // L-04: guard if hierarchy never loaded
   resetBelow(2);
   const subs = hierarchyData.subSubjects.filter(s => s.subjectId === Number(subjectSelect.value));
   fillSelect(subSubjectSelect, subs, "subSubjectId", "name", "Choose sub subject");
 });
 
 subSubjectSelect.addEventListener("change", () => {
+  if (!hierarchyData) return;
   resetBelow(3);
   const topics = hierarchyData.topics.filter(t => t.subSubjectId === Number(subSubjectSelect.value));
   fillSelect(topicSelect, topics, "topicId", "name", "Choose topic");
 });
 
 topicSelect.addEventListener("change", () => {
+  if (!hierarchyData) return;
   resetBelow(4);
   const subtopics = hierarchyData.subTopics.filter(st => st.topicId === Number(topicSelect.value));
   fillSelect(subTopicSelect, subtopics, "subTopicId", "name", "Choose sub topic");
@@ -111,28 +114,32 @@ function getDateRange() {
   const today = new Date();
   let startStr, endStr;
   
+  // L-05: validate date strings — empty input means the user didn't fill the date,
+  // so return null to trigger the alert guard in generateRevision.
   if (currentRange === "day") {
+    if (!singleDateInput.value) return { startDate: null, endDate: null };
     startStr = singleDateInput.value;
-    endStr = singleDateInput.value;
+    endStr   = singleDateInput.value;
   } else if (currentRange === "week") {
     const weekAgo = new Date();
     weekAgo.setDate(today.getDate() - 7);
     startStr = weekAgo.toISOString().split('T')[0];
-    endStr = today.toISOString().split('T')[0];
+    endStr   = today.toISOString().split('T')[0];
   } else if (currentRange === "month") {
     const monthAgo = new Date();
     monthAgo.setMonth(today.getMonth() - 1);
     startStr = monthAgo.toISOString().split('T')[0];
-    endStr = today.toISOString().split('T')[0];
+    endStr   = today.toISOString().split('T')[0];
   } else {
+    if (!startDateInput.value || !endDateInput.value) return { startDate: null, endDate: null };
     startStr = startDateInput.value;
-    endStr = endDateInput.value;
+    endStr   = endDateInput.value;
   }
-  
+
   // Append time parts so BETWEEN logic works safely in DB
   return {
     startDate: startStr + " 00:00:00",
-    endDate: endStr + " 23:59:59"
+    endDate:   endStr   + " 23:59:59"
   };
 }
 
@@ -219,7 +226,10 @@ async function init() {
     fillSelect(subjectSelect, hierarchyData.subjects, "subjectId", "name", "Choose subject");
   } catch (err) {
     console.error(err);
-    subjectSelect.innerHTML = "<option>Error loading subjects</option>";
+    // L-13: re-enable the select so the user isn't permanently locked out;
+    // show a meaningful error message instead of staying disabled forever.
+    subjectSelect.innerHTML = "<option value=''>Error loading subjects — please refresh</option>";
+    subjectSelect.disabled = false;
   }
 }
 

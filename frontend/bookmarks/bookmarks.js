@@ -1,6 +1,16 @@
 let hierarchyData = null;
 let allBookmarks = []; // Store all bookmarked questions from API
 
+/** Escape HTML special chars to prevent XSS from DB-sourced text. */
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 async function fetchHierarchy() {
   const response = await fetch("/api/hierarchy");
   if (!response.ok) {
@@ -132,24 +142,24 @@ subTopicSelect.addEventListener("change", () => {
 // ============================================================
 function getQuestionContentHtml(q) {
   const c = q.contentJson;
-  if (!c) return `<div class="question-text">${q.question || ""}</div>`;
+  if (!c) return `<div class="question-text">${escapeHtml(q.question)}</div>`;
 
   const type = q.questionType || "standard";
   let html = "";
 
   if (type === "standard") {
-    html += `<p>${c.text || q.question || ""}</p>`;
+    html += `<p>${escapeHtml(c.text || q.question || "")}</p>`;
   } else if (type === "statement_evaluation") {
-    if (c.preamble) html += `<p class="q-preamble">${c.preamble}</p>`;
+    if (c.preamble) html += `<p class="q-preamble">${escapeHtml(c.preamble)}</p>`;
     if (Array.isArray(c.statements)) {
       html += `<ol class="q-statements">`;
-      c.statements.forEach(s => html += `<li>${s.text}</li>`);
+      c.statements.forEach(s => html += `<li>${escapeHtml(s.text)}</li>`);
       html += `</ol>`;
     }
     const subQ = c.sub_question || c.text;
-    if (subQ) html += `<p class="q-sub-question">${subQ}</p>`;
+    if (subQ) html += `<p class="q-sub-question">${escapeHtml(subQ)}</p>`;
   } else if (type === "match_columns") {
-    if (c.text) html += `<p class="q-preamble">${c.text}</p>`;
+    if (c.text) html += `<p class="q-preamble">${escapeHtml(c.text)}</p>`;
     const td = c.table_data;
     if (td) {
       html += `<table class="q-match-table"><thead><tr><th>Column A</th><th>Column B</th></tr></thead><tbody>`;
@@ -157,29 +167,29 @@ function getQuestionContentHtml(q) {
       const colB = td.column_b || [];
       const rows = Math.max(colA.length, colB.length);
       for (let i = 0; i < rows; i++) {
-        const tA = colA[i] ? `${colA[i].id}. ${colA[i].text}` : "";
-        const tB = colB[i] ? `${colB[i].id}. ${colB[i].text}` : "";
+        const tA = colA[i] ? `${escapeHtml(colA[i].id)}. ${escapeHtml(colA[i].text)}` : "";
+        const tB = colB[i] ? `${escapeHtml(colB[i].id)}. ${escapeHtml(colB[i].text)}` : "";
         html += `<tr><td>${tA}</td><td>${tB}</td></tr>`;
       }
       html += `</tbody></table>`;
     }
   } else if (type === "assertion_reason") {
-    if (c.preamble) html += `<p class="q-preamble">${c.preamble}</p>`;
-    if (c.assertion) html += `<p class="q-ar-block"><strong>Assertion (A):</strong> ${c.assertion}</p>`;
-    if (c.reason) html += `<p class="q-ar-block"><strong>Reason (R):</strong> ${c.reason}</p>`;
+    if (c.preamble)  html += `<p class="q-preamble">${escapeHtml(c.preamble)}</p>`;
+    if (c.assertion) html += `<p class="q-ar-block"><strong>Assertion (A):</strong> ${escapeHtml(c.assertion)}</p>`;
+    if (c.reason)    html += `<p class="q-ar-block"><strong>Reason (R):</strong> ${escapeHtml(c.reason)}</p>`;
   } else if (type === "sequence_arrangement") {
-    if (c.preamble) html += `<p class="q-preamble">${c.preamble}</p>`;
+    if (c.preamble) html += `<p class="q-preamble">${escapeHtml(c.preamble)}</p>`;
     if (Array.isArray(c.items)) {
       html += `<ol class="q-statements">`;
-      c.items.forEach(s => html += `<li>${s.text}</li>`);
+      c.items.forEach(s => html += `<li>${escapeHtml(s.text)}</li>`);
       html += `</ol>`;
     }
-    if (c.sub_question) html += `<p class="q-sub-question">${c.sub_question}</p>`;
+    if (c.sub_question) html += `<p class="q-sub-question">${escapeHtml(c.sub_question)}</p>`;
   } else if (type === "comprehension") {
-    if (c.passage) html += `<div class="q-passage-box">${c.passage}</div>`;
-    if (c.question) html += `<p class="q-sub-question">${c.question}</p>`;
+    if (c.passage)  html += `<div class="q-passage-box">${escapeHtml(c.passage)}</div>`;
+    if (c.question) html += `<p class="q-sub-question">${escapeHtml(c.question)}</p>`;
   } else {
-    html += `<p>${c.text || q.question || JSON.stringify(c)}</p>`;
+    html += `<p>${escapeHtml(c.text || q.question || JSON.stringify(c))}</p>`;
   }
   return `<div class="question-text">${html}</div>`;
 }
@@ -198,7 +208,7 @@ function getOptionsHtml(q) {
     const isCorrect = q.correctAnswer === opt.id;
     return `
       <div class="option-item" data-correct="${isCorrect}">
-        ${opt.id}) ${opt.text}
+        ${escapeHtml(opt.id)}) ${escapeHtml(opt.text)}
       </div>
     `;
   }).join("");
@@ -210,19 +220,19 @@ function getExplanationHtml(q) {
     let html = "";
     blocks.forEach(block => {
       if (block.type === "text") {
-        html += `<p class="exp-text-block" style="margin-top:8px; white-space:pre-wrap;">${block.content}</p>`;
+        html += `<p class="exp-text-block" style="margin-top:8px; white-space:pre-wrap;">${escapeHtml(block.content)}</p>`;
       } else if (block.type === "table") {
         html += `<table class="exp-table" style="margin-top:8px; width:100%; border-collapse:collapse;">`;
         if (Array.isArray(block.headers)) {
           html += `<thead><tr>`;
-          block.headers.forEach(h => html += `<th style="text-align:left; border:1px solid #cbd5e1; padding:4px;">${h}</th>`);
+          block.headers.forEach(h => html += `<th style="text-align:left; border:1px solid #cbd5e1; padding:4px;">${escapeHtml(h)}</th>`);
           html += `</tr></thead>`;
         }
         if (Array.isArray(block.rows)) {
           html += `<tbody>`;
           block.rows.forEach(row => {
             html += `<tr>`;
-            row.forEach(cell => html += `<td style="border:1px solid #cbd5e1; padding:4px;">${cell}</td>`);
+            row.forEach(cell => html += `<td style="border:1px solid #cbd5e1; padding:4px;">${escapeHtml(cell)}</td>`);
             html += `</tr>`;
           });
           html += `</tbody>`;
@@ -232,7 +242,7 @@ function getExplanationHtml(q) {
     });
     return html;
   }
-  return q.explanation ? `<p style="margin-top:8px">${q.explanation}</p>` : '';
+  return q.explanation ? `<p style="margin-top:8px">${escapeHtml(q.explanation)}</p>` : '';
 }
 
 // ============================================================
@@ -274,7 +284,7 @@ function renderBookmarks(questions) {
         ${q.testId ? `<a href="/tests/${q.testId}${q.latestAttemptId ? `?mode=analysis&attemptId=${q.latestAttemptId}&qId=${q.questionId}` : `?qId=${q.questionId}`}" style="font-size: 13px; color: #3182ce; text-decoration: none; font-weight: 500;">View Source Test &rarr;</a>` : ''}
       </div>
       <div class="solution-box">
-        <strong>Correct Answer: ${q.correctAnswer}</strong>
+        <strong>Correct Answer: ${escapeHtml(q.correctAnswer)}</strong>
         ${getExplanationHtml(q)}
       </div>
     `;

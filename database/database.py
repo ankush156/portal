@@ -1,6 +1,7 @@
 import mysql.connector
 from mysql.connector import Error
 from contextlib import contextmanager
+import os
 
 
 @contextmanager
@@ -16,10 +17,10 @@ def get_db_connection():
 
     try:
         conn = mysql.connector.connect(
-            host="localhost",
-            database="Questions",
-            user="root",
-            password="root",
+            host=os.getenv("DB_HOST", "localhost"),
+            database=os.getenv("DB_NAME", "Questions"),
+            user=os.getenv("DB_USER", "root"),
+            password=os.getenv("DB_PASSWORD", "root"),
             charset="utf8mb4",
             collation="utf8mb4_unicode_ci"
         )
@@ -29,6 +30,15 @@ def get_db_connection():
 
         yield conn
 
+    except Exception:
+        # Roll back any uncommitted transaction before closing so a
+        # mid-route failure never leaves the DB in a dirty state.
+        if conn is not None and conn.is_connected():
+            try:
+                conn.rollback()
+            except Exception:
+                pass
+        raise
     finally:
         if conn is not None and conn.is_connected():
             conn.close()

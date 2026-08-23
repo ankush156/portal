@@ -57,12 +57,15 @@ function getEmoji(subject) {
 async function fetchTests() {
   try {
     const res = await fetch('/api/mock-tests');
+    if (!res.ok) throw new Error(`Server error ${res.status}`);
     const data = await res.json();
     allTests = data.mock_tests || [];
     categories = data.categories || [];
     render();
   } catch (err) {
     console.error('Failed to fetch mock tests:', err);
+    emptyState.style.display = 'block';
+    emptyState.textContent = 'Failed to load mock tests. Please refresh the page.';
   }
 }
 
@@ -146,28 +149,84 @@ function buildCards() {
     const hasAttempt = t.attempt_count > 0;
     const card = document.createElement('div');
     card.className = 'test-card';
-    card.innerHTML = `
-      <div class="card-left">
-        <div class="card-title">
-          ${t.mock_name}
-          <span class="badge-free">Free</span>
-        </div>
-        <div class="card-meta">
-          <span class="meta-item">📋 ${t.total_questions} Questions</span>
-          <span class="meta-item">📁 ${t.category}</span>
-          ${hasAttempt ? `<span class="meta-item" style="color: #22c55e;">✓ ${t.attempt_count} attempt${t.attempt_count > 1 ? 's' : ''}</span>` : ''}
-        </div>
-      </div>
-      <div class="card-actions">
-        ${hasAttempt ? `
-          <button class="btn-outline" data-id="${t.mock_test_id}" data-action="reattempt">Reattempt</button>
-          <button class="btn-outline" data-id="${t.mock_test_id}" data-attempt="${t.latest_attempt_id || ''}" data-test="${t.latest_test_id || ''}" data-action="analysis">Analysis</button>
-        ` : `
-          <button class="btn-start" data-id="${t.mock_test_id}" data-action="start">Start Now</button>
-        `}
-        <button class="btn-delete" data-id="${t.mock_test_id}" data-name="${t.mock_name}" data-has-attempt="${hasAttempt}" data-action="delete" title="Delete mock test">&#x1F5D1;</button>
-      </div>
-    `;
+
+    // Build left section safely (textContent prevents XSS)
+    const cardLeft = document.createElement('div');
+    cardLeft.className = 'card-left';
+
+    const cardTitle = document.createElement('div');
+    cardTitle.className = 'card-title';
+    const titleText = document.createElement('span');
+    titleText.textContent = t.mock_name;
+    const freeBadge = document.createElement('span');
+    freeBadge.className = 'badge-free';
+    freeBadge.textContent = 'Free';
+    cardTitle.appendChild(titleText);
+    cardTitle.appendChild(freeBadge);
+
+    const cardMeta = document.createElement('div');
+    cardMeta.className = 'card-meta';
+    const metaQ = document.createElement('span');
+    metaQ.className = 'meta-item';
+    metaQ.textContent = `📋 ${t.total_questions} Questions`;
+    const metaCat = document.createElement('span');
+    metaCat.className = 'meta-item';
+    metaCat.textContent = `📁 ${t.category}`;
+    cardMeta.appendChild(metaQ);
+    cardMeta.appendChild(metaCat);
+    if (hasAttempt) {
+      const metaAttempt = document.createElement('span');
+      metaAttempt.className = 'meta-item';
+      metaAttempt.style.color = '#22c55e';
+      metaAttempt.textContent = `✓ ${t.attempt_count} attempt${t.attempt_count > 1 ? 's' : ''}`;
+      cardMeta.appendChild(metaAttempt);
+    }
+
+    cardLeft.appendChild(cardTitle);
+    cardLeft.appendChild(cardMeta);
+
+    // Build actions section
+    const cardActions = document.createElement('div');
+    cardActions.className = 'card-actions';
+
+    if (hasAttempt) {
+      const reBtn = document.createElement('button');
+      reBtn.className = 'btn-outline';
+      reBtn.textContent = 'Reattempt';
+      reBtn.dataset.id = t.mock_test_id;
+      reBtn.dataset.action = 'reattempt';
+
+      const anaBtn = document.createElement('button');
+      anaBtn.className = 'btn-outline';
+      anaBtn.textContent = 'Analysis';
+      anaBtn.dataset.id = t.mock_test_id;
+      anaBtn.dataset.attempt = t.latest_attempt_id || '';
+      anaBtn.dataset.test = t.latest_test_id || '';
+      anaBtn.dataset.action = 'analysis';
+
+      cardActions.appendChild(reBtn);
+      cardActions.appendChild(anaBtn);
+    } else {
+      const startBtn = document.createElement('button');
+      startBtn.className = 'btn-start';
+      startBtn.textContent = 'Start Now';
+      startBtn.dataset.id = t.mock_test_id;
+      startBtn.dataset.action = 'start';
+      cardActions.appendChild(startBtn);
+    }
+
+    const delBtn = document.createElement('button');
+    delBtn.className = 'btn-delete';
+    delBtn.title = 'Delete mock test';
+    delBtn.textContent = '\u{1F5D1}';
+    delBtn.dataset.id = t.mock_test_id;
+    delBtn.dataset.name = t.mock_name;
+    delBtn.dataset.hasAttempt = hasAttempt;
+    delBtn.dataset.action = 'delete';
+    cardActions.appendChild(delBtn);
+
+    card.appendChild(cardLeft);
+    card.appendChild(cardActions);
     cardsList.appendChild(card);
   });
 
@@ -192,12 +251,17 @@ async function handleCardAction(action, mockTestId, attemptId, testId, mockName,
     }
     try {
       const res = await fetch(`/api/mock-tests/${mockTestId}/start`, { method: 'POST' });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        alert(err.detail || `Failed to start mock test (${res.status}).`);
+        return;
+      }
       const data = await res.json();
       if (data.test_id) {
-        window.location.href = `/tests/${data.test_id}?attemptNo=1`;
+        window.location.href = `/tests/${data.test_id}?attemptNo=${data.next_attempt_no || 1}`;
       }
     } catch (err) {
-      console.error('Failed to start mock test:', err);
+      alert('Network error: ' + err.message);
     }
   } else if (action === 'analysis') {
     if (attemptId) {
@@ -205,7 +269,7 @@ async function handleCardAction(action, mockTestId, attemptId, testId, mockName,
     } else if (testId) {
       window.location.href = `/tests/${testId}?attemptNo=1`;
     } else {
-      console.error('No attempt or test ID available for analysis.');
+      alert('Analysis is not available for this test yet. Please attempt it first.');
     }
   } else if (action === 'delete') {
     pendingDeleteId = mockTestId;

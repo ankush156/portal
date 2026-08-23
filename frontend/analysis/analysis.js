@@ -222,7 +222,7 @@ function renderDonut(correct, incorrect, skipped, total) {
     circle.setAttribute("stroke", color);
     circle.setAttribute("stroke-width", "12");
     circle.setAttribute("stroke-dasharray", `${dash} ${gap}`);
-    circle.setAttribute("stroke-dashoffset", -offset);
+    circle.setAttribute("stroke-dashoffset", offset);
     circle.setAttribute("stroke-linecap", "butt");
 
     svg.appendChild(circle);

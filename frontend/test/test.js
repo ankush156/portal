@@ -426,6 +426,8 @@ function wireEvents() {
         q.userAddedExplanation = text;
         q.userAddedExplanationUpdatedAt = new Date().toISOString();
         loadQuestion();
+      } else {
+        alert('Failed to save note. Please try again.');
       }
     } catch (err) {
       console.error("Failed to save note:", err);
@@ -551,6 +553,8 @@ function stopTimers() {
 
 if (pauseBtn && resumeBtn && pauseOverlay) {
   pauseBtn.addEventListener("click", () => {
+    // Don't allow pausing after the test has been submitted
+    if (submitted) return;
     stopTimers();
     pauseOverlay.style.display = "flex";
   });
@@ -1266,6 +1270,11 @@ function enterFallbackReview() {
   submitBtn.style.display       = "none";
   backHomeBtn.style.display     = "inline-block";
   qModeTag.textContent          = "Analysis Mode (not saved)";
+
+  // Lock controls that only make sense during an active session
+  if (pauseBtn) pauseBtn.style.display = "none";       // can't pause a finished test
+  if (generateMoreBtn) generateMoreBtn.disabled = true; // can't add more questions post-submit
+
   reviewFilter  = "all";
   currentIdx    = 0;
   loadQuestion();

@@ -388,6 +388,7 @@ def create_tables():
 
 
         cursor.close()
+        conn.commit()
 
     print("All tables created (or already exist.)")
 
@@ -408,6 +409,9 @@ def _safe_add_columns(cursor, conn):
         ("attempt_count",    "INT DEFAULT 0"),
     ]
 
+    # Build allowlist from the same source so it never drifts out of sync
+    allowed_columns = {name for name, _ in columns_to_add}
+
     for col_name, col_def in columns_to_add:
         cursor.execute("""
             SELECT COUNT(*)
@@ -418,6 +422,8 @@ def _safe_add_columns(cursor, conn):
         """, (col_name,))
         exists = cursor.fetchone()[0]
         if not exists:
+            # Guard against injection: col_name must be in our static allowlist
+            assert col_name in allowed_columns, f"Unexpected column name: {col_name}"
             cursor.execute(
                 f"ALTER TABLE questions ADD COLUMN {col_name} {col_def}"
             )
@@ -429,6 +435,7 @@ def seed_guest_user():
         cursor = conn.cursor()
         cursor.execute("INSERT IGNORE INTO users (username, name) VALUES ('guest', 'Guest User')")
         cursor.close()
+        conn.commit()
 
 
 # ============================================================

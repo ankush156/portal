@@ -1,9 +1,18 @@
 document.addEventListener("DOMContentLoaded", () => {
   const container = document.getElementById("attempts-container");
   let currentOffset = 0;
-  let currentLimit = 10;
   let isFetching = false;
   let hasMore = true;
+
+  /** Escape HTML special chars to prevent XSS. */
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
 
   let trigger = document.getElementById("infinite-scroll-trigger");
   if (!trigger) {
@@ -32,7 +41,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     try {
-      const actualLimit = offset === 0 ? 10 : 7;
+      const FIRST_LIMIT = 10;
+      const MORE_LIMIT  = 7;
+      const actualLimit = offset === 0 ? FIRST_LIMIT : MORE_LIMIT;
       const res = await fetch(`/api/user/attempts?offset=${offset}&limit=${actualLimit}`);
       if (!res.ok) {
         throw new Error(`Failed to load attempts: ${res.status}`);
@@ -82,7 +93,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     attempts.forEach(attempt => {
-      // Build title
+      // Build title from server data — escape before injection
       let title = "Practice Test";
       if (attempt.mockName) {
         title = attempt.mockName;
@@ -94,57 +105,98 @@ document.addEventListener("DOMContentLoaded", () => {
         if (titleParts.length > 0) title = titleParts.join(" - ");
       }
 
-      // Calculate if it's a good performance (e.g. > 70% accuracy)
       const isGood = attempt.accuracy >= 70;
       const indicatorClass = isGood ? 'good' : 'bad';
-      const bgClass = isGood ? 'bg-good' : 'bg-bad';
-      const statColor = isGood ? 'good' : 'bad';
+      const bgClass        = isGood ? 'bg-good' : 'bg-bad';
+      const statColor      = isGood ? 'good' : 'bad';
 
       const dateObj = new Date(attempt.startedAt);
       const dateStr = dateObj.toLocaleDateString("en-US", { month: "short", day: "numeric" });
-      
-      const maxMarks = attempt.totalQuestions * 2; // Assuming 2 marks per question
-      
-      // Calculate fill percentage based on score (clamped between 0 and 100)
-      const fillPct = Math.min(100, Math.max(0, (attempt.score / maxMarks) * 100));
-      const fillStyle = `--fill-pct: ${fillPct}%;`;
+      const maxMarks = attempt.totalQuestions * 2;
+      const fillPct  = Math.min(100, Math.max(0, (attempt.score / maxMarks) * 100));
 
-      // We don't have actual rank, so we mock it as -/-, but we show the real score
-      const rankStr = `--/-- Rank`;
+      // Build card using DOM API so user-data never touches innerHTML
+      const card = document.createElement('div');
+      card.className = 'attempt-card';
 
-      const cardHTML = `
-        <div class="attempt-card">
-          <div class="card-main ${bgClass}" style="${fillStyle}">
-            <div class="card-indicator ${indicatorClass}"></div>
-            <div class="card-info-wrapper">
-              <div class="card-info">
-                <div class="card-title">${title}</div>
-                <div class="card-stats">
-                  <span class="stat-item ${statColor}">🏆 ${rankStr}</span>
-                  <span class="stat-item ${statColor}">📄 ${attempt.score}/${maxMarks} Marks</span>
-                </div>
-              </div>
-              <div class="card-actions">
-                <button class="action-btn" onclick="window.location.href='/tests/${attempt.testId}?mode=analysis&attemptId=${attempt.attemptId}'">Solution</button>
-                <button class="action-btn" onclick="window.location.href='/analysis/${attempt.attemptId}'">Analysis</button>
-              </div>
-            </div>
-          </div>
-          <div class="card-footer">
-            <div class="footer-left">
-              Attempted on ${dateStr} 
-              <a href="/tests/${attempt.testId}" class="green-link" onclick="return confirm('Are you sure you want to start a new reattempt for this test?');">Reattempt &rarr;</a>
-            </div>
-            <div class="footer-right">
-              <a href="#" class="green-link">&lt; Share</a>
-            </div>
-          </div>
-        </div>
+      const main = document.createElement('div');
+      main.className = `card-main ${bgClass}`;
+      main.style.cssText = `--fill-pct: ${fillPct}%;`;
+
+      const indicator = document.createElement('div');
+      indicator.className = `card-indicator ${indicatorClass}`;
+
+      const infoWrapper = document.createElement('div');
+      infoWrapper.className = 'card-info-wrapper';
+
+      const info = document.createElement('div');
+      info.className = 'card-info';
+
+      const titleEl = document.createElement('div');
+      titleEl.className = 'card-title';
+      titleEl.textContent = title;  // safe: textContent, not innerHTML
+
+      const stats = document.createElement('div');
+      stats.className = 'card-stats';
+      stats.innerHTML = `
+        <span class="stat-item ${statColor}">🏆 --/-- Rank</span>
+        <span class="stat-item ${statColor}">📄 ${escapeHtml(attempt.score)}/${escapeHtml(maxMarks)} Marks</span>
       `;
-      
-      container.insertAdjacentHTML("beforeend", cardHTML);
+
+      info.appendChild(titleEl);
+      info.appendChild(stats);
+
+      const actions = document.createElement('div');
+      actions.className = 'card-actions';
+
+      const solBtn = document.createElement('button');
+      solBtn.className = 'action-btn';
+      solBtn.textContent = 'Solution';
+      solBtn.addEventListener('click', () => {
+        window.location.href = `/tests/${attempt.testId}?mode=analysis&attemptId=${attempt.attemptId}`;
+      });
+
+      const anaBtn = document.createElement('button');
+      anaBtn.className = 'action-btn';
+      anaBtn.textContent = 'Analysis';
+      anaBtn.addEventListener('click', () => {
+        window.location.href = `/analysis/${attempt.attemptId}`;
+      });
+
+      actions.appendChild(solBtn);
+      actions.appendChild(anaBtn);
+      infoWrapper.appendChild(info);
+      infoWrapper.appendChild(actions);
+      main.appendChild(indicator);
+      main.appendChild(infoWrapper);
+
+      const footer = document.createElement('div');
+      footer.className = 'card-footer';
+
+      const footerLeft = document.createElement('div');
+      footerLeft.className = 'footer-left';
+      footerLeft.textContent = `Attempted on ${dateStr} `;
+
+      const reAttemptLink = document.createElement('a');
+      reAttemptLink.className = 'green-link';
+      reAttemptLink.href = `/tests/${attempt.testId}`;
+      reAttemptLink.textContent = 'Reattempt →';
+      reAttemptLink.addEventListener('click', e => {
+        if (!confirm('Are you sure you want to start a new reattempt for this test?')) e.preventDefault();
+      });
+      footerLeft.appendChild(reAttemptLink);
+
+      const footerRight = document.createElement('div');
+      footerRight.className = 'footer-right';
+      footerRight.innerHTML = `<a href="#" class="green-link">&lt; Share</a>`;
+
+      footer.appendChild(footerLeft);
+      footer.appendChild(footerRight);
+      card.appendChild(main);
+      card.appendChild(footer);
+      container.appendChild(card);
     });
   }
 
-  fetchAttempts(currentOffset, currentLimit);
+  fetchAttempts(currentOffset);
 });

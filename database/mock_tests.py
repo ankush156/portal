@@ -20,8 +20,22 @@ def get_all_mock_tests(conn):
                 mt.created_at,
                 s.name AS subject_name,
                 COUNT(ta.attempt_id) AS attempt_count,
-                MAX(ta.attempt_id) AS latest_attempt_id,
-                MAX(t.test_id) AS latest_test_id
+                (
+                    SELECT ta2.attempt_id
+                    FROM test_attempts ta2
+                    JOIN tests t2 ON t2.test_id = ta2.test_id
+                    WHERE t2.mock_test_id = mt.mock_test_id AND ta2.user_id = 1
+                    ORDER BY ta2.started_at DESC
+                    LIMIT 1
+                ) AS latest_attempt_id,
+                (
+                    SELECT t2.test_id
+                    FROM tests t2
+                    JOIN test_attempts ta2 ON t2.test_id = ta2.test_id
+                    WHERE t2.mock_test_id = mt.mock_test_id AND ta2.user_id = 1
+                    ORDER BY ta2.started_at DESC
+                    LIMIT 1
+                ) AS latest_test_id
             FROM mock_tests mt
             JOIN subjects s ON mt.subject_id = s.subject_id
             LEFT JOIN tests t ON t.mock_test_id = mt.mock_test_id

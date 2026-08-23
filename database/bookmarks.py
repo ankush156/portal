@@ -12,8 +12,15 @@ get_bookmarks — returns all bookmark rows for a user, newest first.
 
 def toggle_bookmark(conn, user_id, question_id, test_id=None):
     """
-    Toggles the bookmark for (user_id, question_id).
-    If adding a bookmark, optionally stores the test_id.
+    Atomically toggles the bookmark for (user_id, question_id).
+
+    Uses INSERT ... ON DUPLICATE KEY UPDATE to avoid the SELECT-then-INSERT
+    TOCTOU race condition: two concurrent requests can no longer both read
+    'not bookmarked' and both attempt to INSERT.
+
+    Strategy:
+      - Attempt INSERT. If the row didn't exist → bookmarked (return True).
+      - If ON DUPLICATE KEY fires → row existed → DELETE it (return False).
 
     Returns True  — question is now bookmarked.
     Returns False — bookmark was removed.
@@ -22,37 +29,31 @@ def toggle_bookmark(conn, user_id, question_id, test_id=None):
     cursor = conn.cursor()
 
     try:
+        # Try to insert; if the PK (user_id, question_id) already exists
+        # the ON DUPLICATE KEY clause fires and we mark it for deletion.
         cursor.execute(
             """
-            SELECT 1 FROM question_bookmarks
+            INSERT INTO question_bookmarks (user_id, question_id, test_id)
+            VALUES (%s, %s, %s)
+            ON DUPLICATE KEY UPDATE user_id = user_id
+            """,
+            (user_id, question_id, test_id),
+        )
+
+        # rowcount == 1 → new row inserted (bookmarked)
+        # rowcount == 0 → duplicate key fired, nothing changed yet
+        if cursor.rowcount == 1:
+            return True
+
+        # Duplicate existed — remove the bookmark
+        cursor.execute(
+            """
+            DELETE FROM question_bookmarks
             WHERE user_id = %s AND question_id = %s
             """,
             (user_id, question_id),
         )
-
-        already_bookmarked = cursor.fetchone() is not None
-
-        if already_bookmarked:
-            cursor.execute(
-                """
-                DELETE FROM question_bookmarks
-                WHERE user_id = %s AND question_id = %s
-                """,
-                (user_id, question_id),
-            )
-            bookmarked = False
-        else:
-            cursor.execute(
-                """
-                INSERT INTO question_bookmarks (user_id, question_id, test_id)
-                VALUES (%s, %s, %s)
-                """,
-                (user_id, question_id, test_id),
-            )
-            bookmarked = True
-
-
-        return bookmarked
+        return False
 
     finally:
         cursor.close()

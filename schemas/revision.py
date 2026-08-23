@@ -1,5 +1,5 @@
 from pydantic import Field
-from schemas import CamelModel
+from schemas import CamelModel, QuestionOut
 
 class GenerateRevisionRequest(CamelModel):
     subject_id: int | None = None
@@ -12,3 +12,7 @@ class GenerateRevisionRequest(CamelModel):
     
     question_count: int = Field(10, gt=0, le=100)
     exclude_question_ids: list[str] | None = None
+
+class GenerateRevisionQuestionsResponse(CamelModel):
+    """Response for POST /api/generate-revision-questions."""
+    questions: list[QuestionOut]

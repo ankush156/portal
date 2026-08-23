@@ -25,6 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
   async function fetchFiltersMetadata() {
     try {
       const res = await fetch('/api/filters-metadata');
+      if (!res.ok) throw new Error(`Filters API returned ${res.status}`);
       const data = await res.json();
 
       // Populate asked_in
