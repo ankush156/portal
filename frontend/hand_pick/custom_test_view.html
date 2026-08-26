@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Portal - Custom Test</title>
+  <link rel="stylesheet" href="/static/hand_pick/custom_test_view.css" />
+  <link rel="stylesheet" href="/static/components/sidebar.css" />
+
+  <!-- KaTeX for Math Rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+  <script defer src="/static/katex/katex-init.js"></script>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside id="sidebar-container" class="sidebar"></aside>
+
+  <!-- Main -->
+  <div class="main">
+    <!-- Top bar -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <a href="/hand-pick" class="back-link">&#8592; Hand Pick</a>
+        <span class="topbar-title" id="test-title">Loading...</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn-practice" id="btn-practice" disabled>&#128214; Practice</button>
+        <button class="btn-test" id="btn-test" disabled>&#128221; Take Test</button>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+
+      <!-- Meta bar -->
+      <div class="meta-bar" id="meta-bar">
+        <span class="meta-chip" id="meta-subject"></span>
+        <span class="meta-chip" id="meta-category"></span>
+        <span class="meta-chip" id="meta-count"></span>
+      </div>
+
+      <!-- Questions list -->
+      <div id="questions-list"></div>
+
+      <!-- Empty state -->
+      <div class="empty-state" id="empty-state" style="display:none;">
+        <div class="empty-icon">&#128203;</div>
+        <div class="empty-title">No questions yet</div>
+        <div class="empty-sub">Go to a Mock Test or Practice session and click the <strong>+</strong> button on any question to add it here.</div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- Move Question Modal -->
+  <div class="modal-overlay" id="move-overlay"></div>
+  <div class="modal" id="move-modal">
+    <div class="modal-header">
+      <span class="modal-title">&#8594; Move to Another Test</span>
+      <button class="modal-close" id="move-modal-close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p class="move-hint">Select the destination test:</p>
+      <div class="field">
+        <label for="move-subject">Subject</label>
+        <select id="move-subject"><option value="">-- Select Subject --</option></select>
+      </div>
+      <div class="field">
+        <label for="move-category">Category</label>
+        <select id="move-category" disabled><option value="">-- Select Category --</option></select>
+      </div>
+      <div class="field">
+        <label for="move-test">Test</label>
+        <select id="move-test" disabled><option value="">-- Select Test --</option></select>
+      </div>
+      <div class="modal-error" id="move-error"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" id="move-cancel">Cancel</button>
+      <button class="btn-save" id="move-confirm" disabled>Move</button>
+    </div>
+  </div>
+
+  <!-- Delete Question Confirm -->
+  <div class="confirm-overlay" id="confirm-overlay">
+    <div class="confirm-box">
+      <div class="confirm-title">Remove Question?</div>
+      <div class="confirm-sub" id="confirm-sub">This will remove the question from this test.</div>
+      <div class="confirm-actions">
+        <button class="btn-confirm-cancel" id="confirm-cancel">Cancel</button>
+        <button class="btn-confirm-delete" id="confirm-delete">Remove</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/hand_pick/custom_test_view.js"></script>
+  <script src="/static/components/sidebar.js"></script>
+</body>
+</html>

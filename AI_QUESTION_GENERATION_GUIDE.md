@@ -4,10 +4,15 @@
 
 ## Core Rules
 
-1. **Never use flat strings for complex structures.** Use the appropriate `question_type` (e.g., `match_columns`, `statement_evaluation`, `assertion_reason`).
-2. **Never hardcode HTML or Markdown.** Store the raw text and structure in the JSON fields.
-3. **Always provide an array for `options_json`.**
-4. **Always provide an array for `explanation_json`.**
+1. **Always output a JSON array `[]`.** Even for a single question, the output MUST be wrapped in `[ ]`. The loader script iterates over the array — a bare `{}` object will crash it.
+   ```json
+   [ { ...question... } ]   ✅ correct
+   { ...question... }       ❌ wrong — will crash the loader
+   ```
+2. **Never use flat strings for complex structures.** Use the appropriate `question_type` (e.g., `match_columns`, `statement_evaluation`, `assertion_reason`).
+3. **Never hardcode HTML or Markdown.** Store the raw text and structure in the JSON fields.
+4. **Always provide an array for `options_json`.**
+5. **Always provide an array for `explanation_json`.**
 
 ---
 

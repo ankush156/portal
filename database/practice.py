@@ -224,3 +224,35 @@ def get_practice_session_details(conn, session_id):
         return questions
     finally:
         cursor.close()
+
+
+def create_practice_session_with_questions(conn, user_id, subject_id, question_ids):
+    """
+    Creates a practice session pre-loaded with a specific ordered list of question_ids.
+    Used by the Hand Pick feature so the user can practice their curated custom test.
+    The caller is responsible for shuffling question_ids before calling this.
+    """
+    session_id = str(uuid.uuid4())
+    cursor = conn.cursor()
+    try:
+        cursor.execute(
+            """
+            INSERT INTO practice_sessions
+            (session_id, user_id, subject_id)
+            VALUES (%s, %s, %s)
+            """,
+            (session_id, user_id, subject_id)
+        )
+
+        if question_ids:
+            cursor.executemany(
+                """
+                INSERT INTO practice_session_questions (session_id, question_id)
+                VALUES (%s, %s)
+                """,
+                [(session_id, qid) for qid in question_ids]
+            )
+
+        return session_id
+    finally:
+        cursor.close()

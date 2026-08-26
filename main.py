@@ -33,6 +33,7 @@ from routes.revision import router as revision_router
 from routes.practice import router as practice_router
 from routes.mock_tests import router as mock_tests_router
 from routes.reports import router as reports_router
+from routes.hand_pick import router as hand_pick_router
 
 app = FastAPI(title="Test Portal API")
 
@@ -49,6 +50,7 @@ app.include_router(revision_router)
 app.include_router(practice_router)
 app.include_router(mock_tests_router)
 app.include_router(reports_router)
+app.include_router(hand_pick_router)
 
 @app.get("/")
 def serve_home():
@@ -89,6 +91,14 @@ def serve_mock_tests():
 @app.get("/reports")
 def serve_reports():
     return FileResponse("frontend/reports/reports.html")
+
+@app.get("/hand-pick")
+def serve_hand_pick():
+    return FileResponse("frontend/hand_pick/hand_pick.html")
+
+@app.get("/hand-pick/{custom_mock_test_id}")
+def serve_custom_test_view(custom_mock_test_id: str):
+    return FileResponse("frontend/hand_pick/custom_test_view.html")
 
 
 # Serves every static asset (home.css/js, test.css/js) under

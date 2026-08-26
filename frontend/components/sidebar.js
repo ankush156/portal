@@ -37,6 +37,9 @@ document.addEventListener('DOMContentLoaded', () => {
       <a href="/mock-tests" class="nav-item" data-path="/mock-tests">
         <span class="nav-icon">&#128221;</span> Mock Tests
       </a>
+      <a href="/hand-pick" class="nav-item" data-path="/hand-pick">
+        <span class="nav-icon">&#9997;</span> Hand Pick
+      </a>
     </nav>
 
     <div class="sidebar-spacer"></div>

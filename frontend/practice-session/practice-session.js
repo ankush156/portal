@@ -158,6 +158,11 @@ function wireEvents() {
   generateMoreBtn.addEventListener("click", fetchMoreQuestions);
   backHomeBtn.addEventListener("click", () => (window.location.href = "/practice"));
 
+  // Hand-pick sessions: hide Generate More (questions are fixed)
+  if (sessionId === "handpick") {
+    generateMoreBtn.style.display = "none";
+  }
+
   document.querySelectorAll(".filter-chip").forEach((chip) => {
     chip.addEventListener("click", () => setReviewFilter(chip.dataset.filter, chip));
   });
@@ -236,9 +241,15 @@ function renderQuestionContent(el, q) {
   const type = q.questionType || "standard";
 
   if (type === "standard") {
-    const p = document.createElement("p");
-    p.textContent = c.text || q.question || "";
-    el.appendChild(p);
+    const raw = c.text || q.question || "";
+    raw.split("\n\n").forEach(para => {
+      const p = document.createElement("p");
+      para.split("\n").forEach((line, i) => {
+        if (i > 0) p.appendChild(document.createElement("br"));
+        p.appendChild(document.createTextNode(line));
+      });
+      el.appendChild(p);
+    });
 
   } else if (type === "statement_evaluation") {
     if (c.preamble) {
@@ -445,6 +456,17 @@ function loadQuestion() {
   const q = questions[currentIdx];
   qNumDisplay.textContent = `Question ${currentIdx + 1} of ${questions.length}`;
   renderQuestionContent(questionText, q);
+
+  const askedInTag = document.getElementById("q-asked-in-tag");
+  if (askedInTag) {
+    if (q.askedIn) {
+      askedInTag.textContent = `Asked In: ${q.askedIn}`;
+      askedInTag.style.display = "inline-block";
+    } else {
+      askedInTag.style.display = "none";
+    }
+  }
+
   timeSpentTag.textContent = `Time spent on this question: ${questionTimeSpent[currentIdx]}s`;
   
   if (!submitted) {
@@ -455,6 +477,12 @@ function loadQuestion() {
   const showFeedback = (submitted || (mode === "quiz" && effectiveAnswer !== null));
 
   renderOptions(q, effectiveAnswer, showFeedback);
+
+  // Render math in question text and options (explanation has its own renderMath call)
+  if (window.renderMath) {
+    window.renderMath(questionText);
+    window.renderMath(optionsContainer);
+  }
 
   if (showFeedback && (q.explanation || (q.explanationJson && q.explanationJson.length))) {
     meaningCard.style.display = "block";
@@ -494,6 +522,14 @@ function loadQuestion() {
     nextBtn.style.display = "inline-block";
     generateMoreBtn.style.display = "none";
     nextBtn.disabled = currentIdx === questions.length - 1;
+  }
+
+  // Wire the Hand Pick "+" button to open the modal for this question
+  const hpAddBtn = document.getElementById("hp-add-btn");
+  if (hpAddBtn && q && q.questionId) {
+    hpAddBtn.onclick = () => {
+      if (typeof HandPickModal !== 'undefined') HandPickModal.open(q.questionId);
+    };
   }
 
   renderPalette();
@@ -724,12 +760,15 @@ async function confirmSubmit() {
     }));
 
     try {
-      const res = await fetch("/api/practice/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ sessionId, answers: answersPayload })
-      });
-      if (!res.ok) console.error("Failed to save practice answers");
+      // Hand-pick sessions have no DB session — skip saving answers
+      if (sessionId !== "handpick") {
+        const res = await fetch("/api/practice/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ sessionId, answers: answersPayload })
+        });
+        if (!res.ok) console.error("Failed to save practice answers");
+      }
     } catch (err) {
       console.error("Submit error:", err);
     }
@@ -749,3 +788,6 @@ async function confirmSubmit() {
 }
 
 init();
+
+// Initialize the Hand Pick modal (loads user's custom tests for the "+" button)
+if (typeof HandPickModal !== 'undefined') HandPickModal.init();

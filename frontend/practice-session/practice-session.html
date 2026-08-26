@@ -27,17 +27,26 @@
 
 <body>
 
-  <header>
-    <div class="header-title">
-      <span id="test-title">Practice Session</span>
+  <header class="test-header">
+    <div class="header-left">
+      <div class="header-title-main" id="test-title">Practice Session</div>
     </div>
-    <div class="top-controls">
+    <div class="header-center">
+      <div class="timer-container">
+        <div class="timer-label">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> TIME
+        </div>
+        <div class="timer-value" id="timer-display">00:00:00</div>
+      </div>
+    </div>
+    <div class="header-right">
       <div class="mode-toggle" id="mode-toggle">
         <button class="mode-btn active" id="quiz-mode-btn">Quiz Mode</button>
         <button class="mode-btn" id="test-mode-btn">Test Mode</button>
       </div>
-      <button class="pause-btn" id="pause-btn">⏸ Pause</button>
-      <div class="timer-box" id="timer-display">00:00:00</div>
+      <button class="header-pause-btn" id="pause-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg> Pause
+      </button>
     </div>
   </header>
 
@@ -62,13 +71,17 @@
 
       <div class="workspace-stack">
         <div class="questions-card">
-          <div class="card-header-title">Question</div>
+          <div class="card-header-title">
+            <span>Question</span>
+            <span id="q-asked-in-tag" style="display: none; background: #f1f5f9; color: #475569; padding: 2px 8px; border-radius: 4px; border: 1px solid #cbd5e1; font-size: 0.75rem; font-weight: 600;"></span>
+          </div>
           <div class="question-header">
             <span id="q-num-display">Question 1 of 1</span>
             <div class="question-header-actions">
               <button class="header-action-btn bookmark-btn" id="bookmark-btn">&#9733; Bookmark</button>
               <button class="header-action-btn watch-out-btn" id="watch-out-btn">&#9888; Watch Out</button>
               <button class="header-action-btn report-btn" id="report-btn">&#x1F6A9; Report</button>
+              <button class="header-action-btn hp-btn-add" id="hp-add-btn">&#9997;&#43; Hand Pick</button>
               <span id="q-mode-tag">Practice Mode</span>
             </div>
           </div>
@@ -115,6 +128,8 @@
 
   <link rel="stylesheet" href="/static/practice-session/practice-session.css" />
   <link rel="stylesheet" href="/static/components/report-modal.css" />
+  <link rel="stylesheet" href="/static/components/add-to-handpick-modal.css" />
+  <script src="/static/components/add-to-handpick-modal.js"></script>
   <script src="/static/practice-session/practice-session.js"></script>
   <script src="/static/components/report-modal.js"></script>
   <script src="/static/components/submit-modal.js"></script>

@@ -608,9 +608,15 @@ function renderQuestionContent(el, q) {
   const type = q.questionType || "standard";
 
   if (type === "standard") {
-    const p = document.createElement("p");
-    p.textContent = c.text || q.question || "";
-    el.appendChild(p);
+    const raw = c.text || q.question || "";
+    raw.split("\n\n").forEach(para => {
+      const p = document.createElement("p");
+      para.split("\n").forEach((line, i) => {
+        if (i > 0) p.appendChild(document.createElement("br"));
+        p.appendChild(document.createTextNode(line));
+      });
+      el.appendChild(p);
+    });
 
   } else if (type === "statement_evaluation") {
     if (c.preamble) {
@@ -944,6 +950,14 @@ function loadQuestion() {
   if (clearBtn) {
     const canClear = (activeMode === "normal" && !submitted) || (activeMode === "analysis" && isReattemptActive);
     clearBtn.style.display = canClear ? "inline-block" : "none";
+  }
+
+  // Wire the Hand Pick "+" button to open the modal for this question
+  const hpAddBtn = document.getElementById("hp-add-btn");
+  if (hpAddBtn && q && q.questionId) {
+    hpAddBtn.onclick = () => {
+      if (typeof HandPickModal !== 'undefined') HandPickModal.open(q.questionId);
+    };
   }
 
   renderPalette();
@@ -1341,3 +1355,6 @@ async function generateMoreQuestions() {
 }
 
 init();
+
+// Initialize the Hand Pick modal (loads user's custom tests for the "+" button)
+if (typeof HandPickModal !== 'undefined') HandPickModal.init();

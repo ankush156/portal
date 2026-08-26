@@ -386,11 +386,66 @@ def create_tables():
             )
         """)
 
+        # --------------------------------------------------------
+        # CUSTOM MOCK TESTS (Hand Pick feature)
+        # --------------------------------------------------------
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS custom_mock_tests (
+                custom_mock_test_id CHAR(36) PRIMARY KEY,
+                user_id             INT NOT NULL,
+                name                VARCHAR(500) NOT NULL,
+                category            VARCHAR(255) NOT NULL,
+                subject_id          INT NOT NULL,
+                total_questions     INT NOT NULL DEFAULT 0,
+                created_at          TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+                FOREIGN KEY (user_id)     REFERENCES users(user_id),
+                FOREIGN KEY (subject_id)  REFERENCES subjects(subject_id)
+            )
+        """)
+
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS custom_mock_test_questions (
+                custom_mock_test_id CHAR(36) NOT NULL,
+                question_id         CHAR(36) NOT NULL,
+                added_at            TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+                PRIMARY KEY (custom_mock_test_id, question_id),
+
+                FOREIGN KEY (custom_mock_test_id)
+                    REFERENCES custom_mock_tests(custom_mock_test_id),
+                FOREIGN KEY (question_id)
+                    REFERENCES questions(question_id)
+            )
+        """)
+
+        # Safely add custom_mock_test_id column to the tests table
+        _safe_add_column_to_table(cursor, conn, "tests", "custom_mock_test_id", "CHAR(36) NULL")
 
         cursor.close()
         conn.commit()
 
     print("All tables created (or already exist.)")
+
+
+def _safe_add_column_to_table(cursor, conn, table_name, col_name, col_def):
+    """
+    Generic helper: safely adds a single column to any table if it doesn't exist.
+    Checks information_schema.COLUMNS before issuing ALTER TABLE.
+    """
+    cursor.execute("""
+        SELECT COUNT(*)
+        FROM information_schema.COLUMNS
+        WHERE TABLE_SCHEMA = DATABASE()
+          AND TABLE_NAME   = %s
+          AND COLUMN_NAME  = %s
+    """, (table_name, col_name))
+    exists = cursor.fetchone()[0]
+    if not exists:
+        cursor.execute(
+            f"ALTER TABLE `{table_name}` ADD COLUMN `{col_name}` {col_def}"
+        )
+        print(f"  Added column: {table_name}.{col_name}")
 
 
 def _safe_add_columns(cursor, conn):
@@ -428,6 +483,7 @@ def _safe_add_columns(cursor, conn):
                 f"ALTER TABLE questions ADD COLUMN {col_name} {col_def}"
             )
             print(f"  Added column: {col_name}")
+
 
 
 def seed_guest_user():
