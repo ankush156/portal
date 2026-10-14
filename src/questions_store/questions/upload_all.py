@@ -13,8 +13,8 @@ def main():
     # Directory where this script is located
     current_dir = os.path.dirname(__file__)
     
-    # Get all json files in this directory
-    json_files = glob.glob(os.path.join(current_dir, '*.json'))
+    # Get all json files in this directory (sorted by name)
+    json_files = sorted(glob.glob(os.path.join(current_dir, '*.json')))
     
     # Filter out skip files if any were generated previously
     json_files = [f for f in json_files if not f.endswith('_skip.json')]

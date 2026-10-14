@@ -1,0 +1,3302 @@
+[
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "12. Pliable (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Even"
+      },
+      {
+        "id": "b",
+        "text": "Smooth"
+      },
+      {
+        "id": "c",
+        "text": "Bending"
+      },
+      {
+        "id": "d",
+        "text": "Rigid"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Pliable means easily bent or flexible; easily influenced. The antonym is Rigid."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Rigid (Correct Answer)",
+            "Unable to bend or be forced out of shape; stiff",
+            "Pliable, Flexible, Pliant, Supple, Ductile, Malleable, Adaptable"
+          ],
+          [
+            "Even",
+            "Flat and smooth; equal in number or amount",
+            "Uneven, Rough, Bumpy, Irregular, Lopsided, Skewed, Variable"
+          ],
+          [
+            "Smooth",
+            "Having an even and regular surface without lumps or roughness",
+            "Rough, Coarse, Jagged, Harsh, Uneven, Rugged, Gritty"
+          ],
+          [
+            "Bending",
+            "Shaping into a curve; yielding to pressure",
+            "Stiffening, Hardening, Straightening, Unbending, Inflexible, Unyielding, Rigid"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "13. Recalcitrant (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Servile"
+      },
+      {
+        "id": "b",
+        "text": "Resolute"
+      },
+      {
+        "id": "c",
+        "text": "Resistant"
+      },
+      {
+        "id": "d",
+        "text": "Intransigent"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Recalcitrant means having an obstinately uncooperative attitude toward authority. The antonym is Servile (submissive or fawning)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Servile (Correct Answer)",
+            "Having or showing an excessive willingness to serve or please others",
+            "Recalcitrant, Defiant, Intractable, Unruly, Disobedient, Rebellious, Insubordinate"
+          ],
+          [
+            "Resolute",
+            "Admirably purposeful, determined, and unwavering",
+            "Irresolute, Wavering, Fickle, Vacillating, Hesitant, Indecisive, Timid"
+          ],
+          [
+            "Resistant",
+            "Opposing or withstanding something",
+            "Susceptible, Vulnerable, Receptive, Yielding, Compliant, Submissive, Open"
+          ],
+          [
+            "Intransigent",
+            "Unwilling or refusing to change one's views or to agree",
+            "Flexible, Accommodating, Compromising, Amenable, Pliable, Yielding, Reasonable"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "14. Inexorable (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Servile"
+      },
+      {
+        "id": "b",
+        "text": "Headstrong"
+      },
+      {
+        "id": "c",
+        "text": "Subservient"
+      },
+      {
+        "id": "d",
+        "text": "Yielding"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Inexorable means impossible to stop or prevent; unrelenting and headstrong. The synonym is Headstrong."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Headstrong (Correct Answer)",
+            "Stubbornly willful and determined; unyielding",
+            "Inexorable, Relentless, Unbending, Intractable, Obdurate, Adamant, Obstinate"
+          ],
+          [
+            "Servile",
+            "Excessively willing to please or obey others",
+            "Submissive, Sycophantic, Fawning, Groveling, Subservient, Bootlicking, Cringing"
+          ],
+          [
+            "Subservient",
+            "Prepared to obey others unquestioningly",
+            "Compliant, Docile, Yielding, Dutiful, Obedient, Biddable, Accommodating"
+          ],
+          [
+            "Yielding",
+            "Giving way under pressure; compliant",
+            "Pliable, Flexible, Accommodating, Submissive, Soft, Pliant, Docile"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "15. Compliant (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Servile"
+      },
+      {
+        "id": "b",
+        "text": "Resolute"
+      },
+      {
+        "id": "c",
+        "text": "Resistant"
+      },
+      {
+        "id": "d",
+        "text": "Intransigent"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Compliant means disposed to agree with others or obey rules; subservient. The synonym is Servile."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Servile (Correct Answer)",
+            "Overly submissive and eager to comply with orders",
+            "Compliant, Subservient, Docile, Tractable, Biddable, Obedient, Deferential"
+          ],
+          [
+            "Resolute",
+            "Purposeful, determined, and unwavering",
+            "Tenacious, Staunch, Firm, Steadfast, Unflinching, Decisive, Committed"
+          ],
+          [
+            "Resistant",
+            "Offering resistance to something or refusing to comply",
+            "Defiant, Opposing, Combative, Rebellious, Recalcitrant, Intractable, Obstinate"
+          ],
+          [
+            "Intransigent",
+            "Refusing to compromise or moderate a position",
+            "Stubborn, Inflexible, Adamant, Obdurate, Unyielding, Immovable, Mulish"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "D",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Deceive (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Assist"
+      },
+      {
+        "id": "b",
+        "text": "Betray"
+      },
+      {
+        "id": "c",
+        "text": "Aid"
+      },
+      {
+        "id": "d",
+        "text": "Release"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Deceive means deliberately cause someone to believe something that is not true; mislead or betray. The synonym is Betray."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Betray (Correct Answer)",
+            "Be disloyal to; mislead or break faith with",
+            "Deceive, Dupe, Hoodwink, Bamboozle, Swindle, Delude, Cozen"
+          ],
+          [
+            "Assist",
+            "Help someone, typically by doing a share of the work",
+            "Aid, Support, Help, Facilitate, Back, Foster, Bolster"
+          ],
+          [
+            "Aid",
+            "Help or support given to someone",
+            "Assistance, Relief, Succor, Support, Helping hand, Benefit, Patronage"
+          ],
+          [
+            "Release",
+            "Allow or enable to escape from confinement; set free",
+            "Liberate, Free, Discharge, Unshackle, Emancipate, Unbind, Deliver"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "D",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Dupe (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Pretend"
+      },
+      {
+        "id": "b",
+        "text": "Betray"
+      },
+      {
+        "id": "c",
+        "text": "Delude"
+      },
+      {
+        "id": "d",
+        "text": "Support"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Dupe means deceive or trick someone. The antonym is Support (to protect or stand by honestly)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Support (Correct Answer)",
+            "Bear all or part of the weight of; give assistance to",
+            "Dupe, Trick, Deceive, Cheat, Swindle, Defraud, Delude"
+          ],
+          [
+            "Pretend",
+            "Speak and act so as to make it appear that something is the case when it is not",
+            "Be honest, Reveal, Unmask, Disclose, Expose, Substantiate, Validate"
+          ],
+          [
+            "Betray",
+            "Expose one's country, a group, or a person to danger by treacherously giving information",
+            "Defend, Protect, Support, Guard, Uphold, Champion, Shield"
+          ],
+          [
+            "Delude",
+            "Make someone believe something that is not true",
+            "Enlighten, Disabuse, Guide, Inform, Reveal, Clarify, Expose"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "B",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Beguile (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Disenchant"
+      },
+      {
+        "id": "b",
+        "text": "Deceive"
+      },
+      {
+        "id": "c",
+        "text": "Hasten"
+      },
+      {
+        "id": "d",
+        "text": "Repulse"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Beguile means charm or enchant someone, often in a deceptive way; trick. The synonym is Deceive."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Deceive (Correct Answer)",
+            "Cause someone to believe what is not true; trick",
+            "Beguile, Delude, Hoodwink, Mislead, Dupe, Cheat, Trick"
+          ],
+          [
+            "Disenchant",
+            "Free from illusion or false belief",
+            "Disabuse, Enlighten, Undeceive, Disillusion, Awaken, Free, Reveal"
+          ],
+          [
+            "Hasten",
+            "Be quick to do something; move with haste",
+            "Hurry, Accelerate, Rush, Speed, Quicken, Expedite, Spurt"
+          ],
+          [
+            "Repulse",
+            "Drive back an attack by force; cause repulsion",
+            "Repel, Rebuff, Resist, Reject, Repugn, Check, Ward off"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Swindle (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Fraud"
+      },
+      {
+        "id": "b",
+        "text": "Ride"
+      },
+      {
+        "id": "c",
+        "text": "Threat"
+      },
+      {
+        "id": "d",
+        "text": "Observe"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Swindle means use deception to deprive someone of money or possessions; fraud. The synonym is Fraud."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Fraud (Correct Answer)",
+            "Wrongful or criminal deception intended to result in financial gain",
+            "Swindle, Scam, Ruse, Hoax, Extortion, Deceit, Embezzlement"
+          ],
+          [
+            "Ride",
+            "Sit on and control the movement of an animal or vehicle",
+            "Drive, Journey, Cruise, Travel, Tour, Commute, Steer"
+          ],
+          [
+            "Threat",
+            "A statement of an intention to inflict pain, injury, or damage",
+            "Menace, Intimidation, Warning, Danger, Peril, Hazard, Risk"
+          ],
+          [
+            "Observe",
+            "Notice or perceive something and register it as significant",
+            "Witness, Watch, Monitor, Inspect, Scrutinize, View, Notice"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Perjure (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Collaborate"
+      },
+      {
+        "id": "b",
+        "text": "Corroborate"
+      },
+      {
+        "id": "c",
+        "text": "Collide"
+      },
+      {
+        "id": "d",
+        "text": "Hoodwink"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Perjure means willfully tell an untruth when giving evidence under oath; deceive. The synonym is Hoodwink."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Hoodwink (Correct Answer)",
+            "Deceive or trick someone through lies or pretenses",
+            "Perjure, Delude, Cozen, Bamboozle, Swindle, Cheat, Dupe"
+          ],
+          [
+            "Collaborate",
+            "Work jointly on an activity or project",
+            "Cooperate, Partner, Conspire, Team up, Assist, Combine, Coordinate"
+          ],
+          [
+            "Corroborate",
+            "Confirm or give support to a statement or theory",
+            "Confirm, Verify, Validate, Authenticate, Endorse, Substantiate, Ratify"
+          ],
+          [
+            "Collide",
+            "Hit by accident when moving",
+            "Crash, Bump, Clash, Smash, Impact, Strike, Hit"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Prevaricate (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Delude"
+      },
+      {
+        "id": "b",
+        "text": "Urge"
+      },
+      {
+        "id": "c",
+        "text": "Abandon"
+      },
+      {
+        "id": "d",
+        "text": "Request"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Prevaricate means speak or act in an evasive way; deceive. The synonym is Delude."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Delude (Correct Answer)",
+            "Make someone believe what is not true; mislead or equivocate",
+            "Prevaricate, Deceive, Mislead, Trick, Beguile, Dupe, Hoodwink"
+          ],
+          [
+            "Urge",
+            "Try earnestly or persistently to persuade someone to do something",
+            "Exhort, Press, Encourage, Prompt, Impel, Goad, Spur"
+          ],
+          [
+            "Abandon",
+            "Cease to support or look after; desert",
+            "Desert, Forsake, Relinquish, Leave, Renounce, Disown, Discard"
+          ],
+          [
+            "Request",
+            "An act of asking politely or formally for something",
+            "Ask, Petition, Solicit, Appeal, Entreat, Beg, Implore"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Circumvent (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Oppose"
+      },
+      {
+        "id": "b",
+        "text": "Disprove"
+      },
+      {
+        "id": "c",
+        "text": "Affirm"
+      },
+      {
+        "id": "d",
+        "text": "Invalidate"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Circumvent means find a way around an obstacle, or bypass/nullify rules deceitfully. The antonym is Affirm (to validate, uphold, or establish)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Affirm (Correct Answer)",
+            "State as a fact strongly; uphold or confirm",
+            "Circumvent, Bypass, Evade, Dodge, Sidestep, Elude, Circumscribe"
+          ],
+          [
+            "Oppose",
+            "Disapprove of and attempt to prevent",
+            "Support, Endorse, Back, Uphold, Champion, Encourage, Promote"
+          ],
+          [
+            "Disprove",
+            "Prove that something is false",
+            "Prove, Validate, Confirm, Substantiate, Verify, Corroborate, Demonstrate"
+          ],
+          [
+            "Invalidate",
+            "Make an argument, statement, or theory unsound or null",
+            "Validate, Authorize, Legitimise, Sanction, Ratify, Uphold, Enact"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "H",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Hoodwinked (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Coerced"
+      },
+      {
+        "id": "b",
+        "text": "Threatened"
+      },
+      {
+        "id": "c",
+        "text": "Guided"
+      },
+      {
+        "id": "d",
+        "text": "Deceived"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Hoodwinked means deceived or tricked. The synonym is Deceived."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Deceived (Correct Answer)",
+            "Misled or cheated through trickery",
+            "Hoodwinked, Duped, Swindled, Deluded, Tricked, Cozened, Bamboozled"
+          ],
+          [
+            "Coerced",
+            "Persuaded to do something by using force or threats",
+            "Forced, Compelled, Pressured, Constrained, Obligated, Impelled, Bulldozed"
+          ],
+          [
+            "Threatened",
+            "Felt endangered or intimidated by someone",
+            "Menaced, Intimidated, Endangered, Warned, Bullied, Jeopardized, Browbeaten"
+          ],
+          [
+            "Guided",
+            "Directed or influenced in behavior or conduct",
+            "Led, Steered, Directed, Escorted, Counseled, Mentored, Piloted"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "9. Ruse (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Cozen"
+      },
+      {
+        "id": "b",
+        "text": "Extort"
+      },
+      {
+        "id": "c",
+        "text": "Enlighten"
+      },
+      {
+        "id": "d",
+        "text": "Decoy"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Ruse means an action intended to deceive someone; a trick. The antonym is Enlighten (to give greater knowledge and truth)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Enlighten (Correct Answer)",
+            "Give someone greater knowledge, clarity, and truth",
+            "Ruse, Trick, Hoax, Stratagem, Wile, Artifice, Subterfuge"
+          ],
+          [
+            "Cozen",
+            "Trick or deceive someone",
+            "Undeceive, Clarify, Reveal, Disabuse, Guide, Inform, Enlighten"
+          ],
+          [
+            "Extort",
+            "Obtain something by force, threats, or other unfair means",
+            "Donate, Give, Bestow, Yield, Relinquish, Grant, Present"
+          ],
+          [
+            "Decoy",
+            "A person or thing used to mislead or lure someone into a trap",
+            "Truth, Honest lead, Straightforwardness, Guide, Sincerity, Reality, Warning"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "T",
+    "question_type": "standard",
+    "content_json": {
+      "text": "10. Testify (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Defraud"
+      },
+      {
+        "id": "b",
+        "text": "Validate"
+      },
+      {
+        "id": "c",
+        "text": "Ease"
+      },
+      {
+        "id": "d",
+        "text": "Banter"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Testify means give evidence as a witness in a court of law; speak the truth. The antonym is Defraud (to cheat or give false representation)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Defraud (Correct Answer)",
+            "Illegally obtain money or goods by deception; cheat or perjure",
+            "Testify, Attest, Validate, Corroborate, Affirm, Confirm, Swear"
+          ],
+          [
+            "Validate",
+            "Check or prove the validity or accuracy of something",
+            "Invalidate, Refute, Nullify, Discredit, Disprove, Negate, Void"
+          ],
+          [
+            "Ease",
+            "Absence of difficulty or effort; make less severe",
+            "Worsen, Aggravate, Burden, Complicate, Impede, Bother, Hinder"
+          ],
+          [
+            "Banter",
+            "The playful and friendly exchange of teasing remarks",
+            "Seriousness, Gravity, Flattery, Solemnity, Praise, Respect, Formality"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Pugnacious (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Succulent"
+      },
+      {
+        "id": "b",
+        "text": "Germane"
+      },
+      {
+        "id": "c",
+        "text": "Sagacious"
+      },
+      {
+        "id": "d",
+        "text": "Truculent"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Pugnacious means eager or quick to argue, quarrel, or fight. The synonym is Truculent."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Truculent (Correct Answer)",
+            "Eager or quick to argue or fight; aggressively defiant",
+            "Pugnacious, Belligerent, Bellicose, Combative, Contentious, Quarrelsome, Feisty"
+          ],
+          [
+            "Succulent",
+            "Tender, juicy, and tasty",
+            "Juicy, Luscious, Moist, Mouthwatering, Flavoursome, Delectable, Savoury"
+          ],
+          [
+            "Germane",
+            "Relevant to a subject under consideration",
+            "Pertinent, Applicable, Relevant, Apposite, Material, Appropriate, Fitting"
+          ],
+          [
+            "Sagacious",
+            "Having or showing keen mental discernment and good judgment",
+            "Wise, Prudent, Astute, Discerning, Judicious, Shrewd, Insightful"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "F",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Fractious (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Chirpy"
+      },
+      {
+        "id": "b",
+        "text": "Peevish"
+      },
+      {
+        "id": "c",
+        "text": "Radiant"
+      },
+      {
+        "id": "d",
+        "text": "Jaunty"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Fractious means irritable and quarrelsome; bad-tempered. The synonym is Peevish."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Peevish (Correct Answer)",
+            "Having or showing an irritable and bad-tempered disposition",
+            "Fractious, Testy, Petulant, Grumpy, Cantankerous, Snappish, Crabby"
+          ],
+          [
+            "Chirpy",
+            "Cheerful and lively",
+            "Brisk, Cheerful, Buoyant, Sunny, Joyful, Sprightly, Peppy"
+          ],
+          [
+            "Radiant",
+            "Sending out light; shining or glowing brightly with joy",
+            "Luminous, Glowing, Beaming, Shining, Brilliant, Sparkling, Resplendent"
+          ],
+          [
+            "Jaunty",
+            "Having or expressing a lively, cheerful, and self-confident manner",
+            "Spirited, Perky, Breezy, Dashing, Buoyant, Carefree, Cheerful"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Cantankerous(ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Blissful"
+      },
+      {
+        "id": "b",
+        "text": "Gloomy"
+      },
+      {
+        "id": "c",
+        "text": "Mourning"
+      },
+      {
+        "id": "d",
+        "text": "Nascent"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Cantankerous means bad-tempered, argumentative, and uncooperative. The antonym is Blissful (extremely happy and cheerful)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Blissful (Correct Answer)",
+            "Extremely happy; full of joy and serene peace",
+            "Cantankerous, Grumpy, Irascible, Contentious, Crabby, Grouchy, Surly"
+          ],
+          [
+            "Gloomy",
+            "Dark or poorly lit, or feeling distressed and pessimistic",
+            "Bright, Cheerful, Optimistic, Sunny, Buoyant, Joyous, Radiant"
+          ],
+          [
+            "Mourning",
+            "The expression of sorrow for someone's death; grieving",
+            "Rejoicing, Celebrating, Jubilation, Exultation, Triumph, Merriment, Revelry"
+          ],
+          [
+            "Nascent",
+            "Just coming into existence and beginning to display future potential",
+            "Mature, Dying, Ancient, Declining, Extinct, Waning, Decaying"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "T",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Testy(Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Petulant"
+      },
+      {
+        "id": "b",
+        "text": "Sorrowful"
+      },
+      {
+        "id": "c",
+        "text": "Faithful"
+      },
+      {
+        "id": "d",
+        "text": "Delightful"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Testy means easily irritated; irritable and impatient. The synonym is Petulant."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Petulant (Correct Answer)",
+            "Childishly sulky or bad-tempered; irritable",
+            "Testy, Peevish, Snappish, Fractious, Querulous, Waspish, Choleric"
+          ],
+          [
+            "Sorrowful",
+            "Feeling or showing grief or sorrow",
+            "Mournful, Sad, Doleful, Dejected, Melancholy, Woeful, Despondent"
+          ],
+          [
+            "Faithful",
+            "Remaining loyal and steadfast",
+            "Loyal, Devoted, Staunch, True, Constant, Dependable, Trustworthy"
+          ],
+          [
+            "Delightful",
+            "Causing great pleasure or charm",
+            "Charming, Pleasant, Enchanting, Captivating, Lovely, Enjoyable, Sweet"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "G",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Genial (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Surly"
+      },
+      {
+        "id": "b",
+        "text": "Optimistic"
+      },
+      {
+        "id": "c",
+        "text": "Positive"
+      },
+      {
+        "id": "d",
+        "text": "Cheerful"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Genial means friendly and cheerful. The antonym is Surly (bad-tempered and unfriendly)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Surly (Correct Answer)",
+            "Bad-tempered and unfriendly; churlish",
+            "Genial, Affable, Cordial, Amiable, Warm, Cheerful, Friendly"
+          ],
+          [
+            "Optimistic",
+            "Hopeful and confident about the future",
+            "Pessimistic, Gloomy, Cynical, Despondent, Bleak, Hopeless, Defeatist"
+          ],
+          [
+            "Positive",
+            "Constructive, optimistic, or confident",
+            "Negative, Destructive, Unfavorable, Critical, Hostile, Adverse, Opposing"
+          ],
+          [
+            "Cheerful",
+            "Noticeably happy and optimistic",
+            "Sad, Sullen, Morose, Melancholy, Glum, Depressed, Woebegone"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Amiable (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Loving"
+      },
+      {
+        "id": "b",
+        "text": "Welcoming"
+      },
+      {
+        "id": "c",
+        "text": "Affectionate"
+      },
+      {
+        "id": "d",
+        "text": "Churlish"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Amiable means having or displaying a friendly and pleasant manner. The antonym is Churlish."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Churlish (Correct Answer)",
+            "Rude in a mean-spirited and surly way; bad-tempered",
+            "Amiable, Friendly, Courteous, Polite, Gracious, Genial, Affable"
+          ],
+          [
+            "Loving",
+            "Feeling or showing love or great care",
+            "Cold, Uncaring, Hateful, Spiteful, Malicious, Callous, Detached"
+          ],
+          [
+            "Welcoming",
+            "Friendly or making one feel welcome",
+            "Unfriendly, Hostile, Inhospitable, Forbidding, Cool, Chilly, Stand-offish"
+          ],
+          [
+            "Affectionate",
+            "Readily feeling or showing fondness or tenderness",
+            "Aloof, Distant, Cold, Indifferent, Harsh, Dispassionate, Unresponsive"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "G",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Gregarious (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Grouchy"
+      },
+      {
+        "id": "b",
+        "text": "Friendly"
+      },
+      {
+        "id": "c",
+        "text": "Affable"
+      },
+      {
+        "id": "d",
+        "text": "Aloof"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Gregarious means fond of company; sociable and friendly. In this exercise on temperament, Grouchy (grumpy and irritable) is given as the antonym."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Grouchy (Correct Answer)",
+            "Irritable and bad-tempered; grumbling",
+            "Gregarious, Sociable, Friendly, Convivial, Genial, Good-natured, Companionable"
+          ],
+          [
+            "Friendly",
+            "Kind, pleasant, or affectionate toward others",
+            "Hostile, Unfriendly, Antagonistic, Cold, Belligerent, Nasty, Unwelcoming"
+          ],
+          [
+            "Affable",
+            "Friendly, good-natured, or easy to talk to",
+            "Unapproachable, Snobbish, Haughty, Surly, Cantankerous, Gruff, Rude"
+          ],
+          [
+            "Aloof",
+            "Not friendly or forthcoming; cool and distant",
+            "Warm, Sociable, Outgoing, Approachable, Friendly, Gregarious, Affectionate"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Amicable (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Generous"
+      },
+      {
+        "id": "b",
+        "text": "Friendly"
+      },
+      {
+        "id": "c",
+        "text": "Harsh"
+      },
+      {
+        "id": "d",
+        "text": "Proud"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Amicable means characterized by friendly goodwill and peaceable relations. The synonym is Friendly."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Friendly (Correct Answer)",
+            "Kind and pleasant; showing goodwill",
+            "Amicable, Cordial, Affable, Genial, Amiable, Harmonious, Neighborly"
+          ],
+          [
+            "Generous",
+            "Showing a readiness to give more than is necessary",
+            "Munificent, Bountiful, Altruistic, Charitable, Magnanimous, Unselfish, Benevolent"
+          ],
+          [
+            "Harsh",
+            "Unpleasantly rough or jarring to the senses; severe",
+            "Severe, Strict, Rigorous, Drastic, Cruel, Abrasive, Grim"
+          ],
+          [
+            "Proud",
+            "Feeling deep pleasure or satisfaction as a result of one's achievements",
+            "Arrogant, Haughty, Conceited, Vain, Pompous, Supercilious, Overbearing"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "9. Choleric (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Excited"
+      },
+      {
+        "id": "b",
+        "text": "Sociable"
+      },
+      {
+        "id": "c",
+        "text": "Introvert"
+      },
+      {
+        "id": "d",
+        "text": "Querulous"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Choleric means bad-tempered or irritable. The synonym is Querulous (complaining or petulant in an irritated manner)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Querulous (Correct Answer)",
+            "Complaining in a petulant or whining manner; irritable",
+            "Choleric, Testy, Peevish, Cantankerous, Petulant, Fractious, Crabby"
+          ],
+          [
+            "Excited",
+            "Very enthusiastic and eager",
+            "Thrilled, Animated, Exhilarated, Agitated, Overjoyed, Keen, Eager"
+          ],
+          [
+            "Sociable",
+            "Willing to talk and engage in activities with other people",
+            "Gregarious, Friendly, Convivial, Affable, Outgoing, Communicative, Cordial"
+          ],
+          [
+            "Introvert",
+            "A shy, reticent person focused on internal thoughts",
+            "Reticent, Reserved, Shy, Introspective, Quiet, Withdrawn, Contemplative"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "10. Affable(ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Aggravate"
+      },
+      {
+        "id": "b",
+        "text": "Sardonic"
+      },
+      {
+        "id": "c",
+        "text": "Handy"
+      },
+      {
+        "id": "d",
+        "text": "Amicable"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Affable means friendly, good-natured, or easy to talk to. The antonym is Sardonic (grimly mocking, cynical, or biting in hostility)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Sardonic (Correct Answer)",
+            "Grimly mocking or cynical; biting and unfriendly",
+            "Affable, Genial, Cordial, Amiable, Warm, Gracious, Benevolent"
+          ],
+          [
+            "Aggravate",
+            "Make a problem or injury worse or more serious",
+            "Alleviate, Soothe, Assuage, Mitigate, Calm, Ease, Relieve"
+          ],
+          [
+            "Handy",
+            "Convenient to handle or use; useful",
+            "Inconvenient, Cumbersome, Unhandy, Awkward, Clumsy, Useless, Inept"
+          ],
+          [
+            "Amicable",
+            "Characterized by friendliness and absence of discord",
+            "Hostile, Combative, Belligerent, Contentious, Antagonistic, Quarrelsome, Bitter"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "J",
+    "question_type": "standard",
+    "content_json": {
+      "text": "11. Jovial(ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Cheerful"
+      },
+      {
+        "id": "b",
+        "text": "Petulant"
+      },
+      {
+        "id": "c",
+        "text": "Buoyant"
+      },
+      {
+        "id": "d",
+        "text": "Convivial"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Jovial means cheerful and friendly. The antonym is Petulant (childishly sulky or bad-tempered)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Petulant (Correct Answer)",
+            "Childishly sulky, bad-tempered, or irritable",
+            "Jovial, Cheerful, Convivial, Merry, Good-humored, Buoyant, Genial"
+          ],
+          [
+            "Cheerful",
+            "Noticeably happy and optimistic",
+            "Gloomy, Glum, Morose, Melancholy, Doleful, Depressed, Crestfallen"
+          ],
+          [
+            "Buoyant",
+            "Cheerful and optimistic; able or apt to stay afloat",
+            "Despondent, Dejected, Heavy, Depressed, Sinking, Downcast, Glum"
+          ],
+          [
+            "Convivial",
+            "Cheerful, friendly, and lively; fond of feasting",
+            "Solitary, Aloof, Sullen, Sour, Introverted, Gloomy, Anti-social"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "M",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Mercurial (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Interchangeable"
+      },
+      {
+        "id": "b",
+        "text": "Predictable"
+      },
+      {
+        "id": "c",
+        "text": "Permanent"
+      },
+      {
+        "id": "d",
+        "text": "Volatile"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Mercurial means subject to sudden or unpredictable changes of mood or mind; volatile. The synonym is Volatile."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Volatile (Correct Answer)",
+            "Liable to change rapidly and unpredictably",
+            "Mercurial, Fickle, Capricious, Erratic, Unstable, Flighty, Variable"
+          ],
+          [
+            "Interchangeable",
+            "Apparent or capable of being put or used in place of each other",
+            "Equivalent, Commutable, Identical, Exchangeable, Substitutable, Synonymous, Matching"
+          ],
+          [
+            "Predictable",
+            "Able to be predicted; easily foreseen",
+            "Anticipated, Expected, Foreseeable, Reliable, Dependable, Certain, Regular"
+          ],
+          [
+            "Permanent",
+            "Lasting or intended to last or remain unchanged indefinitely",
+            "Enduring, Perpetual, Lasting, Everlasting, Stable, Constant, Fixed"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "F",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Fickle (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Constant"
+      },
+      {
+        "id": "b",
+        "text": "Temperamental"
+      },
+      {
+        "id": "c",
+        "text": "Salacious"
+      },
+      {
+        "id": "d",
+        "text": "Bereaved"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Fickle means changing frequently, especially as regards one's loyalties or interests; temperamental. The synonym is Temperamental."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Temperamental (Correct Answer)",
+            "Having a tendency to erratic or unpredictable moods",
+            "Fickle, Capricious, Mercurial, Moody, Volatile, Vacillating, Inconstant"
+          ],
+          [
+            "Constant",
+            "Occurring continuously over a period of time; steadfast",
+            "Perpetual, Incessant, Unceasing, Continuous, Steady, Resolute, Persistent"
+          ],
+          [
+            "Salacious",
+            "Having or conveying undue or inappropriate interest in sexual matters",
+            "Lascivious, Lewd, Lustful, Licentious, Obscene, Ribald, Prurient"
+          ],
+          [
+            "Bereaved",
+            "Deprived of a close relation or friend through their death",
+            "Grieving, Mourning, Bereft, Sorrowing, Stricken, Afflicted, Sad"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "V",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Volatile (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Subtle"
+      },
+      {
+        "id": "b",
+        "text": "Erratic"
+      },
+      {
+        "id": "c",
+        "text": "Flighty"
+      },
+      {
+        "id": "d",
+        "text": "Certain"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Volatile means liable to change rapidly and unpredictably. The antonym is Certain (dependable, predictable, and steady)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Certain (Correct Answer)",
+            "Known for sure; established beyond doubt and steady",
+            "Volatile, Unpredictable, Erratic, Capricious, Inconstant, Fickle, Shifting"
+          ],
+          [
+            "Subtle",
+            "So delicate or precise as to be difficult to analyze",
+            "Obvious, Blatant, Crude, Gross, Clear, Overt, Prominent"
+          ],
+          [
+            "Erratic",
+            "Not even or regular in pattern or movement; unpredictable",
+            "Consistent, Regular, Predictable, Stable, Steady, Methodical, Even"
+          ],
+          [
+            "Flighty",
+            "Fickle and irresponsible; capricious",
+            "Reliable, Sensible, Grounded, Steady, Dependable, Serious, Firm"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "W",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Whimsical (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Wanton"
+      },
+      {
+        "id": "b",
+        "text": "Respectful"
+      },
+      {
+        "id": "c",
+        "text": "Humiliated"
+      },
+      {
+        "id": "d",
+        "text": "Capricious"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Whimsical means acting or behaving in a capricious or unpredictable manner. The synonym is Capricious."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Capricious (Correct Answer)",
+            "Given to sudden and unaccountable changes of mood or behavior",
+            "Whimsical, Fickle, Mercurial, Volatile, Impulsive, Erratic, Variable"
+          ],
+          [
+            "Wanton",
+            "Deliberate and unprovoked; sexually unrestrained",
+            "Malicious, Spiteful, Lewd, Promiscuous, Willful, Gratuitous, Reckless"
+          ],
+          [
+            "Respectful",
+            "Feeling or showing deference and respect",
+            "Deferential, Reverent, Polite, Courteous, Considerate, Civil, Attentive"
+          ],
+          [
+            "Humiliated",
+            "Made to feel ashamed and foolish",
+            "Embarrassed, Mortified, Demeaned, Chagrined, Degraded, Crushed, Ashamed"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "F",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Fickle (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Crafty"
+      },
+      {
+        "id": "b",
+        "text": "Flighty"
+      },
+      {
+        "id": "c",
+        "text": "Erratic"
+      },
+      {
+        "id": "d",
+        "text": "Stable"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Fickle means changing frequently; capricious and inconstant. The antonym is Stable."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Stable (Correct Answer)",
+            "Not likely to change or fail; firmly established",
+            "Fickle, Capricious, Mercurial, Inconstant, Variable, Flighty, Fluctuating"
+          ],
+          [
+            "Crafty",
+            "Clever at achieving one's aims by indirect or deceitful methods",
+            "Honest, Candid, Guileless, Naive, Frank, Direct, Sincere"
+          ],
+          [
+            "Flighty",
+            "Fickle and irresponsible",
+            "Steadfast, Constant, Sensible, Reliable, Grounded, Steady, Serious"
+          ],
+          [
+            "Erratic",
+            "Unpredictable and inconsistent",
+            "Consistent, Regular, Methodical, Steady, Systematic, Predictable, Uniform"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "W",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Wavering (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Sickly"
+      },
+      {
+        "id": "b",
+        "text": "Drenching"
+      },
+      {
+        "id": "c",
+        "text": "Fluctuating"
+      },
+      {
+        "id": "d",
+        "text": "Unconvincing"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Wavering means moving in a quivering way; hesitating or fluctuating between choices. The synonym is Fluctuating."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Fluctuating (Correct Answer)",
+            "Rising and falling irregularly; shifting",
+            "Wavering, Vacillating, Oscillating, Hesitating, Faltering, Shifting, Swaying"
+          ],
+          [
+            "Sickly",
+            "Often ill; looking unhealthy",
+            "Frail, Unhealthy, Ailing, Feeble, Infirm, Peaked, Weak"
+          ],
+          [
+            "Drenching",
+            "Wetting thoroughly; soaking",
+            "Soaking, Sousing, Saturating, Deluging, Imbueing, Inundating, Flooding"
+          ],
+          [
+            "Unconvincing",
+            "Not seeming true or real; not making you believe something",
+            "Incredible, Dubious, Specious, Implausible, Questionable, Weak, Flawed"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Constant (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Steady"
+      },
+      {
+        "id": "b",
+        "text": "Fickle"
+      },
+      {
+        "id": "c",
+        "text": "Pitiful"
+      },
+      {
+        "id": "d",
+        "text": "Reflective"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Constant means remaining firm, steadfast, or unchanging. The synonym is Steady."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Steady (Correct Answer)",
+            "Firmly fixed, supported, or balanced; regular and unchanging",
+            "Constant, Steadfast, Firm, Stable, Unwavering, Reliable, Fixed"
+          ],
+          [
+            "Fickle",
+            "Changing frequently as regards one's loyalties or interests",
+            "Capricious, Changeable, Inconstant, Variable, Mercurial, Volatile, Faithless"
+          ],
+          [
+            "Pitiful",
+            "Deserving or arousing pity; pathetic",
+            "Pathetic, Woeful, Miserable, Distressing, Heartbreaking, Abject, Piteous"
+          ],
+          [
+            "Reflective",
+            "Providing a reflection, or characterized by deep thought",
+            "Thoughtful, Pensive, Contemplative, Meditative, Deliberative, Cogitating, Philosophical"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Steady (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Constant"
+      },
+      {
+        "id": "b",
+        "text": "Shaky"
+      },
+      {
+        "id": "c",
+        "text": "Dedicate"
+      },
+      {
+        "id": "d",
+        "text": "Tabular"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Steady means firmly fixed or unwavering. The antonym is Shaky."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Shaky (Correct Answer)",
+            "Shaking or trembling; unstable or tottering",
+            "Steady, Stable, Firm, Solid, Secure, Balanced, Fixed"
+          ],
+          [
+            "Constant",
+            "Occurring continuously over a period of time; steadfast",
+            "Inconstant, Irregular, Sporadic, Fitful, Intermittent, Broken, Fluctuating"
+          ],
+          [
+            "Dedicate",
+            "Devote time, effort, or oneself to a particular task or purpose",
+            "Withhold, Desecrate, Divert, Misuse, Neglect, Discard, Forsake"
+          ],
+          [
+            "Tabular",
+            "Organized or arranged in a table or flat form",
+            "Amorphous, Unstructured, Disorganized, Chaotic, Non-linear, Random, Asymmetrical"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "9. Certain (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Approval"
+      },
+      {
+        "id": "b",
+        "text": "Doubtful"
+      },
+      {
+        "id": "c",
+        "text": "Predictable"
+      },
+      {
+        "id": "d",
+        "text": "Cautious"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Certain means able to be firmly relied on to happen or be the case; predictable. The synonym is Predictable."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Predictable (Correct Answer)",
+            "Able to be anticipated or known in advance; reliable",
+            "Certain, Sure, Reliable, Dependable, Anticipated, Foreseen, Established"
+          ],
+          [
+            "Approval",
+            "The belief that someone or something is good or acceptable",
+            "Endorsement, Sanction, Consent, Acceptance, Favor, Blessing, Commendation"
+          ],
+          [
+            "Doubtful",
+            "Feeling uncertain about something; questionable",
+            "Dubious, Uncertain, Hesitant, Skeptical, Suspicious, Questionable, Tentative"
+          ],
+          [
+            "Cautious",
+            "Careful to avoid potential problems or dangers",
+            "Prudent, Wary, Circumspect, Vigilant, Guarded, Heedful, Chary"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Strange (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Events"
+      },
+      {
+        "id": "b",
+        "text": "Normal"
+      },
+      {
+        "id": "c",
+        "text": "Mundane"
+      },
+      {
+        "id": "d",
+        "text": "peculiar"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Strange means unusual or surprising; difficult to understand. The synonym is peculiar."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "peculiar (Correct Answer)",
+            "Different to what is normal or expected; strange",
+            "Strange, Bizarre, Odd, Weird, Eccentric, Curious, Outlandish"
+          ],
+          [
+            "Events",
+            "Things that happen, especially of importance",
+            "Occurrences, Happenings, Incidents, Episodes, Affairs, Phenomena, Milestones"
+          ],
+          [
+            "Normal",
+            "Conforming to a standard; usual, typical, or expected",
+            "Standard, Typical, Usual, Conventional, Regular, Ordinary, Common"
+          ],
+          [
+            "Mundane",
+            "Lacking interest or excitement; dull or worldly",
+            "Banal, Monotonous, Humdrum, Ordinary, Pedestrian, Tedious, Prosaic"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Peculiar (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Atypical"
+      },
+      {
+        "id": "b",
+        "text": "Common"
+      },
+      {
+        "id": "c",
+        "text": "Jovial"
+      },
+      {
+        "id": "d",
+        "text": "Neat"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Peculiar means unusual or different from what is normal. The synonym is Atypical."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Atypical (Correct Answer)",
+            "Not representative of a type, group, or class; unusual",
+            "Peculiar, Anomalous, Nonconforming, Aberrant, Exceptional, Rare, Eccentric"
+          ],
+          [
+            "Common",
+            "Occurring, found, or done often; widespread",
+            "Everyday, Ubiquitous, Routine, Prevalent, Frequent, Universal, General"
+          ],
+          [
+            "Jovial",
+            "Cheerful and friendly; full of high spirits",
+            "Merry, Joyous, Convivial, Cheerful, Buoyant, Sunny, Radiant"
+          ],
+          [
+            "Neat",
+            "Arranged in an orderly, tidy way",
+            "Tidy, Orderly, Trim, Spick-and-span, Methodical, Immaculate, Shipshape"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "W",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Weird (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Apparent"
+      },
+      {
+        "id": "b",
+        "text": "Normal"
+      },
+      {
+        "id": "c",
+        "text": "Abnormal"
+      },
+      {
+        "id": "d",
+        "text": "Wide"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Weird means suggesting something supernatural; unearthly or strange. The antonym is Normal."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Normal (Correct Answer)",
+            "Conforming to a standard; usual or regular",
+            "Weird, Bizarre, Strange, Eccentric, Outlandish, Queer, Unusual"
+          ],
+          [
+            "Apparent",
+            "Clearly visible or understood; obvious",
+            "Hidden, Obscure, Unclear, Inconspicuous, Ambiguous, Concealed, Latent"
+          ],
+          [
+            "Abnormal",
+            "Deviating from what is normal or usual, typically in a way that is undesirable",
+            "Normal, Typical, Standard, Conventional, Ordinary, Regular, Healthy"
+          ],
+          [
+            "Wide",
+            "Of great or more than average width",
+            "Narrow, Slender, Slim, Tight, Restricted, Confined, Cramped"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Preposterous (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Outrageous"
+      },
+      {
+        "id": "b",
+        "text": "Flashy"
+      },
+      {
+        "id": "c",
+        "text": "Imaginative"
+      },
+      {
+        "id": "d",
+        "text": "Dreamy"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Preposterous means contrary to reason or common sense; utterly absurd or outrageous. The synonym is Outrageous."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Outrageous (Correct Answer)",
+            "Shockingly bad or excessive; wildly unreasonable",
+            "Preposterous, Absurd, Ludicrous, Bizarre, Incredible, Senseless, Foolish"
+          ],
+          [
+            "Flashy",
+            "Ostentatiously attractive or impressive",
+            "Showy, Gaudy, Garish, Ostentatious, Tawdry, Glitzy, Loud"
+          ],
+          [
+            "Imaginative",
+            "Having or showing creativity or inventiveness",
+            "Creative, Inventive, Original, Ingenious, Resourceful, Inspired, Visionary"
+          ],
+          [
+            "Dreamy",
+            "Pleasantly relaxing; indulging in daydreams",
+            "Visionary, Ethereal, Vague, Pensive, Fanciful, Idealistic, Quixotic"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Eccentric (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Middle"
+      },
+      {
+        "id": "b",
+        "text": "Ecological"
+      },
+      {
+        "id": "c",
+        "text": "Peculiar"
+      },
+      {
+        "id": "d",
+        "text": "Elusive"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Eccentric means unconventional and slightly strange; peculiar. The synonym is Peculiar."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Peculiar (Correct Answer)",
+            "Distinctive, strange, or unconventional",
+            "Eccentric, Odd, Quirky, Bizarre, Idiosyncratic, Outlandish, Abnormal"
+          ],
+          [
+            "Middle",
+            "At an equal distance from the extremities; central",
+            "Central, Median, Intermediate, Halfway, Midpoint, Center, Neutral"
+          ],
+          [
+            "Ecological",
+            "Relating to or concerned with the relation of living organisms to one another and to their surroundings",
+            "Environmental, Biological, Organic, Green, Conservationist, Natural, Eco-friendly"
+          ],
+          [
+            "Elusive",
+            "Difficult to find, catch, or achieve",
+            "Evasive, Slippery, Ambiguous, Subtle, Fugitive, Tricky, Inaccessible"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "L",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Ludicrous (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Introvert"
+      },
+      {
+        "id": "b",
+        "text": "Bizarre"
+      },
+      {
+        "id": "c",
+        "text": "Astute"
+      },
+      {
+        "id": "d",
+        "text": "Intrinsic"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Ludicrous means so foolish, unreasonable, or out of place as to be amusing; ridiculous or bizarre. The synonym is Bizarre."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Bizarre (Correct Answer)",
+            "Very strange or unusual, especially so as to cause interest or amusement",
+            "Ludicrous, Absurd, Preposterous, Ridiculous, Outlandish, Farfetched, Weird"
+          ],
+          [
+            "Introvert",
+            "A person who is energized by time alone and often reserved",
+            "Reticent, Solitary, Recluse, Withdrawn, Inward-looking, Quiet, Diffident"
+          ],
+          [
+            "Astute",
+            "Having or showing an ability to accurately assess situations",
+            "Shrewd, Sharp, Keen, Discerning, Insightful, Perceptive, Sagacious"
+          ],
+          [
+            "Intrinsic",
+            "Belonging naturally; essential",
+            "Inherent, Innate, Congenital, Fundamental, Essential, Built-in, Constituent"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Absurd (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Eerie"
+      },
+      {
+        "id": "b",
+        "text": "Zany"
+      },
+      {
+        "id": "c",
+        "text": "Realistic"
+      },
+      {
+        "id": "d",
+        "text": "Odd"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Absurd means wildly unreasonable, illogical, or inappropriate. The antonym is Realistic."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Realistic (Correct Answer)",
+            "Representing things in a way that is accurate and true to life; sensible",
+            "Absurd, Ridiculous, Preposterous, Senseless, Irrational, Ludicrous, Outlandish"
+          ],
+          [
+            "Eerie",
+            "Strange and frightening",
+            "Ordinary, Natural, Familiar, Comforting, Normal, Cheerful, Reassuring"
+          ],
+          [
+            "Zany",
+            "Amusingly unconventional and idiosyncratic",
+            "Serious, Conventional, Sedate, Grave, Solemn, Staid, Normal"
+          ],
+          [
+            "Odd",
+            "Differing in nature from what is ordinary, usual, or expected",
+            "Even, Regular, Normal, Typical, Common, Ordinary, Usual"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. illogical (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Unfavourable"
+      },
+      {
+        "id": "b",
+        "text": "Absurd"
+      },
+      {
+        "id": "c",
+        "text": "Biased"
+      },
+      {
+        "id": "d",
+        "text": "Factual"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Illogical means lacking sense or clear, sound reasoning. The synonym is Absurd."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Absurd (Correct Answer)",
+            "Wildly unreasonable or illogical",
+            "Illogical, Irrational, Nonsensical, Preposterous, Senseless, Fallacious, Baseless"
+          ],
+          [
+            "Unfavourable",
+            "Expressing or showing a lack of approval or support; adverse",
+            "Adverse, Inauspicious, Hostile, Negative, Damaging, Disadvantageous, Detrimental"
+          ],
+          [
+            "Biased",
+            "Unfairly prejudiced for or against someone or something",
+            "Prejudiced, Partial, One-sided, Partisan, Bigoted, Discriminatory, Warped"
+          ],
+          [
+            "Factual",
+            "Concerned with what is actually the case rather than interpretations",
+            "True, Accurate, Verifiable, Authentic, Exact, Objective, Proven"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "U",
+    "question_type": "standard",
+    "content_json": {
+      "text": "9. Unusual (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Questionable"
+      },
+      {
+        "id": "b",
+        "text": "Rare"
+      },
+      {
+        "id": "c",
+        "text": "Commonplace"
+      },
+      {
+        "id": "d",
+        "text": "Fantastic"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Unusual means not habitually or commonly occurring or done. The antonym is Commonplace."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Commonplace (Correct Answer)",
+            "Not unusual; ordinary and everyday",
+            "Unusual, Extraordinary, Rare, Remarkable, Novel, Bizarre, Exceptional"
+          ],
+          [
+            "Questionable",
+            "Doubtful as regards truth or quality",
+            "Undoubted, Certain, Proven, Indisputable, Flawless, Trustworthy, Reliable"
+          ],
+          [
+            "Rare",
+            "Not occurring very often; seldom found",
+            "Abundant, Common, Frequent, Plentiful, Prevalent, Rampant, Everyday"
+          ],
+          [
+            "Fantastic",
+            "Extraordinarily good or attractive; fanciful",
+            "Ordinary, Poor, Inferior, Common, Mundane, Boring, Average"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "O",
+    "question_type": "standard",
+    "content_json": {
+      "text": "10.Offbeat (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Conventional"
+      },
+      {
+        "id": "b",
+        "text": "Freaky"
+      },
+      {
+        "id": "c",
+        "text": "Unique"
+      },
+      {
+        "id": "d",
+        "text": "Weird"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Offbeat means unconventional or unusual. The antonym is Conventional."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Conventional (Correct Answer)",
+            "Based on or in accordance with what is generally done; traditional",
+            "Offbeat, Unconventional, Quirky, Bohemian, Eccentric, Outlandish, Novel"
+          ],
+          [
+            "Freaky",
+            "Very strange or unusual",
+            "Normal, Typical, Ordinary, Standard, Conventional, Average, Regular"
+          ],
+          [
+            "Unique",
+            "Being the only one of its kind; unlike anything else",
+            "Common, Ordinary, Plentiful, Frequent, Standard, Widespread, Replicated"
+          ],
+          [
+            "Weird",
+            "Suggesting something supernatural; strange or bizarre",
+            "Familiar, Normal, Ordinary, Plain, Routine, Standard, Natural"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "B",
+    "question_type": "standard",
+    "content_json": {
+      "text": "11. Bizarre (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Strange"
+      },
+      {
+        "id": "b",
+        "text": "Happy"
+      },
+      {
+        "id": "c",
+        "text": "Weird"
+      },
+      {
+        "id": "d",
+        "text": "Usual"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Bizarre means very strange or unusual. The antonym is Usual."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Usual (Correct Answer)",
+            "Habitually or typically occurring or done; customary",
+            "Bizarre, Strange, Eccentric, Grotesque, Outlandish, Extraordinary, Freakish"
+          ],
+          [
+            "Strange",
+            "Unusual or surprising in a way that is unsettling or hard to understand",
+            "Familiar, Ordinary, Normal, Regular, Common, Customary, Plain"
+          ],
+          [
+            "Happy",
+            "Feeling or showing pleasure or contentment",
+            "Sad, Sorrowful, Dejected, Miserable, Morose, Melancholy, Despondent"
+          ],
+          [
+            "Weird",
+            "Very strange; uncanny",
+            "Usual, Ordinary, Natural, Normal, Expected, Typical, Conventional"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "Q",
+    "question_type": "standard",
+    "content_json": {
+      "text": "12. Queer (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Valid"
+      },
+      {
+        "id": "b",
+        "text": "Strange"
+      },
+      {
+        "id": "c",
+        "text": "Ordinary"
+      },
+      {
+        "id": "d",
+        "text": "Expedite"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Queer means strange or odd from a conventional perspective. The synonym is Strange."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Strange (Correct Answer)",
+            "Different from what is familiar, usual, or normal",
+            "Queer, Peculiar, Odd, Bizarre, Unusual, Eccentric, Curious"
+          ],
+          [
+            "Valid",
+            "Having a sound basis in logic or fact; legally binding",
+            "Legitimate, Authentic, Sound, Convincing, Reasonable, Genuine, Lawful"
+          ],
+          [
+            "Ordinary",
+            "With no special or distinctive features; normal",
+            "Average, Commonplace, Typical, Routine, Standard, Everyday, Regular"
+          ],
+          [
+            "Expedite",
+            "Make an action or process happen sooner or be accomplished more quickly",
+            "Accelerate, Quicken, Speed, Hasten, Rush, Promote, Advance"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "G",
+    "question_type": "standard",
+    "content_json": {
+      "text": "13.Grotesque (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Monstrous"
+      },
+      {
+        "id": "b",
+        "text": "Attractive"
+      },
+      {
+        "id": "c",
+        "text": "Distorted"
+      },
+      {
+        "id": "d",
+        "text": "Ugly"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Grotesque means comically or repulsively ugly or distorted. The antonym is Attractive."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Attractive (Correct Answer)",
+            "Pleasing or appealing to the eye; charming",
+            "Grotesque, Ugly, Monstrous, Deformed, Hideous, Misshapen, Repulsive"
+          ],
+          [
+            "Monstrous",
+            "Having the ugly or frightening appearance of a monster",
+            "Beautiful, Lovely, Charming, Delightful, Fair, Pleasant, Comely"
+          ],
+          [
+            "Distorted",
+            "Pulled or twisted out of shape; contorted",
+            "Harmonious, Symmetrical, Straight, True, Balanced, Proportionate, Regular"
+          ],
+          [
+            "Ugly",
+            "Unpleasant or repulsive, especially in appearance",
+            "Handsome, Gorgeous, Pretty, Elegant, Splendid, Beautiful, Alluring"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "14. Anomalous (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Endemic"
+      },
+      {
+        "id": "b",
+        "text": "Outlandish"
+      },
+      {
+        "id": "c",
+        "text": "Customary"
+      },
+      {
+        "id": "d",
+        "text": "Alien"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Anomalous means deviating from what is standard, normal, or expected. The antonym is Customary."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Customary (Correct Answer)",
+            "According to the customs or usual practices; habitual and standard",
+            "Anomalous, Irregular, Abnormal, Atypical, Eccentric, Unusual, Aberrant"
+          ],
+          [
+            "Endemic",
+            "Regularly found among particular people or in a certain area",
+            "Foreign, Alien, Imported, Invasive, Exotic, Non-native, Sporadic"
+          ],
+          [
+            "Outlandish",
+            "Looking or sounding bizarre or unfamiliar",
+            "Familiar, Ordinary, Native, Conventional, Standard, Usual, Normal"
+          ],
+          [
+            "Alien",
+            "Belonging to a foreign country or unfamiliar world",
+            "Native, Indigenous, Local, Inherent, Domestic, Familiar, Internal"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "Q",
+    "question_type": "standard",
+    "content_json": {
+      "text": "15. Quaint (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Reckless"
+      },
+      {
+        "id": "b",
+        "text": "Strange"
+      },
+      {
+        "id": "c",
+        "text": "Hasty"
+      },
+      {
+        "id": "d",
+        "text": "Cautious"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Quaint means attractively unusual or old-fashioned; strange. The synonym is Strange."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Strange (Correct Answer)",
+            "Unusual or atypical; different from the ordinary",
+            "Quaint, Curious, Peculiar, Whimsical, Eccentric, Outlandish, Picturesque"
+          ],
+          [
+            "Reckless",
+            "Heedless of danger or consequences; rash",
+            "Rash, Careless, Foolhardy, Precipitate, Imprudent, Audacious, Headlong"
+          ],
+          [
+            "Hasty",
+            "Done with excessive speed or urgency; hurried",
+            "Hurried, Swift, Impetuous, Rash, Sudden, Fleeting, Cursory"
+          ],
+          [
+            "Cautious",
+            "Careful to avoid potential problems or dangers",
+            "Chary, Circumspect, Wary, Vigilant, Prudent, Guarded, Discreet"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "16. Aberrant (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Peculiar"
+      },
+      {
+        "id": "b",
+        "text": "Respectful"
+      },
+      {
+        "id": "c",
+        "text": "Prudent"
+      },
+      {
+        "id": "d",
+        "text": "Halcyon"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Aberrant means departing from an accepted standard or normal sensible conduct. The antonym is Prudent (acting with or showing care and sound judgment)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Prudent (Correct Answer)",
+            "Acting with or showing care and thought for the future; sensible and sound",
+            "Aberrant, Deviant, Errant, Abnormal, Eccentric, Unsound, Irrational"
+          ],
+          [
+            "Peculiar",
+            "Different to what is normal or expected; strange",
+            "Ordinary, Standard, Familiar, Regular, Common, Customary, Typical"
+          ],
+          [
+            "Respectful",
+            "Feeling or showing deference and respect",
+            "Insolent, Disrespectful, Impudent, Rude, Churlish, Scornful, Derisive"
+          ],
+          [
+            "Halcyon",
+            "Denoting a period of time in the past that was idyllically happy and peaceful",
+            "Turbulent, Stormy, Miserable, Disturbed, Agitated, Chaotic, Unhappy"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  }
+]

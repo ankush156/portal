@@ -1,0 +1,3302 @@
+[
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "U",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Urge (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Reply"
+      },
+      {
+        "id": "b",
+        "text": "Refuse"
+      },
+      {
+        "id": "c",
+        "text": "Protest"
+      },
+      {
+        "id": "d",
+        "text": "Appeal"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Urge means try earnestly or persistently to persuade someone to do something; appeal. The synonym is Appeal."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Appeal (Correct Answer)",
+            "Make a serious or urgent request to someone; urge",
+            "Urge, Entreat, Plead, Implore, Beseech, Exhort, Prompt"
+          ],
+          [
+            "Reply",
+            "Say something in response to something someone has said",
+            "Answer, Respond, Acknowledge, Rejoin, Retort, Counter, Feedback"
+          ],
+          [
+            "Refuse",
+            "Indicate or show that one is not willing to do something",
+            "Decline, Reject, Spurn, Turn down, Dismiss, Deny, Veto"
+          ],
+          [
+            "Protest",
+            "A statement or action expressing disapproval of or objection to something",
+            "Complain, Object, Dissent, Demur, Remonstrate, Challenge, Dispute"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Appeal (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Charm"
+      },
+      {
+        "id": "b",
+        "text": "Challenge"
+      },
+      {
+        "id": "c",
+        "text": "Bloom"
+      },
+      {
+        "id": "d",
+        "text": "Growth"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Appeal means the quality of being attractive or interesting; charm. The synonym is Charm."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Charm (Correct Answer)",
+            "The power or quality of delighting, attracting, or fascinating others",
+            "Appeal, Allure, Attraction, Fascination, Magnetism, Glamour, Enchantment"
+          ],
+          [
+            "Challenge",
+            "A call to take part in a contest or fight; test of ability",
+            "Confrontation, Dare, Provocation, Trial, Test, Gauntlet, Obstacle"
+          ],
+          [
+            "Bloom",
+            "A beautiful flower, or the state of flourishing health",
+            "Flower, Blossom, Flourish, Thrive, Glow, Efflorescence, Prime"
+          ],
+          [
+            "Growth",
+            "The process of increasing in physical size or development",
+            "Expansion, Development, Increase, Enlargement, Augmentation, Progress, Rise"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Solicit (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Degrade"
+      },
+      {
+        "id": "b",
+        "text": "Pretend"
+      },
+      {
+        "id": "c",
+        "text": "Request"
+      },
+      {
+        "id": "d",
+        "text": "Complicate"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Solicit means ask for or try to obtain something from someone; request. The synonym is Request."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Request (Correct Answer)",
+            "An act of asking politely or formally for something",
+            "Solicit, Seek, Petition, Beg, Entreat, Appeal, Implore"
+          ],
+          [
+            "Degrade",
+            "Treat or regard someone with contempt or disrespect; lower in quality",
+            "Demean, Humiliate, Disgrace, Lower, Debase, Corrupt, Demote"
+          ],
+          [
+            "Pretend",
+            "Behave so as to make it appear that something is the case when it is not",
+            "Feign, Simulate, Fake, Dissemble, Fabricate, Affect, Camouflage"
+          ],
+          [
+            "Complicate",
+            "Make something more difficult or confusing",
+            "Confound, Entangle, Involve, Muddle, Perplex, Obscure, Tangle"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Compel (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Allow"
+      },
+      {
+        "id": "b",
+        "text": "Stop"
+      },
+      {
+        "id": "c",
+        "text": "Give"
+      },
+      {
+        "id": "d",
+        "text": "Obligate"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Compel means force or oblige someone to do something; obligate. The synonym is Obligate."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Obligate (Correct Answer)",
+            "Bind or compel someone legally or morally",
+            "Compel, Force, Coerce, Constrain, Require, Impel, Necessitate"
+          ],
+          [
+            "Allow",
+            "Give the necessary time or opportunity for; permit",
+            "Permit, Sanction, Authorize, Grant, Consent, Warrant, Tolerate"
+          ],
+          [
+            "Stop",
+            "Come to an end; prevent action",
+            "Halt, Cease, Terminate, Pause, Conclude, Discontinue, Suspend"
+          ],
+          [
+            "Give",
+            "Freely transfer the possession of something to someone",
+            "Bestow, Grant, Present, Accord, Donate, Provide, Confer"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "9. Remonstrate (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Pray"
+      },
+      {
+        "id": "b",
+        "text": "Snatch"
+      },
+      {
+        "id": "c",
+        "text": "Demonstrate"
+      },
+      {
+        "id": "d",
+        "text": "Repress"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Remonstrate means make a forcefully reproachful protest. In this exercise on entreating vs. protesting, Pray (to earnestly beseech or petition) is the antonym."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Pray (Correct Answer)",
+            "Address a solemn request or expression of thanksgiving; entreat humbly",
+            "Remonstrate, Protest, Complain, Expostulate, Object, Challenge, Criticize"
+          ],
+          [
+            "Snatch",
+            "Quickly seize something in a rude or eager way",
+            "Bestow, Deliver, Release, Relinquish, Surrender, Yield, Give"
+          ],
+          [
+            "Demonstrate",
+            "Clearly show the existence or truth of something",
+            "Hide, Conceal, Disguise, Obscure, Misrepresent, Mask, Cover"
+          ],
+          [
+            "Repress",
+            "Subdue someone or something by force; suppress",
+            "Express, Release, Liberate, Encourage, Vent, Foster, Unleash"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "10. We need to (protest) against this policy.(Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Perk"
+      },
+      {
+        "id": "b",
+        "text": "Ascent"
+      },
+      {
+        "id": "c",
+        "text": "Supplicate"
+      },
+      {
+        "id": "d",
+        "text": "Validate"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Protest means express an objection to what someone has said or done. The antonym is Supplicate (ask or beg for something earnestly or humbly)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Supplicate (Correct Answer)",
+            "Ask or beg for something earnestly or humbly; submit a plea",
+            "Protest, Object, Defy, Oppose, Revolt, Resist, Rebel"
+          ],
+          [
+            "Perk",
+            "Become or make more cheerful, lively, or interesting",
+            "Droop, Wither, Deject, Despond, Fade, Decline, Weaken"
+          ],
+          [
+            "Ascent",
+            "A climb or walk to the summit of a mountain or hill",
+            "Descent, Fall, Plunge, Drop, Decline, Sink, Slide"
+          ],
+          [
+            "Validate",
+            "Check or prove the validity or accuracy of something",
+            "Invalidate, Refute, Nullify, Disprove, Cancel, Discredit, Negate"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Ethical (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Discord"
+      },
+      {
+        "id": "b",
+        "text": "Joyous"
+      },
+      {
+        "id": "c",
+        "text": "Mourning"
+      },
+      {
+        "id": "d",
+        "text": "Immoral"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Ethical means relating to moral principles or the branch of knowledge dealing with these; moral. The antonym is Immoral."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Immoral (Correct Answer)",
+            "Not conforming to accepted standards of morality; unprincipled",
+            "Ethical, Moral, Virtuous, Righteous, Honest, Upright, Principled"
+          ],
+          [
+            "Discord",
+            "Disagreement between people",
+            "Harmony, Accord, Concord, Agreement, Unity, Consensus, Peace"
+          ],
+          [
+            "Joyous",
+            "Full of happiness and joy",
+            "Mournful, Sad, Gloomy, Despondent, Depressed, Woeful, Glum"
+          ],
+          [
+            "Mourning",
+            "The expression of sorrow for someone's death",
+            "Celebrating, Rejoicing, Jubilant, Triumphant, Exultant, Merry, Cheerful"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Conscientious (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Savage"
+      },
+      {
+        "id": "b",
+        "text": "Casual"
+      },
+      {
+        "id": "c",
+        "text": "Carefree"
+      },
+      {
+        "id": "d",
+        "text": "Sedulous"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Conscientious means wishing to do one's work or duty thoroughly; dedicated and sedulous. The synonym is Sedulous."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Sedulous (Correct Answer)",
+            "Showing dedication and diligence; conscientious",
+            "Conscientious, Diligent, Scrupulous, Meticulous, Painstaking, Assiduous, Rigorous"
+          ],
+          [
+            "Savage",
+            "Fierce, violent, and uncontrolled",
+            "Fierce, Ferocious, Wild, Untamed, Brutal, Barbaric, Vicious"
+          ],
+          [
+            "Casual",
+            "Relaxed and unconcerned; informal",
+            "Informal, Carefree, Unconcerned, Nonchalant, Offhand, Spontaneous, Relaxed"
+          ],
+          [
+            "Carefree",
+            "Free from anxiety or responsibility",
+            "Untroubled, Lighthearted, Blithe, Breezy, Cheerful, Easygoing, Serene"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "F",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Forthright (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Artless"
+      },
+      {
+        "id": "b",
+        "text": "Uninhibited"
+      },
+      {
+        "id": "c",
+        "text": "Prudish"
+      },
+      {
+        "id": "d",
+        "text": "Bumpkin"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Forthright denotes direct and honest moral character. In this exercise on puritanical conduct, Prudish is matched as embodying strict moral restraint."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Prudish (Correct Answer)",
+            "Having or revealing a tendency to be easily shocked by matters of a sexual or moral nature; puritanical",
+            "Forthright, Puritanical, Scrupulous, Strait-laced, Proper, Prim, Moralistic"
+          ],
+          [
+            "Artless",
+            "Without guile or deception; natural",
+            "Guileless, Naive, Innocent, Sincere, Candid, Genuine, Frank"
+          ],
+          [
+            "Uninhibited",
+            "Expressing one's feelings or thoughts unselfconsciously",
+            "Free, Spontaneous, Unrestrained, Wild, Unreserved, Open, Carefree"
+          ],
+          [
+            "Bumpkin",
+            "An unsophisticated or socially awkward person from the countryside",
+            "Yokel, Rustic, Clodhopper, Boor, Rube, Hayseed, Oaf"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Priggish (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Adroit"
+      },
+      {
+        "id": "b",
+        "text": "Unkind"
+      },
+      {
+        "id": "c",
+        "text": "Forthright"
+      },
+      {
+        "id": "d",
+        "text": "Reprobate"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Priggish means self-righteously moralistic and superior. The antonym is Reprobate (an unprincipled, immoral person)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Reprobate (Correct Answer)",
+            "An unprincipled person; immoral and wicked",
+            "Priggish, Puritanical, Righteous, Virtuous, Scrupulous, Moral, Strait-laced"
+          ],
+          [
+            "Adroit",
+            "Clever or skillful in using the hands or mind",
+            "Clumsy, Inept, Awkward, Maladroit, Inexpert, Bumbling, Ungainly"
+          ],
+          [
+            "Unkind",
+            "Inconsiderate and harsh to others",
+            "Kind, Considerate, Benevolent, Compassionate, Gentle, Generous, Caring"
+          ],
+          [
+            "Forthright",
+            "Direct and outspoken; straightforward",
+            "Evasive, Deceitful, Disingenuous, Misleading, Equivocal, Ambiguous, Dishonest"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Aboveboard (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Dishonest"
+      },
+      {
+        "id": "b",
+        "text": "Upright"
+      },
+      {
+        "id": "c",
+        "text": "Unjust"
+      },
+      {
+        "id": "d",
+        "text": "Indecent"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Aboveboard means legitimate, honest, and open; upright. The synonym is Upright."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Upright (Correct Answer)",
+            "Strictly honorable or honest; aboveboard",
+            "Aboveboard, Honest, Forthright, Principled, Virtuous, Scrupulous, Ethical"
+          ],
+          [
+            "Dishonest",
+            "Behaving or prone to behave in an untrustworthy, deceitful way",
+            "Fraudulent, Corrupt, Cheating, Untruthful, Crooked, Shifty, Crafty"
+          ],
+          [
+            "Unjust",
+            "Not based on or behaving according to what is morally right and fair",
+            "Unfair, Biased, Inequitable, One-sided, Prejudiced, Partisan, Bigoted"
+          ],
+          [
+            "Indecent",
+            "Not conforming with generally accepted standards of behavior",
+            "Immodest, Obscene, Vulgar, Lewd, Coarse, Unseemly, Improper"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "V",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Vicious (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Unfortunate"
+      },
+      {
+        "id": "b",
+        "text": "Virtuous"
+      },
+      {
+        "id": "c",
+        "text": "Sinful"
+      },
+      {
+        "id": "d",
+        "text": "Baneful"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Vicious means deliberately cruel or violent; immoral. The antonym is Virtuous."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Virtuous (Correct Answer)",
+            "Having or showing high moral standards; righteous",
+            "Vicious, Immoral, Corrupt, Sinful, Wicked, Depraved, Nefarious"
+          ],
+          [
+            "Unfortunate",
+            "Having or marked by bad fortune; unlucky",
+            "Fortunate, Lucky, Blessed, Auspicious, Favored, Prosperous, Charmed"
+          ],
+          [
+            "Sinful",
+            "Wicked and immoral; committing sin",
+            "Righteous, Pure, Moral, Holy, Innocent, Sinless, Blameless"
+          ],
+          [
+            "Baneful",
+            "Harmful or destructive",
+            "Beneficial, Harmless, Wholesome, Salutary, Benign, Curative, Favorable"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "V",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Vulgar (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Senior"
+      },
+      {
+        "id": "b",
+        "text": "Decreased"
+      },
+      {
+        "id": "c",
+        "text": "Ignorant"
+      },
+      {
+        "id": "d",
+        "text": "Refined"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Vulgar means lacking sophistication or good taste; unrefined. The antonym is Refined."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Refined (Correct Answer)",
+            "Cultured, polite, and well-mannered; elegant",
+            "Vulgar, Crude, Coarse, Boorish, Uncouth, Indecent, Tasteless"
+          ],
+          [
+            "Senior",
+            "Of a higher rank or standing than others; older",
+            "Junior, Subordinate, Inferior, Lower, Lesser, Minor, Younger"
+          ],
+          [
+            "Decreased",
+            "Made smaller in size, amount, or strength",
+            "Increased, Augmented, Expanded, Multiplied, Heightened, Elevated, Boosted"
+          ],
+          [
+            "Ignorant",
+            "Lacking knowledge or awareness",
+            "Educated, Learned, Literate, Knowledgeable, Cultured, Enlightened, Informed"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "9. Select the most appropriate ANTONYM of the word (“IMMORAL”) from the given sentence.\nThe city of Hamburg and its surrounding region have generally decent health, with no pandemic illnesses having lately developed to any significant degree. (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Degree"
+      },
+      {
+        "id": "b",
+        "text": "Decent"
+      },
+      {
+        "id": "c",
+        "text": "Illness"
+      },
+      {
+        "id": "d",
+        "text": "Region"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Immoral means not conforming to accepted standards of morality. The antonym is Decent."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Decent (Correct Answer)",
+            "Conforming with generally accepted standards of respectable or moral behavior",
+            "Immoral, Corrupt, Sinful, Indecent, Wicked, Depraved, Vicious"
+          ],
+          [
+            "Degree",
+            "The amount, level, or extent to which something happens or is present",
+            "Whole, Totality, Extent, Scale, Scope, Magnitude, Measure"
+          ],
+          [
+            "Illness",
+            "A disease or period of sickness affecting the body or mind",
+            "Health, Wellness, Fitness, Vitality, Robustness, Vigor, Strength"
+          ],
+          [
+            "Region",
+            "An area or division, especially part of a country or the world",
+            "Whole, Universe, Infinity, World, Non-entity, Space, Void"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Rancid (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Fresh"
+      },
+      {
+        "id": "b",
+        "text": "Rough"
+      },
+      {
+        "id": "c",
+        "text": "Rotten"
+      },
+      {
+        "id": "d",
+        "text": "Urgent"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Rancid means smelling or tasting unpleasant as a result of being old and stale. The antonym is Fresh."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Fresh (Correct Answer)",
+            "Recently made or obtained; not decayed or stale",
+            "Rancid, Stale, Putrid, Rotten, Fetid, Decayed, Foul"
+          ],
+          [
+            "Rough",
+            "Having an uneven or irregular surface; harsh",
+            "Smooth, Level, Flat, Even, Polished, Sleek, Gentle"
+          ],
+          [
+            "Rotten",
+            "Suffering from decay; decomposing",
+            "Fresh, Sound, Ripe, Pure, Intact, Healthy, Untainted"
+          ],
+          [
+            "Urgent",
+            "Requiring immediate action or attention",
+            "Trivial, Unimportant, Minor, Leisurely, Deferred, Casual, Optional"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. It is surprising to see ----- (stale) apples available throughout the year. (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Fresh"
+      },
+      {
+        "id": "b",
+        "text": "Old"
+      },
+      {
+        "id": "c",
+        "text": "Musty"
+      },
+      {
+        "id": "d",
+        "text": "Stuffy"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Stale means no longer fresh and pleasant to eat; musty. The synonym is Musty."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Musty (Correct Answer)",
+            "Having a stale, moldy, or damp smell; stale",
+            "Stale, Rancid, Moldy, Decayed, Foul, Spoiled, Fetid"
+          ],
+          [
+            "Fresh",
+            "Recently made or gathered; not stale",
+            "Crisp, New, Untainted, Clean, Pure, Crisp, Unspoiled"
+          ],
+          [
+            "Old",
+            "Having lived for a long time; no longer young or new",
+            "Ancient, Elderly, Aged, Antique, Veteran, Mature, Geriatric"
+          ],
+          [
+            "Stuffy",
+            "Lacking fresh air or ventilation",
+            "Airless, Close, Oppressive, Suffocating, Stifling, Choky, Tight"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "F",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Foul (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Nasty"
+      },
+      {
+        "id": "b",
+        "text": "Fair"
+      },
+      {
+        "id": "c",
+        "text": "Proud"
+      },
+      {
+        "id": "d",
+        "text": "Vile"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Foul means offensive to the senses, especially through having a disgusting smell or taste. The antonym is Fair."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Fair (Correct Answer)",
+            "Beautiful, pleasant, clean, and untainted; pleasing to the senses",
+            "Foul, Rotten, Putrid, Fetid, Rancid, Decayed, Vile"
+          ],
+          [
+            "Nasty",
+            "Highly unpleasant, especially to the senses",
+            "Pleasant, Delightful, Sweet, Agreeable, Lovely, Nice, Charming"
+          ],
+          [
+            "Proud",
+            "Feeling deep pleasure or satisfaction as a result of one's achievements",
+            "Humble, Modest, Ashamed, Meek, Submissive, Lowly, Unassuming"
+          ],
+          [
+            "Vile",
+            "Extremely unpleasant; foul",
+            "Pleasant, Delightful, Heavenly, Admirable, Lovely, Pure, Noble"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Rancid (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Shy"
+      },
+      {
+        "id": "b",
+        "text": "Fetid"
+      },
+      {
+        "id": "c",
+        "text": "Talkative"
+      },
+      {
+        "id": "d",
+        "text": "Tall"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Rancid means smelling or tasting unpleasant as a result of being old and stale; fetid. The synonym is Fetid."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Fetid (Correct Answer)",
+            "Smelling extremely unpleasant; foul-smelling or rancid",
+            "Rancid, Stale, Foul, Putrid, Rotten, Malodorous, Stinking"
+          ],
+          [
+            "Shy",
+            "Nervous or timid in the company of other people",
+            "Diffident, Bashful, Reticent, Timid, Introverted, Reserved, Sheepish"
+          ],
+          [
+            "Talkative",
+            "Fond of or given to talking",
+            "Loquacious, Garrulous, Voluble, Chatty, Verbose, Outspoken, Communicative"
+          ],
+          [
+            "Tall",
+            "Of great or more than average height",
+            "Lofty, High, Elevated, Towering, Statuesque, Soaring, Long-limbed"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Putrid (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Lucid"
+      },
+      {
+        "id": "b",
+        "text": "Fresh"
+      },
+      {
+        "id": "c",
+        "text": "Complex"
+      },
+      {
+        "id": "d",
+        "text": "Indecent"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Putrid means decaying or rotting and emitting a fetid smell. The antonym is Fresh."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Fresh (Correct Answer)",
+            "Not decomposed, decayed, or stale; clean and new",
+            "Putrid, Rotten, Decayed, Decomposed, Rancid, Fetid, Stale"
+          ],
+          [
+            "Lucid",
+            "Expressed clearly; easy to understand",
+            "Confusing, Ambiguous, Obscure, Vague, Murky, Muddy, Unclear"
+          ],
+          [
+            "Complex",
+            "Consisting of many different and connected parts",
+            "Simple, Straightforward, Uncomplicated, Easy, Basic, Direct, Plain"
+          ],
+          [
+            "Indecent",
+            "Not conforming with generally accepted standards of behavior",
+            "Decent, Modest, Proper, Chaste, Pure, Respectable, Polite"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "M",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Musty (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Apathetic"
+      },
+      {
+        "id": "b",
+        "text": "Sorrowful"
+      },
+      {
+        "id": "c",
+        "text": "Faithful"
+      },
+      {
+        "id": "d",
+        "text": "Decayed"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Musty means having a stale, moldy, or damp smell; decayed. The synonym is Decayed."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Decayed (Correct Answer)",
+            "Decomposed or rotten; tainted by age and decay",
+            "Musty, Stale, Rancid, Rotten, Putrid, Spoiled, Moldy"
+          ],
+          [
+            "Apathetic",
+            "Showing or feeling no interest, enthusiasm, or concern",
+            "Indifferent, Unconcerned, Uninterested, Passive, Listless, Torpid, Callous"
+          ],
+          [
+            "Sorrowful",
+            "Feeling or showing grief or sorrow",
+            "Mournful, Sad, Dejected, Melancholy, Gloomy, Despondent, Depressed"
+          ],
+          [
+            "Faithful",
+            "Remaining loyal and steadfast",
+            "Loyal, Devoted, Staunch, True, Constant, Dependable, Trusty"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Authentic (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "False"
+      },
+      {
+        "id": "b",
+        "text": "Genuine"
+      },
+      {
+        "id": "c",
+        "text": "Corrupt"
+      },
+      {
+        "id": "d",
+        "text": "Doubtful"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Authentic means of undisputed origin and not a copy; genuine. The synonym is Genuine."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Genuine (Correct Answer)",
+            "Truly what something is said to be; authentic",
+            "Authentic, Real, Original, Factual, Actual, Veritable, Bonafide"
+          ],
+          [
+            "False",
+            "Not according with truth or fact; incorrect",
+            "Untrue, Erroneous, Fallacious, Spurious, Bogus, Fake, Fabricated"
+          ],
+          [
+            "Corrupt",
+            "Having or showing a willingness to act dishonestly in return for money or personal gain",
+            "Depraved, Dishonest, Crooked, Fraudulent, Venal, Degenerate, Wicked"
+          ],
+          [
+            "Doubtful",
+            "Feeling uncertain about something; questionable",
+            "Dubious, Uncertain, Questionable, Suspicious, Skeptical, Equivocal, Unsure"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "F",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Select  the most appropriate synonym of the word (“factual”) in the given sentence.\nThe scientist’s hypothesis was based on empirical evidence and rigorous experimentation. (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Rigorous"
+      },
+      {
+        "id": "b",
+        "text": "Hypothesis"
+      },
+      {
+        "id": "c",
+        "text": "Evidence"
+      },
+      {
+        "id": "d",
+        "text": "Empirical"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Factual means concerned with what is actually the case; based on observation and experiment (empirical). The synonym is Empirical."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Empirical (Correct Answer)",
+            "Based on, concerned with, or verifiable by observation or experience rather than theory",
+            "Factual, Verifiable, Actual, Objective, Authentic, Concrete, Realistic"
+          ],
+          [
+            "Rigorous",
+            "Extremely thorough and careful",
+            "Meticulous, Painstaking, Strict, Scrupulous, Exacting, Stringent, Demanding"
+          ],
+          [
+            "Hypothesis",
+            "A supposition or proposed explanation made on the basis of limited evidence",
+            "Theory, Supposition, Postulate, Conjecture, Premise, Notion, Speculation"
+          ],
+          [
+            "Evidence",
+            "The available body of facts or information indicating whether a belief is true",
+            "Proof, Substantiation, Confirmation, Verification, Corroboration, Attestation, Data"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "G",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Genuine (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Deceptive"
+      },
+      {
+        "id": "b",
+        "text": "Fabricated"
+      },
+      {
+        "id": "c",
+        "text": "Erroneous"
+      },
+      {
+        "id": "d",
+        "text": "Authentic"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Genuine means truly what something is said to be; authentic. The synonym is Authentic."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Authentic (Correct Answer)",
+            "Of undisputed origin; not a copy or forgery",
+            "Genuine, Real, Veritable, Undisputed, Original, Bonafide, Legitimate"
+          ],
+          [
+            "Deceptive",
+            "Giving an appearance or impression different from the true one",
+            "Misleading, Illusory, Specious, Delusive, Fraudulent, Deceitful, Fallacious"
+          ],
+          [
+            "Fabricated",
+            "Invented or concocted typically in order to deceive",
+            "Forged, Falsified, Bogus, Counterfeit, Sham, Artificial, Spurious"
+          ],
+          [
+            "Erroneous",
+            "Wrong; incorrect",
+            "Incorrect, Inaccurate, Flawed, Fallacious, Misleading, False, Untrue"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "F",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Fictitious (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Imaginary"
+      },
+      {
+        "id": "b",
+        "text": "Genuine"
+      },
+      {
+        "id": "c",
+        "text": "Factual"
+      },
+      {
+        "id": "d",
+        "text": "Confirmed"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Fictitious means not real or true; imaginary or fabricated. The synonym is Imaginary."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Imaginary (Correct Answer)",
+            "Existing only in the imagination; not real",
+            "Fictitious, Fabricated, Unreal, Illusory, Mythical, Invented, Make-believe"
+          ],
+          [
+            "Genuine",
+            "Authentic and real",
+            "Real, Authentic, Bonafide, Veritable, Pure, Legitimate, Undisputed"
+          ],
+          [
+            "Factual",
+            "Concerned with what is actually the case",
+            "Accurate, Real, True, Concrete, Objective, Proven, Authentic"
+          ],
+          [
+            "Confirmed",
+            "Made certain or verified",
+            "Verified, Substantiated, Corroborated, Proven, Established, Ratified, Settled"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Counterfeit (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Genuine"
+      },
+      {
+        "id": "b",
+        "text": "False"
+      },
+      {
+        "id": "c",
+        "text": "Bogus"
+      },
+      {
+        "id": "d",
+        "text": "Artificial"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Counterfeit means made in exact imitation of something valuable with the intention to deceive. The antonym is Genuine."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Genuine (Correct Answer)",
+            "Truly what something is said to be; authentic and original",
+            "Counterfeit, Forged, Fake, Bogus, Spurious, Sham, Artificial"
+          ],
+          [
+            "False",
+            "Not according with truth or fact",
+            "True, Accurate, Factual, Correct, Authentic, Genuine, Verifiable"
+          ],
+          [
+            "Bogus",
+            "Not genuine or true; fake",
+            "Authentic, Bonafide, Real, Legitimate, Sound, Honest, Pure"
+          ],
+          [
+            "Artificial",
+            "Made or produced by human beings rather than occurring naturally",
+            "Natural, Inherent, Organic, Native, Real, Authentic, Genuine"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Counterfeit (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Untrue"
+      },
+      {
+        "id": "b",
+        "text": "Capture"
+      },
+      {
+        "id": "c",
+        "text": "Unfair"
+      },
+      {
+        "id": "d",
+        "text": "Genuine"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Counterfeit means forged or fake. The antonym is Genuine."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Genuine (Correct Answer)",
+            "Authentic, original, and real",
+            "Counterfeit, Forged, Bogus, Fake, Spurious, Apocryphal, Mock"
+          ],
+          [
+            "Untrue",
+            "Not in accordance with fact or reality",
+            "True, Factual, Accurate, Correct, Sound, Veracious, Exact"
+          ],
+          [
+            "Capture",
+            "Take into one's possession or control by force",
+            "Release, Free, Liberate, Relinquish, Surrender, Discharge, Extricate"
+          ],
+          [
+            "Unfair",
+            "Not based on or behaving according to the principles of equality and justice",
+            "Fair, Equitable, Just, Impartial, Balanced, Objective, Neutral"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "B",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Bogus (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Humane"
+      },
+      {
+        "id": "b",
+        "text": "Strong"
+      },
+      {
+        "id": "c",
+        "text": "False"
+      },
+      {
+        "id": "d",
+        "text": "Criticize"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Bogus means not genuine or true; fake or false. The synonym is False."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "False (Correct Answer)",
+            "Not genuine or real; fabricated or bogus",
+            "Bogus, Fake, Counterfeit, Spurious, Forged, Sham, Factitious"
+          ],
+          [
+            "Humane",
+            "Having or showing compassion or benevolence",
+            "Compassionate, Kind, Benevolent, Gentle, Sympathetic, Merciful, Tender"
+          ],
+          [
+            "Strong",
+            "Having the power to move heavy weights or perform other physically demanding tasks",
+            "Mighty, Robust, Resilient, Tough, Sturdy, Powerful, Stalwart"
+          ],
+          [
+            "Criticize",
+            "Indicate the faults of someone or something in a disapproving way",
+            "Censure, Condemn, Flak, Denounce, Reprehend, Reprove, Chide"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "F",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Fallacy (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Cheat"
+      },
+      {
+        "id": "b",
+        "text": "Flaw"
+      },
+      {
+        "id": "c",
+        "text": "Trick"
+      },
+      {
+        "id": "d",
+        "text": "Truth"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Fallacy means a mistaken belief, especially one based on unsound arguments. The antonym is Truth."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Truth (Correct Answer)",
+            "The quality or state of being true; fact",
+            "Fallacy, Delusion, Myth, Error, Untruth, Illusion, Misconception"
+          ],
+          [
+            "Cheat",
+            "Act dishonestly or unfairly in order to gain an advantage",
+            "Be honest, Play fair, Uphold, Support, Validate, Honor, Respect"
+          ],
+          [
+            "Flaw",
+            "A mark, blemish, or other imperfection which mars a substance",
+            "Perfection, Flawlessness, Strength, Asset, Virtue, Merit, Soundness"
+          ],
+          [
+            "Trick",
+            "A cunning or skillful act or scheme intended to deceive or outwit someone",
+            "Honesty, Sincerity, Directness, Candor, Truth, Frankness, Reality"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "9. Spurious(Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Spacious"
+      },
+      {
+        "id": "b",
+        "text": "Effective"
+      },
+      {
+        "id": "c",
+        "text": "Trendy"
+      },
+      {
+        "id": "d",
+        "text": "Fraudulent"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Spurious means not being what it purports to be; false, fake, or fraudulent. The synonym is Fraudulent."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Fraudulent (Correct Answer)",
+            "Obtained, done by, or involving deception; spurious",
+            "Spurious, Fake, Bogus, Counterfeit, Forged, Deceitful, Sham"
+          ],
+          [
+            "Spacious",
+            "Having ample space; roomy",
+            "Roomy, Commodious, Ample, Vast, Extensive, Capacious, Large"
+          ],
+          [
+            "Effective",
+            "Successful in producing a desired or intended result",
+            "Efficacious, Potent, Productive, Useful, Functional, Competent, Operative"
+          ],
+          [
+            "Trendy",
+            "Very fashionable or up to date",
+            "Vogue, Stylish, Modern, Chic, Modish, Popular, Contemporary"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "10. Specious (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Ample"
+      },
+      {
+        "id": "b",
+        "text": "Roomy"
+      },
+      {
+        "id": "c",
+        "text": "Tiny"
+      },
+      {
+        "id": "d",
+        "text": "Forged"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Specious means superficially plausible, but actually wrong; deceptive or forged. The synonym is Forged."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Forged (Correct Answer)",
+            "Copied fraudulently; fake or specious",
+            "Specious, Spurious, Counterfeit, Bogus, Deceptive, Sham, Phony"
+          ],
+          [
+            "Ample",
+            "Enough or more than enough; plentiful",
+            "Plentiful, Abundant, Copious, Generous, Lavish, Substantial, Bountiful"
+          ],
+          [
+            "Roomy",
+            "Having plenty of room; spacious",
+            "Spacious, Commodious, Capacious, Broad, Wide, Expansive, Voluminous"
+          ],
+          [
+            "Tiny",
+            "Very small",
+            "Minute, Miniature, Diminutive, Petite, Wee, Microscopic, Small"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "11. Ersatz (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Fake"
+      },
+      {
+        "id": "b",
+        "text": "Effrontery"
+      },
+      {
+        "id": "c",
+        "text": "Transient"
+      },
+      {
+        "id": "d",
+        "text": "Speedy"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Ersatz means made or used as a substitute, typically an inferior one, for something else; fake. The synonym is Fake."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Fake (Correct Answer)",
+            "Not genuine; counterfeit or ersatz",
+            "Ersatz, Synthetic, Artificial, Imitation, Sham, Counterfeit, Bogus"
+          ],
+          [
+            "Effrontery",
+            "Insolent or impertinent behavior",
+            "Audacity, Impudence, Presumption, Cheek, Gall, Temerity, Brazenness"
+          ],
+          [
+            "Transient",
+            "Lasting only for a short time; impermanent",
+            "Fleeting, Ephemeral, Temporary, Brief, Fugitive, Momentary, Evanescent"
+          ],
+          [
+            "Speedy",
+            "Done or occurring quickly",
+            "Rapid, Swift, Quick, Fast, Hurried, Prompt, Brisk"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. The arms and legs lay in a careless (Ant) way."
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Vigilant"
+      },
+      {
+        "id": "b",
+        "text": "Unsafe"
+      },
+      {
+        "id": "c",
+        "text": "Neglectful"
+      },
+      {
+        "id": "d",
+        "text": "Forgetful"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Careless means not giving sufficient attention or thought; desultory. The antonym is Vigilant."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Vigilant (Correct Answer)",
+            "Keeping careful watch for possible danger or difficulties; attentive",
+            "Careless, Negligent, Heedless, Remiss, Slapdash, Inattentive, Rash"
+          ],
+          [
+            "Unsafe",
+            "Not safe; dangerous or risky",
+            "Safe, Secure, Sound, Protected, Harmless, Guarded, Invulnerable"
+          ],
+          [
+            "Neglectful",
+            "Not giving proper care or attention to someone or something",
+            "Attentive, Caring, Thoughtful, Mindful, Dutiful, Heedful, Conscientious"
+          ],
+          [
+            "Forgetful",
+            "Apt or likely not to remember",
+            "Mindful, Attentive, Retentive, Vigilant, Alert, Conscious, Observant"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Random (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Arbitrary"
+      },
+      {
+        "id": "b",
+        "text": "Planned"
+      },
+      {
+        "id": "c",
+        "text": "Definite"
+      },
+      {
+        "id": "d",
+        "text": "Reasonable"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Random means made, done, happening, or chosen without method or conscious decision; arbitrary. The synonym is Arbitrary."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Arbitrary (Correct Answer)",
+            "Based on random choice or personal whim; haphazard",
+            "Random, Haphazard, Chance, Aimless, Casual, Desultory, Unplanned"
+          ],
+          [
+            "Planned",
+            "Decided on and arranged in advance",
+            "Premeditated, Calculated, Deliberate, Structured, Methodical, Systematic, Scheduled"
+          ],
+          [
+            "Definite",
+            "Clearly stated or decided; not vague",
+            "Clear, Precise, Certain, Decided, Explicit, Specific, Distinct"
+          ],
+          [
+            "Reasonable",
+            "Having sound judgment; fair and sensible",
+            "Sensible, Rational, Logical, Fair, Just, Moderate, Judicious"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "D",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Desultory (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Spiritual"
+      },
+      {
+        "id": "b",
+        "text": "Personal"
+      },
+      {
+        "id": "c",
+        "text": "Formal"
+      },
+      {
+        "id": "d",
+        "text": "Traditional"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Desultory means lacking a plan, purpose, or enthusiasm; casual or unmethodical. The antonym is Formal (structured, methodical, and regular)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Formal (Correct Answer)",
+            "Done in accordance with rules of convention or etiquette; systematic and orderly",
+            "Desultory, Random, Haphazard, Aimless, Casual, Chaotic, Unplanned"
+          ],
+          [
+            "Spiritual",
+            "Relating to or affecting the human spirit or soul as opposed to material things",
+            "Material, Worldly, Physical, Bodily, Corporeal, Secular, Earthly"
+          ],
+          [
+            "Personal",
+            "Belonging to or affecting a particular person rather than anyone else",
+            "Public, General, Universal, Impersonal, Common, Communal, Collective"
+          ],
+          [
+            "Traditional",
+            "Existing in or as part of a tradition; long-established",
+            "Modern, Novel, Unconventional, Innovative, Radical, Contemporary, Unorthodox"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "H",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Haphazard (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Random"
+      },
+      {
+        "id": "b",
+        "text": "Sociable"
+      },
+      {
+        "id": "c",
+        "text": "Aggressive"
+      },
+      {
+        "id": "d",
+        "text": "Confident"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Haphazard means lacking any obvious principle of organization; random. The synonym is Random."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Random (Correct Answer)",
+            "Lacking definite aim, purpose, or methodical plan; haphazard",
+            "Haphazard, Desultory, Aimless, Casual, Chance, Erratic, Chaotic"
+          ],
+          [
+            "Sociable",
+            "Willing to talk and engage in activities with other people",
+            "Gregarious, Friendly, Convivial, Affable, Cordial, Outgoing, Genial"
+          ],
+          [
+            "Aggressive",
+            "Ready or likely to attack or confront; pursuing one's aims energetically",
+            "Combative, Belligerent, Pugnacious, Truculent, Assertive, Fierce, Hostile"
+          ],
+          [
+            "Confident",
+            "Feeling or showing confidence in oneself; self-assured",
+            "Assured, Self-reliant, Poised, Resolute, Bold, Dauntless, Secure"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Cursory (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Random"
+      },
+      {
+        "id": "b",
+        "text": "Sociable"
+      },
+      {
+        "id": "c",
+        "text": "Aggressive"
+      },
+      {
+        "id": "d",
+        "text": "Confident"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Cursory means hasty and therefore not thorough or detailed; superficial or random. The synonym is Random."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Random (Correct Answer)",
+            "Done without order or deep methodology; superficial or cursory",
+            "Cursory, Perfunctory, Hasty, Desultory, Superficial, Casual, Fleeting"
+          ],
+          [
+            "Sociable",
+            "Friendly and companionable",
+            "Gregarious, Convivial, Cordial, Affable, Amicable, Genial, Outgoing"
+          ],
+          [
+            "Aggressive",
+            "Forceful and determined",
+            "Pugnacious, Belligerent, Combative, Bellicose, Militant, Fierce, Heated"
+          ],
+          [
+            "Confident",
+            "Feeling certainty or boldness",
+            "Self-assured, Poised, Confident, Certain, Bold, Dauntless, Courageous"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "T",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Thorough (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Organised"
+      },
+      {
+        "id": "b",
+        "text": "Purposeful"
+      },
+      {
+        "id": "c",
+        "text": "Planned"
+      },
+      {
+        "id": "d",
+        "text": "Cursory"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Thorough means complete with regard to every detail; meticulous. The antonym is Cursory."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Cursory (Correct Answer)",
+            "Hasty and therefore not thorough or detailed; superficial",
+            "Thorough, Exhaustive, Meticulous, Comprehensive, Painstaking, Detailed, Rigorous"
+          ],
+          [
+            "Organised",
+            "Arranged or structured in a systematic way",
+            "Disorganized, Chaotic, Muddled, Jumbled, Confused, Shambolic, Disordered"
+          ],
+          [
+            "Purposeful",
+            "Having or showing determination or resolve",
+            "Aimless, Purposeless, Pointless, Vacuous, Wandering, Meaningless, Futile"
+          ],
+          [
+            "Planned",
+            "Organized and thought out in advance",
+            "Unplanned, Spontaneous, Extempore, Impromptu, Random, Haphazard, Accidental"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. You have made only (perfunctory) attempts to understand me! (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Adamant"
+      },
+      {
+        "id": "b",
+        "text": "Careful"
+      },
+      {
+        "id": "c",
+        "text": "Basic"
+      },
+      {
+        "id": "d",
+        "text": "Casual"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Perfunctory means carried out with a minimum of effort or reflection; superficial. The antonym is Careful."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Careful (Correct Answer)",
+            "Done with or showing thought, attention, and effort; thorough",
+            "Perfunctory, Cursory, Superficial, Desultory, Careless, Slipshod, Slapdash"
+          ],
+          [
+            "Adamant",
+            "Refusing to be persuaded or to change one's mind",
+            "Pliant, Yielding, Flexible, Submissive, Compliant, Tractable, Soft"
+          ],
+          [
+            "Basic",
+            "Forming an essential foundation or starting point",
+            "Advanced, Complex, Secondary, Elaborate, Sophisticated, Peripheral, Derivative"
+          ],
+          [
+            "Casual",
+            "Relaxed, unconcerned, or done without care",
+            "Diligent, Conscientious, Formal, Serious, Stately, Careful, Thorough"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "F",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Flaunt (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Cover"
+      },
+      {
+        "id": "b",
+        "text": "Flash"
+      },
+      {
+        "id": "c",
+        "text": "Boast"
+      },
+      {
+        "id": "d",
+        "text": "Sport"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Flaunt means display something ostentatiously, especially in order to provoke envy or admiration. The antonym is Cover."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Cover (Correct Answer)",
+            "Conceal, hide, or protect from sight",
+            "Flaunt, Display, Parade, Show off, Brandish, Exhibit, Air"
+          ],
+          [
+            "Flash",
+            "Shine in a bright but brief, sudden, or intermittent way",
+            "Darken, Dim, Extinguish, Conceal, Cloak, Smother, Veil"
+          ],
+          [
+            "Boast",
+            "Talk with excessive pride and self-satisfaction",
+            "Belittle, Deprecate, Minimize, Humble, Understate, Downplay, Cower"
+          ],
+          [
+            "Sport",
+            "Wear or display something distinctive, especially with pride",
+            "Hide, Conceal, Discard, Remove, Shed, Disclaim, Mask"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Affectation (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Inclination"
+      },
+      {
+        "id": "b",
+        "text": "Hypocrisy"
+      },
+      {
+        "id": "c",
+        "text": "Sincerity"
+      },
+      {
+        "id": "d",
+        "text": "Fondness"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Affectation means behavior, speech, or writing that is artificial and designed to impress; hypocrisy or pretense. The synonym is Hypocrisy."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Hypocrisy (Correct Answer)",
+            "The practice of claiming to have moral standards to which one's behavior does not conform; affectation",
+            "Affectation, Pretence, Sham, Swank, Ostentation, Posturing, Artificiality"
+          ],
+          [
+            "Inclination",
+            "A person's natural tendency or urge to act or feel in a particular way",
+            "Propensity, Proclivity, Leaning, Predilection, Bent, Tendency, Bias"
+          ],
+          [
+            "Sincerity",
+            "The absence of pretense, deceit, or hypocrisy",
+            "Genuineness, Authenticity, Honesty, Candor, Frankness, Truthfulness, Integrity"
+          ],
+          [
+            "Fondness",
+            "Affection or liking for someone or something",
+            "Affection, Attachment, Love, Endearment, Care, Liking, Warmth"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Pretence (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Reality"
+      },
+      {
+        "id": "b",
+        "text": "Impotence"
+      },
+      {
+        "id": "c",
+        "text": "Arrogance"
+      },
+      {
+        "id": "d",
+        "text": "Intolerance"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Pretence means an attempt to make something that is not the case appear true; affectation. The antonym is Reality."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Reality (Correct Answer)",
+            "The world or the state of things as they actually exist, as opposed to an idealistic or notional idea",
+            "Pretence, Sham, Affectation, Fabrication, Illusion, Deception, Fake"
+          ],
+          [
+            "Impotence",
+            "Inability to take effective action; helplessness",
+            "Power, Might, Strength, Vigor, Efficacy, Potency, Authority"
+          ],
+          [
+            "Arrogance",
+            "Having or revealing an exaggerated sense of one's importance",
+            "Humility, Modesty, Meekness, Diffidence, Lowliness, Deference, Respect"
+          ],
+          [
+            "Intolerance",
+            "Unwillingness to accept views, beliefs, or behavior that differ from one's own",
+            "Tolerance, Broad-mindedness, Acceptance, Leniency, Charity, Open-mindedness, Patience"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Sham (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Veracity"
+      },
+      {
+        "id": "b",
+        "text": "Impunity"
+      },
+      {
+        "id": "c",
+        "text": "Amity"
+      },
+      {
+        "id": "d",
+        "text": "Display"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Sham means a thing that is not what it is purported to be; bogus. The antonym is Veracity (conformity to facts; accuracy and truth)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Veracity (Correct Answer)",
+            "Conformity to facts; accuracy and habitual truthfulness",
+            "Sham, Pretense, Deception, Fraud, Counterfeit, Fake, Fabrication"
+          ],
+          [
+            "Impunity",
+            "Exemption from punishment or freedom from the injurious consequences of an action",
+            "Liability, Responsibility, Accountability, Culpability, Vulnerability, Punishment, Penalty"
+          ],
+          [
+            "Amity",
+            "A friendly relationship",
+            "Hostility, Enmity, Animosity, Rancour, Bitterness, Antagonism, Strife"
+          ],
+          [
+            "Display",
+            "Make a prominent exhibition of something",
+            "Hide, Conceal, Cover, Cloak, Camouflage, Veil, Suppress"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Swank(Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Sophistry"
+      },
+      {
+        "id": "b",
+        "text": "Joke"
+      },
+      {
+        "id": "c",
+        "text": "Chance"
+      },
+      {
+        "id": "d",
+        "text": "Introvert"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Swank means behavior, talk, or display intended to impress others; ostentation or showy sophistication/sophistry. The synonym is Sophistry."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Sophistry (Correct Answer)",
+            "The use of fallacious arguments, especially with the intention of deceiving or showing off",
+            "Swank, Affectation, Pretense, Ostentation, Flaunting, Posturing, Display"
+          ],
+          [
+            "Joke",
+            "A thing that someone says to cause amusement or laughter",
+            "Jest, Wisecrack, Quip, Gag, Punning, Badinage, Witticism"
+          ],
+          [
+            "Chance",
+            "A possibility of something happening; luck",
+            "Possibility, Probability, Likelihood, Prospect, Fortune, Destiny, Hazard"
+          ],
+          [
+            "Introvert",
+            "A shy, reticent person",
+            "Recluse, Solitary, Loner, Reticent, Contemplative, Meditative, Hermit"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "O",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Ostentation (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Show off"
+      },
+      {
+        "id": "b",
+        "text": "Evaluation"
+      },
+      {
+        "id": "c",
+        "text": "Provocation"
+      },
+      {
+        "id": "d",
+        "text": "Guidance"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Ostentation means pretentious and vulgar display, especially of wealth and luxury, intended to impress; show off. The synonym is Show off."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Show off (Correct Answer)",
+            "Boastfully display one's abilities or possessions; ostentation",
+            "Ostentation, Pretense, Affectation, Swank, Flaunting, Pomp, Exhibitionism"
+          ],
+          [
+            "Evaluation",
+            "The making of a judgment about the amount, number, or value of something",
+            "Assessment, Appraisal, Judgment, Rating, Estimation, Audit, Analysis"
+          ],
+          [
+            "Provocation",
+            "Action or speech that makes someone annoyed or angry",
+            "Incitement, Goading, Aggravation, Stimulation, Irritation, Vexation, Pique"
+          ],
+          [
+            "Guidance",
+            "Advice or information aimed at resolving a problem or difficulty",
+            "Direction, Counseling, Mentorship, Advice, Instruction, Leadership, Help"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Pomp (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Authenticity"
+      },
+      {
+        "id": "b",
+        "text": "Party"
+      },
+      {
+        "id": "c",
+        "text": "Sham"
+      },
+      {
+        "id": "d",
+        "text": "Flaunt"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Pomp means ceremony and splendid display; ostentation. The antonym is Authenticity."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Authenticity (Correct Answer)",
+            "The quality of being authentic; genuineness and lack of pretense",
+            "Pomp, Ostentation, Affectation, Pretence, Swank, Flaunting, Showiness"
+          ],
+          [
+            "Party",
+            "A social gathering of invited guests, typically involving eating, drinking, and entertainment",
+            "Solitude, Isolation, Work, Duty, Toil, Gathering, Assembly"
+          ],
+          [
+            "Sham",
+            "A thing that is not what it is purported to be",
+            "Authentic, Genuine, Real, True, Bona fide, Original, Veritable"
+          ],
+          [
+            "Flaunt",
+            "Display ostentatiously",
+            "Hide, Cover, Conceal, Screen, Veil, Disguise, Suppress"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "O",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1.  Obsequiousness(Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Rebellion"
+      },
+      {
+        "id": "b",
+        "text": "Assertiveness"
+      },
+      {
+        "id": "c",
+        "text": "Servility"
+      },
+      {
+        "id": "d",
+        "text": "Arrogance"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Obsequiousness means excessive eagerness to please or obey all instructions; servility. The synonym is Servility."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Servility (Correct Answer)",
+            "An excessive willingness to serve or please others; sycophancy",
+            "Obsequiousness, Sycophancy, Fawning, Subservience, Toadyism, Bootlicking, Cringing"
+          ],
+          [
+            "Rebellion",
+            "An act of violent or open resistance to an established government or ruler",
+            "Insurrection, Mutiny, Revolt, Uprising, Defiance, Insurgency, Sedition"
+          ],
+          [
+            "Assertiveness",
+            "Confident and forceful behavior",
+            "Confidence, Boldness, Decisiveness, Firmness, Self-assurance, Fortitude, Tenacity"
+          ],
+          [
+            "Arrogance",
+            "The quality of being arrogant; overbearing pride",
+            "Haughtiness, Conceit, Imperiousness, Superciliousness, Bumptiousness, Vanity, Pride"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Adulation (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Flattery"
+      },
+      {
+        "id": "b",
+        "text": "Criticism"
+      },
+      {
+        "id": "c",
+        "text": "Accusation"
+      },
+      {
+        "id": "d",
+        "text": "Disregard"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Adulation means excessive admiration or praise; flattery. The synonym is Flattery."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Flattery (Correct Answer)",
+            "Excessive and insincere praise, given especially to further one's own interests",
+            "Adulation, Sycophancy, Cajolery, Blandishment, Fawning, Eulogy, Compliments"
+          ],
+          [
+            "Criticism",
+            "The expression of disapproval of someone or something on the basis of perceived faults",
+            "Censure, Condemnation, Flak, Reproach, Denunciation, Stricture, Faultfinding"
+          ],
+          [
+            "Accusation",
+            "A charge or claim that someone has done something illegal or wrong",
+            "Charge, Allegation, Indictment, Imputation, Incrimination, Blame, Complaint"
+          ],
+          [
+            "Disregard",
+            "Pay no attention to; ignore",
+            "Neglect, Ignore, Overlook, Slight, Discount, Snub, Dismiss"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Cajolery (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Adoration"
+      },
+      {
+        "id": "b",
+        "text": "Coaxing"
+      },
+      {
+        "id": "c",
+        "text": "Fawning"
+      },
+      {
+        "id": "d",
+        "text": "Criticism"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Cajolery means coaxing or flattery intended to persuade someone to do something. The antonym is Criticism."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Criticism (Correct Answer)",
+            "The expression of disapproval or condemnation",
+            "Cajolery, Flattery, Blandishment, Sycophancy, Adulation, Wheedling, Inveiglement"
+          ],
+          [
+            "Adoration",
+            "Deep love and respect",
+            "Hatred, Detestation, Abhorrence, Loathing, Contempt, Disdain, Scorn"
+          ],
+          [
+            "Coaxing",
+            "Persistent gentle persuasion",
+            "Demanding, Ordering, Compelling, Forcing, Mandating, Coercing, Bullying"
+          ],
+          [
+            "Fawning",
+            "Displaying exaggerated flattery or affection",
+            "Defiant, Scornful, Proud, Haughty, Insolent, Arrogant, Imperious"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Coax(Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Command"
+      },
+      {
+        "id": "b",
+        "text": "Force"
+      },
+      {
+        "id": "c",
+        "text": "Persuade"
+      },
+      {
+        "id": "d",
+        "text": "Ignore"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Coax means persuade someone gradually or gently to do something. The synonym is Persuade."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Persuade (Correct Answer)",
+            "Induce someone to do something through reasoning or argument; coax",
+            "Coax, Wheedle, Cajole, Inveigle, Entice, Beguile, Blandish"
+          ],
+          [
+            "Command",
+            "Give an authoritative order to",
+            "Order, Direct, Charge, Enjoin, Dictate, Bid, Mandate"
+          ],
+          [
+            "Force",
+            "Make someone do something against their will",
+            "Coerce, Compel, Constrain, Impel, Press, Obligate, Dragoon"
+          ],
+          [
+            "Ignore",
+            "Refuse to take notice of or acknowledge",
+            "Disregard, Overlook, Bypass, Snub, Slight, Neglect, Shun"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Sycophancy (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Reproach"
+      },
+      {
+        "id": "b",
+        "text": "Admiration"
+      },
+      {
+        "id": "c",
+        "text": "Aspersion"
+      },
+      {
+        "id": "d",
+        "text": "Obloquy"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Sycophancy means servile flattery or excessive praise. In this exercise, Admiration functions as praise/adulation."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Admiration (Correct Answer)",
+            "High regard, praise, or respectful approval",
+            "Sycophancy, Adulation, Flattery, Homage, Praise, Eulogy, Commendation"
+          ],
+          [
+            "Reproach",
+            "Express to someone one's disapproval of or disappointment in their actions",
+            "Rebuke, Reprimand, Scold, Chide, Upbraid, Censure, Admonish"
+          ],
+          [
+            "Aspersion",
+            "An attack on the reputation or integrity of someone or something",
+            "Slander, Defamation, Calumny, Detraction, Slur, Smear, Denigration"
+          ],
+          [
+            "Obloquy",
+            "Strong public condemnation or disgrace",
+            "Vilification, Condemnation, Censure, Ignominy, Disgrace, Shame, Infamy"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  }
+]

@@ -1,0 +1,3302 @@
+[
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "10. Our financial situation had become(precarious). (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Delicate"
+      },
+      {
+        "id": "b",
+        "text": "Stable"
+      },
+      {
+        "id": "c",
+        "text": "Insecure"
+      },
+      {
+        "id": "d",
+        "text": "Noisy"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Precarious means not securely held or in position; dangerously likely to fall or collapse. The antonym is Stable."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Stable (Correct Answer)",
+            "Firmly fixed or not likely to change or fail",
+            "Precarious, Insecure, Perilous, Hazardous, Uncertain, Risky, Unsteady"
+          ],
+          [
+            "Delicate",
+            "Very fine in texture or structure; easily broken",
+            "Robust, Sturdy, Strong, Resilient, Tough, Durable, Hardy"
+          ],
+          [
+            "Insecure",
+            "Not firmly fixed; liable to give way or break",
+            "Secure, Safe, Firm, Fixed, Sound, Reliable, Confident"
+          ],
+          [
+            "Noisy",
+            "Making or given to making a lot of noise",
+            "Quiet, Silent, Muted, Peaceful, Tranquil, Hushed, Calming"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "L",
+    "question_type": "standard",
+    "content_json": {
+      "text": "11. Lethal (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Beneficial"
+      },
+      {
+        "id": "b",
+        "text": "Fatal"
+      },
+      {
+        "id": "c",
+        "text": "Slothful"
+      },
+      {
+        "id": "d",
+        "text": "Lazy"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Lethal means sufficient to cause death; fatal. The synonym is Fatal."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Fatal (Correct Answer)",
+            "Causing death; deadly",
+            "Lethal, Deadly, Mortal, Terminal, Destructive, Ruinous, Calamitous"
+          ],
+          [
+            "Beneficial",
+            "Resulting in good; advantageous",
+            "Advantageous, Helpful, Wholesome, Salubrious, Favorable, Restorative, Gainful"
+          ],
+          [
+            "Slothful",
+            "Lazy; indolent",
+            "Indolent, Inactive, Shiftless, Sluggish, Idle, Lethargic, Passive"
+          ],
+          [
+            "Lazy",
+            "Unwilling to work or use energy",
+            "Indolent, Idle, Inactive, Sluggish, Torpid, Drowsy, Inactive"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "D",
+    "question_type": "standard",
+    "content_json": {
+      "text": "12. Disastrous (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Wicked"
+      },
+      {
+        "id": "b",
+        "text": "Noisy"
+      },
+      {
+        "id": "c",
+        "text": "Calamitous"
+      },
+      {
+        "id": "d",
+        "text": "Impressive"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Disastrous means causing great damage; calamitous. The synonym is Calamitous."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Calamitous (Correct Answer)",
+            "Catastrophic or disastrous; causing great harm",
+            "Disastrous, Catastrophic, Ruinous, Tragic, Devastating, Fatal, Pernicious"
+          ],
+          [
+            "Wicked",
+            "Evil or morally wrong",
+            "Sinful, Iniquitous, Nefarious, Depraved, Immoral, Villainous, Bad"
+          ],
+          [
+            "Noisy",
+            "Making or given to making a lot of noise",
+            "Clamorous, Loud, Boisterous, Raucous, Deafening, Vociferous, Piercing"
+          ],
+          [
+            "Impressive",
+            "Evoking admiration through size, quality, or skill",
+            "Stunning, Imposing, Spectacular, Breathtaking, Grand, Formidable, Striking"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "13. Inimical (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Deliberate"
+      },
+      {
+        "id": "b",
+        "text": "Comparable"
+      },
+      {
+        "id": "c",
+        "text": "Hostile"
+      },
+      {
+        "id": "d",
+        "text": "Influential"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Inimical means tending to obstruct or harm; unfriendly or hostile. The synonym is Hostile."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Hostile (Correct Answer)",
+            "Showing or feeling opposition or dislike; unfriendly",
+            "Inimical, Antagonistic, Unfriendly, Adverse, Opposing, Belligerent, Pernicious"
+          ],
+          [
+            "Deliberate",
+            "Done consciously and intentionally",
+            "Intentional, Calculated, Planned, Premeditated, Conscious, Willful, Designed"
+          ],
+          [
+            "Comparable",
+            "Able to be likened to another; similar",
+            "Similar, Analogous, Parallel, Equivalent, Commensurate, Corresponding, Akin"
+          ],
+          [
+            "Influential",
+            "Having great influence on someone or something",
+            "Powerful, Authoritative, Dominant, Potent, Persuasive, Leading, Weighty"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "D",
+    "question_type": "standard",
+    "content_json": {
+      "text": "14. The child develops a (deadly) disease. (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Corrective"
+      },
+      {
+        "id": "b",
+        "text": "Fatal"
+      },
+      {
+        "id": "c",
+        "text": "Kind"
+      },
+      {
+        "id": "d",
+        "text": "Huge"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Deadly means causing or able to cause death; fatal. The synonym is Fatal."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Fatal (Correct Answer)",
+            "Causing death; lethal or deadly",
+            "Deadly, Lethal, Mortal, Destructive, Toxic, Pernicious, Calamitous"
+          ],
+          [
+            "Corrective",
+            "Designed to correct or counteract something undesirable",
+            "Remedial, Therapeutic, Curative, Restorative, Rectifying, Ameliorative, Sanative"
+          ],
+          [
+            "Kind",
+            "Having or showing a friendly, generous, and considerate nature",
+            "Benevolent, Compassionate, Gentle, Caring, Amiable, Warm, Gracious"
+          ],
+          [
+            "Huge",
+            "Extremely large; enormous",
+            "Colossal, Immense, Gigantic, Vast, Massive, Mammoth, Tremendous"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "V",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Vociferous (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Sullen"
+      },
+      {
+        "id": "b",
+        "text": "Silent"
+      },
+      {
+        "id": "c",
+        "text": "Pugnacious"
+      },
+      {
+        "id": "d",
+        "text": "Gallant"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Vociferous means expressing or characterized by vehement opinions loudly; clamorous. The antonym is Silent."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Silent (Correct Answer)",
+            "Not making or accompanied by any sound; quiet",
+            "Vociferous, Clamorous, Noisy, Boisterous, Loud, Uproarious, Strident"
+          ],
+          [
+            "Sullen",
+            "Bad-tempered and sulky; gloomy",
+            "Cheerful, Bright, Radiant, Sunny, Pleasant, Genial, Gracious"
+          ],
+          [
+            "Pugnacious",
+            "Eager or quick to argue, quarrel, or fight",
+            "Peaceable, Friendly, Conciliatory, Gentle, Docile, Yielding, Calm"
+          ],
+          [
+            "Gallant",
+            "Brave; heroic or chivalrous",
+            "Cowardly, Craven, Timid, Fearful, Faint-hearted, Pusillanimous, Dastardly"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "O",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Obstreperous (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Clamorous"
+      },
+      {
+        "id": "b",
+        "text": "Completely"
+      },
+      {
+        "id": "c",
+        "text": "Stillness"
+      },
+      {
+        "id": "d",
+        "text": "Compose"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Obstreperous means noisy and difficult to control; clamorous. The synonym is Clamorous."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Clamorous (Correct Answer)",
+            "Making a loud and confused noise; vociferous",
+            "Obstreperous, Boisterous, Unruly, Rowdy, Up-roarious, Raucous, Loud"
+          ],
+          [
+            "Completely",
+            "Totally; utterly",
+            "Entirely, Fully, Wholly, Thoroughly, Absolutely, Perfectly, Utterly"
+          ],
+          [
+            "Stillness",
+            "The absence of movement or sound; tranquility",
+            "Silence, Hush, Serenity, Peace, Calm, Placidity, Quietude"
+          ],
+          [
+            "Compose",
+            "Write or create; calm or settle oneself",
+            "Construct, Produce, Create, Settle, Soothe, Tranquilize, Pacify"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "B",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Boisterous (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Noisy"
+      },
+      {
+        "id": "b",
+        "text": "Balmy"
+      },
+      {
+        "id": "c",
+        "text": "Utterable"
+      },
+      {
+        "id": "d",
+        "text": "Uproar"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Boisterous means noisy, energetic, and rowdy. In this exercise on clamour, Balmy (mild, gentle, soothing, and calm) is the antonym."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Balmy (Correct Answer)",
+            "Pleasantly warm, mild, and gentle; soothing",
+            "Boisterous, Stormy, Tempestuous, Raucous, Rowdy, Blustery, Chaotic"
+          ],
+          [
+            "Noisy",
+            "Making or given to making a lot of noise",
+            "Silent, Hushed, Muted, Still, Quiet, Placid, Inaudible"
+          ],
+          [
+            "Utterable",
+            "Able to be expressed or pronounced",
+            "Inexpressible, Ineffable, Unspeakable, Taboo, Unmentionable, Mute, Silent"
+          ],
+          [
+            "Uproar",
+            "A loud and impassioned noise or disturbance",
+            "Silence, Serenity, Peace, Hush, Tranquility, Quiet, Placidity"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "T",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Tranquil (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Calm"
+      },
+      {
+        "id": "b",
+        "text": "Alert"
+      },
+      {
+        "id": "c",
+        "text": "Aware"
+      },
+      {
+        "id": "d",
+        "text": "Dazed"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Tranquil means free from disturbance; calm. The synonym is Calm."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Calm (Correct Answer)",
+            "Not showing or feeling nervousness, anger, or strong emotion; peaceful",
+            "Tranquil, Serene, Placid, Peaceful, Quiet, Restful, Undisturbed"
+          ],
+          [
+            "Alert",
+            "Quick to notice any unusual and potentially dangerous circumstances",
+            "Vigilant, Watchful, Attentive, Observant, Sharp, Wary, Heedful"
+          ],
+          [
+            "Aware",
+            "Having knowledge or perception of a situation or fact",
+            "Conscious, Mindful, Cognizant, Apprised, Sensible, Informed, Alert"
+          ],
+          [
+            "Dazed",
+            "Unable to think or react properly; stupefied",
+            "Stupefied, Bewildered, Numb, Stunned, Confused, Groggy, Disoriented"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Clamorous (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Chaotic"
+      },
+      {
+        "id": "b",
+        "text": "Calm"
+      },
+      {
+        "id": "c",
+        "text": "Agitated"
+      },
+      {
+        "id": "d",
+        "text": "Angry"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Clamorous means making a loud and confused noise. The antonym is Calm."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Calm (Correct Answer)",
+            "Peaceful, quiet, and without agitation",
+            "Clamorous, Boisterous, Vociferous, Obstreperous, Rowdy, Tumultuous, Raucous"
+          ],
+          [
+            "Chaotic",
+            "In a state of complete confusion and disorder",
+            "Ordered, Organized, Systematic, Neat, Structured, Regular, Methodical"
+          ],
+          [
+            "Agitated",
+            "Feeling or appearing troubled or nervous",
+            "Serene, Placid, Composed, Tranquil, Unruffled, At ease, Sedate"
+          ],
+          [
+            "Angry",
+            "Feeling or showing strong annoyance or displeasure",
+            "Delighted, Pleased, Content, Peaceful, Joyful, Good-natured, Cheerful"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "U",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Unruly (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Cranky"
+      },
+      {
+        "id": "b",
+        "text": "Reposeful"
+      },
+      {
+        "id": "c",
+        "text": "Joyful"
+      },
+      {
+        "id": "d",
+        "text": "Clean"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Unruly means disorderly and disruptive and not amenable to discipline. In this exercise on boisterous commotion, Reposeful (calm, peaceful, restful) is the antonym."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Reposeful (Correct Answer)",
+            "Having a calm and soothing quality; restful and quiet",
+            "Unruly, Boisterous, Rowdy, Obstreperous, Restless, Clamorous, Turbulent"
+          ],
+          [
+            "Cranky",
+            "Ill-tempered; irritable",
+            "Cheerful, Genial, Pleasant, Sunny, Good-natured, Amiable, Content"
+          ],
+          [
+            "Joyful",
+            "Feeling, expressing, or causing great pleasure and happiness",
+            "Sorrowful, Glum, Mournful, Despondent, Depressed, Melancholy, Miserable"
+          ],
+          [
+            "Clean",
+            "Free from dirt, marks, or stains",
+            "Dirty, Filthy, Grimy, Sullied, Soiled, Polluted, Tainted"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "H",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Hurdle (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Aid"
+      },
+      {
+        "id": "b",
+        "text": "Impediment"
+      },
+      {
+        "id": "c",
+        "text": "Accessory"
+      },
+      {
+        "id": "d",
+        "text": "Progress"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Hurdle means an obstacle or difficulty that must be overcome; impediment. The synonym is Impediment."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Impediment (Correct Answer)",
+            "A hindrance or obstruction in doing something",
+            "Hurdle, Obstacle, Barrier, Block, Hindrance, Deterrent, Check"
+          ],
+          [
+            "Aid",
+            "Help, typically of a practical nature",
+            "Assistance, Support, Relief, Succor, Benefit, Backing, Cooperation"
+          ],
+          [
+            "Accessory",
+            "A thing which can be added to something else in order to make it more useful",
+            "Attachment, Addition, Extra, Supplement, Complement, Appurtenance, Fixture"
+          ],
+          [
+            "Progress",
+            "Forward or onward movement toward a destination or goal",
+            "Advance, Improvement, Development, Growth, Headway, Passage, Promotion"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "H",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Hindrance (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Handicap"
+      },
+      {
+        "id": "b",
+        "text": "Advantage"
+      },
+      {
+        "id": "c",
+        "text": "Barrier"
+      },
+      {
+        "id": "d",
+        "text": "Deterrent"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Hindrance means a thing that provides resistance, delay, or obstruction. The antonym is Advantage."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Advantage (Correct Answer)",
+            "A condition or circumstance that puts one in a favorable position",
+            "Hindrance, Obstacle, Handicap, Impediment, Barrier, Detriment, Drawback"
+          ],
+          [
+            "Handicap",
+            "A circumstance that makes progress or success difficult",
+            "Asset, Advantage, Benefit, Boon, Blessing, Aid, Help"
+          ],
+          [
+            "Barrier",
+            "A fence or other obstacle that prevents movement or access",
+            "Opening, Passage, Entrance, Gateway, Access, Way, Path"
+          ],
+          [
+            "Deterrent",
+            "A thing that discourages or is intended to discourage someone from doing something",
+            "Incentive, Encouragement, Catalyst, Spur, Motive, Impetus, Inducement"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "O",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Occlude (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Hinder"
+      },
+      {
+        "id": "b",
+        "text": "Boon"
+      },
+      {
+        "id": "c",
+        "text": "Vitalise"
+      },
+      {
+        "id": "d",
+        "text": "Unblock"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Occlude means stop, close up, or obstruct; hinder. The synonym is Hinder."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Hinder (Correct Answer)",
+            "Make it difficult for someone to do something or for something to happen",
+            "Occlude, Obstruct, Block, Impede, Inhibit, Bar, Clog"
+          ],
+          [
+            "Boon",
+            "A thing that is helpful or beneficial",
+            "Blessing, Godsend, Asset, Benefit, Gift, Advantage, Fortune"
+          ],
+          [
+            "Vitalise",
+            "Give strength and energy to",
+            "Invigorate, Animate, Rejuvenate, Enliven, Energize, Strengthen, Refresh"
+          ],
+          [
+            "Unblock",
+            "Remove an obstruction from",
+            "Clear, Open, Unclog, Free, Release, Disencumber, Dislodge"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Stymie (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Injure"
+      },
+      {
+        "id": "b",
+        "text": "Inhibit"
+      },
+      {
+        "id": "c",
+        "text": "Rapture"
+      },
+      {
+        "id": "d",
+        "text": "Genesis"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Stymie means prevent or hinder the progress of; inhibit. The synonym is Inhibit."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Inhibit (Correct Answer)",
+            "Hinder, restrain, or prevent an action or process",
+            "Stymie, Impede, Thwart, Frustrate, Obstruct, Foil, Curb"
+          ],
+          [
+            "Injure",
+            "Do physical harm or damage to",
+            "Hurt, Wound, Harm, Damage, Impair, Blemish, Mar"
+          ],
+          [
+            "Rapture",
+            "A feeling of intense pleasure or joy",
+            "Ecstasy, Bliss, Euphoria, Delight, Joy, Exultation, Elation"
+          ],
+          [
+            "Genesis",
+            "The origin or mode of formation of something",
+            "Origin, Beginning, Inception, Creation, Birth, Dawn, Commencement"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Impede (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Inject"
+      },
+      {
+        "id": "b",
+        "text": "Inhibit"
+      },
+      {
+        "id": "c",
+        "text": "Deter"
+      },
+      {
+        "id": "d",
+        "text": "Ease"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Impede means delay or prevent someone or something by obstructing them. The antonym is Ease (to facilitate or make free from obstacles)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Ease (Correct Answer)",
+            "Make something easier; facilitate and assist",
+            "Impede, Obstruct, Hinder, Thwart, Block, Inhibit, Bar"
+          ],
+          [
+            "Inject",
+            "Drive or force something into something else",
+            "Extract, Withdraw, Remove, Drain, Expel, Evacuate, Eliminate"
+          ],
+          [
+            "Inhibit",
+            "Hinder, restrain, or prevent an action",
+            "Assist, Promote, Encourage, Aid, Foster, Facilitate, Spur"
+          ],
+          [
+            "Deter",
+            "Discourage someone from doing something",
+            "Encourage, Incite, Prompt, Motivate, Persuade, Urge, Inspire"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Embargo (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Interdict"
+      },
+      {
+        "id": "b",
+        "text": "Restraint"
+      },
+      {
+        "id": "c",
+        "text": "Deterrent"
+      },
+      {
+        "id": "d",
+        "text": "Assistance"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Embargo means an official ban on trade or other commercial activity. The antonym is Assistance (facilitation, support, and aid)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Assistance (Correct Answer)",
+            "The provision of money, resources, or information to help",
+            "Embargo, Ban, Blockade, Interdict, Proscription, Boycott, Prohibition"
+          ],
+          [
+            "Interdict",
+            "An authoritative prohibition or ban",
+            "Sanction, Permission, Approval, License, Warrant, Clearance, Mandate"
+          ],
+          [
+            "Restraint",
+            "A measure or condition that keeps someone or something under control",
+            "Freedom, Liberty, Abandon, License, Unconstraint, Release, Latitude"
+          ],
+          [
+            "Deterrent",
+            "A thing that discourages someone from doing something",
+            "Incentive, Inducement, Encouragement, Attraction, Spur, Catalyst, Motive"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. The most (arrogant) employee in his company was sacked by the boss, no one could tolerate his ----- nature. (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Dicey"
+      },
+      {
+        "id": "b",
+        "text": "Plain"
+      },
+      {
+        "id": "c",
+        "text": "Haughty"
+      },
+      {
+        "id": "d",
+        "text": "Pricey"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Arrogant means having or revealing an exaggerated sense of one's own importance or abilities; haughty. The synonym is Haughty."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Haughty (Correct Answer)",
+            "Arrogantly superior and disdainful",
+            "Arrogant, Conceited, Imperious, Supercilious, Bumptious, Vain, Pompous"
+          ],
+          [
+            "Dicey",
+            "Unpredictable and potentially dangerous",
+            "Risky, Uncertain, Precarious, Chancy, Hazardous, Perilous, Tricky"
+          ],
+          [
+            "Plain",
+            "Not decorated or elaborate; simple or ordinary",
+            "Simple, Unadorned, Modest, Ordinary, Clear, Honest, Frank"
+          ],
+          [
+            "Pricey",
+            "Expensive; costing a lot of money",
+            "Costly, Dear, Exorbitant, Steep, Extravagant, Overpriced, Lavish"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "H",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. His (haughty) attitude angered everyone present at the meeting. (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Subservient"
+      },
+      {
+        "id": "b",
+        "text": "Humble"
+      },
+      {
+        "id": "c",
+        "text": "Conceited"
+      },
+      {
+        "id": "d",
+        "text": "Casual"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Haughty means arrogantly superior and disdainful. The antonym is Humble."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Humble (Correct Answer)",
+            "Having or showing a modest or low estimate of one's importance",
+            "Haughty, Arrogant, Proud, Conceited, Imperious, Overbearing, Supercilious"
+          ],
+          [
+            "Subservient",
+            "Prepared to obey others unquestioningly",
+            "Domineering, Imperious, Insubordinate, Defiant, Disobedient, Assertive, Rebellious"
+          ],
+          [
+            "Conceited",
+            "Excessively proud of oneself; vain",
+            "Modest, Unassuming, Humble, Meek, Self-effacing, Diffident, Lowly"
+          ],
+          [
+            "Casual",
+            "Relaxed and unconcerned; informal",
+            "Formal, Stiff, Pompous, Ceremonious, Strict, Serious, Pretentious"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "V",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Vanity (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Beauty"
+      },
+      {
+        "id": "b",
+        "text": "Empty"
+      },
+      {
+        "id": "c",
+        "text": "Humility"
+      },
+      {
+        "id": "d",
+        "text": "Conceit"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Vanity means excessive pride in or admiration of one's own appearance or achievements; conceit. The synonym is Conceit."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Conceit (Correct Answer)",
+            "Excessive pride in oneself; vanity",
+            "Vanity, Arrogance, Narcissism, Self-admiration, Egotism, Pride, Haughtiness"
+          ],
+          [
+            "Beauty",
+            "A combination of qualities that pleases the aesthetic senses",
+            "Attractiveness, Charm, Loveliness, Elegance, Splendor, Grace, Radiance"
+          ],
+          [
+            "Empty",
+            "Containing nothing; not filled or occupied",
+            "Vacant, Hollow, Void, Bare, Unfilled, Desolate, Blank"
+          ],
+          [
+            "Humility",
+            "The quality of having a modest or low view of one's importance",
+            "Modesty, Humbleness, Meekness, Lowliness, Diffidence, Self-effacement, Unpretentiousness"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Their humble attire did little to detract from  the air of (imperious) authority they exuded, however. (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Meek"
+      },
+      {
+        "id": "b",
+        "text": "Unofficial"
+      },
+      {
+        "id": "c",
+        "text": "Lordly"
+      },
+      {
+        "id": "d",
+        "text": "Peremptory"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Imperious means arrogant and domineering. The antonym is Meek."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Meek (Correct Answer)",
+            "Quiet, gentle, and easily imposed on; submissive",
+            "Imperious, Domineering, Overbearing, Dictatorial, Lordly, Haughty, Authoritarian"
+          ],
+          [
+            "Unofficial",
+            "Not officially authorized or confirmed",
+            "Official, Authorized, Sanctioned, Formal, Legitimate, Certified, Endorsed"
+          ],
+          [
+            "Lordly",
+            "Of, suitable for, or characteristic of a lord; arrogant",
+            "Humble, Modest, Lowly, Servile, Submissive, Unassuming, Self-effacing"
+          ],
+          [
+            "Peremptory",
+            "Insisting on immediate attention or obedience",
+            "Hesitant, Indecisive, Docile, Yielding, Tractable, Submissive, Mild"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Conceited (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Modest"
+      },
+      {
+        "id": "b",
+        "text": "Superior"
+      },
+      {
+        "id": "c",
+        "text": "Proud"
+      },
+      {
+        "id": "d",
+        "text": "Vain"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Conceited means excessively proud of oneself; vain. The antonym is Modest."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Modest (Correct Answer)",
+            "Unassuming or moderate in the estimation of one's abilities or achievements",
+            "Conceited, Vain, Arrogant, Proud, Haughty, Boastful, Bumptious"
+          ],
+          [
+            "Superior",
+            "Higher in rank, status, or quality",
+            "Inferior, Subordinate, Lower, Lesser, Minor, Junior, Humbler"
+          ],
+          [
+            "Proud",
+            "Feeling deep satisfaction as a result of one's achievements; haughty",
+            "Ashamed, Lowly, Humble, Modest, Abashed, Submissive, Meek"
+          ],
+          [
+            "Vain",
+            "Having or showing an excessively high opinion of one's appearance",
+            "Modest, Selfless, Unassuming, Humble, Sincere, Lowly, Simple"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "F",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Fustian (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Modest"
+      },
+      {
+        "id": "b",
+        "text": "Superior"
+      },
+      {
+        "id": "c",
+        "text": "Proud"
+      },
+      {
+        "id": "d",
+        "text": "Vain"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Fustian means pompous or pretentious speech or writing. The antonym is Modest."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Modest (Correct Answer)",
+            "Unassuming, simple, and unpretentious",
+            "Fustian, Pompous, Bombastic, Pretentious, Grandiloquent, Ostentatious, Turgid"
+          ],
+          [
+            "Superior",
+            "Higher in station, quality, or character",
+            "Inferior, Lowly, Subservient, Secondary, Modest, Humble, Poor"
+          ],
+          [
+            "Proud",
+            "Conceited, haughty, or high-and-mighty",
+            "Humble, Modest, Meek, Submissive, Unassuming, Lowly, Down-to-earth"
+          ],
+          [
+            "Vain",
+            "Having an excessively high opinion of oneself",
+            "Modest, Unpretentious, Lowly, Humble, Self-effacing, Simple, Sincere"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Condescending (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Accusing"
+      },
+      {
+        "id": "b",
+        "text": "Patronising"
+      },
+      {
+        "id": "c",
+        "text": "Creating"
+      },
+      {
+        "id": "d",
+        "text": "Stimulating"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Condescending means having or showing an attitude of patronizing superiority. The synonym is Patronising."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Patronising (Correct Answer)",
+            "Treating with an apparent kindness indicating a feeling of superiority",
+            "Condescending, Supercilious, Disdainful, Haughty, Snobbish, Imperious, Scornful"
+          ],
+          [
+            "Accusing",
+            "Indicating or suggesting that someone has done something wrong",
+            "Blaming, Charging, Indicting, Incriminating, Imputing, Faultfinding, Denouncing"
+          ],
+          [
+            "Creating",
+            "Bringing something into existence",
+            "Producing, Generating, Formulating, Originating, Fabricating, Devising, Crafting"
+          ],
+          [
+            "Stimulating",
+            "Encouraging or arousing interest or enthusiasm",
+            "Inspiring, Invigorating, Exciting, Provocative, Motivating, Rousing, Stirring"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "U",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Uppish (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Bumptious"
+      },
+      {
+        "id": "b",
+        "text": "Fetish"
+      },
+      {
+        "id": "c",
+        "text": "Creative"
+      },
+      {
+        "id": "d",
+        "text": "Servile"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Uppish means arrogant, conceited, or self-assertive; bumptious. The synonym is Bumptious."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Bumptious (Correct Answer)",
+            "Proudly self-assertive or conceited to an irritating degree",
+            "Uppish, Arrogant, Cocky, Overbearing, Haughty, Presumptuous, Cavalier"
+          ],
+          [
+            "Fetish",
+            "An inanimate object worshiped for its supposed magical powers",
+            "Obsession, Fixation, Idol, Talisman, Amulet, Passion, Craze"
+          ],
+          [
+            "Creative",
+            "Relating to or involving the imagination or original ideas",
+            "Inventive, Imaginative, Original, Innovative, Inspired, Resourceful, Artistic"
+          ],
+          [
+            "Servile",
+            "Having or showing an excessive willingness to serve or please others",
+            "Subservient, Fawning, Sycophantic, Bootlicking, Submissive, Groveling, Cringing"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "9. Chesty (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Bumpkin"
+      },
+      {
+        "id": "b",
+        "text": "Fractious"
+      },
+      {
+        "id": "c",
+        "text": "Lowly"
+      },
+      {
+        "id": "d",
+        "text": "Snobbish"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Chesty means arrogantly self-important; conceited or snobbish. The synonym is Snobbish."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Snobbish (Correct Answer)",
+            "Characteristic of someone who looks down on others; conceited",
+            "Chesty, Arrogant, Haughty, Supercilious, Pretentious, Overbearing, Condescending"
+          ],
+          [
+            "Bumpkin",
+            "An unsophisticated person from the country",
+            "Yokel, Rustic, Clodhopper, Hick, Boor, Rube, Hayseed"
+          ],
+          [
+            "Fractious",
+            "Irritable and quarrelsome; bad-tempered",
+            "Testy, Peevish, Cantankerous, Crabby, Petulant, Grumpy, Snappish"
+          ],
+          [
+            "Lowly",
+            "Low in status or importance; humble",
+            "Humble, Modest, Simple, Unpretentious, Submissive, Meek, Obscure"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "10. Supercilious(Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Overweening"
+      },
+      {
+        "id": "b",
+        "text": "Frail"
+      },
+      {
+        "id": "c",
+        "text": "Languid"
+      },
+      {
+        "id": "d",
+        "text": "Servile"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Supercilious means behaving or looking as though one thinks one is superior to others; arrogant or overweening. The synonym is Overweening."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Overweening (Correct Answer)",
+            "Showing excessive confidence or pride; arrogant",
+            "Supercilious, Haughty, Arrogant, Conceited, Imperious, Cavalier, Pompous"
+          ],
+          [
+            "Frail",
+            "Easily damaged or broken; weak",
+            "Fragile, Delicate, Feeble, Weak, Infirm, Brittle, Flimsy"
+          ],
+          [
+            "Languid",
+            "Displaying or having a disinclination for physical exertion or effort",
+            "Lethargic, Listless, Sluggish, Indolent, Torpid, Relaxed, Unhurried"
+          ],
+          [
+            "Servile",
+            "Excessively submissive or eager to please",
+            "Subservient, Fawning, Sycophantic, Obsequious, Cringing, Groveling, Menial"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "M",
+    "question_type": "standard",
+    "content_json": {
+      "text": "11. His (modest) nature made all the difference. (SYN)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Shy"
+      },
+      {
+        "id": "b",
+        "text": "Horrific"
+      },
+      {
+        "id": "c",
+        "text": "Dry"
+      },
+      {
+        "id": "d",
+        "text": "Courageous"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Modest means unassuming in the estimation of one's abilities; reserved or shy. The synonym is Shy."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Shy (Correct Answer)",
+            "Nervous or timid in the company of other people; reserved",
+            "Modest, Diffident, Bashful, Reticent, Introverted, Timid, Reserved"
+          ],
+          [
+            "Horrific",
+            "Causing horror; dreadful",
+            "Horrible, Dreadful, Terrifying, Appalling, Frightful, Gruesome, Ghastly"
+          ],
+          [
+            "Dry",
+            "Free from moisture; arid",
+            "Arid, Parched, Dehydrated, Desiccated, Waterless, Sere, Scorched"
+          ],
+          [
+            "Courageous",
+            "Not deterred by danger or pain; brave",
+            "Brave, Valiant, Heroic, Intrepid, Daring, Dauntless, Plucky"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "12. Henry is so (servile) that other people take advantage of him. (ANT)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Sheepish"
+      },
+      {
+        "id": "b",
+        "text": "Arrogant"
+      },
+      {
+        "id": "c",
+        "text": "Bickering"
+      },
+      {
+        "id": "d",
+        "text": "Cunning"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Servile means having or showing an excessive willingness to serve or please others. The antonym is Arrogant."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Arrogant (Correct Answer)",
+            "Having or revealing an exaggerated sense of one's importance; haughty",
+            "Servile, Subservient, Obsequious, Fawning, Submissive, Groveling, Lowly"
+          ],
+          [
+            "Sheepish",
+            "Showing embarrassment from shame or a lack of self-confidence",
+            "Bold, Confident, Brazen, Shameless, Defiant, Assertive, Audacious"
+          ],
+          [
+            "Bickering",
+            "Arguing about petty and trivial matters",
+            "Agreeing, Harmonizing, Concurring, Coexisting, Cooperating, Settling, Calming"
+          ],
+          [
+            "Cunning",
+            "Having or showing skill in achieving one's ends by deceit",
+            "Naive, Gullible, Artless, Candid, Frank, Guileless, Sincere"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Rustic (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Shallow"
+      },
+      {
+        "id": "b",
+        "text": "Natural"
+      },
+      {
+        "id": "c",
+        "text": "Depressed"
+      },
+      {
+        "id": "d",
+        "text": "Urbane"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Rustic means relating to the countryside; unsophisticated or rural. The antonym is Urbane (suave, courteous, and refined in manner)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Urbane (Correct Answer)",
+            "Suave, courteous, and refined in manner; sophisticated",
+            "Rustic, Rural, Bucolic, Boorish, Uncouth, Loutish, Unsophisticated"
+          ],
+          [
+            "Shallow",
+            "Of little depth; lacking intellectual depth",
+            "Deep, Profound, Insightful, Sagacious, Thoughtful, Substantial, Serious"
+          ],
+          [
+            "Natural",
+            "Existing in or caused by nature; not made by humankind",
+            "Artificial, Synthetic, Fake, Affected, Cultivated, Unnatural, Feigned"
+          ],
+          [
+            "Depressed",
+            "In a state of general unhappiness or despondency",
+            "Joyful, Elated, Cheerful, Buoyant, Exuberant, Radiant, Sunny"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Clumsy (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Graceful"
+      },
+      {
+        "id": "b",
+        "text": "Jealous"
+      },
+      {
+        "id": "c",
+        "text": "Fierce"
+      },
+      {
+        "id": "d",
+        "text": "Nervous"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Clumsy means awkward in movement or in handling things. The antonym is Graceful."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Graceful (Correct Answer)",
+            "Having or showing grace or elegance in movement or posture",
+            "Clumsy, Awkward, Ungainly, Inept, Gawky, Maladroit, Bumbling"
+          ],
+          [
+            "Jealous",
+            "Feeling or showing envy of someone or their achievements",
+            "Content, Generous, Admiring, Unenvious, Satisfied, Trusting, Benevolent"
+          ],
+          [
+            "Fierce",
+            "Having or displaying an aggressive and violent nature",
+            "Gentle, Mild, Meek, Docile, Peaceful, Tame, Serene"
+          ],
+          [
+            "Nervous",
+            "Easily agitated or alarmed; tending to be anxious",
+            "Calm, Confident, Composed, Cool, Serene, Unflappable, Collected"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "U",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Uncouth (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Careful"
+      },
+      {
+        "id": "b",
+        "text": "Refined"
+      },
+      {
+        "id": "c",
+        "text": "Coarse"
+      },
+      {
+        "id": "d",
+        "text": "Generous"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Uncouth means lacking good manners, refinement, or grace; boorish. The antonym is Refined."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Refined (Correct Answer)",
+            "Cultured and well-mannered; elegant",
+            "Uncouth, Boorish, Coarse, Vulgar, Loutish, Rough, Cloddish"
+          ],
+          [
+            "Careful",
+            "Making sure of avoiding potential danger or mishap",
+            "Careless, Reckless, Heedless, Rash, Inattentive, Impetuous, Negligent"
+          ],
+          [
+            "Coarse",
+            "Rough or loose in texture; rude or vulgar",
+            "Fine, Smooth, Polished, Delicate, Sophisticated, Gentle, Refined"
+          ],
+          [
+            "Generous",
+            "Showing a readiness to give more than is necessary",
+            "Miserly, Stingy, Parsimonious, Mean, Close-fisted, Penurious, Grudging"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Select the most appropriate ANTONYM of the word (“Sophisticated”) from the given sentence.\nThe tribe had no access to modern technology or resources and had to rely on primitive tools and techniques for survival. (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Primitive"
+      },
+      {
+        "id": "b",
+        "text": "Modern"
+      },
+      {
+        "id": "c",
+        "text": "Techniques"
+      },
+      {
+        "id": "d",
+        "text": "Technology"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Sophisticated means having developed to a high degree of complexity; refined. The antonym is Primitive."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Primitive (Correct Answer)",
+            "Relating to character of an early state of historical development; simple",
+            "Sophisticated, Advanced, Complex, Modern, Refined, Urbane, Cultivated"
+          ],
+          [
+            "Modern",
+            "Relating to the present or recent times as opposed to the remote past",
+            "Ancient, Archaic, Antique, Obsolete, Outdated, Primitive, Old-fashioned"
+          ],
+          [
+            "Techniques",
+            "Ways of carrying out a particular task, especially execution or performance",
+            "Incompetence, Ignorance, Inability, Clumsiness, Ineptitude, Amateurishness, Inexpertness"
+          ],
+          [
+            "Technology",
+            "The application of scientific knowledge for practical purposes",
+            "Nature, Wilderness, Disorganization, Primitiveness, Rawness, Simplicity, Natural state"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "B",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Boorish(syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Loutish"
+      },
+      {
+        "id": "b",
+        "text": "Churlish"
+      },
+      {
+        "id": "c",
+        "text": "Corpulent"
+      },
+      {
+        "id": "d",
+        "text": "Charming"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Boorish means rough and bad-mannered; coarse. The synonym in the key is Loutish."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Loutish (Correct Answer)",
+            "Uncouth, clumsy, and aggressive in manner; boorish",
+            "Boorish, Uncouth, Churlish, Ill-mannered, Coarse, Vulgar, Cloddish"
+          ],
+          [
+            "Churlish",
+            "Rude in a mean-spirited and surly way",
+            "Surly, Impolite, Gruff, Brusque, Crabby, Snappish, Cantankerous"
+          ],
+          [
+            "Corpulent",
+            "Fat or bulky in body",
+            "Obese, Fat, Plump, Rotund, Chubby, Portly, Fleshy"
+          ],
+          [
+            "Charming",
+            "Pleasant or attractive; polite",
+            "Enchanting, Delightful, Attractive, Winning, Captivating, Appealing, Alluring"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "O",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Oaf (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Mighty"
+      },
+      {
+        "id": "b",
+        "text": "Tall"
+      },
+      {
+        "id": "c",
+        "text": "Ugly"
+      },
+      {
+        "id": "d",
+        "text": "Bumpkin"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Oaf means a stupid, uncultured, or clumsy person; bumpkin. The synonym is Bumpkin."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Bumpkin (Correct Answer)",
+            "An unsophisticated or clumsy person from the country; oaf",
+            "Oaf, Yokel, Rustic, Clodhopper, Boor, Rube, Hayseed"
+          ],
+          [
+            "Mighty",
+            "Possessing great and impressive power or strength",
+            "Powerful, Strong, Robust, Brawny, Sturdy, Dominant, Forceful"
+          ],
+          [
+            "Tall",
+            "Of great or more than average height",
+            "High, Lofty, Towering, Elevated, Statuesque, Elongated, Soaring"
+          ],
+          [
+            "Ugly",
+            "Unpleasant or repulsive, especially in appearance",
+            "Hideous, Unsightly, Unattractive, Grotesque, Repulsive, Monstrous, Deformed"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Polished (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Crude"
+      },
+      {
+        "id": "b",
+        "text": "Cultured"
+      },
+      {
+        "id": "c",
+        "text": "Paramount"
+      },
+      {
+        "id": "d",
+        "text": "Boring"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Polished means refined, sophisticated, or elegant; cultured. The synonym is Cultured."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Cultured (Correct Answer)",
+            "Characterized by refined taste and manners and good education",
+            "Polished, Refined, Urbane, Sophisticated, Civilized, Genteel, Courteous"
+          ],
+          [
+            "Crude",
+            "In a natural or raw state; unrefined in manner",
+            "Coarse, Boorish, Uncouth, Vulgar, Loutish, Rough, Raw"
+          ],
+          [
+            "Paramount",
+            "More important than anything else; supreme",
+            "Supreme, Prime, Chief, Cardinal, Central, Foremost, Preeminent"
+          ],
+          [
+            "Boring",
+            "Not interesting; tedious",
+            "Dull, Monotonous, Tedious, Tiresome, Wearisome, Humdrum, Prosaic"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "Y",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Yokel (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Miserly"
+      },
+      {
+        "id": "b",
+        "text": "Crude"
+      },
+      {
+        "id": "c",
+        "text": "Precise"
+      },
+      {
+        "id": "d",
+        "text": "Genteel"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Yokel means an unsophisticated and naive person from a country area. The antonym is Genteel (refined, polite, or respectable)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Genteel (Correct Answer)",
+            "Refined, polite, or respectable; cultured and sophisticated",
+            "Yokel, Bumpkin, Rustic, Clodhopper, Boor, Rube, Hayseed"
+          ],
+          [
+            "Miserly",
+            "Pertaining to a miser; penurious",
+            "Generous, Munificent, Charitable, Bountiful, Altruistic, Magnanimous, Lavish"
+          ],
+          [
+            "Crude",
+            "Lacking culture, refinement, or tact",
+            "Sophisticated, Elegant, Urbane, Polished, Cultivated, Delicate, Graceful"
+          ],
+          [
+            "Precise",
+            "Marked by exactness and accuracy of expression",
+            "Imprecise, Inaccurate, Vague, Ambiguous, Indefinite, Loose, Approximate"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Altercation (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Agreement"
+      },
+      {
+        "id": "b",
+        "text": "Argument"
+      },
+      {
+        "id": "c",
+        "text": "Quarrel"
+      },
+      {
+        "id": "d",
+        "text": "Change"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Altercation means a noisy argument or disagreement. The antonym is Agreement."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Agreement (Correct Answer)",
+            "Harmony or accordance in opinion or feeling",
+            "Altercation, Quarrel, Squabble, Dispute, Wrangle, Brawl, Feud"
+          ],
+          [
+            "Argument",
+            "An exchange of diverging or opposite views; dispute",
+            "Consensus, Harmony, Unanimity, Concord, Accord, Peace, Accordance"
+          ],
+          [
+            "Quarrel",
+            "A heated argument or disagreement",
+            "Harmony, Reconciliation, Peace, Pacification, Amity, Truce, Accord"
+          ],
+          [
+            "Change",
+            "Make or become different",
+            "Preserve, Maintain, Retain, Stagnate, Continue, Stabilize, Sustain"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "F",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Feud (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Harmony"
+      },
+      {
+        "id": "b",
+        "text": "Distrust"
+      },
+      {
+        "id": "c",
+        "text": "Unfriendliness"
+      },
+      {
+        "id": "d",
+        "text": "Destruct"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Feud means a prolonged and bitter quarrel or dispute. The antonym is Harmony."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Harmony (Correct Answer)",
+            "Agreement, peaceful accord, or concord",
+            "Feud, Vendetta, Conflict, Strife, Discord, Hostility, Contention"
+          ],
+          [
+            "Distrust",
+            "Doubt the honesty or reliability of; suspicion",
+            "Trust, Confidence, Faith, Reliance, Credence, Belief, Assurance"
+          ],
+          [
+            "Unfriendliness",
+            "The quality of being unfriendly; animosity",
+            "Friendliness, Warmth, Amicability, Affability, Cordiality, Geniality, Kindness"
+          ],
+          [
+            "Destruct",
+            "Cause deliberate destruction",
+            "Construct, Build, Create, Assemble, Restore, Erect, Fabricate"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "V",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Vendetta (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Vacillation"
+      },
+      {
+        "id": "b",
+        "text": "Disagreement"
+      },
+      {
+        "id": "c",
+        "text": "Dilemma"
+      },
+      {
+        "id": "d",
+        "text": "Passion"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Vendetta means a prolonged and bitter feud or disagreement. The synonym is Disagreement."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Disagreement (Correct Answer)",
+            "Lack of consensus or an argument; dispute",
+            "Vendetta, Feud, Quarrel, Altercation, Contention, Conflict, Strife"
+          ],
+          [
+            "Vacillation",
+            "The inability to decide between different opinions or actions",
+            "Hesitation, Indecision, Wavering, Ambivalence, Fluctuation, Uncertainty, Doubt"
+          ],
+          [
+            "Dilemma",
+            "A situation in which a difficult choice has to be made",
+            "Predicament, Plight, Quandary, Perplexity, Fix, Jam, Bind"
+          ],
+          [
+            "Passion",
+            "Strong and barely controllable emotion",
+            "Fervor, Ardor, Zeal, Enthusiasm, Emotion, Intensity, Devotion"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "H",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Harmony (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Hostility"
+      },
+      {
+        "id": "b",
+        "text": "Congruity"
+      },
+      {
+        "id": "c",
+        "text": "Accord"
+      },
+      {
+        "id": "d",
+        "text": "Concord"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Harmony means agreement or concord. The antonym is Hostility."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Hostility (Correct Answer)",
+            "Hostile behavior; unfriendliness or opposition",
+            "Harmony, Concord, Accord, Unity, Peace, Amity, Fellowship"
+          ],
+          [
+            "Congruity",
+            "The quality of agreeing; harmony or consistency",
+            "Incongruity, Conflict, Mismatch, Discrepancy, Discordance, Contradiction, Inconsistency"
+          ],
+          [
+            "Accord",
+            "Give or grant someone power; official agreement",
+            "Discord, Dissension, Dispute, Conflict, Division, Contention, Refusal"
+          ],
+          [
+            "Concord",
+            "Agreement or harmony between people or groups",
+            "Discord, Strife, Disharmony, Antagonism, Clashing, Dissension, Hostility"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "W",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Wrangle (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Amble"
+      },
+      {
+        "id": "b",
+        "text": "Contention"
+      },
+      {
+        "id": "c",
+        "text": "Truce"
+      },
+      {
+        "id": "d",
+        "text": "Amity"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Wrangle means have a long and complicated dispute; contention. The synonym is Contention."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Contention (Correct Answer)",
+            "Heated disagreement; dispute or wrangle",
+            "Wrangle, Altercation, Squabble, Dispute, Brawl, Discord, Strife"
+          ],
+          [
+            "Amble",
+            "Walk or move at a slow, relaxed pace",
+            "Stroll, Saunter, Meander, Wander, Ramble, Promenade, Mosey"
+          ],
+          [
+            "Truce",
+            "An agreement between enemies to stop fighting for a certain time",
+            "Armistice, Ceasefire, Peace, Respite, Moratorium, Suspension, Treaty"
+          ],
+          [
+            "Amity",
+            "A friendly relationship",
+            "Friendship, Harmony, Cordiality, Affability, Goodwill, Comity, Peace"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "B",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Brickbat (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Squabble"
+      },
+      {
+        "id": "b",
+        "text": "Feud"
+      },
+      {
+        "id": "c",
+        "text": "Contention"
+      },
+      {
+        "id": "d",
+        "text": "Harmony"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Brickbat means an uncomplimentary remark or verbal attack/clash. In this exercise on fighting and conflict, the antonym is Harmony."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Harmony (Correct Answer)",
+            "Peaceful agreement and concord; absence of conflict",
+            "Brickbat, Attack, Insult, Slur, Conflict, Dispute, Squabble"
+          ],
+          [
+            "Squabble",
+            "A noisy quarrel about something trivial",
+            "Agreement, Accord, Truce, Harmony, Peace, Unanimity, Consensus"
+          ],
+          [
+            "Feud",
+            "A prolonged dispute or quarrel",
+            "Amity, Reconciliation, Concord, Peace, Friendship, Fellowship, Goodwill"
+          ],
+          [
+            "Contention",
+            "Heated disagreement",
+            "Harmony, Peace, Accord, Congruity, Agreement, Consensus, Concurrence"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "D",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Duel (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Scrimmage"
+      },
+      {
+        "id": "b",
+        "text": "Congregation"
+      },
+      {
+        "id": "c",
+        "text": "Double"
+      },
+      {
+        "id": "d",
+        "text": "Concrete"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Duel means a prearranged combat between two persons, or a contest/fight; scrimmage. The synonym is Scrimmage."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Scrimmage (Correct Answer)",
+            "A confused struggle or fight; tussle",
+            "Duel, Fight, Skirmish, Scuffle, Clash, Brawl, Melee"
+          ],
+          [
+            "Congregation",
+            "A group of people assembled for religious worship or gathering",
+            "Assembly, Gathering, Flock, Crowd, Throng, Concourse, Meet"
+          ],
+          [
+            "Double",
+            "Consisting of two equal, identical, or similar parts",
+            "Dual, Twin, Binary, Pair, Duplicate, Matching, Twice"
+          ],
+          [
+            "Concrete",
+            "Existing in a material or physical form; real",
+            "Solid, Tangible, Material, Substantial, Physical, Actual, Real"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "F",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Fray (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Scrimmage"
+      },
+      {
+        "id": "b",
+        "text": "Array"
+      },
+      {
+        "id": "c",
+        "text": "Conscious"
+      },
+      {
+        "id": "d",
+        "text": "Clumsy"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Fray means a situation of intense activity, conflict, or fight; scrimmage. The synonym is Scrimmage."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Scrimmage (Correct Answer)",
+            "A rough or vigorous struggle; fracas or fight",
+            "Fray, Brawl, Melee, Skirmish, Conflict, Tussle, Scuffle"
+          ],
+          [
+            "Array",
+            "An impressive display or range of a particular type of thing",
+            "Range, Collection, Assortment, Display, Battery, Lineup, Suite"
+          ],
+          [
+            "Conscious",
+            "Aware of and responding to one's surroundings",
+            "Aware, Cognizant, Mindful, Responsive, Awake, Alert, Sensible"
+          ],
+          [
+            "Clumsy",
+            "Awkward in movement or in handling things",
+            "Awkward, Inept, Ungainly, Maladroit, Gawky, Blundering, Heavy-handed"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "F",
+    "question_type": "standard",
+    "content_json": {
+      "text": "9. Fracas (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Feud"
+      },
+      {
+        "id": "b",
+        "text": "Congruity"
+      },
+      {
+        "id": "c",
+        "text": "Strife"
+      },
+      {
+        "id": "d",
+        "text": "Scuffle"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Fracas means a noisy disturbance or quarrel. The antonym is Congruity (agreement, accord, and harmony)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Congruity (Correct Answer)",
+            "Agreement, harmony, or concord among people or elements",
+            "Fracas, Brawl, Commotion, Disturbance, Uproar, Altercation, Affray"
+          ],
+          [
+            "Feud",
+            "A prolonged and bitter dispute",
+            "Peace, Amity, Accord, Friendship, Truce, Harmony, Concord"
+          ],
+          [
+            "Strife",
+            "Angry or bitter disagreement over fundamental issues",
+            "Peace, Harmony, Calm, Accord, Unity, Serenity, Tranquility"
+          ],
+          [
+            "Scuffle",
+            "A short, confused fight or struggle",
+            "Truce, Peace, Accord, Calm, Quiet, Ceasefire, Agreement"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "B",
+    "question_type": "standard",
+    "content_json": {
+      "text": "10. Brawl (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Discord"
+      },
+      {
+        "id": "b",
+        "text": "Contention"
+      },
+      {
+        "id": "c",
+        "text": "Melee"
+      },
+      {
+        "id": "d",
+        "text": "Unity"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Brawl means a rough or noisy fight or quarrel. The antonym is Unity."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Unity (Correct Answer)",
+            "The state of being united or joined as a whole; harmony",
+            "Brawl, Fracas, Conflict, Melee, Feud, Row, Clamour"
+          ],
+          [
+            "Discord",
+            "Disagreement between people; conflict",
+            "Concord, Accord, Harmony, Peace, Unity, Unanimity, Consensus"
+          ],
+          [
+            "Contention",
+            "Heated disagreement or asserting a point",
+            "Peace, Accord, Harmony, Concurrence, Agreement, Amity, Truce"
+          ],
+          [
+            "Melee",
+            "A confused fight, skirmish, or scuffle",
+            "Order, Peace, Calm, Tranquility, Stillness, Harmony, Repose"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "11. Scuffle(Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Skirmish"
+      },
+      {
+        "id": "b",
+        "text": "Puzzle"
+      },
+      {
+        "id": "c",
+        "text": "Agreement"
+      },
+      {
+        "id": "d",
+        "text": "Feud"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Scuffle means a short, confused fight or struggle at close quarters. The antonym is Agreement."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Agreement (Correct Answer)",
+            "Harmony or accordance in opinion or feeling; peace",
+            "Scuffle, Brawl, Skirmish, Melee, Fracas, Scrap, Tussle"
+          ],
+          [
+            "Skirmish",
+            "An episode of irregular or unpremeditated fighting",
+            "Peace, Truce, Treaty, Armistice, Ceasefire, Accord, Harmony"
+          ],
+          [
+            "Puzzle",
+            "Cause someone to feel confused because they cannot understand",
+            "Clarify, Explain, Enlighten, Resolve, Solve, Decipher, Elucidate"
+          ],
+          [
+            "Feud",
+            "A state of prolonged mutual hostility",
+            "Amity, Friendship, Harmony, Peace, Accord, Alliance, Fellowship"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Potent (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Wonderful"
+      },
+      {
+        "id": "b",
+        "text": "Graceful"
+      },
+      {
+        "id": "c",
+        "text": "Beautiful"
+      },
+      {
+        "id": "d",
+        "text": "Powerful"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Potent means having great power, influence, or effect; powerful. The synonym is Powerful."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Powerful (Correct Answer)",
+            "Having great power or strength; potent",
+            "Potent, Mighty, Strong, Robust, Forceful, Vigorous, Dynamic"
+          ],
+          [
+            "Wonderful",
+            "Inspiring delight, pleasure, or admiration",
+            "Marvelous, Magnificent, Superb, Sublime, Fantastic, Glorious, Splendid"
+          ],
+          [
+            "Graceful",
+            "Having or showing grace or elegance",
+            "Elegant, Fluid, Supple, Poised, Refined, Dainty, Charming"
+          ],
+          [
+            "Beautiful",
+            "Pleasing the senses or mind aesthetically",
+            "Gorgeous, Lovely, Attractive, Fair, Stunning, Handsome, Pretty"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Robust (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Sturdy"
+      },
+      {
+        "id": "b",
+        "text": "Small"
+      },
+      {
+        "id": "c",
+        "text": "Round"
+      },
+      {
+        "id": "d",
+        "text": "Weak"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Robust means strong and healthy; vigorous and sturdy. The synonym is Sturdy."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Sturdy (Correct Answer)",
+            "Strongly and solidly built or constituted; robust",
+            "Robust, Hardy, Tough, Resilient, Brawny, Vigorous, Muscular"
+          ],
+          [
+            "Small",
+            "Of a size that is less than normal or usual",
+            "Tiny, Little, Petite, Minute, Diminutive, Compact, Miniature"
+          ],
+          [
+            "Round",
+            "Shaped like or approximately like a sphere or circle",
+            "Circular, Spherical, Globular, Curved, Ring-shaped, Domed, Cylindrical"
+          ],
+          [
+            "Weak",
+            "Lacking the power to perform physically demanding tasks",
+            "Frail, Feeble, Delicate, Infirm, Flimsy, Enervated, Debilitated"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  }
+]

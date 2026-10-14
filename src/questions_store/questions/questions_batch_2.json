@@ -1,0 +1,3302 @@
+[
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "V",
+    "question_type": "standard",
+    "content_json": {
+      "text": "19. Verdant (Ant.)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Indefinite"
+      },
+      {
+        "id": "b",
+        "text": "Unconscious"
+      },
+      {
+        "id": "c",
+        "text": "Unreliable"
+      },
+      {
+        "id": "d",
+        "text": "Meagre"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Verdant means green with rich, flourishing vegetation. In this context, its antonym is Meagre (deficient, sparse)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Meagre (Correct Answer)",
+            "Lacking in quantity or richness; sparse",
+            "Verdant, Lush, Luxuriant, Flourishing, Rich, Bountiful, Fertile"
+          ],
+          [
+            "Indefinite",
+            "Not clearly expressed or determined",
+            "Definite, Clear, Specific, Explicit, Fixed, Determined, Exact"
+          ],
+          [
+            "Unconscious",
+            "Not awake or aware of surroundings",
+            "Conscious, Aware, Alert, Responsive, Mindful, Vigilant, Sensible"
+          ],
+          [
+            "Unreliable",
+            "Not able to be relied upon",
+            "Trustworthy, Dependable, Steadfast, Consistent, Reliable, Faithful, Sure"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "20. Paucity (Syn.)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Inertness"
+      },
+      {
+        "id": "b",
+        "text": "Integrity"
+      },
+      {
+        "id": "c",
+        "text": "Multitude"
+      },
+      {
+        "id": "d",
+        "text": "Shortage"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Paucity means the presence of something in only small or insufficient amounts; scarcity. The synonym is Shortage."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Shortage (Correct Answer)",
+            "A situation where something needed is in insufficient supply",
+            "Paucity, Dearth, Scarcity, Deficit, Lack, Insufficiency, Meagreness"
+          ],
+          [
+            "Inertness",
+            "Lacking the ability or strength to act or move",
+            "Inactivity, Passivity, Sluggishness, Torpor, Lethargy, Immobility, Stagnation"
+          ],
+          [
+            "Integrity",
+            "The quality of being honest and morally upright",
+            "Honesty, Probity, Rectitude, Uprightness, Virtue, Sincerity, Decency"
+          ],
+          [
+            "Multitude",
+            "A large number of people or things",
+            "Crowd, Throng, Host, Horde, Swarm, Legion, Myriad"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "T",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Tyro(syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Rookie"
+      },
+      {
+        "id": "b",
+        "text": "Deft"
+      },
+      {
+        "id": "c",
+        "text": "Experienced"
+      },
+      {
+        "id": "d",
+        "text": "Distant"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Tyro means a beginner or novice. The synonym is Rookie."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Rookie (Correct Answer)",
+            "A new recruit or novice; inexperienced beginner",
+            "Tyro, Novice, Neophyte, Greenhorn, Newbie, Fledgling, Apprentice"
+          ],
+          [
+            "Deft",
+            "Neatly skillful and quick in movements",
+            "Adroit, Dexterous, Agile, Nimble, Handy, Skillful, Adept"
+          ],
+          [
+            "Experienced",
+            "Having knowledge or skill from practice",
+            "Veteran, Versed, Skilled, Expert, Seasoned, Accomplished, Practiced"
+          ],
+          [
+            "Distant",
+            "Far away in space or aloof in demeanour",
+            "Remote, Far-off, Detached, Aloof, Isolated, Unfriendly, Cold"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "V",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Virtuoso (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Maestro"
+      },
+      {
+        "id": "b",
+        "text": "Noob"
+      },
+      {
+        "id": "c",
+        "text": "Voluble"
+      },
+      {
+        "id": "d",
+        "text": "Novice"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Virtuoso means a person highly skilled in music or artistic pursuits. The synonym is Maestro."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Maestro (Correct Answer)",
+            "A distinguished master in art or music",
+            "Virtuoso, Expert, Master, Doyen, Genius, Connoisseur, Champion"
+          ],
+          [
+            "Noob",
+            "An inexperienced beginner",
+            "Novice, Beginner, Tyro, Greenhorn, Neophyte, Learner, Apprentice"
+          ],
+          [
+            "Voluble",
+            "Speaking fluently and incessantly",
+            "Loquacious, Garrulous, Talkative, Verbose, Chatty, Mouthy, Communicative"
+          ],
+          [
+            "Novice",
+            "A person new to an activity",
+            "Beginner, Inexpert, Dabbler, Fledgling, Newbie, Proselyte, Amateur"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "M",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Maestro (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Senile"
+      },
+      {
+        "id": "b",
+        "text": "Genius"
+      },
+      {
+        "id": "c",
+        "text": "Novice"
+      },
+      {
+        "id": "d",
+        "text": "Slender"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Maestro means an accomplished master. Its antonym is Novice."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Novice (Correct Answer)",
+            "A person new to or inexperienced in a field",
+            "Maestro, Master, Veteran, Expert, Virtuoso, Doyen, Savant"
+          ],
+          [
+            "Senile",
+            "Showing weaknesses of old age",
+            "Youthful, Alert, Keen, Sharp-minded, Vigorous, Spry, Lucid"
+          ],
+          [
+            "Genius",
+            "Exceptional natural intellect or talent",
+            "Dolt, Blockhead, Dunce, Simpleton, Ignoramus, Imbecile, Fool"
+          ],
+          [
+            "Slender",
+            "Gracefully thin or slight",
+            "Chubby, Corpulent, Stout, Heavy, Fat, Obese, Bulky"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Amateur (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Novice"
+      },
+      {
+        "id": "b",
+        "text": "Apprentice"
+      },
+      {
+        "id": "c",
+        "text": "Professional"
+      },
+      {
+        "id": "d",
+        "text": "Learner"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Amateur means someone who engages in a pursuit on an unpaid or non-professional basis. Its antonym is Professional."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Professional (Correct Answer)",
+            "Engaged in an activity as a paid expert occupation",
+            "Amateur, Dabbler, Dilettante, Novice, Greenhorn, Inexpert, Layman"
+          ],
+          [
+            "Novice",
+            "A beginner in a subject",
+            "Master, Veteran, Expert, Savant, Specialist, Authority, Professional"
+          ],
+          [
+            "Apprentice",
+            "A trainee learning a trade",
+            "Master, Employer, Mentor, Expert, Artisan, Teacher, Instructor"
+          ],
+          [
+            "Learner",
+            "A person acquiring knowledge",
+            "Educator, Teacher, Master, Expert, Scholar, Instructor, Mentor"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "M",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Maladroit (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Arrogant"
+      },
+      {
+        "id": "b",
+        "text": "Skilful"
+      },
+      {
+        "id": "c",
+        "text": "Awkward"
+      },
+      {
+        "id": "d",
+        "text": "Inept"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Maladroit means awkward, clumsy, or inept. The antonym is Skilful."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Skilful (Correct Answer)",
+            "Having or showing expert ability and cleverness",
+            "Maladroit, Clumsy, Awkward, Inept, Heavy-handed, Inexpert, Gauche"
+          ],
+          [
+            "Arrogant",
+            "Exaggerating one's importance",
+            "Humble, Modest, Unassuming, Self-effacing, Servile, Deferential, Meek"
+          ],
+          [
+            "Awkward",
+            "Lacking dexterity or ease",
+            "Graceful, Adroit, Deft, Elegant, Smooth, Nimble, Dexterous"
+          ],
+          [
+            "Inept",
+            "Showing no skill; clumsy",
+            "Adept, Proficient, Capable, Skillful, Competent, Masterful, Accomplished"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Adroit (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Clumsy"
+      },
+      {
+        "id": "b",
+        "text": "Despotic"
+      },
+      {
+        "id": "c",
+        "text": "Skillful"
+      },
+      {
+        "id": "d",
+        "text": "Sane"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Adroit means clever or skillful with the hands or mind. The synonym is Skillful."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Skillful (Correct Answer)",
+            "Demonstrating knowledge and dexterity",
+            "Adroit, Dexterous, Deft, Adept, Proficient, Accomplished, Masterly"
+          ],
+          [
+            "Clumsy",
+            "Awkward in handling or movement",
+            "Maladroit, Ungainly, Inept, Awkward, Bumbling, All thumbs, Heavy-handed"
+          ],
+          [
+            "Despotic",
+            "Ruling with tyrannical power",
+            "Tyrannical, Autocratic, Dictatorial, Oppressive, Totalitarian, Arbitrary, Authoritarian"
+          ],
+          [
+            "Sane",
+            "Mentally healthy and sound",
+            "Rational, Lucid, Balanced, Sound, Sensible, Normal, Sober"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Awkward (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Clumsy"
+      },
+      {
+        "id": "b",
+        "text": "Tender"
+      },
+      {
+        "id": "c",
+        "text": "Cordial"
+      },
+      {
+        "id": "d",
+        "text": "Adroit"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Awkward means ungainly or lacking physical grace. Its antonym is Adroit."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Adroit (Correct Answer)",
+            "Clever and skillful in actions",
+            "Awkward, Clumsy, Maladroit, Inexpert, Bumbling, Inept, Ungainly"
+          ],
+          [
+            "Clumsy",
+            "Moving with difficulty or lack of coordination",
+            "Graceful, Agile, Nimble, Deft, Dexterous, Light-footed, Coordinated"
+          ],
+          [
+            "Tender",
+            "Gentle, sensitive, or soft",
+            "Harsh, Cruel, Callous, Hardened, Unfeeling, Severe, Rough"
+          ],
+          [
+            "Cordial",
+            "Warm and affectionate",
+            "Hostile, Distant, Cold, Aloof, Frosty, Inimical, Antagonistic"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "N",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Neophyte (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Veteran"
+      },
+      {
+        "id": "b",
+        "text": "Newbie"
+      },
+      {
+        "id": "c",
+        "text": "Essential"
+      },
+      {
+        "id": "d",
+        "text": "Crude"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Neophyte means a novice or beginner. Its antonym is Veteran."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Veteran (Correct Answer)",
+            "An experienced practitioner with long service",
+            "Neophyte, Novice, Greenhorn, Rookie, Beginner, Tyro, Apprentice"
+          ],
+          [
+            "Newbie",
+            "A newcomer or novice",
+            "Expert, Master, Maestro, Veteran, Old-timer, Authority, Virtuoso"
+          ],
+          [
+            "Essential",
+            "Crucial and indispensable",
+            "Superfluous, Extraneous, Nonessential, Redundant, Optional, Trivial, Unnecessary"
+          ],
+          [
+            "Crude",
+            "Unrefined or raw",
+            "Refined, Polished, Sophisticated, Cultured, Elegant, Urbane, Finished"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "9. Adept (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Clumsy"
+      },
+      {
+        "id": "b",
+        "text": "Rough"
+      },
+      {
+        "id": "c",
+        "text": "Lazy"
+      },
+      {
+        "id": "d",
+        "text": "Versatile"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Adept means thoroughly proficient and skilled. Versatile functions as the matching synonym."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Versatile (Correct Answer)",
+            "Able to adapt to multiple tasks expertly",
+            "Adept, Accomplished, Resourceful, Skilled, Multitalented, Dexterous, Capable"
+          ],
+          [
+            "Clumsy",
+            "Lacking physical coordination",
+            "Maladroit, Inept, Heavy-handed, Gauche, Ungainly, Blundering, Graceless"
+          ],
+          [
+            "Rough",
+            "Uneven or lacking gentle refinement",
+            "Coarse, Jagged, Uneven, Rugged, Harsh, Unrefined, Brusque"
+          ],
+          [
+            "Lazy",
+            "Disinclined to activity or exertion",
+            "Indolent, Slothful, Idle, Inactive, Languid, Sluggish, Shiftless"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "D",
+    "question_type": "standard",
+    "content_json": {
+      "text": "10. Dexterous (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Proficient"
+      },
+      {
+        "id": "b",
+        "text": "Expert"
+      },
+      {
+        "id": "c",
+        "text": "Inept"
+      },
+      {
+        "id": "d",
+        "text": "Doyen"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Dexterous means showing physical or mental skill. Its antonym is Inept."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Inept (Correct Answer)",
+            "Completely lacking in skill or competence",
+            "Dexterous, Adroit, Deft, Agile, Skillful, Adept, Proficient"
+          ],
+          [
+            "Proficient",
+            "Competent and trained",
+            "Incompetent, Inept, Unskilled, Clumsy, Incapable, Inexpert, Inadequate"
+          ],
+          [
+            "Expert",
+            "An authoritative practitioner",
+            "Amateur, Novice, Neophyte, Greenhorn, Beginner, Layman, Inexpert"
+          ],
+          [
+            "Doyen",
+            "Senior experienced member of a field",
+            "Underling, Subordinate, Novice, Newcomer, Fledgling, Beginner, Greenhorn"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "F",
+    "question_type": "standard",
+    "content_json": {
+      "text": "11. Fledgling (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Adroit"
+      },
+      {
+        "id": "b",
+        "text": "Neophyte"
+      },
+      {
+        "id": "c",
+        "text": "Essential"
+      },
+      {
+        "id": "d",
+        "text": "Crude"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Fledgling means immature or inexperienced. Its antonym is Adroit (experienced, skillful)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Adroit (Correct Answer)",
+            "Skillful, experienced, and adept",
+            "Fledgling, Clumsy, Maladroit, Inexpert, Inexperienced, Inept, Awkward"
+          ],
+          [
+            "Neophyte",
+            "A beginner or novice",
+            "Veteran, Expert, Master, Doyen, Connoisseur, Virtuoso, Pro"
+          ],
+          [
+            "Essential",
+            "Fundamental and necessary",
+            "Dispensable, Peripheral, Extraneous, Redundant, Inessential, Trivial, Minor"
+          ],
+          [
+            "Crude",
+            "Unrefined or lacking precision",
+            "Polished, Cultured, Sophisticated, Refined, Urbane, Elegant, Genteel"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "12. Proficient (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Vulgar"
+      },
+      {
+        "id": "b",
+        "text": "Inadequate"
+      },
+      {
+        "id": "c",
+        "text": "Ept"
+      },
+      {
+        "id": "d",
+        "text": "Condensed"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Proficient means competent or skilled. Ept (competent, adept) is the correct synonym."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Ept (Correct Answer)",
+            "Competent, skillful, or adroit (opposite of inept)",
+            "Proficient, Adept, Dexterous, Capable, Skillful, Deft, Competent"
+          ],
+          [
+            "Vulgar",
+            "Lacking sophistication or good taste",
+            "Coarse, Crude, Ill-bred, Indecent, Ribald, Gross, Tasteless"
+          ],
+          [
+            "Inadequate",
+            "Lacking the quality or quantity required",
+            "Insufficient, Deficient, Incompetent, Meagre, Scanty, Lacking, Short"
+          ],
+          [
+            "Condensed",
+            "Made denser or more concise",
+            "Abbreviated, Compressed, Concentrated, Compact, Pithy, Summary, Brief"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "G",
+    "question_type": "standard",
+    "content_json": {
+      "text": "13. Greenhorn (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Proficient"
+      },
+      {
+        "id": "b",
+        "text": "Expert"
+      },
+      {
+        "id": "c",
+        "text": "Inept"
+      },
+      {
+        "id": "d",
+        "text": "Deft"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Greenhorn means an inexperienced newcomer; clumsy or unpracticed. In this set, Inept is the synonym."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Inept (Correct Answer)",
+            "Showing no skill; maladroit or unpracticed",
+            "Greenhorn, Inexpert, Clumsy, Maladroit, Awkward, Unskilled, Incompetent"
+          ],
+          [
+            "Proficient",
+            "Skilled and experienced",
+            "Skilled, Accomplished, Competent, Capable, Masterly, Adept, Deft"
+          ],
+          [
+            "Expert",
+            "Authoritative professional with deep knowledge",
+            "Specialist, Authority, Connoisseur, Virtuoso, Master, Veteran, Pundit"
+          ],
+          [
+            "Deft",
+            "Quick and skillful in movement",
+            "Dexterous, Nimble, Agile, Adroit, Handy, Neat, Capable"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "14. Proficient (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Predictable"
+      },
+      {
+        "id": "b",
+        "text": "Accomplished"
+      },
+      {
+        "id": "c",
+        "text": "Dominant"
+      },
+      {
+        "id": "d",
+        "text": "Modest"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Proficient means skilled and practiced. The synonym is Accomplished."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Accomplished (Correct Answer)",
+            "Highly trained or skilled",
+            "Proficient, Adept, Masterly, Expert, Versed, Skilled, Polished"
+          ],
+          [
+            "Predictable",
+            "Behaving or occurring as expected",
+            "Foreseeable, Anticipated, Expected, Reliable, Standard, Routine, Certain"
+          ],
+          [
+            "Dominant",
+            "Most important, powerful, or influential",
+            "Prevailing, Paramount, Preponderant, Supreme, Commanding, Leading, Sovereign"
+          ],
+          [
+            "Modest",
+            "Unassuming in estimation of one's abilities",
+            "Humble, Unpretentious, Lowly, Demure, Diffident, Self-effacing, Discreet"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "15. Efficient (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Complex"
+      },
+      {
+        "id": "b",
+        "text": "Poor"
+      },
+      {
+        "id": "c",
+        "text": "Capable"
+      },
+      {
+        "id": "d",
+        "text": "Beginner"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Efficient means achieving maximum productivity with minimum waste; competent. The synonym is Capable."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Capable (Correct Answer)",
+            "Having the ability and fitness to perform well",
+            "Efficient, Competent, Proficient, Able, Effective, Adept, Qualified"
+          ],
+          [
+            "Complex",
+            "Consisting of interconnected intricate parts",
+            "Intricate, Complicated, Convoluted, Tangled, Involved, Knotty, Elaborate"
+          ],
+          [
+            "Poor",
+            "Deficient in quality or resources",
+            "Impoverished, Destitute, Indigent, Substandard, Inferior, Deficient, Inadequate"
+          ],
+          [
+            "Beginner",
+            "A person starting out in an activity",
+            "Novice, Tyro, Neophyte, Learner, Greenhorn, Fledgling, Newbie"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "16. Incompetent (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Hopeless"
+      },
+      {
+        "id": "b",
+        "text": "Dexterous"
+      },
+      {
+        "id": "c",
+        "text": "Forlorn"
+      },
+      {
+        "id": "d",
+        "text": "Desperate"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Incompetent means lacking required skills; inept. The antonym is Dexterous."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Dexterous (Correct Answer)",
+            "Demonstrating skill, agility, and cleverness",
+            "Incompetent, Clumsy, Inept, Maladroit, Awkward, Incapable, Unskilled"
+          ],
+          [
+            "Hopeless",
+            "Feeling or causing despair",
+            "Hopeful, Promising, Optimistic, Encouraging, Bright, Competent, Buoyant"
+          ],
+          [
+            "Forlorn",
+            "Sad and abandoned or lonely",
+            "Cheerful, Joyful, Accompanied, Elated, Content, Prosperous, Blissful"
+          ],
+          [
+            "Desperate",
+            "Feeling a hopeless sense of urgency",
+            "Calm, Composed, Confident, Secure, Placid, Serene, Untroubled"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Apex(Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Core"
+      },
+      {
+        "id": "b",
+        "text": "Bottom"
+      },
+      {
+        "id": "c",
+        "text": "Corner"
+      },
+      {
+        "id": "d",
+        "text": "Pinnacle"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Apex means the highest point or summit. The synonym is Pinnacle."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Pinnacle (Correct Answer)",
+            "The highest point or climax",
+            "Apex, Zenith, Summit, Acme, Peak, Vertex, Culmination"
+          ],
+          [
+            "Core",
+            "The central or most important part",
+            "Heart, Center, Nucleus, Essence, Crux, Gist, Kernel"
+          ],
+          [
+            "Bottom",
+            "The lowest point or part",
+            "Base, Foot, Nadir, Bed, Foundation, Floor, Underbelly"
+          ],
+          [
+            "Corner",
+            "The angle where two edges meet",
+            "Angle, Bend, Nook, Intersection, Cranny, Joint, Recess"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "N",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Nadir (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Horizon"
+      },
+      {
+        "id": "b",
+        "text": "Median"
+      },
+      {
+        "id": "c",
+        "text": "Base"
+      },
+      {
+        "id": "d",
+        "text": "Culmination"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Nadir means the lowest point in fortunes or position. Its antonym is Culmination."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Culmination (Correct Answer)",
+            "The highest or climactic point",
+            "Nadir, Base, Bottom, Minimum, Abyss, Foundation, Lowest point"
+          ],
+          [
+            "Horizon",
+            "The line where sky meets earth",
+            "Interior, Center, Core, Focus, Depths, Abyss, Foreground"
+          ],
+          [
+            "Median",
+            "The midpoint of a range",
+            "Extreme, Outlier, Marginal, Pinnacle, Nadir, Polar, Border"
+          ],
+          [
+            "Base",
+            "The lowest part on which an object rests",
+            "Apex, Summit, Peak, Crest, Crown, Vertex, Top"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Summit (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Climax"
+      },
+      {
+        "id": "b",
+        "text": "Abyss"
+      },
+      {
+        "id": "c",
+        "text": "Crest"
+      },
+      {
+        "id": "d",
+        "text": "Docile"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Summit means the highest point or peak. Its antonym is Abyss."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Abyss (Correct Answer)",
+            "A deep or bottomless chasm",
+            "Summit, Zenith, Peak, Pinnacle, Crest, Acme, Apex"
+          ],
+          [
+            "Climax",
+            "The most intense or peak point",
+            "Anticlimax, Beginning, Inception, Nadir, Base, Opening, Low point"
+          ],
+          [
+            "Crest",
+            "The top of a mountain or ridge",
+            "Base, Bottom, Trough, Foot, Depths, Foundation, Hollow"
+          ],
+          [
+            "Docile",
+            "Submissive and easily managed",
+            "Defiant, Headstrong, Intransigent, Recalcitrant, Unruly, Stubborn, Rebellious"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Plinth (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Start"
+      },
+      {
+        "id": "b",
+        "text": "Base"
+      },
+      {
+        "id": "c",
+        "text": "Zenith"
+      },
+      {
+        "id": "d",
+        "text": "Summit"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Plinth means a heavy base supporting a statue or column. The synonym is Base."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Base (Correct Answer)",
+            "The supporting foundation of a structure",
+            "Plinth, Foundation, Pedestal, Support, Foot, Underpinning, Substructure"
+          ],
+          [
+            "Start",
+            "The point of beginning",
+            "Inception, Genesis, Commencement, Dawn, Onset, Outset, Initiation"
+          ],
+          [
+            "Zenith",
+            "The peak or high point",
+            "Apex, Peak, Pinnacle, Summit, Acme, Vertex, Culmination"
+          ],
+          [
+            "Summit",
+            "The highest point or apex",
+            "Crest, Peak, Top, Crown, Climax, Height, Vertex"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "Z",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Zenith(syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Horizon"
+      },
+      {
+        "id": "b",
+        "text": "Crest"
+      },
+      {
+        "id": "c",
+        "text": "Bottom"
+      },
+      {
+        "id": "d",
+        "text": "Nadir"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Zenith means the highest point or peak. The synonym is Crest."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Crest (Correct Answer)",
+            "The top of a ridge, mountain, or culmination",
+            "Zenith, Peak, Summit, Apex, Pinnacle, Acme, Top"
+          ],
+          [
+            "Horizon",
+            "The apparent line separating earth and sky",
+            "Skyline, Vista, Bound, Boundary, Limit, View, Range"
+          ],
+          [
+            "Bottom",
+            "The lowest point or surface",
+            "Base, Foot, Bed, Underside, Depths, Foundation, Floor"
+          ],
+          [
+            "Nadir",
+            "The lowest point of adversity or depth",
+            "Bottom, Abyss, Low, Depths, Pit, Minimum, Foot"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Acme(syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Essence"
+      },
+      {
+        "id": "b",
+        "text": "Abyss"
+      },
+      {
+        "id": "c",
+        "text": "Apogee"
+      },
+      {
+        "id": "d",
+        "text": "Talent"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Acme means the highest point or peak of achievement. The synonym is Apogee."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Apogee (Correct Answer)",
+            "The highest point in development; climax",
+            "Acme, Pinnacle, Zenith, Peak, Apex, Climax, Summit"
+          ],
+          [
+            "Essence",
+            "The fundamental nature of something",
+            "Quintessence, Core, Substance, Heart, Kernel, Gist, Soul"
+          ],
+          [
+            "Abyss",
+            "A deep or bottomless chasm",
+            "Chasm, Gorge, Ravine, Void, Gulf, Pit, Depths"
+          ],
+          [
+            "Talent",
+            "Natural aptitude or skill",
+            "Gift, Flair, Aptitude, Knack, Ability, Capacity, Genius"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "F",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Foundation (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Top"
+      },
+      {
+        "id": "b",
+        "text": "Base"
+      },
+      {
+        "id": "c",
+        "text": "Building"
+      },
+      {
+        "id": "d",
+        "text": "Structure"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Foundation means the supporting substructure or ground. The synonym is Base."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Base (Correct Answer)",
+            "The supporting foundation of a structure",
+            "Foundation, Underpinning, Bed, Substructure, Foot, Pedestal, Groundwork"
+          ],
+          [
+            "Top",
+            "The highest point",
+            "Apex, Summit, Peak, Crest, Crown, Height, Pinnacle"
+          ],
+          [
+            "Building",
+            "A constructed architectural edifice",
+            "Edifice, Structure, Construction, Premises, Erection, Facility, House"
+          ],
+          [
+            "Structure",
+            "The organized framework of parts",
+            "Framework, System, Format, Setup, Architecture, Organization, Shape"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Apotheosis (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Vertex"
+      },
+      {
+        "id": "b",
+        "text": "Bottom"
+      },
+      {
+        "id": "c",
+        "text": "Farthest"
+      },
+      {
+        "id": "d",
+        "text": "Watchful"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Apotheosis means the highest point in development; climax or vertex. The synonym is Vertex."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Vertex (Correct Answer)",
+            "The highest point; apex or summit",
+            "Apotheosis, Peak, Apex, Pinnacle, Summit, Zenith, Culmination"
+          ],
+          [
+            "Bottom",
+            "The lowest point",
+            "Base, Foot, Nadir, Bed, Underside, Floor, Substratum"
+          ],
+          [
+            "Farthest",
+            "At the greatest distance",
+            "Utmost, Outermost, Furthest, Ultimate, Distant, Extreme, Remote"
+          ],
+          [
+            "Watchful",
+            "Alert and paying close attention",
+            "Vigilant, Attentive, Alert, Guarded, Observant, Cautious, Heedful"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Amend (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Rectify"
+      },
+      {
+        "id": "b",
+        "text": "Hassle"
+      },
+      {
+        "id": "c",
+        "text": "Impair"
+      },
+      {
+        "id": "d",
+        "text": "Worsen"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Amend means to make right or improve. The synonym is Rectify."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Rectify (Correct Answer)",
+            "Put right; correct a flaw",
+            "Amend, Correct, Repair, Redress, Remedy, Emend, Reform"
+          ],
+          [
+            "Hassle",
+            "Irritating inconvenience or trouble",
+            "Trouble, Nuisance, Inconvenience, Bother, Frustration, Harassment, Annoyance"
+          ],
+          [
+            "Impair",
+            "Weaken or damage something",
+            "Damage, Weaken, Vitiate, Debilitate, Enfeeble, Harm, Diminish"
+          ],
+          [
+            "Worsen",
+            "Make or become worse",
+            "Deteriorate, Degrade, Aggravate, Exacerbate, Devolve, Decline, Corrupt"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Ameliorate (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Decrease"
+      },
+      {
+        "id": "b",
+        "text": "Improve"
+      },
+      {
+        "id": "c",
+        "text": "Decline"
+      },
+      {
+        "id": "d",
+        "text": "Succeed"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Ameliorate means to make something unsatisfactory better. The synonym is Improve."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Improve (Correct Answer)",
+            "Make or become better in quality",
+            "Ameliorate, Better, Upgrade, Enhance, Boost, Amend, Elevate"
+          ],
+          [
+            "Decrease",
+            "Make or become smaller or fewer",
+            "Diminish, Reduce, Lessen, Lower, Curtail, Abate, Subside"
+          ],
+          [
+            "Decline",
+            "Diminish in strength or quality",
+            "Deteriorate, Wane, Drop, Sink, Degenerate, Slump, Tumble"
+          ],
+          [
+            "Succeed",
+            "Achieve a desired aim",
+            "Flourish, Thrive, Prevail, Prosper, Accomplish, Triumph, Achieve"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Exacerbate(Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Deteriorate"
+      },
+      {
+        "id": "b",
+        "text": "Magnify"
+      },
+      {
+        "id": "c",
+        "text": "Condense"
+      },
+      {
+        "id": "d",
+        "text": "Uproot"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Exacerbate means to make a bad situation worse. Deteriorate functions as the synonym here."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Deteriorate (Correct Answer)",
+            "Become progressively worse",
+            "Exacerbate, Worsen, Degenerate, Decline, Decay, Aggravate, Devolve"
+          ],
+          [
+            "Magnify",
+            "Make something appear larger or exaggerate",
+            "Enlarge, Amplify, Exaggerate, Heighten, Intensify, Expand, Boost"
+          ],
+          [
+            "Condense",
+            "Make denser or more compact",
+            "Compress, Concentrate, Abbreviate, Contract, Compact, Shorten, Squeeze"
+          ],
+          [
+            "Uproot",
+            "Pull completely out; eradicate",
+            "Eradicate, Extirpate, Deracinate, Dislodge, Remove, Destroy, Abolish"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "O",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Overhaul(Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Mend"
+      },
+      {
+        "id": "b",
+        "text": "Worsen"
+      },
+      {
+        "id": "c",
+        "text": "Divide"
+      },
+      {
+        "id": "d",
+        "text": "Branch"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Overhaul means to inspect and repair thoroughly to improve. Its antonym is Worsen."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Worsen (Correct Answer)",
+            "Make or become worse in condition",
+            "Overhaul, Mend, Improve, Repair, Restore, Renovate, Revamp"
+          ],
+          [
+            "Mend",
+            "Repair something damaged",
+            "Break, Ruin, Destroy, Shatter, Damage, Impair, Fracture"
+          ],
+          [
+            "Divide",
+            "Separate into parts",
+            "Unite, Combine, Merge, Join, Connect, Consolidate, Integrate"
+          ],
+          [
+            "Branch",
+            "Divide into subdivisions",
+            "Converge, Merge, Unify, Gather, Centralize, Join, Combine"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "U",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Undermine (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Enhance"
+      },
+      {
+        "id": "b",
+        "text": "Wish"
+      },
+      {
+        "id": "c",
+        "text": "Spoil"
+      },
+      {
+        "id": "d",
+        "text": "Cripple"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "In this exercise set, the key specifies option 1 (Enhance) as paired contrast/counterpart."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Enhance (Answer Key Match)",
+            "Intensify or improve quality",
+            "Improve, Augment, Elevate, Boost, Enrich, Upgrade, Magnify"
+          ],
+          [
+            "Wish",
+            "Desire or hope for something",
+            "Desire, Long, Crave, Yearn, Pine, Aspire, Hunger"
+          ],
+          [
+            "Spoil",
+            "Diminish value or quality",
+            "Mar, Blemish, Taint, Ruin, Corrupt, Vitiate, Damage"
+          ],
+          [
+            "Cripple",
+            "Severely weaken or disable",
+            "Undermine, Weaken, Impair, Sabotage, Subvert, Debilitate, Damage"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Revamp (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Approve"
+      },
+      {
+        "id": "b",
+        "text": "Establish"
+      },
+      {
+        "id": "c",
+        "text": "Reform"
+      },
+      {
+        "id": "d",
+        "text": "Compel"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Revamp means to renovate or give new structure to something. The synonym is Reform."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Reform (Correct Answer)",
+            "Make changes in order to improve",
+            "Revamp, Renovate, Overhaul, Reorganize, Restructure, Remodel, Improve"
+          ],
+          [
+            "Approve",
+            "Officially accept as satisfactory",
+            "Sanction, Ratify, Endorse, Validate, Authorize, Commend, Accept"
+          ],
+          [
+            "Establish",
+            "Set up on a permanent basis",
+            "Found, Institute, Form, Create, Constitute, Organize, Plant"
+          ],
+          [
+            "Compel",
+            "Force someone to act",
+            "Coerce, Force, Obligate, Enforce, Constrain, Impel, Drive"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "U",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Upgrade (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Generate"
+      },
+      {
+        "id": "b",
+        "text": "Modify"
+      },
+      {
+        "id": "c",
+        "text": "Worsen"
+      },
+      {
+        "id": "d",
+        "text": "Add"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Upgrade means to raise something to a higher standard or improve. Its antonym is Worsen."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Worsen (Correct Answer)",
+            "Become or make poorer in condition",
+            "Upgrade, Improve, Enhance, Elevate, Better, Boost, Advance"
+          ],
+          [
+            "Generate",
+            "Produce or bring into existence",
+            "Destroy, Extinguish, Annihilate, Quench, Terminate, Suppress, Eradicate"
+          ],
+          [
+            "Modify",
+            "Make partial changes to",
+            "Maintain, Preserve, Fix, Stabilize, Sustain, Keep, Continue"
+          ],
+          [
+            "Add",
+            "Join something to increase size",
+            "Subtract, Deduct, Remove, Detach, Withdraw, Deplete, Diminish"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "M",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Mend (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Permit"
+      },
+      {
+        "id": "b",
+        "text": "Cancel"
+      },
+      {
+        "id": "c",
+        "text": "Degrade"
+      },
+      {
+        "id": "d",
+        "text": "Reward"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Mend means to repair or make whole/better. Its antonym is Degrade."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Degrade (Correct Answer)",
+            "Lower the character, quality, or condition of",
+            "Mend, Improve, Elevate, Repair, Restore, Enhance, Ameliorate"
+          ],
+          [
+            "Permit",
+            "Give authorization or consent",
+            "Forbid, Prohibit, Ban, Disallow, Veto, Interdict, Inhibit"
+          ],
+          [
+            "Cancel",
+            "Decide an event will not happen",
+            "Confirm, Validate, Enact, Schedule, Establish, Sanction, Ratify"
+          ],
+          [
+            "Reward",
+            "Give recognition of service or effort",
+            "Punish, Penalize, Discipline, Chastise, Castigate, Fine, Reprimand"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "9. Cripple (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Halt"
+      },
+      {
+        "id": "b",
+        "text": "Stoop"
+      },
+      {
+        "id": "c",
+        "text": "Maim"
+      },
+      {
+        "id": "d",
+        "text": "Surrender"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Cripple means to cause severe and disabling damage. The synonym is Maim."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Maim (Correct Answer)",
+            "Wound or injure someone so that part of the body is permanently damaged",
+            "Cripple, Disable, Incapacitate, Impair, Mutilate, Hamstring, Lame"
+          ],
+          [
+            "Halt",
+            "Bring or come to an abrupt stop",
+            "Stop, Cease, Pause, Terminate, Arrest, Check, Suspend"
+          ],
+          [
+            "Stoop",
+            "Bend one's head or body downward",
+            "Bend, Crouch, Bow, Incline, Lean, Duck, Lower"
+          ],
+          [
+            "Surrender",
+            "Stop resisting an opponent and submit",
+            "Yield, Concede, Submit, Capitulate, Relinquish, Cede, Succumb"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "10. Reform (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Revamp"
+      },
+      {
+        "id": "b",
+        "text": "Irritate"
+      },
+      {
+        "id": "c",
+        "text": "Advance"
+      },
+      {
+        "id": "d",
+        "text": "Argue"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Reform means to make changes in something in order to improve it. The synonym is Revamp."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Revamp (Correct Answer)",
+            "Give new and improved form or appearance to",
+            "Reform, Overhaul, Renovate, Recondition, Refurbish, Remodel, Reorganize"
+          ],
+          [
+            "Irritate",
+            "Make someone annoyed or angry",
+            "Annoy, Vex, Nettle, Exasperate, Provoke, Infuriate, Pester"
+          ],
+          [
+            "Advance",
+            "Move forwards in a purposeful way",
+            "Progress, Proceed, Forward, Propel, Elevate, Promote, Boost"
+          ],
+          [
+            "Argue",
+            "Give reasons in support of an idea",
+            "Debate, Dispute, Contend, Wrangle, Controvert, Reason, Discuss"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Concealed (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Unveiled"
+      },
+      {
+        "id": "b",
+        "text": "Upright"
+      },
+      {
+        "id": "c",
+        "text": "Candid"
+      },
+      {
+        "id": "d",
+        "text": "Covert"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Concealed means kept secret or hidden. The synonym is Covert."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Covert (Correct Answer)",
+            "Not openly acknowledged or displayed; secret",
+            "Concealed, Hidden, Clandestine, Furtive, Surreptitious, Stealthy, Veiled"
+          ],
+          [
+            "Unveiled",
+            "Shown or announced to the public",
+            "Revealed, Disclosed, Exposed, Manifest, Open, Divulged, Unmasked"
+          ],
+          [
+            "Upright",
+            "Strictly honorable or honest",
+            "Honest, Principled, Righteous, Moral, Scrupulous, Ethical, Trustworthy"
+          ],
+          [
+            "Candid",
+            "Truthful and straightforward; frank",
+            "Frank, Outspoken, Forthright, Direct, Sincere, Honest, Open"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "U",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Ulterior (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Stealthy"
+      },
+      {
+        "id": "b",
+        "text": "Apparent"
+      },
+      {
+        "id": "c",
+        "text": "Frank"
+      },
+      {
+        "id": "d",
+        "text": "Exposed"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Ulterior means existing beyond what is obvious; intentionally concealed. The synonym is Stealthy."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Stealthy (Correct Answer)",
+            "Behaving or done in a secretive manner",
+            "Ulterior, Clandestine, Furtive, Surreptitious, Covert, Sneaky, Secret"
+          ],
+          [
+            "Apparent",
+            "Clearly visible or understood",
+            "Evident, Manifest, Plain, Conspicuous, Obvious, Clear, Noticeable"
+          ],
+          [
+            "Frank",
+            "Open, honest, and direct in speech",
+            "Candid, Forthright, Blunt, Direct, Straightforward, Unreserved, Plain"
+          ],
+          [
+            "Exposed",
+            "Left without protection or made visible",
+            "Revealed, Uncovered, Unprotected, Vulnerable, Bare, Displayed, Disclosed"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Clandestine (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Surreptitious"
+      },
+      {
+        "id": "b",
+        "text": "Casual"
+      },
+      {
+        "id": "c",
+        "text": "Overt"
+      },
+      {
+        "id": "d",
+        "text": "Pristine"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Clandestine means kept secret or done secretively. Its antonym is Overt (open)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Overt (Correct Answer)",
+            "Done or shown openly; plainly apparent",
+            "Clandestine, Covert, Surreptitious, Hidden, Secret, Concealed, Furtive"
+          ],
+          [
+            "Surreptitious",
+            "Kept secret because of disapproval",
+            "Open, Blatant, Unconcealed, Transparent, Public, Frank, Overt"
+          ],
+          [
+            "Casual",
+            "Relaxed and unconcerned",
+            "Formal, Deliberate, Serious, Meticulous, Rigorous, Strict, Committed"
+          ],
+          [
+            "Pristine",
+            "In original unspoiled condition",
+            "Sullied, Corrupt, Tainted, Defiled, Damaged, Polluted, Tarnished"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Aboveboard (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Uncomplaining"
+      },
+      {
+        "id": "b",
+        "text": "Candid"
+      },
+      {
+        "id": "c",
+        "text": "Sapient"
+      },
+      {
+        "id": "d",
+        "text": "Humble"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Aboveboard means legitimate, honest, and open. The synonym is Candid."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Candid (Correct Answer)",
+            "Truthful, straightforward, and sincere",
+            "Aboveboard, Frank, Forthright, Honest, Upright, Trustworthy, Open"
+          ],
+          [
+            "Uncomplaining",
+            "Tolerating hardship without complaint",
+            "Stoical, Patient, Resigned, Forbearing, Enduring, Long-suffering, Passive"
+          ],
+          [
+            "Sapient",
+            "Wise or attempting to appear wise",
+            "Sagacious, Wise, Judicious, Astute, Discerning, Prudent, Sage"
+          ],
+          [
+            "Humble",
+            "Having a modest estimate of oneself",
+            "Modest, Unassuming, Self-effacing, Demure, Lowly, Meek, Submissive"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Surreptitious (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Furtive"
+      },
+      {
+        "id": "b",
+        "text": "Apparent"
+      },
+      {
+        "id": "c",
+        "text": "Clear"
+      },
+      {
+        "id": "d",
+        "text": "Patent"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Surreptitious means kept secret, especially because improper. The synonym is Furtive."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Furtive (Correct Answer)",
+            "Attempting to avoid notice; secretive",
+            "Surreptitious, Clandestine, Stealthy, Secret, Sneaky, Covert, Veiled"
+          ],
+          [
+            "Apparent",
+            "Clearly visible or understood",
+            "Obvious, Evident, Manifest, Plain, Conspicuous, Recognizable, Palpable"
+          ],
+          [
+            "Clear",
+            "Easy to perceive or understand",
+            "Lucid, Transparent, Distinct, Unclouded, Plain, Evident, Unobscured"
+          ],
+          [
+            "Patent",
+            "Easily recognizable; obvious",
+            "Manifest, Blatant, Obvious, Apparent, Unmistakable, Conspicuous, Overt"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "F",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Forthright (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Artless"
+      },
+      {
+        "id": "b",
+        "text": "Uninhibited"
+      },
+      {
+        "id": "c",
+        "text": "Honest"
+      },
+      {
+        "id": "d",
+        "text": "Devious"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Forthright means direct and outspoken. Its antonym is Devious."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Devious (Correct Answer)",
+            "Using underhanded and deceitful tactics",
+            "Forthright, Candid, Honest, Direct, Frank, Upright, Straightforward"
+          ],
+          [
+            "Artless",
+            "Without guile or deception",
+            "Cunning, Crafty, Calculating, Scheming, Designing, Artful, Sly"
+          ],
+          [
+            "Uninhibited",
+            "Expressing ideas without restraint",
+            "Inhibited, Restrained, Reserved, Guarded, Repressed, Shy, Constrained"
+          ],
+          [
+            "Honest",
+            "Free of deceit and untruthfulness",
+            "Dishonest, Deceitful, Untruthful, Corrupt, Treacherous, Fraudulent, Mendacious"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Candid(ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Blunt"
+      },
+      {
+        "id": "b",
+        "text": "Sincere"
+      },
+      {
+        "id": "c",
+        "text": "Deceitful"
+      },
+      {
+        "id": "d",
+        "text": "Unconventional"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Candid means truthful and straightforward. Its antonym is Deceitful."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Deceitful (Correct Answer)",
+            "Guilty of deceit; dishonest",
+            "Candid, Honest, Truthful, Sincere, Forthright, Genuine, Veracious"
+          ],
+          [
+            "Blunt",
+            "Having a dull edge or uncompromisingly direct",
+            "Sharp, Keen, Subtle, Tactful, Diplomatic, Delicate, Nuanced"
+          ],
+          [
+            "Sincere",
+            "Free from pretense or deceit",
+            "Insincere, Hypocritical, Dissembling, Feigned, Phony, False, Disingenuous"
+          ],
+          [
+            "Unconventional",
+            "Not conforming to what is generally done",
+            "Conventional, Standard, Traditional, Orthodox, Customary, Normal, Regular"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Concealed (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Annoyed"
+      },
+      {
+        "id": "b",
+        "text": "Disclosed"
+      },
+      {
+        "id": "c",
+        "text": "Arrogant"
+      },
+      {
+        "id": "d",
+        "text": "Excited"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Concealed means hidden from sight. Its antonym is Disclosed."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Disclosed (Correct Answer)",
+            "Revealed or made known",
+            "Concealed, Hidden, Suppressed, Veiled, Masked, Withheld, Shrouded"
+          ],
+          [
+            "Annoyed",
+            "Slightly angry or irritated",
+            "Pleased, Delighted, Satisfied, Content, Soothed, Pacified, Gratified"
+          ],
+          [
+            "Arrogant",
+            "Exaggerating one's self-worth",
+            "Humble, Modest, Meek, Deferential, Unassuming, Self-effacing, Lowly"
+          ],
+          [
+            "Excited",
+            "Very enthusiastic and eager",
+            "Apathetic, Indifferent, Uninterested, Calm, Composed, Phlegmatic, Sedate"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "O",
+    "question_type": "standard",
+    "content_json": {
+      "text": "9. Overt (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Heavy"
+      },
+      {
+        "id": "b",
+        "text": "Honest"
+      },
+      {
+        "id": "c",
+        "text": "Dressed"
+      },
+      {
+        "id": "d",
+        "text": "Opaque"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Overt means open, unconcealed, and frank. In this context, Honest functions as the synonym."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Honest (Correct Answer)",
+            "Free of deceit; open, upright, and aboveboard",
+            "Overt, Frank, Plain, Candid, Forthright, Direct, Sincere"
+          ],
+          [
+            "Heavy",
+            "Of great weight or difficult to carry",
+            "Weighty, Burdensome, Hefty, Massive, Dense, Ponderous, Cumbersome"
+          ],
+          [
+            "Dressed",
+            "Attired in clothing",
+            "Attired, Clothed, Appareled, Garbed, Decked, Arrayed, Costumed"
+          ],
+          [
+            "Opaque",
+            "Not transparent; obscure",
+            "Dense, Cloudy, Turbid, Nontransparent, Murky, Obscure, Impenetrable"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "U",
+    "question_type": "standard",
+    "content_json": {
+      "text": "10. Ulterior (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Anterior"
+      },
+      {
+        "id": "b",
+        "text": "Eventual"
+      },
+      {
+        "id": "c",
+        "text": "Ancient"
+      },
+      {
+        "id": "d",
+        "text": "Prior"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Ulterior relates to further or later time, matching Eventual in the exam key."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Eventual (Correct Answer)",
+            "Occurring at the end of a process; subsequent",
+            "Ulterior, Subsequent, Ultimate, Final, Consequent, Resulting, Concluding"
+          ],
+          [
+            "Anterior",
+            "Coming before in time or position",
+            "Prior, Preceding, Foregoing, Former, Previous, Anterior, Front"
+          ],
+          [
+            "Ancient",
+            "Belonging to the distant past",
+            "Archaic, Antique, Primeval, Antediluvian, Primordial, Old, Prehistoric"
+          ],
+          [
+            "Prior",
+            "Existing or coming before in time",
+            "Previous, Preceding, Earlier, Foregoing, Antecedent, Former, Precursory"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "F",
+    "question_type": "standard",
+    "content_json": {
+      "text": "11. Forthright (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Motivated"
+      },
+      {
+        "id": "b",
+        "text": "Secretive"
+      },
+      {
+        "id": "c",
+        "text": "Outspoken"
+      },
+      {
+        "id": "d",
+        "text": "Unique"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Forthright means direct and candid. Its antonym is Secretive."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Secretive (Correct Answer)",
+            "Inclined to conceal feelings or information",
+            "Forthright, Frank, Candid, Open, Outspoken, Direct, Communicative"
+          ],
+          [
+            "Motivated",
+            "Enthusiastic and determined to succeed",
+            "Apathetic, Demotivated, Indifferent, Sluggish, Indolent, Discouraged, Aimless"
+          ],
+          [
+            "Outspoken",
+            "Frank in stating opinions",
+            "Reticent, Reserved, Taciturn, Timid, Shy, Tight-lipped, Hesitant"
+          ],
+          [
+            "Unique",
+            "Being the only one of its kind",
+            "Commonplace, Ordinary, Conventional, Typical, Ubiquitous, Standard, Routine"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "12. Incognito (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Honest"
+      },
+      {
+        "id": "b",
+        "text": "Simple"
+      },
+      {
+        "id": "c",
+        "text": "Hidden"
+      },
+      {
+        "id": "d",
+        "text": "Blunt"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Incognito means having true identity concealed. The synonym is Hidden."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Hidden (Correct Answer)",
+            "Concealed, disguised, or kept out of sight",
+            "Incognito, Concealed, Disguised, Camouflaged, Masked, Veiled, Secret"
+          ],
+          [
+            "Honest",
+            "Truthful and sincere",
+            "Upright, Trustworthy, Veracious, Sincere, Candid, Honorable, Scrupulous"
+          ],
+          [
+            "Simple",
+            "Easily understood or plain",
+            "Lucid, Uncomplicated, Plain, Straightforward, Elementary, Modest, Basic"
+          ],
+          [
+            "Blunt",
+            "Direct and plainspoken without tact",
+            "Brusque, Abrupt, Curt, Outspoken, Frank, Direct, Point-blank"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "V",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Verbose(Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Exhaustive"
+      },
+      {
+        "id": "b",
+        "text": "Aggressive"
+      },
+      {
+        "id": "c",
+        "text": "Talkative"
+      },
+      {
+        "id": "d",
+        "text": "Decisive"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Verbose means using more words than needed; talkative and prolix. The synonym is Talkative."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Talkative (Correct Answer)",
+            "Fond of or given to talking",
+            "Verbose, Voluble, Loquacious, Garrulous, Prolix, Chatty, Wordy"
+          ],
+          [
+            "Exhaustive",
+            "Treating all aspects of something fully",
+            "Comprehensive, Thorough, Complete, In-depth, Extensive, Detailed, Full"
+          ],
+          [
+            "Aggressive",
+            "Ready or likely to attack",
+            "Hostile, Belligerent, Pugnacious, Combative, Bellicose, Fierce, Truculent"
+          ],
+          [
+            "Decisive",
+            "Producing a definite result; resolute",
+            "Conclusive, Definite, Resolute, Firm, Determining, Absolute, Unwavering"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Reticent (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Controversial"
+      },
+      {
+        "id": "b",
+        "text": "Hostile"
+      },
+      {
+        "id": "c",
+        "text": "Talkative"
+      },
+      {
+        "id": "d",
+        "text": "Aggressive"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Reticent means not revealing thoughts readily; reserved. Its antonym is Talkative."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Talkative (Correct Answer)",
+            "Given to speaking freely and at length",
+            "Reticent, Taciturn, Reserved, Quiet, Introverted, Laconic, Tight-lipped"
+          ],
+          [
+            "Controversial",
+            "Likely to give rise to disagreement",
+            "Uncontroversial, Undisputed, Incontestable, Certain, Settled, Accepted, Harmonious"
+          ],
+          [
+            "Hostile",
+            "Unfriendly or antagonistic",
+            "Friendly, Amiable, Cordial, Welcoming, Benevolent, Gracious, Amicable"
+          ],
+          [
+            "Aggressive",
+            "Confrontational and ready to attack",
+            "Peaceful, Mild, Meek, Gentle, Submissive, Non-violent, Placable"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  }
+]

@@ -1,0 +1,3302 @@
+[
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Succinct (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Lengthy"
+      },
+      {
+        "id": "b",
+        "text": "Hasty"
+      },
+      {
+        "id": "c",
+        "text": "Hearty"
+      },
+      {
+        "id": "d",
+        "text": "Empty"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Succinct means briefly and clearly expressed; concise. Its antonym must denote of considerable or unusual length; lengthy. The antonym is Lengthy."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Lengthy (Correct Answer)",
+            "Of considerable or unusual length, especially in speech or writing",
+            "Succinct, Concise, Brief, Terse, Pithy, Laconic, Compact"
+          ],
+          [
+            "Hasty",
+            "Done with excessive speed or urgency; hurried",
+            "Deliberate, Slow, Unhurried, Cautious, Measured, Patient, Steady"
+          ],
+          [
+            "Hearty",
+            "Warm and friendly; or wholesome and substantial",
+            "Cold, Aloof, Insincere, Feeble, Meager, Fragile, Weak"
+          ],
+          [
+            "Empty",
+            "Containing nothing; not filled or occupied",
+            "Full, Packed, Crowded, Filled, Stuffed, Brimful, Teeming"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Compact (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Prolix"
+      },
+      {
+        "id": "b",
+        "text": "Curt"
+      },
+      {
+        "id": "c",
+        "text": "Compendium"
+      },
+      {
+        "id": "d",
+        "text": "Terse"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Compact means closely and neatly packed together; or concise. Its antonym in speech or writing is Prolix (using too many words; tediously lengthy). The antonym is Prolix."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Prolix (Correct Answer)",
+            "Using or containing too many words; tediously lengthy and verbose",
+            "Compact, Concise, Brief, Terse, Succinct, Pithy, Condensed"
+          ],
+          [
+            "Curt",
+            "Rudely brief or abrupt in speech or manner",
+            "Polite, Courteous, Expansive, Gracious, Civil, Elaborate, Detailed"
+          ],
+          [
+            "Compendium",
+            "A collection of concise but detailed information about a particular subject",
+            "Prolixity, Dispersion, Verbosity, Lengthiness, Disorganization, Expansion, Diffusion"
+          ],
+          [
+            "Terse",
+            "Sparing in the use of words; abrupt",
+            "Verbose, Wordy, Long-winded, Prolix, Rambling, Lengthy, Diffuse"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Skimpy (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Amicable"
+      },
+      {
+        "id": "b",
+        "text": "Pithy"
+      },
+      {
+        "id": "c",
+        "text": "Tenacious"
+      },
+      {
+        "id": "d",
+        "text": "Frank"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Skimpy means short, compact, or minimal; pithy or concise in expression. The synonym is Pithy."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Pithy (Correct Answer)",
+            "Concise and forcefully expressive; compact and skimpy",
+            "Skimpy, Concise, Brief, Terse, Succinct, Laconic, Compact"
+          ],
+          [
+            "Amicable",
+            "Having a spirit of friendliness; without serious disagreement",
+            "Friendly, Cordial, Civil, Harmonious, Peaceful, Affable, Genial"
+          ],
+          [
+            "Tenacious",
+            "Tending to keep a firm hold of something; persistent",
+            "Persistent, Resolute, Stubborn, Determined, Dogged, Firm, Relentless"
+          ],
+          [
+            "Frank",
+            "Open, honest, and direct in speech or writing",
+            "Candid, Direct, Forthright, Honest, Plainspoken, Sincere, Outspoken"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Prolix (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Harangue"
+      },
+      {
+        "id": "b",
+        "text": "Rancid"
+      },
+      {
+        "id": "c",
+        "text": "Concise"
+      },
+      {
+        "id": "d",
+        "text": "Expanded"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Prolix means using or containing too many words; lengthy and expanded. The synonym is Expanded."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Expanded (Correct Answer)",
+            "Being or having been enlarged or developed; lengthy and prolix",
+            "Prolix, Verbose, Wordy, Lengthy, Long-winded, Extended, Prolonged"
+          ],
+          [
+            "Harangue",
+            "A lengthy and aggressive speech",
+            "Tirade, Diatribe, Lecture, Rant, Sermon, Fulmination, Polemic"
+          ],
+          [
+            "Rancid",
+            "Smelling or tasting unpleasant as a result of being old and stale",
+            "Stale, Rotten, Putrid, Sour, Foul, Spoiled, Decomposed"
+          ],
+          [
+            "Concise",
+            "Giving a lot of information clearly and in a few words",
+            "Brief, Short, Terse, Succinct, Pithy, Compact, Condensed"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. All these rules seem to be (irrelevant). (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Meagre"
+      },
+      {
+        "id": "b",
+        "text": "Meaningful"
+      },
+      {
+        "id": "c",
+        "text": "Reluctant"
+      },
+      {
+        "id": "d",
+        "text": "Incidental"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Irrelevant means not connected with or relevant to something. Its antonym must denote having a serious, important, or useful purpose; meaningful. The antonym is Meaningful."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Meaningful (Correct Answer)",
+            "Having a serious, important, or useful quality; pertinent",
+            "Irrelevant, Extraneous, Immaterial, Superfluous, Inapplicable, Trivial, Pointless"
+          ],
+          [
+            "Meagre",
+            "Lacking in quantity or quality; lean",
+            "Abundant, Plentiful, Copious, Ample, Substantial, Generous, Lavish"
+          ],
+          [
+            "Reluctant",
+            "Unwilling and hesitant; disinclined",
+            "Willing, Eager, Keen, Enthusiastic, Ready, Inclined, Disposed"
+          ],
+          [
+            "Incidental",
+            "Accompanying but not a major part of something",
+            "Essential, Central, Core, Primary, Fundamental, Vital, Crucial"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Redundant (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Superfluous"
+      },
+      {
+        "id": "b",
+        "text": "Arrogant"
+      },
+      {
+        "id": "c",
+        "text": "Essential"
+      },
+      {
+        "id": "d",
+        "text": "Ignorant"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Redundant means not or no longer needed or useful; superfluous. The synonym is Superfluous."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Superfluous (Correct Answer)",
+            "Unnecessary, especially through being more than enough; redundant",
+            "Redundant, Extraneous, Surplus, Dispensable, Extra, Unneeded, Excessive"
+          ],
+          [
+            "Arrogant",
+            "Having or revealing an exaggerated sense of one's own importance",
+            "Haughty, Conceited, Proud, Pompous, Overbearing, Presumptuous, Vain"
+          ],
+          [
+            "Essential",
+            "Absolutely necessary; extremely important",
+            "Crucial, Vital, Indispensable, Key, Imperative, Fundamental, Core"
+          ],
+          [
+            "Ignorant",
+            "Lacking knowledge or awareness in general",
+            "Uneducated, Uninformed, Benighted, Naive, Unaware, Blind, Illiterate"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Improved rail transport is (essential) for business. (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Recommended"
+      },
+      {
+        "id": "b",
+        "text": "Trivial"
+      },
+      {
+        "id": "c",
+        "text": "Crucial"
+      },
+      {
+        "id": "d",
+        "text": "Technical"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Essential means absolutely necessary; extremely important or crucial. The synonym is Crucial."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Crucial (Correct Answer)",
+            "Decisive or critical, especially in the success of something; essential",
+            "Essential, Vital, Critical, Indispensable, Imperative, Key, Fundamental"
+          ],
+          [
+            "Recommended",
+            "Advised or suggested as good or suitable",
+            "Advised, Suggested, Commended, Endorsed, Favored, Proposed, Selected"
+          ],
+          [
+            "Trivial",
+            "Of little value or importance",
+            "Petty, Minor, Insignificant, Negligible, Inconsequential, Paltry, Frivolous"
+          ],
+          [
+            "Technical",
+            "Relating to a particular subject, art, or craft, or its techniques",
+            "Specialized, Scientific, Mechanical, Practical, Analytical, Applied, Formal"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Pertinent (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Improper"
+      },
+      {
+        "id": "b",
+        "text": "Overblown"
+      },
+      {
+        "id": "c",
+        "text": "Applicable"
+      },
+      {
+        "id": "d",
+        "text": "Presentable"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Pertinent means relevant or applicable to a particular matter; apposite. The synonym is Applicable."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Applicable (Correct Answer)",
+            "Relevant or appropriate; pertinent",
+            "Pertinent, Relevant, Apposite, Germane, Fitting, Suitable, Material"
+          ],
+          [
+            "Improper",
+            "Not in accordance with accepted rules or standards",
+            "Unfitting, Inappropriate, Indecent, Unsuitable, Wrong, Unseemly, Indecorous"
+          ],
+          [
+            "Overblown",
+            "Made to seem more important or impressive than is really the case",
+            "Exaggerated, Overstated, Inflated, Pretentious, Bombastic, Grandiose, Turgid"
+          ],
+          [
+            "Presentable",
+            "Clean, well dressed, or decent enough to be seen in public",
+            "Tidy, Clean, Neat, Smart, Respectable, Comely, Decent"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Pester (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Adore"
+      },
+      {
+        "id": "b",
+        "text": "Annoy"
+      },
+      {
+        "id": "c",
+        "text": "Abuse"
+      },
+      {
+        "id": "d",
+        "text": "Amuse"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Pester means trouble or annoy someone with frequent or persistent requests or interruptions. The synonym is Annoy."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Annoy (Correct Answer)",
+            "Irritate someone; make someone slightly angry; pester",
+            "Pester, Badger, Vex, Harass, Bother, Hound, Torment"
+          ],
+          [
+            "Adore",
+            "Love and respect someone deeply and warmly",
+            "Cherish, Worship, Treasure, Idolize, Admire, Love, Venerate"
+          ],
+          [
+            "Abuse",
+            "Use something to bad effect or for a bad purpose; or insult",
+            "Mistreat, Misuse, Maltreat, Insult, Harm, Injure, Defame"
+          ],
+          [
+            "Amuse",
+            "Cause someone to find something funny; entertain",
+            "Entertain, Delight, Charm, Divert, Cheer, Gladden, Please"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Annoy (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Comfort"
+      },
+      {
+        "id": "b",
+        "text": "Miff"
+      },
+      {
+        "id": "c",
+        "text": "Get"
+      },
+      {
+        "id": "d",
+        "text": "Ruffle"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Annoy means irritate or bother someone. Its antonym must denote ease the grief or distress of; comfort. The antonym is Comfort."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Comfort (Correct Answer)",
+            "Ease the grief or distress of; console and soothe",
+            "Annoy, Irritate, Vex, Pester, Badger, Bother, Ruffle"
+          ],
+          [
+            "Miff",
+            "Annoy slightly; offend",
+            "Please, Delight, Charm, Gratify, Gladden, Soothe, Pacify"
+          ],
+          [
+            "Get",
+            "Come into possession of; or annoy informally",
+            "Lose, Forfeit, Miss, Relinquish, Surrender, Yield, Drop"
+          ],
+          [
+            "Ruffle",
+            "Disorder or disarrange; or upset the calm of",
+            "Smooth, Calm, Settle, Tranquilize, Appease, Pacify, Compose"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Irritate (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Shock"
+      },
+      {
+        "id": "b",
+        "text": "Delight"
+      },
+      {
+        "id": "c",
+        "text": "Frighten"
+      },
+      {
+        "id": "d",
+        "text": "Annoy"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Irritate means make someone annoyed, impatient, or angry. Its antonym must denote please someone greatly; delight. The antonym is Delight."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Delight (Correct Answer)",
+            "Please someone greatly; bring happiness to",
+            "Irritate, Annoy, Vex, Exasperate, Infuriate, Agitate, Bother"
+          ],
+          [
+            "Shock",
+            "Cause someone to feel surprised and upset",
+            "Comfort, Reassure, Soothe, Calm, Console, Pacify, Appease"
+          ],
+          [
+            "Frighten",
+            "Make someone afraid or anxious",
+            "Reassure, Encourage, Heartened, Comfort, Calm, Embolden, Soothe"
+          ],
+          [
+            "Annoy",
+            "Make someone slightly angry; irritate",
+            "Please, Gratify, Charm, Delight, Satisfy, Gladden, Content"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "V",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Vexed (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Appeased"
+      },
+      {
+        "id": "b",
+        "text": "Assisted"
+      },
+      {
+        "id": "c",
+        "text": "Agitated"
+      },
+      {
+        "id": "d",
+        "text": "Appeal"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Vexed means annoyed, frustrated, or worried; agitated. The synonym is Agitated."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Agitated (Correct Answer)",
+            "Feeling or appearing troubled or nervous; vexed",
+            "Vexed, Annoyed, Irritated, Exasperated, Perturbed, Discomposed, Distressed"
+          ],
+          [
+            "Appeased",
+            "Pacified or placated; calmed down",
+            "Pacified, Placated, Mollified, Soothed, Conciliated, Calmed, Assuaged"
+          ],
+          [
+            "Assisted",
+            "Helped someone, typically by doing a share of the work",
+            "Helped, Supported, Aided, Backed, Boosted, Facilitated, Succored"
+          ],
+          [
+            "Appeal",
+            "Make a serious or urgent request; or be attractive",
+            "Request, Plead, Entreat, Beg, Implore, Solicit, Beseech"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "B",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Banter (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Repartee"
+      },
+      {
+        "id": "b",
+        "text": "Rebuke"
+      },
+      {
+        "id": "c",
+        "text": "Reliance"
+      },
+      {
+        "id": "d",
+        "text": "Commendation"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Banter means the playful and friendly exchange of teasing remarks; repartee. The synonym is Repartee."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Repartee (Correct Answer)",
+            "Conversation or speech characterized by quick, witty comments; banter",
+            "Banter, Raillery, Badinage, Chaff, Jesting, Ribbing, Wordplay"
+          ],
+          [
+            "Rebuke",
+            "Express sharp disapproval or criticism of someone",
+            "Reprimand, Scold, Chide, Admonish, Upbraid, Berate, Reprove"
+          ],
+          [
+            "Reliance",
+            "Dependence on or trust in someone or something",
+            "Trust, Confidence, Dependence, Faith, Belief, Credence, Support"
+          ],
+          [
+            "Commendation",
+            "Praise or formal approval",
+            "Praise, Acclaim, Approval, Tribute, Compliment, Honor, Plaudit"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "H",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. The guest was (heckled) by the spectators. (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Calmed"
+      },
+      {
+        "id": "b",
+        "text": "Aided"
+      },
+      {
+        "id": "c",
+        "text": "Taunted"
+      },
+      {
+        "id": "d",
+        "text": "Helped"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Heckled means interrupted a public speaker with derisive or aggressive comments or abuse; taunted. The synonym is Taunted."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Taunted (Correct Answer)",
+            "Provoked or challenged someone with insulting remarks; heckled",
+            "Heckled, Jeered, Mocked, Derided, Ridiculed, Badgered, Tormented"
+          ],
+          [
+            "Calmed",
+            "Made someone tranquil or quiet",
+            "Soothed, Pacified, Placated, Mollified, Quieted, Settled, Composed"
+          ],
+          [
+            "Aided",
+            "Helped or supported someone",
+            "Assisted, Helped, Backed, Boosted, Facilitated, Succored, Sustained"
+          ],
+          [
+            "Helped",
+            "Made it easier for someone to do something by offering services",
+            "Aided, Assisted, Relieved, Supported, Sustained, Abetted, Served"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Comfort (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Luxury"
+      },
+      {
+        "id": "b",
+        "text": "Enjoyment"
+      },
+      {
+        "id": "c",
+        "text": "Happiness"
+      },
+      {
+        "id": "d",
+        "text": "Discontentment"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Comfort means a state of physical ease and freedom from pain or anxiety. Its antonym must denote a state of dissatisfaction with one's circumstances; discontentment. The antonym is Discontentment."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Discontentment (Correct Answer)",
+            "A state of dissatisfaction or lack of contentment",
+            "Comfort, Ease, Relief, Solace, Contentment, Satisfaction, Peace"
+          ],
+          [
+            "Luxury",
+            "A state of great comfort and extravagant living",
+            "Poverty, Austerity, Deprivation, Hardship, Destitution, Penury, Want"
+          ],
+          [
+            "Enjoyment",
+            "The state or process of taking pleasure in something",
+            "Misery, Suffering, Sorrow, Distress, Displeasure, Grief, Anguish"
+          ],
+          [
+            "Happiness",
+            "The state of being happy",
+            "Sadness, Sorrow, Grief, Despair, Misery, Gloom, Dejection"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Soothe (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Move"
+      },
+      {
+        "id": "b",
+        "text": "Pacify"
+      },
+      {
+        "id": "c",
+        "text": "Instigate"
+      },
+      {
+        "id": "d",
+        "text": "Escalate"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Soothe means gently calm a person or their feelings; pacify. The synonym is Pacify."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Pacify (Correct Answer)",
+            "Quell the anger, agitation, or excitement of; soothe",
+            "Soothe, Calm, Placate, Mollify, Assuage, Appease, Conciliate"
+          ],
+          [
+            "Move",
+            "Go in a specified direction or manner; change position",
+            "Shift, Stir, Progress, Advance, Relocate, Travel, Proceed"
+          ],
+          [
+            "Instigate",
+            "Bring about or initiate an action or event",
+            "Incite, Provoke, Stir up, Whip up, Spark, Trigger, Inflame"
+          ],
+          [
+            "Escalate",
+            "Increase rapidly; become more intense or serious",
+            "Intensify, Heighten, Amplify, Magnify, Exacerbate, Mushroom, Surge"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "9. Calm (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Cranky"
+      },
+      {
+        "id": "b",
+        "text": "Relaxed"
+      },
+      {
+        "id": "c",
+        "text": "Joyful"
+      },
+      {
+        "id": "d",
+        "text": "Clean"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Calm means not showing or feeling nervousness, anger, or other strong emotions; relaxed. The synonym is Relaxed."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Relaxed (Correct Answer)",
+            "Free from tension and anxiety; calm",
+            "Calm, Serene, Tranquil, Placid, Peaceful, Composed, Unruffled"
+          ],
+          [
+            "Cranky",
+            "Bad-tempered, irritable, or eccentric",
+            "Irritable, Grumpy, Touchy, Testy, Peevish, Cantankerous, Cross"
+          ],
+          [
+            "Joyful",
+            "Feeling, expressing, or causing great pleasure and happiness",
+            "Cheerful, Jubilant, Elated, Ecstatic, Gleeful, Blithe, Merry"
+          ],
+          [
+            "Clean",
+            "Free from dirt, marks, or stains",
+            "Spotless, Pristine, Immaculate, Pure, Fresh, Sanitized, Stainless"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "10. Assuage (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Relieve"
+      },
+      {
+        "id": "b",
+        "text": "Decrease"
+      },
+      {
+        "id": "c",
+        "text": "Provoke"
+      },
+      {
+        "id": "d",
+        "text": "Soothe"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Assuage means make an unpleasant feeling less intense. Its antonym must denote stimulate or give rise to a reaction or emotion, typically a strong or unwelcome one; provoke. The antonym is Provoke."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Provoke (Correct Answer)",
+            "Stimulate or incite someone to react with anger; aggravate",
+            "Assuage, Soothe, Pacify, Mollify, Alleviate, Mitigate, Relieve"
+          ],
+          [
+            "Relieve",
+            "Cause pain, distress, or difficulty to become less severe",
+            "Aggravate, Worsen, Intensify, Exacerbate, Heighten, Inflame, Burden"
+          ],
+          [
+            "Decrease",
+            "Make or become smaller or fewer in size, amount, or intensity",
+            "Increase, Augment, Expand, Enlarge, Boost, Elevate, Multiply"
+          ],
+          [
+            "Soothe",
+            "Gently calm a person or their feelings",
+            "Agitate, Exasperate, Irritate, Provoke, Inflame, Vex, Enrage"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "M",
+    "question_type": "standard",
+    "content_json": {
+      "text": "11. Mitigate (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Reform"
+      },
+      {
+        "id": "b",
+        "text": "Sharpen"
+      },
+      {
+        "id": "c",
+        "text": "Mend"
+      },
+      {
+        "id": "d",
+        "text": "Aggravate"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Mitigate means make less severe, serious, or painful. Its antonym must denote making an unpleasant situation worse; aggravate. The antonym is Aggravate."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Aggravate (Correct Answer)",
+            "Make a problem, injury, or offense worse or more serious",
+            "Mitigate, Alleviate, Palliate, Lessen, Diminish, Ease, Soothe"
+          ],
+          [
+            "Reform",
+            "Make changes in something in order to improve it",
+            "Damage, Corrupt, Ruin, Degrade, Worsen, Harm, Blemish"
+          ],
+          [
+            "Sharpen",
+            "Make or become sharp or sharper",
+            "Blunt, Dull, Diminish, Soften, Muffle, Fade, Weaken"
+          ],
+          [
+            "Mend",
+            "Repair something that is broken or damaged",
+            "Break, Ruin, Damage, Fracture, Destroy, Shatter, Wreck"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "12. Appease (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Pacify"
+      },
+      {
+        "id": "b",
+        "text": "Irritate"
+      },
+      {
+        "id": "c",
+        "text": "Excite"
+      },
+      {
+        "id": "d",
+        "text": "Worsen"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Appease means pacify or placate someone by acceding to their demands. The synonym is Pacify."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Pacify (Correct Answer)",
+            "Quell the anger, agitation, or excitement of; appease",
+            "Appease, Placate, Mollify, Soothe, Conciliate, Assuage, Propitiate"
+          ],
+          [
+            "Irritate",
+            "Make someone annoyed, impatient, or angry",
+            "Annoy, Vex, Bother, Exasperate, Inflame, Agitate, Provoke"
+          ],
+          [
+            "Excite",
+            "Cause someone to feel very enthusiastic and eager",
+            "Stimulate, Animate, Electrify, Thrill, Arouse, Stir, Inspire"
+          ],
+          [
+            "Worsen",
+            "Make or become worse or more serious",
+            "Aggravate, Exacerbate, Deteriorate, Degenerate, Intensify, Compound, Heighten"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "13. Allay (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Relieve"
+      },
+      {
+        "id": "b",
+        "text": "Release"
+      },
+      {
+        "id": "c",
+        "text": "Arrange"
+      },
+      {
+        "id": "d",
+        "text": "Allure"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Allay means diminish or put at rest fear, suspicion, or worry; relieve. The synonym is Relieve."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Relieve (Correct Answer)",
+            "Cause pain, distress, or difficulty to become less severe; allay",
+            "Allay, Soothe, Alleviate, Mitigate, Assuage, Ease, Calm"
+          ],
+          [
+            "Release",
+            "Allow or enable to escape from confinement; set free",
+            "Liberate, Free, Discharge, Emancipate, Unbind, Deliver, Exempt"
+          ],
+          [
+            "Arrange",
+            "Put things in a neat, attractive, or required order",
+            "Order, Organize, Systematize, Align, Position, Group, Array"
+          ],
+          [
+            "Allure",
+            "The quality of being powerfully and mysteriously attractive or fascinating",
+            "Attract, Entice, Lure, Captivate, Charm, Seduce, Beguile"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "14. Pacify (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Placate"
+      },
+      {
+        "id": "b",
+        "text": "Assuage"
+      },
+      {
+        "id": "c",
+        "text": "Aggravate"
+      },
+      {
+        "id": "d",
+        "text": "Quell"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Pacify means quell the anger, agitation, or excitement of. Its antonym must denote making a problem or injury worse or more serious; aggravate. The antonym is Aggravate."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Aggravate (Correct Answer)",
+            "Make a problem or irritation worse or more serious; provoke",
+            "Pacify, Placate, Mollify, Soothe, Appease, Conciliate, Assuage"
+          ],
+          [
+            "Placate",
+            "Make someone less angry or hostile",
+            "Provoke, Anger, Infuriate, Enrage, Irritate, Antagonize, Inflame"
+          ],
+          [
+            "Assuage",
+            "Make an unpleasant feeling less intense",
+            "Intensify, Exacerbate, Heighten, Provoke, Inflame, Agitate, Worsen"
+          ],
+          [
+            "Quell",
+            "Put an end to a rebellion or disorder, typically by the use of force",
+            "Incite, Instigate, Foster, Encourage, Prompt, Provoke, Kindle"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "15. Exacerbate (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Worsen"
+      },
+      {
+        "id": "b",
+        "text": "Alleviate"
+      },
+      {
+        "id": "c",
+        "text": "Elevate"
+      },
+      {
+        "id": "d",
+        "text": "Quaint"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Exacerbate means make a problem, bad situation, or negative feeling worse; worsen. The synonym is Worsen."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Worsen (Correct Answer)",
+            "Make or become worse or more serious; exacerbate",
+            "Exacerbate, Aggravate, Intensify, Compound, Heighten, Inflame, Magnify"
+          ],
+          [
+            "Alleviate",
+            "Make suffering, deficiency, or a problem less severe",
+            "Lessen, Relieve, Ease, Mitigate, Allay, Assuage, Palliate"
+          ],
+          [
+            "Elevate",
+            "Raise or lift something up to a higher position",
+            "Raise, Lift, Hoist, Boost, Promote, Exalt, Uplift"
+          ],
+          [
+            "Quaint",
+            "Attractively unusual or old-fashioned",
+            "Charming, Picturesque, Old-fashioned, Sweet, Attractive, Delightful, Curious"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "B",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Berserk (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Tranquil"
+      },
+      {
+        "id": "b",
+        "text": "Enraged"
+      },
+      {
+        "id": "c",
+        "text": "Frantic"
+      },
+      {
+        "id": "d",
+        "text": "Strong"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Berserk means out of control with anger or excitement; wild or frenzied. Its antonym must denote free from disturbance; calm and tranquil. The antonym is Tranquil."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Tranquil (Correct Answer)",
+            "Free from disturbance; calm and peaceful; composed",
+            "Berserk, Frenzied, Wild, Raging, Frantic, Amok, Mad"
+          ],
+          [
+            "Enraged",
+            "Very angry; furious",
+            "Calm, Serene, Placid, Peaceful, Contented, Mild, Soothed"
+          ],
+          [
+            "Frantic",
+            "Wild or distraught with fear, anxiety, or other emotion",
+            "Calm, Controlled, Composed, Unruffled, Collected, Steady, Sedate"
+          ],
+          [
+            "Strong",
+            "Having the power to move heavy weights or perform other physically demanding tasks",
+            "Weak, Feeble, Frail, Puny, Fragile, Powerless, Impotent"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "F",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Frantic (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Lazy"
+      },
+      {
+        "id": "b",
+        "text": "Loyal"
+      },
+      {
+        "id": "c",
+        "text": "Gentle"
+      },
+      {
+        "id": "d",
+        "text": "Violent"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Frantic means conducted in a hurried, excited, and chaotic way; wild or violent. The synonym is Violent."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Violent (Correct Answer)",
+            "Using or involving great physical force or intense emotional fury; frantic",
+            "Frantic, Berserk, Frenzied, Wild, Chaotic, Raging, Furious"
+          ],
+          [
+            "Lazy",
+            "Unwilling to work or use energy",
+            "Slothful, Indolent, Idle, Shiftless, Slack, Lethargic, Passive"
+          ],
+          [
+            "Loyal",
+            "Giving or showing firm and constant support or allegiance",
+            "Faithful, Devoted, Constant, True, Dependable, Staunch, Trustworthy"
+          ],
+          [
+            "Gentle",
+            "Having or showing a mild, kind, or tender temperament",
+            "Mild, Soft, Clement, Tender, Moderate, Quiet, Forbearing"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "M",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Meek (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Frank"
+      },
+      {
+        "id": "b",
+        "text": "Lassitude"
+      },
+      {
+        "id": "c",
+        "text": "Frigid"
+      },
+      {
+        "id": "d",
+        "text": "Shy"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Meek means quiet, gentle, and submissive; shy and compliant. The synonym is Shy."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Shy (Correct Answer)",
+            "Being reserved or having nervousness or timidity; meek and retiring",
+            "Meek, Submissive, Timid, Diffident, Humble, Docile, Mild"
+          ],
+          [
+            "Frank",
+            "Open, honest, and direct in speech or writing",
+            "Candid, Direct, Forthright, Honest, Plainspoken, Sincere, Outspoken"
+          ],
+          [
+            "Lassitude",
+            "A state of physical or mental weariness; lack of energy",
+            "Fatigue, Lethargy, Weariness, Torpor, Exhaustion, Sluggishness, Languor"
+          ],
+          [
+            "Frigid",
+            "Very cold in temperature, or lacking friendliness or enthusiasm",
+            "Freezing, Icy, Cold, Frosty, Glacial, Unfriendly, Stiff"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "F",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Furore (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Uproar"
+      },
+      {
+        "id": "b",
+        "text": "Peace"
+      },
+      {
+        "id": "c",
+        "text": "Stillness"
+      },
+      {
+        "id": "d",
+        "text": "Rest"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Furore means an outbreak of public anger or excitement; uproar. The synonym is Uproar."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Uproar (Correct Answer)",
+            "A public expression of protest or outrage; furore",
+            "Furore, Outcry, Commotion, Turmoil, Tumult, Rumpus, Clamor"
+          ],
+          [
+            "Peace",
+            "Freedom from disturbance; tranquility",
+            "Tranquility, Calm, Quiet, Serenity, Harmony, Rest, Placidity"
+          ],
+          [
+            "Stillness",
+            "The absence of movement or sound",
+            "Silence, Hush, Quiet, Peace, Calm, Serenity, Tranquility"
+          ],
+          [
+            "Rest",
+            "Cease work or movement in order to relax, sleep, or recover strength",
+            "Repose, Relaxation, Leisure, Sleep, Respite, Break, Ease"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Enigmatic (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Literate"
+      },
+      {
+        "id": "b",
+        "text": "Grumpy"
+      },
+      {
+        "id": "c",
+        "text": "Illiterate"
+      },
+      {
+        "id": "d",
+        "text": "Mysterious"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Enigmatic means difficult to interpret or understand; mysterious. The synonym is Mysterious."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Mysterious (Correct Answer)",
+            "Difficult or impossible to understand, explain, or identify; enigmatic",
+            "Enigmatic, Cryptic, Arcane, Inscrutable, Perplexing, Puzzling, Secretive"
+          ],
+          [
+            "Literate",
+            "Able to read and write; educated",
+            "Educated, Schooled, Learned, Cultured, Lettered, Knowledgeable, Erudite"
+          ],
+          [
+            "Grumpy",
+            "Bad-tempered and sulky",
+            "Surly, Cranky, Cantankerous, Grouchy, Testy, Peevish, Sullen"
+          ],
+          [
+            "Illiterate",
+            "Unable to read or write",
+            "Uneducated, Unschooled, Ignorant, Benighted, Unlettered, Untrained, Crude"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Puzzled (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Confused"
+      },
+      {
+        "id": "b",
+        "text": "Doubtless"
+      },
+      {
+        "id": "c",
+        "text": "Certain"
+      },
+      {
+        "id": "d",
+        "text": "Sure"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Puzzled means unable to understand; perplexed or confused. The synonym is Confused."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Confused (Correct Answer)",
+            "Unable to think clearly; bewildered or puzzled",
+            "Puzzled, Bewildered, Perplexed, Baffled, Mystified, Nonplussed, Disoriented"
+          ],
+          [
+            "Doubtless",
+            "Without doubt; certainly",
+            "Certainly, Definitely, Surely, Undeniably, Indubitably, Clearly, Plainly"
+          ],
+          [
+            "Certain",
+            "Known for sure; established beyond doubt",
+            "Sure, Definite, Convinced, Confident, Decided, Assured, Positive"
+          ],
+          [
+            "Sure",
+            "Confident in what one thinks or knows",
+            "Certain, Confident, Convinced, Decided, Assured, Positive, Secure"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "Q",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Quandary (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Impasse"
+      },
+      {
+        "id": "b",
+        "text": "Calmness"
+      },
+      {
+        "id": "c",
+        "text": "Clique"
+      },
+      {
+        "id": "d",
+        "text": "Breeze"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Quandary means a state of perplexity or uncertainty over what to do in a difficult situation; impasse. The synonym is Impasse."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Impasse (Correct Answer)",
+            "A situation in which no progress is possible; a deadlock or quandary",
+            "Quandary, Predicament, Dilemma, Plight, Deadlock, Stalemate, Gridlock"
+          ],
+          [
+            "Calmness",
+            "The state of being tranquil and free from agitation",
+            "Serenity, Tranquility, Peace, Placidity, Poise, Equanimity, Coolness"
+          ],
+          [
+            "Clique",
+            "A small, close-knit group of people who do not readily allow others to join them",
+            "Coterie, Circle, Group, Ring, Camp, Crew, Pack"
+          ],
+          [
+            "Breeze",
+            "A gentle wind; or something easy to do",
+            "Wind, Draft, Gust, Air, Zephyr, Ease, Walkover"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "B",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Bewilderment (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Agreement"
+      },
+      {
+        "id": "b",
+        "text": "Confusion"
+      },
+      {
+        "id": "c",
+        "text": "Arrangement"
+      },
+      {
+        "id": "d",
+        "text": "Settlement"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Bewilderment means a feeling of being perplexed and confused. The synonym is Confusion."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Confusion (Correct Answer)",
+            "The state of being bewildered or unclear in one's mind",
+            "Bewilderment, Perplexity, Puzzlement, Mystification, Bafflement, Disorientation, Daze"
+          ],
+          [
+            "Agreement",
+            "Harmony or accordance in opinion or feeling",
+            "Accord, Consensus, Concord, Concurrence, Harmony, Unity, Pact"
+          ],
+          [
+            "Arrangement",
+            "The action, process, or result of arranging or being arranged",
+            "Organization, Order, Scheme, System, Setup, Structure, Plan"
+          ],
+          [
+            "Settlement",
+            "An official agreement intended to resolve a dispute",
+            "Resolution, Agreement, Compromise, Accord, Reconciliation, Pact, Contract"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "D",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Dilemma (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Predicament"
+      },
+      {
+        "id": "b",
+        "text": "Importance"
+      },
+      {
+        "id": "c",
+        "text": "Attraction"
+      },
+      {
+        "id": "d",
+        "text": "Fascination"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Dilemma means a situation in which a difficult choice has to be made between two or more alternatives; predicament. The synonym is Predicament."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Predicament (Correct Answer)",
+            "A difficult, unpleasant, or embarrassing situation; dilemma",
+            "Dilemma, Quandary, Plight, Corner, Jam, Pickle, Fix"
+          ],
+          [
+            "Importance",
+            "The state or fact of being of great significance or value",
+            "Significance, Consequence, Weight, Moment, Magnitude, Gravity, Value"
+          ],
+          [
+            "Attraction",
+            "The action or power of evoking interest, pleasure, or liking",
+            "Allure, Appeal, Charm, Magnetism, Fascination, Pull, Enticement"
+          ],
+          [
+            "Fascination",
+            "The power to fascinate someone; the state of being fascinated",
+            "Enthrallment, Captivation, Attraction, Magnetism, Charm, Interest, Obsession"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Conundrum(syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Negligence"
+      },
+      {
+        "id": "b",
+        "text": "Primitive"
+      },
+      {
+        "id": "c",
+        "text": "Predominance"
+      },
+      {
+        "id": "d",
+        "text": "Confusion"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Conundrum means a confusing and difficult problem or question; confusion or riddle. The synonym is Confusion."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Confusion (Correct Answer)",
+            "A state of perplexity, uncertainty, or bewilderment; conundrum",
+            "Conundrum, Riddle, Puzzle, Enigma, Quandary, Dilemma, Mystery"
+          ],
+          [
+            "Negligence",
+            "Failure to take proper care over something",
+            "Carelessness, Dereliction, Remissness, Laxity, Slackness, Inattention, Default"
+          ],
+          [
+            "Primitive",
+            "Relating to or preserving the character of an early stage",
+            "Ancient, Early, Primordial, Prehistoric, Primal, Antique, Basic"
+          ],
+          [
+            "Predominance",
+            "The state or condition of being greater in number or amount",
+            "Dominance, Supremacy, Preponderance, Pre-eminence, Superiority, Mastery, Sway"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Principle (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Concrete"
+      },
+      {
+        "id": "b",
+        "text": "Headmaster"
+      },
+      {
+        "id": "c",
+        "text": "Leader"
+      },
+      {
+        "id": "d",
+        "text": "Axiom"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Principle means a fundamental truth or proposition that serves as the foundation for a system of belief or behavior; axiom. The synonym is Axiom."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Axiom (Correct Answer)",
+            "A statement or proposition which is regarded as being established or self-evidently true; principle",
+            "Principle, Tenet, Precept, Maxim, Doctrine, Canon, Rule"
+          ],
+          [
+            "Concrete",
+            "Existing in a material or physical form; not abstract",
+            "Solid, Material, Real, Physical, Tangible, Substantial, Visible"
+          ],
+          [
+            "Headmaster",
+            "A male headteacher of a school",
+            "Principal, Headteacher, Director, Dean, Master, Rector, Administrator"
+          ],
+          [
+            "Leader",
+            "The person who leads or commands a group, organization, or country",
+            "Chief, Commander, Director, Guide, Captain, Head, Ruler"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Precept (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Tenet"
+      },
+      {
+        "id": "b",
+        "text": "Exclude"
+      },
+      {
+        "id": "c",
+        "text": "Proof"
+      },
+      {
+        "id": "d",
+        "text": "Excuse"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Precept means a general rule intended to regulate behavior or thought; tenet or principle. The synonym is Tenet."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Tenet (Correct Answer)",
+            "A principle or belief, especially one of the main principles of a religion or philosophy; precept",
+            "Precept, Principle, Doctrine, Creed, Rule, Dogma, Maxim"
+          ],
+          [
+            "Exclude",
+            "Deny someone access to a place, group, or privilege",
+            "Bar, Ban, Prohibit, Debar, Preclude, Ostracize, Reject"
+          ],
+          [
+            "Proof",
+            "Evidence or argument establishing a fact or the truth of a statement",
+            "Evidence, Verification, Corroboration, Substantiation, Confirmation, Testimony, Document"
+          ],
+          [
+            "Excuse",
+            "A reason or explanation put forward to defend or justify a fault or offense",
+            "Justification, Defense, Reason, Explanation, Apology, Alibi, Vindication"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Creed (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Belief"
+      },
+      {
+        "id": "b",
+        "text": "Promise"
+      },
+      {
+        "id": "c",
+        "text": "System"
+      },
+      {
+        "id": "d",
+        "text": "Religion"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Creed means a system of religious belief; a faith or set of beliefs. The synonym is Belief."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Belief (Correct Answer)",
+            "An acceptance that something exists or is true, especially one without proof; creed",
+            "Creed, Faith, Doctrine, Dogma, Tenet, Conviction, Principle"
+          ],
+          [
+            "Promise",
+            "A declaration or assurance that one will do something or that a particular thing will happen",
+            "Vow, Pledge, Oath, Word, Covenant, Commitment, Bond"
+          ],
+          [
+            "System",
+            "A set of things working together as parts of a mechanism or an interconnecting network",
+            "Structure, Organization, Order, Arrangement, Framework, Network, Setup"
+          ],
+          [
+            "Religion",
+            "The belief in and worship of a superhuman power, especially a personal God or gods",
+            "Faith, Worship, Theology, Devotion, Sect, Cult, Confession"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Adage (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Statute"
+      },
+      {
+        "id": "b",
+        "text": "Presage"
+      },
+      {
+        "id": "c",
+        "text": "Sage"
+      },
+      {
+        "id": "d",
+        "text": "Religious"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Adage means a proverb or short statement expressing a general truth; code, precept, or statute. The synonym is Statute."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Statute (Correct Answer)",
+            "A written law, code, rule, or traditional established precept; adage",
+            "Adage, Code, Rule, Precept, Tenet, Principle, Maxim"
+          ],
+          [
+            "Presage",
+            "Be a sign or warning that something bad will happen; omen",
+            "Omen, Portend, Augur, Forebode, Foreshadow, Predict, Herald"
+          ],
+          [
+            "Sage",
+            "A profoundly wise man, especially one who features in ancient history or legend",
+            "Philosopher, Thinker, Scholar, Savant, Guru, Master, Intellectual"
+          ],
+          [
+            "Religious",
+            "Relating to or believing in a religion",
+            "Devout, Pious, Faithful, Reverent, Spiritual, Holy, Godly"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "T",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Tenet (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Faith"
+      },
+      {
+        "id": "b",
+        "text": "Scion"
+      },
+      {
+        "id": "c",
+        "text": "Regret"
+      },
+      {
+        "id": "d",
+        "text": "Avid"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Tenet means a principle or belief, especially one of the main principles of a philosophy or religion; faith. The synonym is Faith."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Faith (Correct Answer)",
+            "Complete trust or confidence; or a firmly held belief or tenet",
+            "Tenet, Belief, Creed, Doctrine, Dogma, Conviction, Principle"
+          ],
+          [
+            "Scion",
+            "A young shoot or twig of a plant; or a descendant of a notable family",
+            "Descendant, Heir, Offspring, Successor, Child, Offshoot, Issue"
+          ],
+          [
+            "Regret",
+            "Feel sad, repentant, or disappointed over something done or not done",
+            "RUE, Mourn, Lament, Deplore, Repent, Grieve, Sorrow"
+          ],
+          [
+            "Avid",
+            "Having or showing a keen interest in or enthusiasm for something",
+            "Eager, Keen, Enthusiastic, Ardent, Passionate, Devoted, Fervent"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "M",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Maxim (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Proverb"
+      },
+      {
+        "id": "b",
+        "text": "Maximum"
+      },
+      {
+        "id": "c",
+        "text": "Adverb"
+      },
+      {
+        "id": "d",
+        "text": "Abundance"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Maxim means a short, pithy statement expressing a general truth or rule of conduct; a proverb. The synonym is Proverb."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Proverb (Correct Answer)",
+            "A short, well-known saying stating a general truth or piece of advice; maxim",
+            "Maxim, Adage, Aphorism, Saying, Dictum, Motto, Axiom"
+          ],
+          [
+            "Maximum",
+            "As great, high, or intense as possible or permitted",
+            "Utmost, Highest, Greatest, Supreme, Peak, Top, Ceiling"
+          ],
+          [
+            "Adverb",
+            "A word or phrase that modifies or qualifies an adjective, verb, or other adverb",
+            "Modifier, Qualifier, Part of speech, Word, Grammar, Form, Term"
+          ],
+          [
+            "Abundance",
+            "A very large quantity of something",
+            "Profusion, Plentifulness, Wealth, Copiousness, Overflow, Plethora, Surfeit"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Caveat (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Call"
+      },
+      {
+        "id": "b",
+        "text": "Distracted"
+      },
+      {
+        "id": "c",
+        "text": "Summoned"
+      },
+      {
+        "id": "d",
+        "text": "Proviso"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Caveat means a warning or proviso of specific stipulations, conditions, or limitations. The synonym is Proviso."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Proviso (Correct Answer)",
+            "A condition attached to an agreement; a caveat or stipulation",
+            "Caveat, Warning, Caution, Notice, Stipulation, Condition, Reservation"
+          ],
+          [
+            "Call",
+            "Cry out to someone in order to summon them or attract attention",
+            "Shout, Yell, Cry, Summon, Hail, Bellow, Scream"
+          ],
+          [
+            "Distracted",
+            "Unable to concentrate because one's mind is preoccupied",
+            "Inattentive, Preoccupied, Absent-minded, Vague, Distrait, Flustered, Ruffled"
+          ],
+          [
+            "Summoned",
+            "Authoritatively or urgently called on someone to be present",
+            "Called, Bidden, Convened, Assembled, Gathered, Drafted, Commanded"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Alarm (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Wake"
+      },
+      {
+        "id": "b",
+        "text": "Ring"
+      },
+      {
+        "id": "c",
+        "text": "Panic"
+      },
+      {
+        "id": "d",
+        "text": "Sound"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Alarm means an anxious awareness of danger; fear or panic. The synonym is Panic."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Panic (Correct Answer)",
+            "Sudden uncontrollable fear or anxiety, often causing wildly unthinking behavior; alarm",
+            "Alarm, Fear, Fright, Trepidation, Terror, Dread, Apprehension"
+          ],
+          [
+            "Wake",
+            "Emerge or cause to emerge from sleep; stop sleeping",
+            "Awaken, Rouse, Stir, Bestir, Arise, Come to, Revive"
+          ],
+          [
+            "Ring",
+            "Make a clear resonant or vibrating sound; a circular band",
+            "Chime, Toll, Peal, Resonate, Echo, Sound, Clang"
+          ],
+          [
+            "Sound",
+            "Vibrations traveling through the air or another medium; or in good condition",
+            "Noise, Tone, Audio, Chime, Note, Resonate, Echo"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "T",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Threat (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Attention"
+      },
+      {
+        "id": "b",
+        "text": "Risk"
+      },
+      {
+        "id": "c",
+        "text": "Proof"
+      },
+      {
+        "id": "d",
+        "text": "Suggestion"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Threat means a person or thing likely to cause damage or danger; peril or risk. The synonym is Risk."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Risk (Correct Answer)",
+            "A situation involving exposure to danger; menace or threat",
+            "Threat, Danger, Peril, Menace, Hazard, Jeopardy, Riskiness"
+          ],
+          [
+            "Attention",
+            "Notice taken of someone or something; the regarding of someone as interesting",
+            "Awareness, Notice, Regard, Heed, Scrutiny, Observation, Care"
+          ],
+          [
+            "Proof",
+            "Evidence or argument establishing a fact or the truth of a statement",
+            "Evidence, Verification, Corroboration, Substantiation, Confirmation, Testimony, Document"
+          ],
+          [
+            "Suggestion",
+            "An idea or plan put forward for consideration",
+            "Proposal, Recommendation, Proposition, Motion, Idea, Hint, Intimation"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "B",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Brashness (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Nerve"
+      },
+      {
+        "id": "b",
+        "text": "Intelligence"
+      },
+      {
+        "id": "c",
+        "text": "Timidity"
+      },
+      {
+        "id": "d",
+        "text": "Boldness"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Brashness means the quality of being self-assertive in a rude, noisy, or overbearing way. Its antonym must denote lack of courage or confidence; timidity. The antonym is Timidity."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Timidity (Correct Answer)",
+            "Lack of courage or confidence; shyness",
+            "Brashness, Audacity, Rashness, Impudence, Boldness, Recklessness, Insolence"
+          ],
+          [
+            "Nerve",
+            "A person's mental strength, vigor, or courage; or audaciously insolent behavior",
+            "Cowardice, Timidity, Fear, Weakness, Frailty, Faintheartedness, Hesitation"
+          ],
+          [
+            "Intelligence",
+            "The ability to acquire and apply knowledge and skills",
+            "Stupidity, Foolishness, Ignorance, Dullness, Ineptitude, Slowness, Folly"
+          ],
+          [
+            "Boldness",
+            "Willingness to take risks; courage or rudeness",
+            "Cowardice, Timidity, Caution, Discretion, Meekness, Reserve, Modesty"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Augury (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Nugatory"
+      },
+      {
+        "id": "b",
+        "text": "Surly"
+      },
+      {
+        "id": "c",
+        "text": "Threat"
+      },
+      {
+        "id": "d",
+        "text": "Boisterous"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Augury means a sign of what will happen in the future; an omen, warning, or threat. The synonym is Threat."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Threat (Correct Answer)",
+            "An indication of impending danger, warning, or omen; augury",
+            "Augury, Omen, Warning, Portent, Presage, Foreboding, Harbinger"
+          ],
+          [
+            "Nugatory",
+            "Of no value or importance; useless",
+            "Worthless, Trivial, Trifling, Ineffective, Futile, Inoperative, Empty"
+          ],
+          [
+            "Surly",
+            "Bad-tempered and unfriendly",
+            "Churlish, Sullen, Grumpy, Sulky, Cranky, Cantankerous, Morose"
+          ],
+          [
+            "Boisterous",
+            "Noisy, energetic, and rowdy",
+            "Rowdy, Noisy, Clamorous, Wild, Loud, Raucous, Unruly"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Caution (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Nemesis"
+      },
+      {
+        "id": "b",
+        "text": "Boldness"
+      },
+      {
+        "id": "c",
+        "text": "Relation"
+      },
+      {
+        "id": "d",
+        "text": "Warning"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Caution means care taken to avoid danger or mistakes; or a warning. The synonym is Warning."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Warning (Correct Answer)",
+            "A statement or event that indicates a possible danger, problem, or other unpleasant event; caution",
+            "Caution, Caveat, Notice, Alert, Alarm, Proviso, Admonition"
+          ],
+          [
+            "Nemesis",
+            "The inescapable agent of someone's downfall",
+            "Retribution, Reprisal, Vengeance, Downfall, Ruin, Retaliation, Penalty"
+          ],
+          [
+            "Boldness",
+            "Willingness to take risks; courage",
+            "Courage, Bravery, Valor, Daring, Audacity, Intrepidity, Fortitude"
+          ],
+          [
+            "Relation",
+            "The way in which two or more people or things are connected",
+            "Connection, Relationship, Association, Link, Bond, Tie, Affinity"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Emulate (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Spoilt"
+      },
+      {
+        "id": "b",
+        "text": "Neglect"
+      },
+      {
+        "id": "c",
+        "text": "Badger"
+      },
+      {
+        "id": "d",
+        "text": "Respect"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Emulate means match or surpass a person or achievement, typically by imitation. Its antonym must denote paying no attention to or disregarding; neglect. The antonym is Neglect."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Neglect (Correct Answer)",
+            "Pay no attention to; disregard; fail to emulate or care for",
+            "Emulate, Imitate, Follow, Copy, Echo, Match, Replicate"
+          ],
+          [
+            "Spoilt",
+            "Diminished or destroyed the value or quality of",
+            "Preserved, Protected, Rescued, Saved, Mended, Fixed, Enhanced"
+          ],
+          [
+            "Badger",
+            "Repeatedly ask someone to do something; pester",
+            "Leave alone, Soothe, Comfort, Pacify, Reassure, Placate, Mollify"
+          ],
+          [
+            "Respect",
+            "A feeling of deep admiration for someone or something",
+            "Contempt, Disdain, Disrespect, Scorn, Disregard, Derision, Slight"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Imitate (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Mimic"
+      },
+      {
+        "id": "b",
+        "text": "Effect"
+      },
+      {
+        "id": "c",
+        "text": "Disregard"
+      },
+      {
+        "id": "d",
+        "text": "Enlighten"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Imitate means take or follow as a model; copy or mimic. The synonym is Mimic."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Mimic (Correct Answer)",
+            "Imitate someone or their actions or words, typically in order to entertain; copy",
+            "Imitate, Emulate, Copy, Ape, Simulate, Echo, Replicate"
+          ],
+          [
+            "Effect",
+            "A change which is a result or consequence of an action or other cause",
+            "Result, Consequence, Outcome, Upshot, Product, Sequel, Reaction"
+          ],
+          [
+            "Disregard",
+            "Pay no attention to; ignore",
+            "Ignore, Overlook, Neglect, Skip, Bypass, Dismiss, Omit"
+          ],
+          [
+            "Enlighten",
+            "Give someone greater knowledge and understanding about a subject",
+            "Educate, Instruct, Inform, Teach, Edify, Illumine, Guide"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Impersonate (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Admire"
+      },
+      {
+        "id": "b",
+        "text": "Emulate"
+      },
+      {
+        "id": "c",
+        "text": "Reward"
+      },
+      {
+        "id": "d",
+        "text": "Cherish"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Impersonate means pretend to be another person as entertainment or in order to deceive; copy or emulate. The synonym is Emulate."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Emulate (Correct Answer)",
+            "Match or surpass a person or achievement, typically by imitation; impersonate",
+            "Impersonate, Imitate, Copy, Mimic, Ape, Simulate, Echo"
+          ],
+          [
+            "Admire",
+            "Regard an object, quality, or person with respect or warm approval",
+            "Esteem, Respect, Revere, Applaud, Value, Idolize, Cherish"
+          ],
+          [
+            "Reward",
+            "Give something to someone in recognition of services, efforts, or achievements",
+            "Recompense, Compensate, Remunerate, Award, Bestow, Prize, Repay"
+          ],
+          [
+            "Cherish",
+            "Protect and care for someone or something lovingly",
+            "Treasure, Prize, Value, Hold dear, Foster, Nurture, Adore"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "M",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Mimic (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Fail"
+      },
+      {
+        "id": "b",
+        "text": "Attempt"
+      },
+      {
+        "id": "c",
+        "text": "Prevent"
+      },
+      {
+        "id": "d",
+        "text": "Copy"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Mimic means imitate someone or their actions or words; copy. The synonym is Copy."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Copy (Correct Answer)",
+            "Make a similar or identical version of; imitate or mimic",
+            "Mimic, Imitate, Emulate, Ape, Replicate, Simulate, Mirror"
+          ],
+          [
+            "Fail",
+            "Be unsuccessful in achieving one's goal",
+            "Collapse, Flounder, Falter, Misfire, Decline, Fall, Crash"
+          ],
+          [
+            "Attempt",
+            "Make an effort to achieve or complete something",
+            "Try, Strive, Endeavor, Venture, Seek, Undertake, Aim"
+          ],
+          [
+            "Prevent",
+            "Keep something from happening or arising",
+            "Forestall, Avert, Foil, Halt, Deter, Stop, Thwart"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "N",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Neglect (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Fail"
+      },
+      {
+        "id": "b",
+        "text": "Care"
+      },
+      {
+        "id": "c",
+        "text": "Omit"
+      },
+      {
+        "id": "d",
+        "text": "Trust"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Neglect means fail to care for properly. Its antonym must denote the provision of what is necessary for the health, welfare, and protection of someone or something; care. The antonym is Care."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Care (Correct Answer)",
+            "The provision of what is necessary for the health, welfare, maintenance, and protection",
+            "Neglect, Disregard, Inattention, Overlook, Abandonment, Carelessness, Remissness"
+          ],
+          [
+            "Fail",
+            "Be unsuccessful in achieving one's goal",
+            "Succeed, Triumph, Prosper, Prevail, Flourish, Win, Achieve"
+          ],
+          [
+            "Omit",
+            "Leave out or exclude someone or something",
+            "Include, Insert, Add, Introduce, Incorporate, Enter, Retain"
+          ],
+          [
+            "Trust",
+            "Firm belief in the reliability, truth, or ability of someone",
+            "Distrust, Mistrust, Suspicion, Doubt, Skepticism, Disbelief, Cynicism"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  }
+]

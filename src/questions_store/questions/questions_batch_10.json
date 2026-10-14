@@ -1,0 +1,3302 @@
+[
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "M",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Munificent (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Charitable"
+      },
+      {
+        "id": "b",
+        "text": "Placid"
+      },
+      {
+        "id": "c",
+        "text": "Sharp"
+      },
+      {
+        "id": "d",
+        "text": "Atrocious"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Munificent means larger or more generous than is usual or necessary; charitable. The synonym is Charitable."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Charitable (Correct Answer)",
+            "Generous in giving to those in need; munificent",
+            "Munificent, Generous, Bountiful, Philanthropic, Altruistic, Magnanimous, Beneficent"
+          ],
+          [
+            "Placid",
+            "Not easily upset or excited; calm and peaceful",
+            "Calm, Serene, Tranquil, Peaceful, Composed, Unruffled, Sedate"
+          ],
+          [
+            "Sharp",
+            "Having an edge or point that is able to cut or pierce; keen",
+            "Keen, Acute, Piercing, Pointed, Razor-sharp, Incisive, Astute"
+          ],
+          [
+            "Atrocious",
+            "Horrifyingly wicked; of a very poor quality",
+            "Abominable, Appalling, Dreadful, Horrific, Heinous, Monstrons, Barbaric"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "M",
+    "question_type": "standard",
+    "content_json": {
+      "text": "9. Misanthropic (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Antisocial"
+      },
+      {
+        "id": "b",
+        "text": "Philanthropic"
+      },
+      {
+        "id": "c",
+        "text": "Sociable"
+      },
+      {
+        "id": "d",
+        "text": "Humanitarian"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Misanthropic means disliking humankind and avoiding human society; antisocial. The synonym is Antisocial."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Antisocial (Correct Answer)",
+            "Not wanting the company of others; unsociable or cynical",
+            "Misanthropic, Cynical, Solitary, Reclusive, Unfriendly, Aloof, Sullen"
+          ],
+          [
+            "Philanthropic",
+            "Seeking to promote the welfare of others; generous",
+            "Charitable, Altruistic, Benevolent, Generous, Magnanimous, Humane, Bountiful"
+          ],
+          [
+            "Sociable",
+            "Willing to talk and engage in activities with other people",
+            "Gregarious, Friendly, Convivial, Affable, Cordial, Outgoing, Genial"
+          ],
+          [
+            "Humanitarian",
+            "Concerned with or seeking to promote human welfare",
+            "Altruistic, Benevolent, Charitable, Compassionate, Generous, Humane, Beneficent"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "10. Charitable (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Harsh"
+      },
+      {
+        "id": "b",
+        "text": "Gentle"
+      },
+      {
+        "id": "c",
+        "text": "Seasoned"
+      },
+      {
+        "id": "d",
+        "text": "Haggard"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Charitable means apt to judge others leniently or give generously; kind. The antonym is Harsh."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Harsh (Correct Answer)",
+            "Unpleasantly rough, severe, or uncharitable",
+            "Charitable, Kind, Merciful, Benevolent, Generous, Lenient, Forgiving"
+          ],
+          [
+            "Gentle",
+            "Having or showing a mild, kind, or tender temperament",
+            "Rough, Brutal, Harsh, Violent, Severe, Abrasive, Ferocious"
+          ],
+          [
+            "Seasoned",
+            "Accustomed to particular conditions; experienced",
+            "Inexperienced, Raw, Novice, Green, Callous, Immature, Untrained"
+          ],
+          [
+            "Haggard",
+            "Looking exhausted and unwell, especially from fatigue, worry, or suffering",
+            "Fresh, Healthy, Robust, Youthful, Glowing, Radiant, Energetic"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "D",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Divvy (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Distribute"
+      },
+      {
+        "id": "b",
+        "text": "Unite"
+      },
+      {
+        "id": "c",
+        "text": "Banter"
+      },
+      {
+        "id": "d",
+        "text": "Engulf"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Divvy means divide up and share; distribute. The synonym is Distribute."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Distribute (Correct Answer)",
+            "Give a share or a unit of something to each of a number of people",
+            "Divvy, Share, Allocate, Apportion, Dispense, Dole out, Parcel out"
+          ],
+          [
+            "Unite",
+            "Come or bring together for a common purpose or action",
+            "Join, Combine, Merge, Fuse, Consolidate, Coalesce, Band together"
+          ],
+          [
+            "Banter",
+            "The playful and friendly exchange of teasing remarks",
+            "Badinage, Chaff, Raillery, Teasing, Joshing, Kidding, Persiflage"
+          ],
+          [
+            "Engulf",
+            "Sweep over something so as to surround or cover it completely",
+            "Swallow, Inundate, Submerge, Flood, Overwhelm, Immerse, Bury"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Collect (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Hoard"
+      },
+      {
+        "id": "b",
+        "text": "Compose"
+      },
+      {
+        "id": "c",
+        "text": "Disperse"
+      },
+      {
+        "id": "d",
+        "text": "Collect"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Collect means bring or gather together. The antonym is Disperse."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Disperse (Correct Answer)",
+            "Distribute or spread over a wide area; scatter",
+            "Collect, Gather, Amass, Assemble, Accumulate, Hoard, Aggregate"
+          ],
+          [
+            "Hoard",
+            "Amass money or valued objects and hide them away",
+            "Distribute, Disperse, Spend, Squander, Lavish, Dissipate, Scatter"
+          ],
+          [
+            "Compose",
+            "Write or create; calm or settle oneself",
+            "Disorganize, Agitate, Disrupt, Confuse, Perturb, Fluster, Upset"
+          ],
+          [
+            "Collect",
+            "Gather items together",
+            "Scatter, Disperse, Divide, Distribute, Broadcast, Strewn, Shed"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Apportion(Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Hide"
+      },
+      {
+        "id": "b",
+        "text": "Allocate"
+      },
+      {
+        "id": "c",
+        "text": "Deter"
+      },
+      {
+        "id": "d",
+        "text": "Collect"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Apportion means divide and allocate; distribute. The synonym is Allocate."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Allocate (Correct Answer)",
+            "Distribute resources or duties for a particular purpose; apportion",
+            "Apportion, Divvy, Assign, Allot, Distribute, Earmark, Share"
+          ],
+          [
+            "Hide",
+            "Put or keep out of sight",
+            "Conceal, Cover, Screen, Mask, Cloak, Camouflage, Veil"
+          ],
+          [
+            "Deter",
+            "Discourage someone from doing something",
+            "Dissuade, Prevent, Discourage, Inhibit, Dishearten, Daunt, Stop"
+          ],
+          [
+            "Collect",
+            "Bring or gather together",
+            "Gather, Assemble, Amass, Accumulate, Muster, Congregate, Rally"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "G",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Can you ---- the uno cards on the table? (gather) (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Spread"
+      },
+      {
+        "id": "b",
+        "text": "Place"
+      },
+      {
+        "id": "c",
+        "text": "Lift"
+      },
+      {
+        "id": "d",
+        "text": "Collect"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Gather means bring together or collect. The antonym is Spread."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Spread (Correct Answer)",
+            "Open out or disperse over a wider area",
+            "Gather, Collect, Amass, Concentrate, Consolidate, Cluster, Corral"
+          ],
+          [
+            "Place",
+            "Put in a particular position",
+            "Remove, Displace, Move, Shift, Take, Uproot, Dislodge"
+          ],
+          [
+            "Lift",
+            "Raise to a higher position or level",
+            "Drop, Lower, Sink, Ground, Depress, Plunge, Descend"
+          ],
+          [
+            "Collect",
+            "Bring together a quantity of things",
+            "Distribute, Scatter, Disperse, Broadcast, Divide, Allocate, Disseminate"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Adversary (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Opponent"
+      },
+      {
+        "id": "b",
+        "text": "Prudent"
+      },
+      {
+        "id": "c",
+        "text": "Companion"
+      },
+      {
+        "id": "d",
+        "text": "Uniform"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Adversary means one's opponent in a contest, conflict, or dispute. The synonym is Opponent."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Opponent (Correct Answer)",
+            "Someone who competes with or opposes another in a contest; adversary",
+            "Adversary, Antagonist, Rival, Contender, Opposer, Competitor, Foe"
+          ],
+          [
+            "Prudent",
+            "Acting with or showing care and thought for the future",
+            "Wise, Judicious, Sagacious, Shrewd, Circumspect, Cautious, Discerning"
+          ],
+          [
+            "Companion",
+            "A person with whom one spends a lot of time or with whom one travels",
+            "Partner, Comrade, Associate, Friend, Colleague, Cohort, Ally"
+          ],
+          [
+            "Uniform",
+            "Remaining the same in all cases and at all times; unchanging",
+            "Consistent, Regular, Even, Constant, Standard, Invariable, Homogeneous"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "O",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2.Opponent (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Presenter"
+      },
+      {
+        "id": "b",
+        "text": "Supporter"
+      },
+      {
+        "id": "c",
+        "text": "Professor"
+      },
+      {
+        "id": "d",
+        "text": "Mentor"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Opponent means someone who competes against or fights someone in a contest. The antonym is Supporter."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Supporter (Correct Answer)",
+            "A person who approves of and encourages someone or something",
+            "Opponent, Adversary, Antagonist, Rival, Foe, Enemy, Competitor"
+          ],
+          [
+            "Presenter",
+            "A person who introduces or hosts a television or radio program",
+            "Host, Announcer, Anchor, Broadcaster, Compere, Narrator, Speaker"
+          ],
+          [
+            "Professor",
+            "A university academic of the highest rank",
+            "Instructor, Scholar, Academic, Educator, Teacher, Lecturer, Pedagogue"
+          ],
+          [
+            "Mentor",
+            "An experienced and trusted adviser",
+            "Protege, Student, Pupil, Apprentice, Mentee, Novice, Neophyte"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Antagonist (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Evil"
+      },
+      {
+        "id": "b",
+        "text": "Amiable"
+      },
+      {
+        "id": "c",
+        "text": "Adversary"
+      },
+      {
+        "id": "d",
+        "text": "Nerd"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Antagonist means a person who actively opposes or is hostile to someone or something; adversary. The synonym is Adversary."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Adversary (Correct Answer)",
+            "One's opponent in a contest, conflict, or dispute",
+            "Antagonist, Opponent, Rival, Nemesis, Foe, Contender, Opposer"
+          ],
+          [
+            "Evil",
+            "Profoundly immoral and wicked",
+            "Wicked, Sinful, Iniquitous, Depraved, Nefarious, Vicious, Malevolent"
+          ],
+          [
+            "Amiable",
+            "Having or displaying a friendly and pleasant manner",
+            "Friendly, Affable, Genial, Cordial, Warm, Good-natured, Convivial"
+          ],
+          [
+            "Nerd",
+            "A foolish or contemptible person who lacks social skills or is boringly studious",
+            "Geek, Dork, Pedant, Egghead, Bore, Swot, Enthusiast"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4.Rival (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Comrade"
+      },
+      {
+        "id": "b",
+        "text": "Antagonist"
+      },
+      {
+        "id": "c",
+        "text": "Employer"
+      },
+      {
+        "id": "d",
+        "text": "Opponent"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Rival means a person or thing competing with another for the same objective. The antonym is Comrade."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Comrade (Correct Answer)",
+            "A colleague or a fellow member of an organization; friend and ally",
+            "Rival, Adversary, Competitor, Contender, Antagonist, Opponent, Foe"
+          ],
+          [
+            "Antagonist",
+            "A person who actively opposes someone",
+            "Ally, Friend, Partner, Helper, Associate, Supporter, Collaborator"
+          ],
+          [
+            "Employer",
+            "A person or organization that employs people",
+            "Employee, Worker, Laborer, Subordinate, Staff, Hireling, Apprentice"
+          ],
+          [
+            "Opponent",
+            "One that contends with another in a fight, game, or debate",
+            "Teammate, Partner, Ally, Companion, Friend, Helper, Supporter"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5.Ally (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Associate"
+      },
+      {
+        "id": "b",
+        "text": "Partner"
+      },
+      {
+        "id": "c",
+        "text": "Enemy"
+      },
+      {
+        "id": "d",
+        "text": "Friend"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Ally means a state or person formally cooperating with another; friend. The antonym is Enemy."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Enemy (Correct Answer)",
+            "A person who is actively opposed or hostile to someone; foe",
+            "Ally, Friend, Partner, Comrade, Cohort, Associate, Collaborator"
+          ],
+          [
+            "Associate",
+            "A partner or colleague in business or at work",
+            "Adversary, Rival, Opponent, Stranger, Nemesis, Antagonist, Competitor"
+          ],
+          [
+            "Partner",
+            "Either of a pair of people engaged together in the same activity",
+            "Opponent, Rival, Competitor, Adversary, Foe, Enemy, Challenger"
+          ],
+          [
+            "Friend",
+            "A person with whom one has a bond of mutual affection",
+            "Enemy, Foe, Antagonist, Detractor, Adversary, Rival, Nemesis"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Adversity (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Fortune"
+      },
+      {
+        "id": "b",
+        "text": "Affliction"
+      },
+      {
+        "id": "c",
+        "text": "Brilliance"
+      },
+      {
+        "id": "d",
+        "text": "Penury"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Adversity means difficulties or misfortune. The antonym is Fortune."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Fortune (Correct Answer)",
+            "Chance or luck as an arbitrary force affecting human affairs; prosperity",
+            "Adversity, Misfortune, Hardship, Plight, Misery, Tribulation, Distress"
+          ],
+          [
+            "Affliction",
+            "Something that causes pain or suffering",
+            "Blessing, Boon, Comfort, Solace, Relief, Consolation, Joy"
+          ],
+          [
+            "Brilliance",
+            "Exceptional talent or intelligence; vivid brightness",
+            "Dullness, Stupidity, Mediocrity, Ineptitude, Obscurity, Darkness, Dimness"
+          ],
+          [
+            "Penury",
+            "The state of being very poor; extreme poverty",
+            "Wealth, Affluence, Opulence, Luxury, Abundance, Prosperity, Richness"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. I understand your (plight). (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Advantage"
+      },
+      {
+        "id": "b",
+        "text": "Quandary"
+      },
+      {
+        "id": "c",
+        "text": "Dilemma"
+      },
+      {
+        "id": "d",
+        "text": "Predicament"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Plight means a dangerous, difficult, or otherwise unfortunate situation. The antonym is Advantage."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Advantage (Correct Answer)",
+            "A condition or circumstance that puts one in a favorable or superior position",
+            "Plight, Predicament, Quandary, Dilemma, Difficulty, Hardship, Misfortune"
+          ],
+          [
+            "Quandary",
+            "A state of perplexity or uncertainty over what to do in a difficult situation",
+            "Resolution, Certainty, Decision, Solution, Clarity, Confidence, Direction"
+          ],
+          [
+            "Dilemma",
+            "A situation in which a difficult choice has to be made",
+            "Solution, Certainty, Clear choice, Agreement, Boon, Blessing, Harmony"
+          ],
+          [
+            "Predicament",
+            "A difficult, unpleasant, or embarrassing situation",
+            "Comfort, Advantage, Ease, Benefit, Blessing, Peace, Solution"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "D",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Despair (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Vile"
+      },
+      {
+        "id": "b",
+        "text": "Hope"
+      },
+      {
+        "id": "c",
+        "text": "Annoy"
+      },
+      {
+        "id": "d",
+        "text": "Definite"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Despair means the complete loss or absence of hope. The antonym is Hope."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Hope (Correct Answer)",
+            "A feeling of expectation and desire for a certain thing to happen",
+            "Despair, Despondency, Hopelessness, Anguish, Misery, Gloom, Dejection"
+          ],
+          [
+            "Vile",
+            "Extremely unpleasant; morally bad",
+            "Noble, Pleasant, Virtuous, Admirable, Lovely, Pure, Honorable"
+          ],
+          [
+            "Annoy",
+            "Irritate; make someone angry",
+            "Please, Delight, Charm, Gratify, Soothe, Comfort, Pacify"
+          ],
+          [
+            "Definite",
+            "Clearly stated or decided; not vague",
+            "Indefinite, Vague, Ambiguous, Uncertain, Equivocal, Unclear, Obscure"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "G",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Grief (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Pain"
+      },
+      {
+        "id": "b",
+        "text": "Content"
+      },
+      {
+        "id": "c",
+        "text": "Jollity"
+      },
+      {
+        "id": "d",
+        "text": "Pleasure"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Grief means intense sorrow, especially caused by someone's death; pain. The synonym is Pain."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Pain (Correct Answer)",
+            "Mental suffering, distress, or physical ache; grief",
+            "Grief, Sorrow, Anguish, Distress, Heartache, Agony, Misery"
+          ],
+          [
+            "Content",
+            "In a state of peaceful happiness; satisfied",
+            "Satisfied, Pleased, Gratified, Serene, Cheerful, At ease, Untroubled"
+          ],
+          [
+            "Jollity",
+            "Lively and cheerful activity or celebration",
+            "Merriment, Festivity, Gaiety, Mirth, Cheerfulness, Revelry, Exuberance"
+          ],
+          [
+            "Pleasure",
+            "A feeling of happy satisfaction and enjoyment",
+            "Delight, Joy, Gratification, Happiness, Satisfaction, Amusement, Contentment"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. I am in a difficult (predicament) as I have two offers at a time. (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Dilemma"
+      },
+      {
+        "id": "b",
+        "text": "Success"
+      },
+      {
+        "id": "c",
+        "text": "Offer"
+      },
+      {
+        "id": "d",
+        "text": "Advantage"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Predicament means a difficult, perplexing situation or dilemma. The synonym is Dilemma."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Dilemma (Correct Answer)",
+            "A difficult situation or problem; predicament",
+            "Predicament, Plight, Quandary, Perplexity, Fix, Jam, Quagmire"
+          ],
+          [
+            "Success",
+            "The accomplishment of an aim or purpose",
+            "Triumph, Victory, Achievement, Prosperity, Attainment, Fortune, Conquest"
+          ],
+          [
+            "Offer",
+            "An expression of readiness to do or give something",
+            "Proposal, Bid, Tender, Proposition, Proffer, Overture, Suggestion"
+          ],
+          [
+            "Advantage",
+            "A condition or circumstance that puts one in a favorable position",
+            "Benefit, Asset, Boon, Blessing, Edge, Profit, Help"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Affliction (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Predicament"
+      },
+      {
+        "id": "b",
+        "text": "Mortgage"
+      },
+      {
+        "id": "c",
+        "text": "Jeopardy"
+      },
+      {
+        "id": "d",
+        "text": "Consolation"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Affliction means a cause of pain or harm; distress. The antonym is Consolation."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Consolation (Correct Answer)",
+            "The comfort received by a person after a loss or disappointment; relief",
+            "Affliction, Distress, Suffering, Misery, Pain, Tribulation, Grief"
+          ],
+          [
+            "Predicament",
+            "A difficult or unpleasant situation",
+            "Boon, Relief, Advantage, Solution, Peace, Comfort, Ease"
+          ],
+          [
+            "Mortgage",
+            "A legal agreement by which a bank lends money at interest in exchange for property",
+            "Debt-free, Release, Clearance, Title, Ownership, Outright purchase, Exemption"
+          ],
+          [
+            "Jeopardy",
+            "Danger of loss, harm, or failure",
+            "Safety, Security, Protection, Preservation, Immunity, Defense, Haven"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. He and his family members live in (prosperity). (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Poverty"
+      },
+      {
+        "id": "b",
+        "text": "Lofty"
+      },
+      {
+        "id": "c",
+        "text": "Richness"
+      },
+      {
+        "id": "d",
+        "text": "Hardship"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Prosperity means the state of being prosperous; wealth or richness. The synonym is Richness."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Richness (Correct Answer)",
+            "The state of having abundant wealth, resources, or quality; prosperity",
+            "Prosperity, Wealth, Opulence, Affluence, Fortune, Abundance, Plenty"
+          ],
+          [
+            "Poverty",
+            "The state of being extremely poor",
+            "Penury, Destitution, Indigence, Beggary, Deprivation, Privation, Need"
+          ],
+          [
+            "Lofty",
+            "Of imposing height; elevated in noble character",
+            "Towering, Tall, High, Elevated, Noble, Grand, Majestic"
+          ],
+          [
+            "Hardship",
+            "Severe suffering or privation",
+            "Privation, Deprivation, Misery, Tribulation, Adversity, Suffering, Trouble"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "O",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Opulence (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "View"
+      },
+      {
+        "id": "b",
+        "text": "Sagacity"
+      },
+      {
+        "id": "c",
+        "text": "Recognition"
+      },
+      {
+        "id": "d",
+        "text": "Prosperity"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Opulence means great wealth or luxuriousness; prosperity. The synonym is Prosperity."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Prosperity (Correct Answer)",
+            "The state of flourishing, thriving, or possessing wealth",
+            "Opulence, Affluence, Wealth, Richness, Luxury, Fortune, Abundance"
+          ],
+          [
+            "View",
+            "The ability to see something or a particular opinion",
+            "Perspective, Outlook, Sight, Vision, Stance, Impression, Scene"
+          ],
+          [
+            "Sagacity",
+            "The quality of being sagacious; keen mental discernment",
+            "Wisdom, Insight, Discernment, Astuteness, Judiciousness, Intelligence, Shrewdness"
+          ],
+          [
+            "Recognition",
+            "Acknowledgment of validity or achievement",
+            "Acknowledgment, Identification, Credit, Accolade, Praise, Tribute, Honor"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "M",
+    "question_type": "standard",
+    "content_json": {
+      "text": "9. Misery (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Calamity"
+      },
+      {
+        "id": "b",
+        "text": "Despair"
+      },
+      {
+        "id": "c",
+        "text": "Tragedy"
+      },
+      {
+        "id": "d",
+        "text": "Thriving"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Misery means a state or feeling of great physical or mental distress or discomfort. The antonym is Thriving."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Thriving (Correct Answer)",
+            "Prosperous, flourishing, and full of vitality",
+            "Misery, Distress, Hardship, Suffering, Affliction, Woe, Penury"
+          ],
+          [
+            "Calamity",
+            "An event causing great and often sudden damage or distress",
+            "Blessing, Boon, Godsend, Stroke of luck, Triumph, Joy, Fortune"
+          ],
+          [
+            "Despair",
+            "The complete loss or absence of hope",
+            "Hope, Optimism, Confidence, Joy, Elation, Faith, Cheerfulness"
+          ],
+          [
+            "Tragedy",
+            "An event causing great suffering, destruction, and distress",
+            "Comedy, Triumph, Victory, Celebration, Fortune, Miracle, Success"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "H",
+    "question_type": "standard",
+    "content_json": {
+      "text": "10. Hardship (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Plight"
+      },
+      {
+        "id": "b",
+        "text": "Amity"
+      },
+      {
+        "id": "c",
+        "text": "Repercussion"
+      },
+      {
+        "id": "d",
+        "text": "Thriving"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Hardship means severe suffering or privation; plight. The synonym is Plight."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Plight (Correct Answer)",
+            "A dangerous, difficult, or unfortunate situation; hardship",
+            "Hardship, Adversity, Misfortune, Suffering, Tribulation, Distress, Affliction"
+          ],
+          [
+            "Amity",
+            "A friendly relationship; peaceful concord",
+            "Friendship, Harmony, Accord, Cordiality, Peace, Fellowship, Comity"
+          ],
+          [
+            "Repercussion",
+            "An unintended consequence occurring after an event",
+            "Consequence, Result, Outcome, Backlash, Ripple effect, Fallout, Aftermath"
+          ],
+          [
+            "Thriving",
+            "Flourishing and prospering",
+            "Prospering, Flourishing, Booming, Blooming, Successful, Robust, Burgeoning"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "11. Scourge (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Tribulation"
+      },
+      {
+        "id": "b",
+        "text": "Search"
+      },
+      {
+        "id": "c",
+        "text": "Abounding"
+      },
+      {
+        "id": "d",
+        "text": "Prosperity"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Scourge means a person or thing that causes great trouble or suffering; tribulation. The synonym is Tribulation."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Tribulation (Correct Answer)",
+            "A state of great trouble, suffering, or affliction; scourge",
+            "Scourge, Affliction, Misfortune, Torment, Trial, Hardship, Woe"
+          ],
+          [
+            "Search",
+            "Try to find something by looking or otherwise seeking carefully",
+            "Hunt, Quest, Exploration, Inquiry, Pursuit, Probe, Investigation"
+          ],
+          [
+            "Abounding",
+            "Existing in large numbers or amounts",
+            "Plentiful, Abundant, Copious, Prolific, Teeming, Overflowing, Bountiful"
+          ],
+          [
+            "Prosperity",
+            "The state of being prosperous and flourishing",
+            "Affluence, Wealth, Opulence, Richness, Success, Fortune, Well-being"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "D",
+    "question_type": "standard",
+    "content_json": {
+      "text": "12. Distress (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Woe"
+      },
+      {
+        "id": "b",
+        "text": "Attainment"
+      },
+      {
+        "id": "c",
+        "text": "Rancour"
+      },
+      {
+        "id": "d",
+        "text": "Prosperity"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Distress means extreme anxiety, sorrow, or pain; woe. The synonym is Woe."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Woe (Correct Answer)",
+            "Great sorrow or distress",
+            "Distress, Anguish, Suffering, Grief, Affliction, Misery, Pain"
+          ],
+          [
+            "Attainment",
+            "The action or fact of achieving a goal toward which one has worked",
+            "Achievement, Accomplishment, Success, Feat, Realization, Fulfilment, Triumph"
+          ],
+          [
+            "Rancour",
+            "Bitterness or resentfulness, especially when long-standing",
+            "Bitterness, Spite, Malice, Ill-will, Animosity, Resentment, Hatred"
+          ],
+          [
+            "Prosperity",
+            "The state of being prosperous",
+            "Wealth, Affluence, Opulence, Fortune, Success, Comfort, Plenty"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "D",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Disgust (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Danger"
+      },
+      {
+        "id": "b",
+        "text": "Dislike"
+      },
+      {
+        "id": "c",
+        "text": "Doubt"
+      },
+      {
+        "id": "d",
+        "text": "Desire"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Disgust means a feeling of revulsion or strong disapproval aroused by something; dislike. The synonym is Dislike."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Dislike (Correct Answer)",
+            "A feeling of distaste or hostility; aversion",
+            "Disgust, Odium, Aversion, Antipathy, Detestation, Abhorrence, Repugnance"
+          ],
+          [
+            "Danger",
+            "The possibility of suffering harm or injury",
+            "Peril, Hazard, Risk, Jeopardy, Threat, Menace, Pitfall"
+          ],
+          [
+            "Doubt",
+            "A feeling of uncertainty or lack of conviction",
+            "Uncertainty, Skepticism, Suspicion, Mistrust, Hesitation, Query, Insecurity"
+          ],
+          [
+            "Desire",
+            "A strong feeling of wanting to have something",
+            "Craving, Longing, Yearning, Wish, Hunger, Aspiration, Appetite"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "M",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Malice (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Liking"
+      },
+      {
+        "id": "b",
+        "text": "Arrogance"
+      },
+      {
+        "id": "c",
+        "text": "Hypocrisy"
+      },
+      {
+        "id": "d",
+        "text": "Truth"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Malice means the intention or desire to do evil; ill will. The antonym is Liking."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Liking (Correct Answer)",
+            "A feeling of regard, affection, or fondness",
+            "Malice, Spite, Ill-will, Animosity, Malevolence, Resentment, Hatred"
+          ],
+          [
+            "Arrogance",
+            "The quality of being arrogant; excessive pride",
+            "Humility, Modesty, Meekness, Diffidence, Lowliness, Submissiveness, Deference"
+          ],
+          [
+            "Hypocrisy",
+            "The practice of claiming to have moral standards to which one's behavior does not conform",
+            "Sincerity, Honesty, Authenticity, Candor, Integrity, Genuineness, Truthfulness"
+          ],
+          [
+            "Truth",
+            "The quality or state of being true",
+            "Falsehood, Lie, Deception, Fabrications, Fiction, Untruth, Inaccuracy"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Resentment (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Calmness"
+      },
+      {
+        "id": "b",
+        "text": "Happiness"
+      },
+      {
+        "id": "c",
+        "text": "Anger"
+      },
+      {
+        "id": "d",
+        "text": "Relaxation"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Resentment means bitter indignation at having been treated unfairly; anger. The synonym is Anger."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Anger (Correct Answer)",
+            "A strong feeling of annoyance, displeasure, or hostility",
+            "Resentment, Pique, Indignation, Wrath, Rancour, Bitterness, Animosity"
+          ],
+          [
+            "Calmness",
+            "The state or quality of being free from agitation or excitement",
+            "Serenity, Tranquility, Peace, Equanimity, Composure, Placidness, Quietude"
+          ],
+          [
+            "Happiness",
+            "The state of being happy; contentment",
+            "Joy, Felicity, Bliss, Delight, Gladness, Cheerfulness, Merriment"
+          ],
+          [
+            "Relaxation",
+            "The state of being free from tension and anxiety",
+            "Repose, Leisure, Rest, Ease, Serenity, Tranquility, Rejuvenation"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Animosity (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Sarcasm"
+      },
+      {
+        "id": "b",
+        "text": "Benevolence"
+      },
+      {
+        "id": "c",
+        "text": "Bitterness"
+      },
+      {
+        "id": "d",
+        "text": "Contamination"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Animosity means strong hostility. The antonym is Benevolence."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Benevolence (Correct Answer)",
+            "The quality of being well meaning; kindness and goodwill",
+            "Animosity, Hostility, Malice, Enmity, Bitterness, Antipathy, Rancour"
+          ],
+          [
+            "Sarcasm",
+            "The use of irony to mock or convey contempt",
+            "Praise, Sincerity, Compliment, Flattery, Respect, Reverence, Civility"
+          ],
+          [
+            "Bitterness",
+            "Anger and disappointment at being treated unfairly",
+            "Forgiveness, Sweetness, Good-nature, Charity, Cordiality, Warmth, Amity"
+          ],
+          [
+            "Contamination",
+            "The action or state of making or being made impure by polluting",
+            "Purification, Cleansing, Sanctification, Filtration, Decontamination, Cleanness, Sterility"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "D",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Disdain (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Contempt"
+      },
+      {
+        "id": "b",
+        "text": "Acceptance"
+      },
+      {
+        "id": "c",
+        "text": "Withdraw"
+      },
+      {
+        "id": "d",
+        "text": "Admiration"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Disdain means the feeling that someone or something is unworthy of one's consideration or respect; contempt. The synonym is Contempt."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Contempt (Correct Answer)",
+            "The feeling that a person or a thing is worthless or beneath consideration",
+            "Disdain, Scorn, Derision, Despisal, Disrespect, Slight, Spurn"
+          ],
+          [
+            "Acceptance",
+            "The action of consenting to receive or undertake something offered",
+            "Agreement, Approval, Consent, Reception, Adoption, Endorsement, Sanction"
+          ],
+          [
+            "Withdraw",
+            "Remove or take away from a particular place or position",
+            "Retreat, Pull back, Detach, Remove, Extract, Depart, Leave"
+          ],
+          [
+            "Admiration",
+            "Respect and warm approval",
+            "Esteem, Regard, Veneration, Reverence, Approbation, Acclaim, Compliment"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Abomination (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Fraility"
+      },
+      {
+        "id": "b",
+        "text": "Abhorrence"
+      },
+      {
+        "id": "c",
+        "text": "Hatred"
+      },
+      {
+        "id": "d",
+        "text": "Propensity"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Abomination means a thing that causes disgust or loathing. The antonym is Propensity (an inclination, natural tendency, or liking)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Propensity (Correct Answer)",
+            "An inclination or natural tendency to behave in a particular way; fondness",
+            "Abomination, Detestation, Odium, Antipathy, Aversion, Abhorrence, Repugnance"
+          ],
+          [
+            "Fraility",
+            "The condition of being weak and delicate",
+            "Strength, Robustness, Hardiness, Toughness, Resilience, Sturdiness, Power"
+          ],
+          [
+            "Abhorrence",
+            "A feeling of revulsion; disgusted loathing",
+            "Adoration, Affection, Devotion, Admiration, Fondness, Love, Worship"
+          ],
+          [
+            "Hatred",
+            "Intense dislike or ill will",
+            "Love, Affection, Warmth, Amity, Goodwill, Devotion, Regard"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Predilection (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Umbrage"
+      },
+      {
+        "id": "b",
+        "text": "Malice"
+      },
+      {
+        "id": "c",
+        "text": "Repugnance"
+      },
+      {
+        "id": "d",
+        "text": "Endearment"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Predilection means a preference or special liking for something; endearment. The synonym is Endearment."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Endearment (Correct Answer)",
+            "Love or affection, or an action showing fondness; predilection",
+            "Predilection, Penchant, Fondness, Preference, Affection, Proclivity, Propensity"
+          ],
+          [
+            "Umbrage",
+            "Offense or annoyance",
+            "Offense, Pique, Indignation, Resentment, Irritation, Chagrined, Anger"
+          ],
+          [
+            "Malice",
+            "The intention or desire to do evil",
+            "Spite, Malevolence, Ill will, Spitefulness, Viciousness, Animosity, Bitter"
+          ],
+          [
+            "Repugnance",
+            "Intense disgust or aversion",
+            "Aversion, Repulsion, Disgust, Abhorrence, Loathing, Distaste, Odium"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Antipathy (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Consternation"
+      },
+      {
+        "id": "b",
+        "text": "Langour"
+      },
+      {
+        "id": "c",
+        "text": "Proclivity"
+      },
+      {
+        "id": "d",
+        "text": "Repulsion"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Antipathy means a deep-seated feeling of aversion; repulsion. The synonym is Repulsion."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Repulsion (Correct Answer)",
+            "A feeling of intense distaste or disgust; aversion",
+            "Antipathy, Aversion, Abhorrence, Repugnance, Detestation, Odium, Dislike"
+          ],
+          [
+            "Consternation",
+            "Feelings of anxiety or dismay, typically at something unexpected",
+            "Dismay, Perturbation, Distress, Alarm, Panic, Disquiet, Shock"
+          ],
+          [
+            "Langour",
+            "Tiredness or inactivity, especially when pleasurable",
+            "Lethargy, Lassitude, Sluggishness, Torpor, Indolence, Inertia, Drowsiness"
+          ],
+          [
+            "Proclivity",
+            "A tendency to choose or do something regularly",
+            "Inclination, Propensity, Leaning, Bent, Proneness, Predisposition, Affinity"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "D",
+    "question_type": "standard",
+    "content_json": {
+      "text": "9. Detestation (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Fondness"
+      },
+      {
+        "id": "b",
+        "text": "Anathema"
+      },
+      {
+        "id": "c",
+        "text": "Admiration"
+      },
+      {
+        "id": "d",
+        "text": "Acceptance"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Detestation means intense hatred or dislike; anathema. The synonym is Anathema."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Anathema (Correct Answer)",
+            "Something or someone that one vehemently dislikes; detestation",
+            "Detestation, Abomination, Loathing, Abhorrence, Odium, Repugnance, Hatred"
+          ],
+          [
+            "Fondness",
+            "Affection or liking for someone or something",
+            "Affection, Warmth, Love, Attachment, Care, Liking, Predilection"
+          ],
+          [
+            "Admiration",
+            "Respect and warm approval",
+            "Esteem, Regard, Reverence, Approbation, Veneration, Compliment, Praising"
+          ],
+          [
+            "Acceptance",
+            "The action of consenting to receive something",
+            "Approval, Consent, Assent, Welcome, Embracing, Affirmation, Sanction"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "10. Propensity (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Odium"
+      },
+      {
+        "id": "b",
+        "text": "Fondness"
+      },
+      {
+        "id": "c",
+        "text": "Withhold"
+      },
+      {
+        "id": "d",
+        "text": "Penchant"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Propensity means an inclination or natural tendency; liking. The antonym is Odium (general or widespread hatred or disgust)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Odium (Correct Answer)",
+            "General or widespread hatred or disgust directed toward someone",
+            "Propensity, Penchant, Fondness, Predilection, Affection, Inclination, Liking"
+          ],
+          [
+            "Fondness",
+            "Affection or liking for someone or something",
+            "Hostility, Coldness, Hatred, Detestation, Antipathy, Animosity, Distance"
+          ],
+          [
+            "Withhold",
+            "Refuse to give something that is due to or is desired by another",
+            "Grant, Bestow, Give, Provide, Accord, Yield, Offer"
+          ],
+          [
+            "Penchant",
+            "A strong or habitual liking for something",
+            "Dislike, Aversion, Antipathy, Distaste, Hatred, Disinclination, Loathing"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "11. She has a (penchant) for art and craft.(Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Hatred"
+      },
+      {
+        "id": "b",
+        "text": "Fear"
+      },
+      {
+        "id": "c",
+        "text": "Joy"
+      },
+      {
+        "id": "d",
+        "text": "Anxiety"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Penchant means a strong or habitual liking for something. The antonym is Hatred."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Hatred (Correct Answer)",
+            "Intense dislike or ill will",
+            "Penchant, Predilection, Fondness, Inclination, Affection, Propensity, Partiality"
+          ],
+          [
+            "Fear",
+            "An unpleasant emotion caused by the threat of danger",
+            "Courage, Bravery, Fearlessness, Boldness, Valor, Intrepidity, Audacity"
+          ],
+          [
+            "Joy",
+            "A feeling of great pleasure and happiness",
+            "Sorrow, Grief, Sadness, Despair, Melancholy, Misery, Gloom"
+          ],
+          [
+            "Anxiety",
+            "A feeling of worry, nervousness, or unease",
+            "Calmness, Serenity, Tranquility, Peace, Composure, Ease, Assurance"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Impoverished (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Spendthrift"
+      },
+      {
+        "id": "b",
+        "text": "Generous"
+      },
+      {
+        "id": "c",
+        "text": "Wealthy"
+      },
+      {
+        "id": "d",
+        "text": "Penniless"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Impoverished means made poor; penniless. The synonym is Penniless."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Penniless (Correct Answer)",
+            "Having no money; destitute or impoverished",
+            "Impoverished, Indigent, Destitute, Poor, Impecunious, Penurious, Bankrupt"
+          ],
+          [
+            "Spendthrift",
+            "A person who spends money in an extravagant, irresponsible way",
+            "Profligate, Squanderer, Wastrel, Prodigal, Big spender, Extravagant, Dissipator"
+          ],
+          [
+            "Generous",
+            "Showing a readiness to give more than is necessary",
+            "Munificent, Charitable, Bountiful, Altruistic, Magnanimous, Unselfish, Benevolent"
+          ],
+          [
+            "Wealthy",
+            "Having a great deal of money, resources, or assets",
+            "Affluent, Opulent, Rich, Moneyed, Prosperous, Well-off, Solvent"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Penniless (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Broke"
+      },
+      {
+        "id": "b",
+        "text": "Reckless"
+      },
+      {
+        "id": "c",
+        "text": "Wealthy"
+      },
+      {
+        "id": "d",
+        "text": "Cranky"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Penniless means having no money; broke. The synonym is Broke."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Broke (Correct Answer)",
+            "Having completely run out of money; penniless",
+            "Penniless, Impoverished, Indigent, Bankrupt, Destitute, Ruined, Insolvent"
+          ],
+          [
+            "Reckless",
+            "Heedless of danger or the consequences of one's actions",
+            "Rash, Careless, Imprudent, Foolhardy, Precipitate, Injudicious, Daring"
+          ],
+          [
+            "Wealthy",
+            "Having a great deal of money",
+            "Rich, Affluent, Opulent, Prosperous, Well-to-do, Flush, Loaded"
+          ],
+          [
+            "Cranky",
+            "Ill-tempered; irritable",
+            "Grumpy, Testy, Irritable, Peevish, Cantankerous, Fractious, Snappish"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. He says we are (indigent) now. (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Opulent"
+      },
+      {
+        "id": "b",
+        "text": "Barren"
+      },
+      {
+        "id": "c",
+        "text": "Wealthy"
+      },
+      {
+        "id": "d",
+        "text": "Poor"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Indigent means poor; needy. The synonym is Poor."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Poor (Correct Answer)",
+            "Lacking sufficient money to live at a standard considered comfortable",
+            "Indigent, Destitute, Penniless, Impoverished, Impecunious, Pauper, Beggarly"
+          ],
+          [
+            "Opulent",
+            "Ostentatiously costly and luxurious; wealthy",
+            "Wealthy, Affluent, Luxurious, Sumptuous, Rich, Palatial, Lavish"
+          ],
+          [
+            "Barren",
+            "Too poor to produce much or any vegetation",
+            "Arid, Sterile, Infertile, Desolate, Bare, Bleak, Fruitless"
+          ],
+          [
+            "Wealthy",
+            "Having abundant money and assets",
+            "Affluent, Prosperous, Rich, Flourishing, Solvent, Opulent, Moneyed"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. The manager decided to resign from his post as the bank was declared to be (insolvent). (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Independent"
+      },
+      {
+        "id": "b",
+        "text": "Bankrupt"
+      },
+      {
+        "id": "c",
+        "text": "Commercial"
+      },
+      {
+        "id": "d",
+        "text": "Affluent"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Insolvent means unable to pay debts owed; bankrupt. The antonym is Affluent (wealthy and solvent)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Affluent (Correct Answer)",
+            "Having a great deal of money; wealthy and financially secure",
+            "Insolvent, Bankrupt, Penniless, Broke, Indigent, Ruined, Defeated"
+          ],
+          [
+            "Independent",
+            "Free from outside control; not depending on another's authority",
+            "Dependent, Subordinate, Subject, Controlled, Enslaved, Bound, Constrained"
+          ],
+          [
+            "Bankrupt",
+            "Declared in law unable to pay outstanding debts",
+            "Solvent, Wealthy, Thriving, Prosperous, Solid, Flourishing, Rich"
+          ],
+          [
+            "Commercial",
+            "Concerned with or engaged in commerce",
+            "Non-profit, Charitable, Philanthropic, Private, Domestic, Non-commercial, Altruistic"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "D",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. After losing his job and his home, he found himself (Destitute) And living on the streets. (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Glorious"
+      },
+      {
+        "id": "b",
+        "text": "Disturbed"
+      },
+      {
+        "id": "c",
+        "text": "Affluent"
+      },
+      {
+        "id": "d",
+        "text": "Ridiculous"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Destitute means extremely poor and lacking the means to provide for oneself. The antonym is Affluent."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Affluent (Correct Answer)",
+            "Having a great deal of money; wealthy",
+            "Destitute, Impoverished, Indigent, Penniless, Poor, Beggarly, Deprived"
+          ],
+          [
+            "Glorious",
+            "Having, worthy of, or bringing fame or admiration",
+            "Inglorious, Shameful, Disgraceful, Obscure, Ignoble, Humiliating, Dreadful"
+          ],
+          [
+            "Disturbed",
+            "Having the normal functioning disrupted; emotionally troubled",
+            "Calm, Serene, Untroubled, Composed, Peaceful, Stable, Placid"
+          ],
+          [
+            "Ridiculous",
+            "Deserving or inviting derision or mockery; absurd",
+            "Sensible, Reasonable, Serious, Logical, Sound, Grave, Realistic"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "B",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Bankrupt (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Insolvent"
+      },
+      {
+        "id": "b",
+        "text": "Well-off"
+      },
+      {
+        "id": "c",
+        "text": "Invert"
+      },
+      {
+        "id": "d",
+        "text": "Careless"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Bankrupt means declared in law unable to pay debts; insolvent. The synonym is Insolvent."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Insolvent (Correct Answer)",
+            "Unable to pay debts owed; bankrupt",
+            "Bankrupt, Ruined, Broke, Penniless, Destitute, Impoverished, Indigent"
+          ],
+          [
+            "Well-off",
+            "Wealthy, with plenty of money",
+            "Affluent, Wealthy, Prosperous, Rich, Fortunate, Opulent, Moneyed"
+          ],
+          [
+            "Invert",
+            "Put upside down or in the opposite position, order, or arrangement",
+            "Reverse, Turn over, Upturn, Flip, Capsizing, Overturn, Transpose"
+          ],
+          [
+            "Careless",
+            "Not giving sufficient attention or thought to avoiding harm or errors",
+            "Heedless, Negligent, Rash, Reckless, Inattentive, Impetuous, Remiss"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "W",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Wealthy (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Poor"
+      },
+      {
+        "id": "b",
+        "text": "Depressed"
+      },
+      {
+        "id": "c",
+        "text": "Lacking"
+      },
+      {
+        "id": "d",
+        "text": "Affluent"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Wealthy means having a great deal of money, resources, or assets; affluent. The synonym is Affluent."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Affluent (Correct Answer)",
+            "Having a great deal of money; wealthy",
+            "Wealthy, Opulent, Prosperous, Moneyed, Rich, Well-to-do, Solvent"
+          ],
+          [
+            "Poor",
+            "Lacking sufficient money",
+            "Indigent, Penniless, Destitute, Impoverished, Needy, Beggarly, Pauperized"
+          ],
+          [
+            "Depressed",
+            "In a state of general unhappiness or despondency; reduced economic state",
+            "Dejected, Disheartened, Downcast, Melancholic, Crestfallen, Glum, Morose"
+          ],
+          [
+            "Lacking",
+            "Not available or in short supply",
+            "Deficient, Wanting, Needing, Scarce, Sparse, Inadequate, Devoid"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Affluent (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Impoverished"
+      },
+      {
+        "id": "b",
+        "text": "Hostile"
+      },
+      {
+        "id": "c",
+        "text": "Prosperous"
+      },
+      {
+        "id": "d",
+        "text": "Authentic"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Affluent means having a great deal of money; prosperous. The synonym is Prosperous."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Prosperous (Correct Answer)",
+            "Successful in material terms; flourishing financially",
+            "Affluent, Wealthy, Opulent, Moneyed, Rich, Well-off, Thriving"
+          ],
+          [
+            "Impoverished",
+            "Made poor; destitute",
+            "Destitute, Penniless, Indigent, Poor, Penurious, Bankrupt, Needy"
+          ],
+          [
+            "Hostile",
+            "Showing or feeling opposition or dislike; unfriendly",
+            "Antagonistic, Belligerent, Unfriendly, Inimical, Combative, Aggressive, Bitter"
+          ],
+          [
+            "Authentic",
+            "Of undisputed origin and not a copy; genuine",
+            "Genuine, Real, True, Bona fide, Veritable, Legitimate, Original"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "O",
+    "question_type": "standard",
+    "content_json": {
+      "text": "9. Opulent (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Insolvent"
+      },
+      {
+        "id": "b",
+        "text": "Destitute"
+      },
+      {
+        "id": "c",
+        "text": "Flourishing"
+      },
+      {
+        "id": "d",
+        "text": "Depressed"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Opulent means ostentatiously rich and luxurious or lavish; flourishing. The synonym is Flourishing."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Flourishing (Correct Answer)",
+            "Developing rapidly and successfully; thriving and opulent",
+            "Opulent, Wealthy, Affluent, Prosperous, Thriving, Booming, Luxurious"
+          ],
+          [
+            "Insolvent",
+            "Unable to pay debts owed",
+            "Bankrupt, Broke, Penniless, Ruined, Destitute, Indigent, Deprived"
+          ],
+          [
+            "Destitute",
+            "Extremely poor and lacking necessities",
+            "Penniless, Impoverished, Indigent, Poor, Penurious, Bankrupt, Beggared"
+          ],
+          [
+            "Depressed",
+            "In a state of unhappiness, or suffering from economic slump",
+            "Downcast, Gloomy, Morose, Slumping, Recessed, Stagnant, Despondent"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "10. Pauper (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Local"
+      },
+      {
+        "id": "b",
+        "text": "Depraved"
+      },
+      {
+        "id": "c",
+        "text": "Prosperous"
+      },
+      {
+        "id": "d",
+        "text": "Depressed"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Pauper means a very poor person. The antonym is Prosperous."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Prosperous (Correct Answer)",
+            "Financially successful and wealthy",
+            "Pauper, Beggar, Mendicant, Indigent, Destitute, Bankrupt, Down-and-out"
+          ],
+          [
+            "Local",
+            "Belonging or relating to a particular area or neighborhood",
+            "Foreign, Distant, National, International, Global, Universal, Remote"
+          ],
+          [
+            "Depraved",
+            "Morally corrupt; wicked",
+            "Virtuous, Pure, Moral, Righteous, Noble, Upright, Innocent"
+          ],
+          [
+            "Depressed",
+            "Unhappy or suffering from economic decline",
+            "Joyful, Buoyant, Elated, Cheerful, Flourishing, Booming, Radiant"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "11. Impecunious (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Indigenous"
+      },
+      {
+        "id": "b",
+        "text": "Depressed"
+      },
+      {
+        "id": "c",
+        "text": "Wealthy"
+      },
+      {
+        "id": "d",
+        "text": "Penurious"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Impecunious means having little or no money; penniless. The antonym is Wealthy."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Wealthy (Correct Answer)",
+            "Having a great deal of money; affluent",
+            "Impecunious, Penniless, Penurious, Indigent, Destitute, Poor, Broke"
+          ],
+          [
+            "Indigenous",
+            "Originating or occurring naturally in a particular place; native",
+            "Foreign, Alien, Imported, Exotic, Non-native, Transformed, Introduced"
+          ],
+          [
+            "Depressed",
+            "In a state of unhappiness and gloom",
+            "Cheerful, High-spirited, Joyful, Buoyant, Optimistic, Radiant, Exuberant"
+          ],
+          [
+            "Penurious",
+            "Extremely poor; poverty-stricken",
+            "Generous, Munificent, Wealthy, Bountiful, Affluent, Lavish, Prosperous"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Your words seemed more like a demand rather than a ____ (request). (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Plea"
+      },
+      {
+        "id": "b",
+        "text": "Compromise"
+      },
+      {
+        "id": "c",
+        "text": "Contract"
+      },
+      {
+        "id": "d",
+        "text": "Order"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Request means an act of asking politely or formally for something; plea. The synonym is Plea."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Plea (Correct Answer)",
+            "A request made in an urgent and emotional manner",
+            "Request, Appeal, Entreaty, Supplication, Petition, Prayer, Solicitation"
+          ],
+          [
+            "Compromise",
+            "An agreement or settlement of a dispute reached by mutual concession",
+            "Settlement, Concession, Accord, Accommodation, Adjustment, Middle ground, Bargain"
+          ],
+          [
+            "Contract",
+            "A written or spoken agreement, especially one concerning employment, sales, or tenancy",
+            "Agreement, Pact, Compact, Covenant, Bond, Treaty, Transaction"
+          ],
+          [
+            "Order",
+            "An authoritative command, direction, or instruction",
+            "Command, Directive, Mandate, Decree, Injunction, Instruction, Ordinance"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Implore (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Honour"
+      },
+      {
+        "id": "b",
+        "text": "Plead"
+      },
+      {
+        "id": "c",
+        "text": "Command"
+      },
+      {
+        "id": "d",
+        "text": "Refuse"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Implore means beg someone earnestly or desperately to do something; plead. The synonym is Plead."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Plead (Correct Answer)",
+            "Make an emotional appeal; implore or entreat",
+            "Implore, Beseech, Entreat, Supplicate, Beg, Importune, Appeal"
+          ],
+          [
+            "Honour",
+            "High respect; great esteem",
+            "Privilege, Glory, Distinction, Esteem, Reverence, Homage, Prestige"
+          ],
+          [
+            "Command",
+            "Give an authoritative order to someone",
+            "Order, Direct, Instruct, Mandate, Charge, Enjoin, Dictate"
+          ],
+          [
+            "Refuse",
+            "Indicate or show that one is not willing to do something",
+            "Decline, Reject, Spurn, Rebuff, Deny, Disallow, Veto"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "B",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Beseech (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Engage"
+      },
+      {
+        "id": "b",
+        "text": "Request"
+      },
+      {
+        "id": "c",
+        "text": "Command"
+      },
+      {
+        "id": "d",
+        "text": "Appeal"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Beseech means ask someone urgently and fervently to do something; beg. The antonym is Command."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Command (Correct Answer)",
+            "Give an authoritative order; demand rather than request",
+            "Beseech, Entreat, Implore, Plead, Supplicate, Beg, Solicit"
+          ],
+          [
+            "Engage",
+            "Occupy, attract, or involve someone's interest or attention",
+            "Disengage, Release, Dismiss, Discard, Free, Detach, Withdraw"
+          ],
+          [
+            "Request",
+            "An act of asking politely or formally for something",
+            "Demand, Require, Insist, Order, Enjoin, Force, Compel"
+          ],
+          [
+            "Appeal",
+            "Make a serious or urgent request, typically to the public",
+            "Demand, Mandate, Enact, Impose, Command, Dictate, Force"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Entreat (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Mourn"
+      },
+      {
+        "id": "b",
+        "text": "Reject"
+      },
+      {
+        "id": "c",
+        "text": "Adjure"
+      },
+      {
+        "id": "d",
+        "text": "Welcome"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Entreat means ask someone earnestly or anxiously to do something; adjure. The synonym is Adjure."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Adjure (Correct Answer)",
+            "Urge or request someone solemnly or earnestly to do something; entreat",
+            "Entreat, Beseech, Implore, Plead, Solicit, Supplicate, Urge"
+          ],
+          [
+            "Mourn",
+            "Feel or show deep sorrow or regret for someone or something",
+            "Grieve, Lament, Weep, Bemoan, Sorrow, Deplore, Wail"
+          ],
+          [
+            "Reject",
+            "Dismiss as inadequate, inappropriate, or not to one's taste",
+            "Decline, Refuse, Spurn, Repudiate, Discard, Dismiss, Rebuff"
+          ],
+          [
+            "Welcome",
+            "Greet someone arriving in a polite or friendly manner",
+            "Greet, Receive, Hail, Salute, Embrace, Host, Greet warmly"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  }
+]

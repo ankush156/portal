@@ -1,0 +1,142 @@
+[
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "subject": "English",
+            "sub_subject": "Vocabulary",
+            "topic": "Antonym",
+            "sub_topic": "I",
+            "question_type": "standard",
+            "content_json": {
+                "text": "4. Inception (Ant)"
+            },
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Beginning"
+                },
+                {
+                    "id": "b",
+                    "text": "Launch"
+                },
+                {
+                    "id": "c",
+                    "text": "Termination"
+                },
+                {
+                    "id": "d",
+                    "text": "Regression"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Inception means the establishment or starting point of an institution or activity. The antonym is Termination."
+                },
+                {
+                    "type": "table",
+                    "headers": [
+                        "Word",
+                        "Meaning",
+                        "7 Antonyms"
+                    ],
+                    "rows": [
+                        [
+                            "Termination (Correct Answer)",
+                            "The action of terminating something or the end of something",
+                            "Inception, Beginning, Commencement, Dawn, Inchoation, Start, Outset"
+                        ],
+                        [
+                            "Beginning",
+                            "The point in time or space at which something starts",
+                            "Ending, Finish, Conclusion, Finale, Close, Completion, Termination"
+                        ],
+                        [
+                            "Launch",
+                            "Set in motion an activity or enterprise",
+                            "Cease, Cancel, Terminate, Halt, Conclude, Abort, Stop"
+                        ],
+                        [
+                            "Regression",
+                            "A return to a former or less developed state",
+                            "Progression, Advance, Evolution, Development, Growth, Improvement, Rise"
+                        ]
+                    ]
+                }
+            ],
+            "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "subject": "English",
+            "sub_subject": "Vocabulary",
+            "topic": "Synonym",
+            "sub_topic": "E",
+            "question_type": "standard",
+            "content_json": {
+                "text": "10. The hot sun (enervated) the labourer to the extent that he collapsed. (Syn)"
+            },
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Energised"
+                },
+                {
+                    "id": "b",
+                    "text": "Weakened"
+                },
+                {
+                    "id": "c",
+                    "text": "Alleviated"
+                },
+                {
+                    "id": "d",
+                    "text": "Elevated"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Enervated means drained of energy or vitality; weakened. The synonym is Weakened."
+                },
+                {
+                    "type": "table",
+                    "headers": [
+                        "Word",
+                        "Meaning",
+                        "7 Synonyms"
+                    ],
+                    "rows": [
+                        [
+                            "Weakened (Correct Answer)",
+                            "Made less strong or powerful; sapped of vigor",
+                            "Enervated, Debilitated, Fatigued, Exhausted, Prostrated, Sapped, Drained"
+                        ],
+                        [
+                            "Energised",
+                            "Gave vitality, force, or energy to",
+                            "Invigorated, Stimulated, Vitalized, Animated, Enlivened, Recharged, Roused"
+                        ],
+                        [
+                            "Alleviated",
+                            "Made an unpleasant feeling or condition less severe",
+                            "Relieved, Lightened, Mitigated, Assuaged, Palliated, Soothed, Eased"
+                        ],
+                        [
+                            "Elevated",
+                            "Raised to a higher level or position; exalted",
+                            "Raised, Promoted, Exalted, Uplifted, Heightened, Upgraded, Boosted"
+                        ]
+                    ]
+                }
+            ],
+            "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+        }
+    }
+]

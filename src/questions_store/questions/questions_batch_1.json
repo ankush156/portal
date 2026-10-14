@@ -1,0 +1,3302 @@
+[
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Circumspect (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Heedful"
+      },
+      {
+        "id": "b",
+        "text": "Relaxed"
+      },
+      {
+        "id": "c",
+        "text": "Joyful"
+      },
+      {
+        "id": "d",
+        "text": "Clean"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Circumspect means wary and unwilling to take risks; cautious and prudent. Therefore, 'Heedful' is the correct synonym."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Heedful (Correct Answer)",
+            "Paying careful attention to potential dangers or advice",
+            "Cautious, Vigilant, Attentive, Chary, Observant, Scrupulous, Prudent"
+          ],
+          [
+            "Relaxed",
+            "Free from tension, anxiety, or stiffness",
+            "Calm, Serene, Placid, Tranquil, Composed, Easygoing, Unwound"
+          ],
+          [
+            "Joyful",
+            "Feeling, causing, or showing great happiness",
+            "Jubilant, Blissful, Elated, Ecstatic, Radiant, Buoyant, Gleeful"
+          ],
+          [
+            "Clean",
+            "Free from dirt, unsoiled, or untainted",
+            "Spotless, Immaculate, Pristine, Sanitary, Untarnished, Pure, Stainless"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "M",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Meticulous (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Careful"
+      },
+      {
+        "id": "b",
+        "text": "Sloppy"
+      },
+      {
+        "id": "c",
+        "text": "Heedful"
+      },
+      {
+        "id": "d",
+        "text": "Polite"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Meticulous means showing great attention to detail; very careful and precise. Its opposite is careless or untidy ('Sloppy')."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Sloppy (Correct Answer)",
+            "Careless, untidy, or poorly executed",
+            "Meticulous, Thorough, Precise, Rigorous, Painstaking, Orderly, Exacting"
+          ],
+          [
+            "Careful",
+            "Making sure of avoiding potential danger or error",
+            "Reckless, Negligent, Heedless, Remiss, Rash, Careless, Imprudent"
+          ],
+          [
+            "Heedful",
+            "Attentive and mindful of instructions or risks",
+            "Unmindful, Inattentive, Oblivious, Indifferent, Regardless, Neglectful, Lax"
+          ],
+          [
+            "Polite",
+            "Showing respectful, considerate, and courteous manners",
+            "Impudent, Insolent, Discourteous, Rude, Churlish, Boorish, Brazen"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "N",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Negligent (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Chary"
+      },
+      {
+        "id": "b",
+        "text": "Calm"
+      },
+      {
+        "id": "c",
+        "text": "Composed"
+      },
+      {
+        "id": "d",
+        "text": "Careless"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Negligent means failing to take proper care over something; careless. Its antonym is 'Chary', which means cautiously reluctant or watchful."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Chary (Correct Answer)",
+            "Cautiously or suspiciously reluctant to do something; watchful",
+            "Rash, Foolhardy, Careless, Reckless, Heedless, Precipitate, Daring"
+          ],
+          [
+            "Calm",
+            "Not showing or feeling nervousness, anger, or strong emotion",
+            "Agitated, Fretful, Turbulent, Disturbed, Frantic, Roused, Flustered"
+          ],
+          [
+            "Composed",
+            "Having one's feelings and expression under control",
+            "Perturbed, Discomposed, Distraught, Upset, Disconcerted, Hysterical, Frantic"
+          ],
+          [
+            "Careless",
+            "Not giving sufficient attention or thought to avoiding errors",
+            "Meticulous, Painstaking, Vigilant, Thorough, Scrupulous, Attentive, Prudent"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Rash (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Immature"
+      },
+      {
+        "id": "b",
+        "text": "Audacious"
+      },
+      {
+        "id": "c",
+        "text": "Considerate"
+      },
+      {
+        "id": "d",
+        "text": "Bold"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Rash means acting or done without careful consideration of the possible consequences. Its antonym is 'Considerate', meaning thoughtful and deliberate."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Considerate (Correct Answer)",
+            "Careful not to cause inconvenience or hurt; thoughtful and deliberate",
+            "Thoughtless, Heedless, Inconsiderate, Reckless, Insensitive, Callous, Rash"
+          ],
+          [
+            "Immature",
+            "Not fully developed or displaying childlike behavior",
+            "Mature, Seasoned, Experienced, Grown, Adult, Sagacious, Developed"
+          ],
+          [
+            "Audacious",
+            "Showing a willingness to take surprisingly bold risks",
+            "Timid, Timorous, Meek, Cowardly, Hesitant, Retiring, Diffident"
+          ],
+          [
+            "Bold",
+            "Showing an ability to take risks; confident and courageous",
+            "Fearful, Faint-hearted, Craven, Apprehensive, Pusillanimous, Shy, Reserved"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Reckless (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Rational"
+      },
+      {
+        "id": "b",
+        "text": "Veritable"
+      },
+      {
+        "id": "c",
+        "text": "Rash"
+      },
+      {
+        "id": "d",
+        "text": "Queer"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Reckless means heedless of danger or the consequences of one's actions. The exact synonym is 'Rash'."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Rash (Correct Answer)",
+            "Acting without due deliberation or regard for consequences",
+            "Reckless, Heedless, Impetuous, Foolhardy, Hasty, Precipitate, Audacious"
+          ],
+          [
+            "Rational",
+            "Based on or in accordance with reason or logic",
+            "Logical, Reasonable, Sensible, Judicious, Lucid, Coherent, Sound"
+          ],
+          [
+            "Veritable",
+            "Used for emphasis, often to qualify a metaphor; real or genuine",
+            "Authentic, Genuine, Real, Bona fide, Actual, True, Undisputed"
+          ],
+          [
+            "Queer",
+            "Strange, unconventional, or differing from what is normal",
+            "Bizarre, Peculiar, Eccentric, Odd, Outlandish, Anomalous, Curious"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Alert (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Daring"
+      },
+      {
+        "id": "b",
+        "text": "Cautious"
+      },
+      {
+        "id": "c",
+        "text": "Heedless"
+      },
+      {
+        "id": "d",
+        "text": "Brash"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Alert means quick to notice any unusual and potentially dangerous circumstances; watchful and cautious."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Cautious (Correct Answer)",
+            "Careful to avoid potential problems or dangers",
+            "Vigilant, Watchful, Heedful, Wary, Circumspect, Attentive, Guarded"
+          ],
+          [
+            "Daring",
+            "Adventurous or audaciously bold",
+            "Brave, Courageous, Valiant, Intrepid, Dauntless, Gallant, Plucky"
+          ],
+          [
+            "Heedless",
+            "Showing a reckless lack of care or attention",
+            "Inattentive, Careless, Neglectful, Thoughtless, Unmindful, Unobservant, Lax"
+          ],
+          [
+            "Brash",
+            "Self-assertive in a rude, noisy, or overbearing way",
+            "Brazen, Insolent, Cheeky, Impertinent, Impudent, Presumptuous, Forward"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "V",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Vigilant (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Cautious"
+      },
+      {
+        "id": "b",
+        "text": "Amicable"
+      },
+      {
+        "id": "c",
+        "text": "Foolhardy"
+      },
+      {
+        "id": "d",
+        "text": "Wary"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Vigilant means keeping careful watch for possible danger or difficulties. Its antonym is 'Foolhardy', meaning recklessly bold or thoughtlessly daring."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Foolhardy (Correct Answer)",
+            "Recklessly bold or rash; taking unnecessary risks",
+            "Vigilant, Circumspect, Cautious, Prudent, Wary, Guarded, Dispassionate"
+          ],
+          [
+            "Cautious",
+            "Showing careful forethought to avoid risk",
+            "Rash, Reckless, Impulsive, Careless, Heedless, Remiss, Precipitous"
+          ],
+          [
+            "Amicable",
+            "Characterized by friendliness and absence of discord",
+            "Hostile, Antagonistic, Belligerent, Contentious, Pugnacious, Unfriendly, Bitter"
+          ],
+          [
+            "Wary",
+            "Feeling or showing caution about possible dangers",
+            "Trusting, Unsuspicious, Heedless, Careless, Overconfident, Reckless, Rash"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Impetuous(ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Dense"
+      },
+      {
+        "id": "b",
+        "text": "Arguable"
+      },
+      {
+        "id": "c",
+        "text": "Tangible"
+      },
+      {
+        "id": "d",
+        "text": "Sensible"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Impetuous means acting or done quickly and without thought or care. Its opposite is 'Sensible', which means possessing or displaying prudent judgment."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Sensible (Correct Answer)",
+            "Possessing or showing wisdom, moderation, and sound judgment",
+            "Impetuous, Foolish, Rash, Reckless, Irrational, Senseless, Brainless"
+          ],
+          [
+            "Dense",
+            "Closely compacted in substance, or slow to understand",
+            "Sparse, Thin, Dispersed, Sharp, Intelligent, Quick-witted, Clearminded"
+          ],
+          [
+            "Arguable",
+            "Open to disagreement or debate",
+            "Incontrovertible, Indisputable, Undeniable, Certain, Settled, Clear, Obvious"
+          ],
+          [
+            "Tangible",
+            "Perceptible by touch; definite and real",
+            "Intangible, Abstract, Incorporeal, Ethereal, Elusive, Vague, Imperceptible"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "9. Solicitous(ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Worried"
+      },
+      {
+        "id": "b",
+        "text": "Heedless"
+      },
+      {
+        "id": "c",
+        "text": "Knowledgeable"
+      },
+      {
+        "id": "d",
+        "text": "Interesting"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Solicitous means showing interest or concern; attentive and eager. The antonym is 'Heedless', which means showing a lack of care or attention."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Heedless (Correct Answer)",
+            "Showing a lack of attention, mindfulness, or care",
+            "Solicitous, Attentive, Heedful, Mindful, Observant, Caring, Vigilant"
+          ],
+          [
+            "Worried",
+            "Anxious or troubled about actual or potential problems",
+            "Serene, Carefree, Unconcerned, Tranquil, Composed, Nonchalant, Confident"
+          ],
+          [
+            "Knowledgeable",
+            "Intelligent and well informed",
+            "Ignorant, Illiterate, Uninformed, Benighted, Naive, Uneducated, Unscholarly"
+          ],
+          [
+            "Interesting",
+            "Arousing curiosity or holding attention",
+            "Boring, Monotonous, Tedious, Dull, Tiresome, Drab, Lifeless"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "D",
+    "question_type": "standard",
+    "content_json": {
+      "text": "10. Discreet (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Heedless"
+      },
+      {
+        "id": "b",
+        "text": "Harmless"
+      },
+      {
+        "id": "c",
+        "text": "Tactful"
+      },
+      {
+        "id": "d",
+        "text": "Careful"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Discreet means careful and prudent in one's speech or actions, especially to avoid giving offense or gaining notice. 'Careful' is the best synonym."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Careful (Correct Answer)",
+            "Exercising forethought, caution, and consideration",
+            "Discreet, Cautious, Circumspect, Wary, Heedful, Vigilant, Prudent"
+          ],
+          [
+            "Heedless",
+            "Recklessly paying no attention to risk or instructions",
+            "Careless, Inattentive, Impetuous, Rash, Neglectful, Unmindful, Remiss"
+          ],
+          [
+            "Harmless",
+            "Not able or not likely to cause damage or harm",
+            "Innocuous, Inoffensive, Safe, Benign, Non-toxic, Gentle, Mild"
+          ],
+          [
+            "Tactful",
+            "Having or showing diplomacy and sensitivity in dealing with others",
+            "Diplomatic, Considerate, Delicate, Discreet, Polished, Courteous, Mindful"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "V",
+    "question_type": "standard",
+    "content_json": {
+      "text": "11. Select the most appropriate synonym of the ('Vigilant') from the following options.\nThe burglar was very cautious, so he avoided the security perfectly as they didn’t find any proof."
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Proof"
+      },
+      {
+        "id": "b",
+        "text": "Security"
+      },
+      {
+        "id": "c",
+        "text": "Cautious"
+      },
+      {
+        "id": "d",
+        "text": "Burglar"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Vigilant means keeping careful watch for possible danger or difficulties. In the given context, 'Cautious' is the correct synonym."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Cautious (Correct Answer)",
+            "Showing, using, or characterized by caution and watchfulness",
+            "Vigilant, Watchful, Alert, Attentive, Heedful, Circumspect, Guarded"
+          ],
+          [
+            "Proof",
+            "Evidence or argument establishing a fact or truth",
+            "Evidence, Verification, Corroboration, Testimony, Attestation, Document, Substantia"
+          ],
+          [
+            "Security",
+            "The state of being free from danger or threat",
+            "Protection, Safety, Safeguard, Shield, Defense, Cover, Asylum"
+          ],
+          [
+            "Burglar",
+            "A person who illegally enters a building with intent to steal",
+            "Robber, Thief, Intruder, Housebreaker, Prowler, Marauder, Pilferer"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "12. Chary"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Keen"
+      },
+      {
+        "id": "b",
+        "text": "Fervent"
+      },
+      {
+        "id": "c",
+        "text": "Confident"
+      },
+      {
+        "id": "d",
+        "text": "Cautious"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Chary means suspiciously reluctant or cautious regarding an action or risk. Therefore, 'Cautious' is the exact synonym."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Cautious (Correct Answer)",
+            "Exercising care and watchfulness to prevent misfortune",
+            "Chary, Wary, Circumspect, Vigilant, Guarded, Prudent, Heedful"
+          ],
+          [
+            "Keen",
+            "Having or showing eagerness, enthusiasm, or sharpness",
+            "Eager, Avid, Zealous, Enthusiastic, Ardent, Acute, Piercing"
+          ],
+          [
+            "Fervent",
+            "Having or displaying a passionate intensity",
+            "Passionate, Vehement, Intense, Emotional, Fiery, Zealous, Perfervid"
+          ],
+          [
+            "Confident",
+            "Feeling or showing certainty about something",
+            "Assured, Certain, Positive, Self-reliant, Undoubting, Poised, Fearless"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "13. Prudent (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Reckless"
+      },
+      {
+        "id": "b",
+        "text": "Rude"
+      },
+      {
+        "id": "c",
+        "text": "Hasty"
+      },
+      {
+        "id": "d",
+        "text": "Cautious"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Prudent means acting with or showing care and thought for the future. The matching synonym is 'Cautious'."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Cautious (Correct Answer)",
+            "Taking great care to avoid hazards, errors, or risks",
+            "Prudent, Judicious, Circumspect, Sagacious, Discreet, Providential, Mindful"
+          ],
+          [
+            "Reckless",
+            "Without thought or care for the consequences of an action",
+            "Rash, Foolhardy, Careless, Heedless, Daredevil, Precipitous, Hasty"
+          ],
+          [
+            "Rude",
+            "Offensively impolite, ill-mannered, or uncivil",
+            "Impertinent, Insolent, Impudent, Churlish, Discourteous, Scurrilous, Vulgar"
+          ],
+          [
+            "Hasty",
+            "Done or acting with excessive or unwarranted speed",
+            "Precipitate, Impetuous, Hurried, Rapid, Brisk, Headlong, Rash"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "H",
+    "question_type": "standard",
+    "content_json": {
+      "text": "14. Hasty (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Reckless"
+      },
+      {
+        "id": "b",
+        "text": "Quick"
+      },
+      {
+        "id": "c",
+        "text": "Brisk"
+      },
+      {
+        "id": "d",
+        "text": "Cautious"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Hasty means hurried, rushed, or acting without adequate forethought. Its antonym is 'Cautious' (deliberate and careful)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Cautious (Correct Answer)",
+            "Deliberate, vigilant, and careful to avoid risk",
+            "Hasty, Rash, Impetuous, Precipitate, Sudden, Thoughtless, Careless"
+          ],
+          [
+            "Reckless",
+            "Lacking caution or restraint; heedless",
+            "Prudent, Wary, Vigilant, Mindful, Circumspect, Considerate, Discreet"
+          ],
+          [
+            "Quick",
+            "Moving or acting fast in a short time",
+            "Sluggish, Slow, Languid, Dilatory, Plodding, Leisurely, Gradual"
+          ],
+          [
+            "Brisk",
+            "Active, fast, energetic, or lively",
+            "Lethargic, Slow, Dull, Inactive, Slothful, Torpid, Lifeless"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Recondite (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Abstruse"
+      },
+      {
+        "id": "b",
+        "text": "Phlegm"
+      },
+      {
+        "id": "c",
+        "text": "Clear"
+      },
+      {
+        "id": "d",
+        "text": "Abstract"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Recondite means little known or abstruse; obscure and difficult to comprehend. The correct synonym is 'Abstruse'."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Abstruse (Correct Answer)",
+            "Difficult to understand; obscure or esoteric",
+            "Recondite, Arcane, Esoteric, Cryptic, Enigmatic, Incomprehensible, Obscure"
+          ],
+          [
+            "Phlegm",
+            "Thick mucus or emotional apathy and stolidity",
+            "Sluggishness, Apathy, Indifference, Stolidity, Calmness, Coolness, Poise"
+          ],
+          [
+            "Clear",
+            "Easy to perceive, understand, or interpret",
+            "Lucid, Transparent, Pellucid, Apparent, Distinct, Evident, Intelligible"
+          ],
+          [
+            "Abstract",
+            "Existing in thought or as an idea but not having physical reality",
+            "Theoretical, Conceptual, Intangible, Hypothetical, Philosophical, Ideal, Unrealistic"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "L",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Lucid (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Ambiguous"
+      },
+      {
+        "id": "b",
+        "text": "Orderly"
+      },
+      {
+        "id": "c",
+        "text": "Intelligible"
+      },
+      {
+        "id": "d",
+        "text": "Transparent"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Lucid means expressed clearly and easy to understand. Its antonym is 'Ambiguous' (having an unclear or double meaning)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Ambiguous (Correct Answer)",
+            "Open to more than one interpretation; unclear or equivocal",
+            "Lucid, Explicit, Clear, Unambiguous, Distinct, Transparent, Intelligible"
+          ],
+          [
+            "Orderly",
+            "Neatly and methodically arranged",
+            "Chaotic, Disordered, Haphazard, Messy, Jumbled, Disorganized, Tumultuous"
+          ],
+          [
+            "Intelligible",
+            "Able to be understood; comprehensible",
+            "Incomprehensible, Unintelligible, Obscure, Baffling, Perplexing, Cryptic, Vague"
+          ],
+          [
+            "Transparent",
+            "Allowing light to pass through; easy to perceive or understand",
+            "Opaque, Obscure, Murky, Cloudy, Deceptive, Hidden, Dubious"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Ambiguous (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Annoying"
+      },
+      {
+        "id": "b",
+        "text": "Stylish"
+      },
+      {
+        "id": "c",
+        "text": "Sensational"
+      },
+      {
+        "id": "d",
+        "text": "Certain"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Ambiguous means open to more than one interpretation; doubtful or uncertain. Its direct antonym is 'Certain'."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Certain (Correct Answer)",
+            "Definite, known without doubt, or indisputable",
+            "Ambiguous, Equivocal, Dubious, Uncertain, Vague, Doubtful, Obscure"
+          ],
+          [
+            "Annoying",
+            "Causing irritation or displeasure",
+            "Pleasant, Agreeable, Soothing, Delightful, Charming, Gratifying, Calming"
+          ],
+          [
+            "Stylish",
+            "Fashionable and elegant in appearance",
+            "Unfashionable, Shabby, Dowdy, Outdated, Drab, Clumsy, Unkempt"
+          ],
+          [
+            "Sensational",
+            "Causing great public interest and excitement",
+            "Mundane, Commonplace, Dull, Ordinary, Unexciting, Unremarkable, Mediocre"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "O",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Obvious (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Opaque"
+      },
+      {
+        "id": "b",
+        "text": "Ambiguous"
+      },
+      {
+        "id": "c",
+        "text": "Murky"
+      },
+      {
+        "id": "d",
+        "text": "Clear"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Obvious means easily perceived or understood; clear, self-evident, or apparent. The matching synonym is 'Clear'."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Clear (Correct Answer)",
+            "Easy to perceive, understand, or see through",
+            "Obvious, Evident, Apparent, Manifest, Plain, Lucid, Distinct"
+          ],
+          [
+            "Opaque",
+            "Not able to be seen through; not transparent or clear",
+            "Cloudy, Turbid, Dense, Impenetrable, Non-transparent, Dark, Shrouded"
+          ],
+          [
+            "Ambiguous",
+            "Open to more than one interpretation; unclear",
+            "Equivocal, Obscure, Cryptic, Vague, Dubious, Unclear, Baffling"
+          ],
+          [
+            "Murky",
+            "Dark and gloomy, especially due to thick mist or sediment",
+            "Gloomy, Dismal, Nebulous, Opaque, Somber, Muddy, Dim"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Equivocal (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Ambiguous"
+      },
+      {
+        "id": "b",
+        "text": "Definite"
+      },
+      {
+        "id": "c",
+        "text": "Insecure"
+      },
+      {
+        "id": "d",
+        "text": "Secure"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Equivocal means open to more than one interpretation; ambiguous or vague. Its antonym is 'Definite' (clearly stated or decided)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Definite (Correct Answer)",
+            "Clearly stated or decided; not vague or ambiguous",
+            "Equivocal, Ambiguous, Indefinite, Vague, Obscure, Uncertain, Hazy"
+          ],
+          [
+            "Ambiguous",
+            "Having a double meaning or vague import",
+            "Unambiguous, Explicit, Direct, Clear, Unmistakable, Plain, Certain"
+          ],
+          [
+            "Insecure",
+            "Not firmly or reliably placed or fastened; anxious",
+            "Secure, Confident, Stable, Protected, Safe, Solid, Anchored"
+          ],
+          [
+            "Secure",
+            "Certain to remain safe and not subject to threat",
+            "Vulnerable, Precarious, Perilous, Hazardous, Unstable, Exposed, Risky"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "D",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Dubious (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Indecisive"
+      },
+      {
+        "id": "b",
+        "text": "Ambiguous"
+      },
+      {
+        "id": "c",
+        "text": "Definitive"
+      },
+      {
+        "id": "d",
+        "text": "Improbable"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Dubious means hesitating, doubtful, or not to be relied upon; open to suspicion or questionable ('Ambiguous')."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Ambiguous (Correct Answer)",
+            "Open to more than one interpretation; not having a clear meaning",
+            "Dubious, Equivocal, Unclear, Obscure, Vague, Doubtful, Cryptic"
+          ],
+          [
+            "Indecisive",
+            "Not having or showing the ability to make decisions quickly",
+            "Vacillating, Irresolute, Hesitant, Wavering, Fickle, Tentative, Uncertain"
+          ],
+          [
+            "Definitive",
+            "Providing a firm conclusion that cannot be questioned",
+            "Conclusive, Decisive, Final, Authoritative, Ultimate, Absolute, Settled"
+          ],
+          [
+            "Improbable",
+            "Not likely to happen or be true; unexpected",
+            "Unlikely, Questionable, Doubtful, Remote, Inconceivable, Far-fetched, Implausible"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "L",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Lucid (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Ambiguous"
+      },
+      {
+        "id": "b",
+        "text": "Orderly"
+      },
+      {
+        "id": "c",
+        "text": "Intelligible"
+      },
+      {
+        "id": "d",
+        "text": "Transparent"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Lucid means expressed clearly and easily comprehended. The opposite is 'Ambiguous' (vague, capable of being understood in multiple ways)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Ambiguous (Correct Answer)",
+            "Vague, equivocal, or open to conflicting interpretations",
+            "Lucid, Clear, Distinct, Precise, Coherent, Straightforward, Well-defined"
+          ],
+          [
+            "Orderly",
+            "Well organized and disciplined",
+            "Disarranged, Anarchic, Messy, Chaotic, Disheveled, Unruly, Confused"
+          ],
+          [
+            "Intelligible",
+            "Capable of being understood",
+            "Abstruse, Convoluted, Unintelligible, Incoherent, Unclear, Baffling, Cryptic"
+          ],
+          [
+            "Transparent",
+            "Easily understood, obvious, or allowing light through",
+            "Murky, Clouded, Obscured, Deceptive, Clandestine, Opaque, Concealed"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Elucidate (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Exhaust"
+      },
+      {
+        "id": "b",
+        "text": "Examine"
+      },
+      {
+        "id": "c",
+        "text": "Oracular"
+      },
+      {
+        "id": "d",
+        "text": "Explicate"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Elucidate means to make something clear or explain in detail. The matching synonym is 'Explicate'."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Explicate (Correct Answer)",
+            "Analyze and develop an idea or principle in detail",
+            "Elucidate, Clarify, Expound, Interpret, Unfold, Illuminate, Decipher"
+          ],
+          [
+            "Exhaust",
+            "Drain of physical or mental energy; use up entirely",
+            "Deplete, Drain, Consume, Fatigate, Enervate, Spend, Sap"
+          ],
+          [
+            "Examine",
+            "Inspect someone or something thoroughly in order to determine their nature",
+            "Scrutinize, Inspect, Investigate, Probe, Survey, Audit, Peruse"
+          ],
+          [
+            "Oracular",
+            "Portentous, wise, or having a prophecy-like ambiguity",
+            "Prophetic, Sybilline, Enigmatic, Cryptic, Divinatory, Prescient, Prognostic"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "L",
+    "question_type": "standard",
+    "content_json": {
+      "text": "9. Limpid (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Subtle"
+      },
+      {
+        "id": "b",
+        "text": "Blunt"
+      },
+      {
+        "id": "c",
+        "text": "Lucid"
+      },
+      {
+        "id": "d",
+        "text": "Obscure"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Limpid means completely clear, unclouded, and easily understandable. The synonym is 'Lucid'."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Lucid (Correct Answer)",
+            "Expressed clearly; easy to understand or transparent",
+            "Limpid, Pellucid, Crystal, Transparent, Clear, Plain, Perspicuous"
+          ],
+          [
+            "Subtle",
+            "So delicate or precise as to be difficult to analyze or describe",
+            "Delicate, Understated, Fine, Elusive, Refined, Discriminating, Nuanced"
+          ],
+          [
+            "Blunt",
+            "Having a worn-down edge or uncompromisingly forthright in speech",
+            "Dull, Brusque, Frank, Direct, Outspoken, Point-blank, Abrupt"
+          ],
+          [
+            "Obscure",
+            "Not discovered or known about; uncertain or dim",
+            "Unclear, Vague, Recondite, Arcane, Mysterious, Dim, Murky"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "10. Rambling (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Articulate"
+      },
+      {
+        "id": "b",
+        "text": "Elaborate"
+      },
+      {
+        "id": "c",
+        "text": "Long-winded"
+      },
+      {
+        "id": "d",
+        "text": "Boring"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Rambling means lengthy and confused or inconsequential in speech or writing. Its antonym is 'Articulate' (expressing oneself clearly and coherently)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Articulate (Correct Answer)",
+            "Having or showing the ability to speak fluently and coherently",
+            "Rambling, Incoherent, Disjointed, Tongue-tied, Murmuring, Muddled, Inarticulate"
+          ],
+          [
+            "Elaborate",
+            "Involving many carefully arranged parts or details",
+            "Simple, Crude, Plain, Unadorned, Bare, Minimalist, Rudimentary"
+          ],
+          [
+            "Long-winded",
+            "Tiresomely long in speaking or writing",
+            "Concise, Terse, Brief, Pithy, Succinct, Compact, Laconic"
+          ],
+          [
+            "Boring",
+            "Not interesting; tedious",
+            "Fascinating, Thrilling, Engaging, Absorbing, Stimulating, Exciting, Entertaining"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "L",
+    "question_type": "standard",
+    "content_json": {
+      "text": "11. Lucid (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Ambiguous"
+      },
+      {
+        "id": "b",
+        "text": "Coherent"
+      },
+      {
+        "id": "c",
+        "text": "Tangible"
+      },
+      {
+        "id": "d",
+        "text": "Blazing"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Lucid means characterized by clear perception or expression. The direct antonym is 'Ambiguous'."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Ambiguous (Correct Answer)",
+            "Doubtful or uncertain in meaning; open to different views",
+            "Lucid, Perspicuous, Definite, Plain, Unambiguous, Comprehensible, Distinct"
+          ],
+          [
+            "Coherent",
+            "Logical and consistent in thought or speech",
+            "Incoherent, Confused, Muddled, Incomprehensible, Disconnected, Irregular, Flustered"
+          ],
+          [
+            "Tangible",
+            "Perceptible by touch; physically palpable",
+            "Intangible, Insubstantial, Ethereal, Abstract, Ghostly, Phantom, Imaginary"
+          ],
+          [
+            "Blazing",
+            "Burning fiercely or extremely hot and bright",
+            "Dim, Dull, Cold, Freezing, Dark, Pale, Extinguished"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "12. Explicit (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Specific"
+      },
+      {
+        "id": "b",
+        "text": "Perfect"
+      },
+      {
+        "id": "c",
+        "text": "Nebulous"
+      },
+      {
+        "id": "d",
+        "text": "Vogue"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Explicit means stated clearly and in detail, leaving no room for confusion. Its antonym is 'Nebulous' (hazy, vague, or indistinct)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Nebulous (Correct Answer)",
+            "In the form of a cloud or haze; hazy, vague, or indistinct",
+            "Explicit, Clear, Definite, Distinct, Precise, Sharp, Well-defined"
+          ],
+          [
+            "Specific",
+            "Clearly defined or identified",
+            "General, Broad, Vague, Indeterminate, Generic, Universal, Indefinite"
+          ],
+          [
+            "Perfect",
+            "Having all the required or desirable elements; completely faultless",
+            "Flawed, Defective, Imperfect, Blemished, Faulty, Marred, Corrupt"
+          ],
+          [
+            "Vogue",
+            "The prevailing fashion or popular acceptance at a given time",
+            "Obsolescence, Unpopularity, Anachronism, Disuse, Neglect, Antiquity, Rejection"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "13. Evident (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Aimless"
+      },
+      {
+        "id": "b",
+        "text": "Confusing"
+      },
+      {
+        "id": "c",
+        "text": "Complex"
+      },
+      {
+        "id": "d",
+        "text": "Clear"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Evident means plain or obvious; readily seen or understood. The synonym is 'Clear'."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Clear (Correct Answer)",
+            "Easy to perceive, understand, or interpret",
+            "Evident, Obvious, Plain, Apparent, Conspicuous, Manifest, Noticeable"
+          ],
+          [
+            "Aimless",
+            "Without purpose or direction",
+            "Purposeless, Directionless, Random, Pointless, Desultory, Wandering, Drifting"
+          ],
+          [
+            "Confusing",
+            "Bewildering or perplexing",
+            "Baffling, Puzzling, Perplexing, Misleading, Disconcerting, Obscure, Enigmatic"
+          ],
+          [
+            "Complex",
+            "Consisting of many different and connected parts",
+            "Complicated, Intricate, Involved, Knotty, Convoluted, Tangled, Elaborate"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "14. Prominent (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Dangerous"
+      },
+      {
+        "id": "b",
+        "text": "Crazy"
+      },
+      {
+        "id": "c",
+        "text": "Inconspicuous"
+      },
+      {
+        "id": "d",
+        "text": "Evident"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Prominent means important or famous; standing out so as to be clearly seen. The antonym is 'Inconspicuous'."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Inconspicuous (Correct Answer)",
+            "Not clearly visible or attracting attention; unobtrusive",
+            "Prominent, Conspicuous, Salient, Striking, Noticeable, Distinct, Renowned"
+          ],
+          [
+            "Dangerous",
+            "Able or likely to cause harm or injury",
+            "Safe, Harmless, Secure, Protected, Beneficial, Innocent, Salvific"
+          ],
+          [
+            "Crazy",
+            "Mad, especially as manifested in wild or aggressive behavior",
+            "Sane, Lucid, Rational, Reasonable, Sensible, Balanced, Sober"
+          ],
+          [
+            "Evident",
+            "Clearly seen or understood; obvious",
+            "Concealed, Hidden, Obscure, Latent, Imperceptible, Masked, Unseen"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "15. Apparent (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Obvious"
+      },
+      {
+        "id": "b",
+        "text": "Actual"
+      },
+      {
+        "id": "c",
+        "text": "Evident"
+      },
+      {
+        "id": "d",
+        "text": "Hidden"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Apparent means clearly visible, manifest, or understood. Its antonym is 'Hidden'."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Hidden (Correct Answer)",
+            "Kept out of sight; concealed or secret",
+            "Apparent, Manifest, Visible, Evident, Conspicuous, Unmasked, Obvious"
+          ],
+          [
+            "Obvious",
+            "Easily perceived or understood; self-evident",
+            "Unclear, Ambiguous, Indistinct, Obscure, Latent, Veiled, Subtle"
+          ],
+          [
+            "Actual",
+            "Existing in fact; typically as contrasted with what is intended or believed",
+            "Fictitious, Imaginary, Hypothetical, Potential, Nominal, Illusory, Theoretical"
+          ],
+          [
+            "Evident",
+            "Plain or obvious; clearly seen",
+            "Cryptic, Mysterious, Concealed, Inaudible, Unnoticeable, Disguised, Secret"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "O",
+    "question_type": "standard",
+    "content_json": {
+      "text": "16. Opaque (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Intelligible"
+      },
+      {
+        "id": "b",
+        "text": "Transient"
+      },
+      {
+        "id": "c",
+        "text": "Volatile"
+      },
+      {
+        "id": "d",
+        "text": "Conventional"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Opaque figuratively means difficult or impossible to understand. The appropriate antonym is 'Intelligible' (capable of being understood)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Intelligible (Correct Answer)",
+            "Able to be understood; comprehensible and lucid",
+            "Opaque, Incomprehensible, Obscure, Cryptic, Baffling, Abstruse, Unintelligible"
+          ],
+          [
+            "Transient",
+            "Lasting only for a short time; impermanent",
+            "Permanent, Enduring, Perpetual, Lasting, Eternal, Chronic, Constant"
+          ],
+          [
+            "Volatile",
+            "Liable to change rapidly and unpredictably, especially for the worse",
+            "Stable, Steady, Constant, Predictable, Calm, Firm, Immutable"
+          ],
+          [
+            "Conventional",
+            "Based on or in accordance with what is generally done or believed",
+            "Unconventional, Radical, Novel, Eccentric, Bohemian, Bizarre, Unusual"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "17. Eloquent (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Impotent"
+      },
+      {
+        "id": "b",
+        "text": "Modest"
+      },
+      {
+        "id": "c",
+        "text": "Humble"
+      },
+      {
+        "id": "d",
+        "text": "Crucial"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Eloquent describes fluent or persuasive speaking/writing, carrying expressive power. In this context, 'Impotent' (powerless/lacking efficacy or forceful expression) serves as its antonym."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Impotent (Correct Answer)",
+            "Unable to take effective action; powerless or ineffective",
+            "Eloquent, Powerful, Forceful, Potent, Influential, Vigorous, Effective"
+          ],
+          [
+            "Modest",
+            "Unassuming in the estimation of one's abilities or achievements",
+            "Arrogant, Haughty, Conceited, Bumptious, Boastful, Presumptuous, Vain"
+          ],
+          [
+            "Humble",
+            "Having or showing a modest or low estimate of one's importance",
+            "Imperious, Overweening, Supercilious, Proud, Lordly, Domineering, Snobbish"
+          ],
+          [
+            "Crucial",
+            "Decisive or critical, especially in the success or failure of something",
+            "Insignificant, Minor, Trivial, Inconsequential, Unimportant, Petty, Negligible"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "D",
+    "question_type": "standard",
+    "content_json": {
+      "text": "18. distinct (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Vague"
+      },
+      {
+        "id": "b",
+        "text": "Critical"
+      },
+      {
+        "id": "c",
+        "text": "Prior"
+      },
+      {
+        "id": "d",
+        "text": "Terrible"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Distinct means recognizably different in nature; clearly noticeable. Its antonym is 'Vague' (indistinct, unclear)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Vague (Correct Answer)",
+            "Of uncertain, indefinite, or unclear character or meaning",
+            "Distinct, Clear, Precise, Sharp, Explicit, Well-defined, Palpable"
+          ],
+          [
+            "Critical",
+            "Expressing adverse or disapproving comments or judgment; crucial",
+            "Complimentary, Approving, Commendatory, Flattering, Laudatory, Mild, Trivial"
+          ],
+          [
+            "Prior",
+            "Existing or coming before in time, order, or importance",
+            "Subsequent, Later, Following, Succeeding, Ensuing, Posterior, Eventual"
+          ],
+          [
+            "Terrible",
+            "Extremely bad, serious, or of low quality",
+            "Wonderful, Excellent, Pleasant, Superb, Delightful, Splendid, Grand"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Profuse (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Meagre"
+      },
+      {
+        "id": "b",
+        "text": "Abundant"
+      },
+      {
+        "id": "c",
+        "text": "Limited"
+      },
+      {
+        "id": "d",
+        "text": "Consistent"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Profuse means exuberantly plentiful; abundant in amount. The correct synonym is 'Abundant'."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Abundant (Correct Answer)",
+            "Existing or available in large quantities; plentiful",
+            "Profuse, Copious, Plentiful, Ample, Bountiful, Luxuriant, Opulent"
+          ],
+          [
+            "Meagre",
+            "Lacking in quantity or quality; lean or scanty",
+            "Scanty, Sparse, Exiguous, Paltry, Insufficient, Inadequate, Deficient"
+          ],
+          [
+            "Limited",
+            "Restricted in size, amount, or extent",
+            "Restricted, Finite, Capped, Bounded, Constrained, Narrow, Circumscribed"
+          ],
+          [
+            "Consistent",
+            "Acting or done in the same way over time",
+            "Steady, Constant, Uniform, Invariable, Regular, Congruent, Reliable"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "M",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Meagre (Ant.)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Regional"
+      },
+      {
+        "id": "b",
+        "text": "Racial"
+      },
+      {
+        "id": "c",
+        "text": "Stupid"
+      },
+      {
+        "id": "d",
+        "text": "Generous"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Meagre means deficient in quantity, fullness, or extent; meager amounts. Its opposite in quantity or distribution is 'Generous' (ample or bountiful)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Generous (Correct Answer)",
+            "Larger or more plentiful than is usual or necessary; bountiful",
+            "Meagre, Scanty, Stingy, Paltry, Exiguous, Miserly, Sparse"
+          ],
+          [
+            "Regional",
+            "Relating to or characteristic of a region",
+            "Global, Universal, Worldwide, National, Cosmopolitan, General, Broad"
+          ],
+          [
+            "Racial",
+            "Relating to the major groupings into which humankind is divided",
+            "Universal, Non-sectarian, Human, Common, Ecumenical, Collective, Integrated"
+          ],
+          [
+            "Stupid",
+            "Lacking intelligence or common sense",
+            "Intelligent, Brilliant, Astute, Clever, Sagacious, Brainy, Sharp"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Copious (Ant.)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Galore"
+      },
+      {
+        "id": "b",
+        "text": "Enough"
+      },
+      {
+        "id": "c",
+        "text": "Umpteen"
+      },
+      {
+        "id": "d",
+        "text": "Meagre"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Copious means abundant in supply or quantity. Its antonym is 'Meagre' (sparse or scanty)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Meagre (Correct Answer)",
+            "Lacking in quantity or richness; deficient",
+            "Copious, Abundant, Profuse, Ample, Plentiful, Bountiful, Voluminous"
+          ],
+          [
+            "Galore",
+            "In abundance",
+            "Scarce, Sparse, Rare, Lacking, Deficient, Inadequate, Dearth"
+          ],
+          [
+            "Enough",
+            "As much or as many as required",
+            "Insufficient, Deficient, Inadequate, Incomplete, Short, Wanting, Lacking"
+          ],
+          [
+            "Umpteen",
+            "Very many; indefinitely numerous",
+            "Few, Handful, Scarce, Limited, Rare, Finite, Paltry"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Exiguous (Ant.)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Civilised"
+      },
+      {
+        "id": "b",
+        "text": "Miserable"
+      },
+      {
+        "id": "c",
+        "text": "Plentiful"
+      },
+      {
+        "id": "d",
+        "text": "Sparse"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Exiguous means very small in size or amount; scanty. Its antonym is 'Plentiful' (abundant)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Plentiful (Correct Answer)",
+            "Existing in or yielding great abundance",
+            "Exiguous, Scanty, Meagre, Sparse, Deficient, Paltry, Dearth"
+          ],
+          [
+            "Civilised",
+            "Polite, well-mannered, or culturally advanced",
+            "Barbaric, Savage, Boorish, Unrefined, Primitive, Coarse, Uncivilized"
+          ],
+          [
+            "Miserable",
+            "Wretchedly unhappy, uncomfortable, or pitiable",
+            "Joyful, Cheerful, Blissful, Fortunate, Happy, Delighted, Prosperous"
+          ],
+          [
+            "Sparse",
+            "Thinly dispersed or scattered; scanty",
+            "Dense, Crowded, Abundant, Thick, Prolific, Profuse, Swarming"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Scanty (Ant.)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Divine"
+      },
+      {
+        "id": "b",
+        "text": "Meagre"
+      },
+      {
+        "id": "c",
+        "text": "Abundant"
+      },
+      {
+        "id": "d",
+        "text": "Buoyant"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Scanty means small or insufficient in quantity or amount. Its antonym is 'Abundant'."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Abundant (Correct Answer)",
+            "Available in large and sufficient quantities",
+            "Scanty, Meagre, Insufficient, Sparse, Exiguous, Deficient, Dearth"
+          ],
+          [
+            "Divine",
+            "Of, from, or like God or a god; excellent or delightful",
+            "Mundane, Terrestrial, Infernal, Diabolical, Earthly, Ordinary, Vile"
+          ],
+          [
+            "Meagre",
+            "Lacking in fullness or quantity",
+            "Plentiful, Opulent, Bountiful, Generous, Voluminous, Ample, Copious"
+          ],
+          [
+            "Buoyant",
+            "Able or apt to stay afloat or rise to the top; cheerful",
+            "Depressed, Despondent, Heavy, Sinking, Downcast, Gloomy, Morose"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Adequate (Ant.)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Unfit"
+      },
+      {
+        "id": "b",
+        "text": "Sufficient"
+      },
+      {
+        "id": "c",
+        "text": "Inept"
+      },
+      {
+        "id": "d",
+        "text": "Scarce"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Adequate means satisfactory or acceptable in amount or quality. In the context of quantity, its antonym is 'Scarce' (insufficient/short in supply)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Scarce (Correct Answer)",
+            "Insufficient for the demand; rare or scant",
+            "Adequate, Abundant, Plentiful, Copious, Sufficient, Ample, Bountiful"
+          ],
+          [
+            "Unfit",
+            "Not of the necessary quality or condition to meet requirements",
+            "Suitable, Fit, Qualified, Capable, Competent, Adapted, Proper"
+          ],
+          [
+            "Sufficient",
+            "Enough to meet the needs of a situation or proposed end",
+            "Inadequate, Lacking, Insufficient, Short, Wanting, Deficient, Incomplete"
+          ],
+          [
+            "Inept",
+            "Having or showing no skill; clumsy",
+            "Adept, Skillful, Deft, Adroit, Competent, Dexterous, Capable"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Sparse (Ant.)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Thin"
+      },
+      {
+        "id": "b",
+        "text": "Scant"
+      },
+      {
+        "id": "c",
+        "text": "Plentiful"
+      },
+      {
+        "id": "d",
+        "text": "Meagre"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Sparse means thinly dispersed or scattered; scanty. Its antonym is 'Plentiful'."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Plentiful (Correct Answer)",
+            "Existing in or yielding great quantities; abundant",
+            "Sparse, Thin, Scant, Meagre, Exiguous, Scattered, Dearth"
+          ],
+          [
+            "Thin",
+            "Having little extent from one surface to its opposite; sparse",
+            "Thick, Dense, Heavy, Solid, Broad, Fat, Compact"
+          ],
+          [
+            "Scant",
+            "Barely amounting to a specified quantity; meager",
+            "Abundant, Copious, Lavish, Generous, Extensive, Ample, Profuse"
+          ],
+          [
+            "Meagre",
+            "Deficient in amount, quality, or extent",
+            "Opulent, Bountiful, Voluminous, Plenteous, Large, Rich, Flourishing"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "L",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Lavish (Ant.)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Unique"
+      },
+      {
+        "id": "b",
+        "text": "Stylish"
+      },
+      {
+        "id": "c",
+        "text": "Devoid"
+      },
+      {
+        "id": "d",
+        "text": "Luxurious"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Lavish means sumptuously rich, elaborate, or luxurious; overflowing. Its opposite is 'Devoid' (entirely lacking or free from)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Devoid (Correct Answer)",
+            "Entirely lacking or empty of something",
+            "Lavish, Full, Abundant, Replete, Teeming, Filled, Laden"
+          ],
+          [
+            "Unique",
+            "Being the only one of its kind; unlike anything else",
+            "Common, Ordinary, Standard, Typical, Conventional, Ubiquitous, Familiar"
+          ],
+          [
+            "Stylish",
+            "Conforming to fashionable standards",
+            "Shabby, Drab, Dowdy, Outdated, Clumsy, Slovenly, Unattractive"
+          ],
+          [
+            "Luxurious",
+            "Extremely comfortable, elegant, or enjoyable, especially in an expensive way",
+            "Austere, Spartan, Ascetic, Simple, Plain, Meagre, Modest"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "9. Paltry (Ant.)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Substantial"
+      },
+      {
+        "id": "b",
+        "text": "Basic"
+      },
+      {
+        "id": "c",
+        "text": "Deficient"
+      },
+      {
+        "id": "d",
+        "text": "Key"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Paltry means small, meager, or trivial in amount. Its antonym is 'Substantial' (of considerable importance, size, or worth)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Substantial (Correct Answer)",
+            "Of considerable importance, size, or value; solid and ample",
+            "Paltry, Insignificant, Trivial, Meagre, Petty, Negligible, Minimal"
+          ],
+          [
+            "Basic",
+            "Forming an essential foundation or starting point",
+            "Advanced, Secondary, Complex, Elaborate, Superfluous, Derivative, Sophisticated"
+          ],
+          [
+            "Deficient",
+            "Not having enough of a specified quality or ingredient",
+            "Sufficient, Ample, Plentiful, Complete, Adequate, Flawless, Abundant"
+          ],
+          [
+            "Key",
+            "Of paramount or crucial importance",
+            "Minor, Peripheral, Incidental, Secondary, Subsidiary, Marginal, Trivial"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "10. Restricted (Ant.)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Copious"
+      },
+      {
+        "id": "b",
+        "text": "Circumscribed"
+      },
+      {
+        "id": "c",
+        "text": "Capped"
+      },
+      {
+        "id": "d",
+        "text": "Finite"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Restricted means limited in extent, quantity, or scope. Its antonym is 'Copious' (profuse and abundant)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Copious (Correct Answer)",
+            "Yielding or containing plenty; abundant in supply",
+            "Restricted, Limited, Scanty, Meagre, Constrained, Finite, Narrow"
+          ],
+          [
+            "Circumscribed",
+            "Restricted within limits; confined",
+            "Unrestricted, Limitless, Boundless, Open, Free, Infinite, Unfettered"
+          ],
+          [
+            "Capped",
+            "Provided with a maximum limit; restricted",
+            "Uncapped, Unbounded, Unlimited, Open-ended, Free, Infinite, Unchecked"
+          ],
+          [
+            "Finite",
+            "Having limits or bounds",
+            "Infinite, Endless, Boundless, Limitless, Perpetual, Measureless, Vast"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "D",
+    "question_type": "standard",
+    "content_json": {
+      "text": "11. Deficiency (Ant.)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Glitch"
+      },
+      {
+        "id": "b",
+        "text": "Dearth"
+      },
+      {
+        "id": "c",
+        "text": "Excess"
+      },
+      {
+        "id": "d",
+        "text": "Snag"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Deficiency means a lack or shortage of something. Its antonym is Excess."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Excess (Correct Answer)",
+            "An amount that is more than necessary",
+            "Deficiency, Shortage, Dearth, Deficit, Paucity, Lack, Scarcity"
+          ],
+          [
+            "Glitch",
+            "A sudden temporary malfunction",
+            "Perfection, Flawlessness, Success, Smoothness, Order, Solution, Regularity"
+          ],
+          [
+            "Dearth",
+            "A scarcity or lack",
+            "Abundance, Surfeit, Plethora, Profusion, Surplus, Plenty, Glut"
+          ],
+          [
+            "Snag",
+            "An unexpected obstacle or drawback",
+            "Advantage, Asset, Facilitator, Blessing, Benefit, Smoothness, Breeze"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "12. Absence (Ant.)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Vanity"
+      },
+      {
+        "id": "b",
+        "text": "Surfeit"
+      },
+      {
+        "id": "c",
+        "text": "Dearth"
+      },
+      {
+        "id": "d",
+        "text": "Privation"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Absence means non-existence or total lack. Its antonym is Surfeit (an excessive amount)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Surfeit (Correct Answer)",
+            "An excessive amount of something",
+            "Absence, Dearth, Scarcity, Deficiency, Lack, Want, Shortage"
+          ],
+          [
+            "Vanity",
+            "Excessive pride in one's appearance or achievements",
+            "Humility, Modesty, Self-effacement, Meekness, Simplicity, Lowliness, Reticence"
+          ],
+          [
+            "Dearth",
+            "A lack or deficiency of something",
+            "Surplus, Overflow, Plethora, Wealth, Bountifulness, Plenty, Excess"
+          ],
+          [
+            "Privation",
+            "A state in which essentials are lacking",
+            "Opulence, Luxury, Comfort, Affluence, Abundance, Wealth, Prosperity"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "13. Petty (Ant.)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Big"
+      },
+      {
+        "id": "b",
+        "text": "Dull"
+      },
+      {
+        "id": "c",
+        "text": "Light"
+      },
+      {
+        "id": "d",
+        "text": "Quick"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Petty means trivial or of little importance. Its direct antonym is Big."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Big (Correct Answer)",
+            "Of considerable size, scale, or importance",
+            "Petty, Small, Trivial, Minor, Insignificant, Microscopic, Diminutive"
+          ],
+          [
+            "Dull",
+            "Lacking interest, excitement, or sharpness",
+            "Bright, Vivid, Sharp, Exciting, Keen, Animated, Interesting"
+          ],
+          [
+            "Light",
+            "Of little weight or illuminated",
+            "Heavy, Weighty, Onerous, Burdensome, Dark, Gloomy, Severe"
+          ],
+          [
+            "Quick",
+            "Moving fast or taking short time",
+            "Slow, Sluggish, Plodding, Dilatory, Languid, Gradual, Inactive"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "14. Copious (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Galore"
+      },
+      {
+        "id": "b",
+        "text": "Empty"
+      },
+      {
+        "id": "c",
+        "text": "Unsparing"
+      },
+      {
+        "id": "d",
+        "text": "Meagre"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Copious means abundant in supply. Galore means in great abundance, making it the synonym."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Galore (Correct Answer)",
+            "In abundance or plentiful numbers",
+            "Copious, Abundant, Plentiful, Bountiful, Profuse, Ample, Teeming"
+          ],
+          [
+            "Empty",
+            "Containing nothing; vacant",
+            "Vacant, Hollow, Void, Bare, Uninhabited, Cleared, Desolate"
+          ],
+          [
+            "Unsparing",
+            "Given without holding back; also severe",
+            "Relentless, Severe, Harsh, Merciless, Generous, Lavish, Unrestrained"
+          ],
+          [
+            "Meagre",
+            "Lacking in quantity or quality",
+            "Sparse, Inadequate, Scanty, Exiguous, Paltry, Insufficient, Lean"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "15. Paucity (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Vanity"
+      },
+      {
+        "id": "b",
+        "text": "Surfeit"
+      },
+      {
+        "id": "c",
+        "text": "Dearth"
+      },
+      {
+        "id": "d",
+        "text": "Ample"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Paucity means the presence of something in only small or insufficient amounts; scarcity. The synonym is Dearth."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Dearth (Correct Answer)",
+            "A scarcity or lack of something",
+            "Paucity, Scarcity, Shortage, Deficiency, Insufficiency, Deficit, Meagreness"
+          ],
+          [
+            "Vanity",
+            "Excessive pride in one's appearance or achievements",
+            "Conceit, Haughtiness, Arrogance, Egotism, Narcissism, Presumption, Pride"
+          ],
+          [
+            "Surfeit",
+            "An excessive amount of something",
+            "Excess, Superabundance, Plethora, Surplus, Glut, Overkill, Profusion"
+          ],
+          [
+            "Ample",
+            "Enough or more than enough; plentiful",
+            "Plentiful, Abundant, Copious, Sizable, Generous, Substantial, Spacious"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "16. Ample (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Entertain"
+      },
+      {
+        "id": "b",
+        "text": "Sample"
+      },
+      {
+        "id": "c",
+        "text": "Sufficient"
+      },
+      {
+        "id": "d",
+        "text": "Temple"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Ample means enough or more than enough; plentiful. The synonym is Sufficient."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Sufficient (Correct Answer)",
+            "Enough to meet needs; adequate",
+            "Ample, Adequate, Plentiful, Copious, Satisfactory, Abundant, Commensurate"
+          ],
+          [
+            "Entertain",
+            "Provide amusement or hospitality",
+            "Amuse, Divert, Delight, Charm, Cheer, Solace, Regale"
+          ],
+          [
+            "Sample",
+            "A small specimen showing the whole",
+            "Specimen, Example, Prototype, Excerpt, Cross-section, Instance, Representation"
+          ],
+          [
+            "Temple",
+            "A building devoted to worship",
+            "Sanctuary, Shrine, Pagoda, Fane, Tabernacle, Chapel, Church"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "17. Abound (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Flourish"
+      },
+      {
+        "id": "b",
+        "text": "Succeed"
+      },
+      {
+        "id": "c",
+        "text": "Adequate"
+      },
+      {
+        "id": "d",
+        "text": "Increase"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Abound means to exist in large numbers; to thrive. The matching synonym is Flourish."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Flourish (Correct Answer)",
+            "Grow or develop in a healthy, vigorous way",
+            "Abound, Thrive, Prosper, Burgeon, Bloom, Proliferate, Teem"
+          ],
+          [
+            "Succeed",
+            "Achieve the desired outcome",
+            "Triumph, Prevail, Prosper, Overcome, Attain, Flourish, Win"
+          ],
+          [
+            "Adequate",
+            "Satisfactory or acceptable in quality",
+            "Sufficient, Competent, Acceptable, Enough, Decent, Tolerable, Commensurate"
+          ],
+          [
+            "Increase",
+            "Make or become greater in size or degree",
+            "Augment, Escalate, Expand, Magnify, Elevate, Enhance, Multiply"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "18. Rampant(Ant.)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Minimal"
+      },
+      {
+        "id": "b",
+        "text": "Aplenty"
+      },
+      {
+        "id": "c",
+        "text": "Plentiful"
+      },
+      {
+        "id": "d",
+        "text": "Fertile"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Rampant means spreading unchecked and flourishing. Its antonym is Minimal."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Minimal (Correct Answer)",
+            "Of a minimum amount or degree",
+            "Rampant, Uncontrolled, Widespread, Pervasive, Excessive, Maximum, Extensive"
+          ],
+          [
+            "Aplenty",
+            "In abundance",
+            "Scant, Rare, Scarce, Lacking, Bare, Meagre, Insufficient"
+          ],
+          [
+            "Plentiful",
+            "Existing in great quantities",
+            "Sparse, Deficient, Inadequate, Dearth, Exiguous, Scanty, Limited"
+          ],
+          [
+            "Fertile",
+            "Capable of producing abundant crops or ideas",
+            "Barren, Sterile, Infertile, Arid, Unproductive, Fruitless, Infecund"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  }
+]

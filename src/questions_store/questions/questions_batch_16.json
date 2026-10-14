@@ -1,0 +1,3302 @@
+[
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Piquant (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Pungent"
+      },
+      {
+        "id": "b",
+        "text": "Interesting"
+      },
+      {
+        "id": "c",
+        "text": "Bland"
+      },
+      {
+        "id": "d",
+        "text": "Peppery"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Piquant means having a pleasantly sharp taste or appetizing flavor. Its antonym must denote lacking strong flavor; tasteless or bland. The antonym is Bland."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Bland (Correct Answer)",
+            "Lacking strong features or characteristics and therefore uninteresting or tasteless",
+            "Piquant, Spicy, Peppery, Tangy, Zesty, Pungent, Sharp"
+          ],
+          [
+            "Pungent",
+            "Having a sharply strong taste or smell",
+            "Mild, Bland, Insipid, Soothing, Dull, Subtle, Light"
+          ],
+          [
+            "Interesting",
+            "Arousing curiosity or interest; holding the attention",
+            "Boring, Tedious, Dull, Monotonous, Uninteresting, Tiresome, Wearisome"
+          ],
+          [
+            "Peppery",
+            "Tasting of or resembling pepper; pungent or spicy",
+            "Mild, Sweet, Bland, Insipid, Tasteless, Gentle, Soft"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "D",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Delectable (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Luscious"
+      },
+      {
+        "id": "b",
+        "text": "Horrible"
+      },
+      {
+        "id": "c",
+        "text": "Unpleasant"
+      },
+      {
+        "id": "d",
+        "text": "Offensive"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Delectable means of food or drink delicious or appetizing; luscious. The synonym is Luscious."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Luscious (Correct Answer)",
+            "Having a pleasingly rich, sweet taste; delicious",
+            "Delectable, Delicious, Tasty, Palatable, Savory, Toothsome, Scrumptious"
+          ],
+          [
+            "Horrible",
+            "Causing or likely to cause horror; shocking or repulsive",
+            "Dreadful, Awful, Terrible, Appalling, Frightful, Gruesome, Ghastly"
+          ],
+          [
+            "Unpleasant",
+            "Causing discomfort, unhappiness, or revulsion",
+            "Disagreeable, Nasty, Obnoxious, Repulsive, Grating, Offensive, Odious"
+          ],
+          [
+            "Offensive",
+            "Causing someone to feel deeply hurt, upset, or angry",
+            "Insulting, Rude, Derogatory, Disparaging, Abusive, Contemptuous, Insolent"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Palatable (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Insipid"
+      },
+      {
+        "id": "b",
+        "text": "Dramatic"
+      },
+      {
+        "id": "c",
+        "text": "Odd"
+      },
+      {
+        "id": "d",
+        "text": "Significant"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Palatable means pleasant to taste; acceptable or satisfactory. Its antonym must denote lacking flavor or interest; insipid. The antonym is Insipid."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Insipid (Correct Answer)",
+            "Lacking flavor or vigor; dull and tasteless",
+            "Palatable, Tasty, Delicious, Appetizing, Flavorful, Savory, Luscious"
+          ],
+          [
+            "Dramatic",
+            "Relating to drama or the performance of drama; exciting",
+            "Mundane, Boring, Ordinary, Dull, Uneventful, Routine, Commonplace"
+          ],
+          [
+            "Odd",
+            "Different from what is usual or expected; strange",
+            "Normal, Regular, Typical, Common, Ordinary, Conventional, Standard"
+          ],
+          [
+            "Significant",
+            "Sufficiently great or important to be worthy of attention",
+            "Insignificant, Trivial, Negligible, Minor, Petty, Meaningless, Minor"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "B",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Bland (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Active"
+      },
+      {
+        "id": "b",
+        "text": "Charming"
+      },
+      {
+        "id": "c",
+        "text": "Colourful"
+      },
+      {
+        "id": "d",
+        "text": "Tasteless"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Bland means lacking strong features or characteristics and therefore uninteresting or tasteless. The synonym is Tasteless."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Tasteless (Correct Answer)",
+            "Lacking flavor; insipid and bland",
+            "Bland, Insipid, Flavorless, Unflavored, Dull, Mild, Vapid"
+          ],
+          [
+            "Active",
+            "Engaging or ready to engage in physically energetic pursuits",
+            "Energetic, Dynamic, Vigorous, Spry, Lively, Agile, Animated"
+          ],
+          [
+            "Charming",
+            "Pleasant or attractive",
+            "Delightful, Pleasing, Engaging, Captivating, Winning, Enchanting, Alluring"
+          ],
+          [
+            "Colourful",
+            "Having much or varied color; lively and exciting",
+            "Vivid, Bright, Brilliant, Radiant, Vibrant, Gay, Picturesque"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "U",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Unsavoury (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Cheerful"
+      },
+      {
+        "id": "b",
+        "text": "Speedy"
+      },
+      {
+        "id": "c",
+        "text": "Peppery"
+      },
+      {
+        "id": "d",
+        "text": "Durable"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Unsavoury means disagreeable and unappetizing in taste, smell, or character. Its antonym in taste is Peppery (piquant, pungent, and sharp). The antonym is Peppery."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Peppery (Correct Answer)",
+            "Having a sharp, pungent, and appetizing flavor",
+            "Unsavoury, Tasteless, Insipid, Bland, Dull, Unpalatable, Nauseating"
+          ],
+          [
+            "Cheerful",
+            "Noticeably happy and optimistic",
+            "Gloomy, Melancholy, Morose, Glum, Depressed, Woeful, Somber"
+          ],
+          [
+            "Speedy",
+            "Done or occurring quickly",
+            "Slow, Sluggish, Plodding, Tardy, Delayed, Dilatory, Languid"
+          ],
+          [
+            "Durable",
+            "Able to withstand wear, pressure, or damage",
+            "Fragile, Perishable, Delicate, Weak, Flimsy, Fleeting, Ephemeral"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "T",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Tasty(ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Supreme"
+      },
+      {
+        "id": "b",
+        "text": "Transient"
+      },
+      {
+        "id": "c",
+        "text": "Hollow"
+      },
+      {
+        "id": "d",
+        "text": "Insipid"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Tasty means having a pleasant, distinct flavor. Its antonym must denote lacking flavor or vigor; insipid. The antonym is Insipid."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Insipid (Correct Answer)",
+            "Lacking flavor, taste, or vigor",
+            "Tasty, Delicious, Delectable, Palatable, Appetizing, Flavorful, Savory"
+          ],
+          [
+            "Supreme",
+            "Highest in rank or authority",
+            "Lowly, Subordinate, Inferior, Minor, Humble, Secondary, Negligible"
+          ],
+          [
+            "Transient",
+            "Lasting only for a short time; impermanent",
+            "Permanent, Enduring, Perpetual, Lasting, Eternal, Chronic, Constant"
+          ],
+          [
+            "Hollow",
+            "Having a hole or empty space inside",
+            "Solid, Filled, Dense, Substantial, Firm, Heavy, Compact"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Insipid (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Immense"
+      },
+      {
+        "id": "b",
+        "text": "Delectable"
+      },
+      {
+        "id": "c",
+        "text": "Opaque"
+      },
+      {
+        "id": "d",
+        "text": "Explicit"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Insipid means lacking flavor. Its antonym must denote highly pleasing to the taste; delectable. The antonym is Delectable."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Delectable (Correct Answer)",
+            "Delicious, delightful, and highly pleasant to taste",
+            "Insipid, Tasteless, Bland, Flavorless, Vapid, Dull, Unpalatable"
+          ],
+          [
+            "Immense",
+            "Extremely large or great, especially in scale or degree",
+            "Tiny, Minute, Miniature, Little, Small, Microscopic, Petite"
+          ],
+          [
+            "Opaque",
+            "Not able to be seen through; not transparent",
+            "Transparent, Translucent, Clear, Crystalline, Lucid, See-through, Glassy"
+          ],
+          [
+            "Explicit",
+            "Stated clearly and in detail, leaving no room for confusion or doubt",
+            "Vague, Implicit, Ambiguous, Obscure, Cryptic, Indistinct, Unclear"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "D",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Dull (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Unintelligent"
+      },
+      {
+        "id": "b",
+        "text": "Exciting"
+      },
+      {
+        "id": "c",
+        "text": "Disagreeable"
+      },
+      {
+        "id": "d",
+        "text": "Simple"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Dull means lacking interest or excitement. Its antonym must denote causing great enthusiasm and eagerness; exciting. The antonym is Exciting."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Exciting (Correct Answer)",
+            "Causing great enthusiasm and eagerness; stimulating",
+            "Dull, Boring, Monotonous, Tedious, Tiresome, Dry, Pedestrian"
+          ],
+          [
+            "Unintelligent",
+            "Not showing or having good judgment or intelligence",
+            "Smart, Clever, Intelligent, Bright, Astute, Wise, Quick-witted"
+          ],
+          [
+            "Disagreeable",
+            "Unpleasant or unenjoyable",
+            "Agreeable, Pleasant, Delightful, Charming, Enjoyable, Amiable, Lovely"
+          ],
+          [
+            "Simple",
+            "Easily understood or done; basic",
+            "Complex, Intricate, Complicated, Convoluted, Elaborate, Knotty, Byzantine"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "T",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Transient (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Transform"
+      },
+      {
+        "id": "b",
+        "text": "Temporary"
+      },
+      {
+        "id": "c",
+        "text": "Transmit"
+      },
+      {
+        "id": "d",
+        "text": "Trap"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Transient means lasting only for a short time; impermanent or temporary. The synonym is Temporary."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Temporary (Correct Answer)",
+            "Lasting for only a limited period of time; not permanent; transient",
+            "Transient, Ephemeral, Fleeting, Momentary, Fugacious, Transitory, Short-lived"
+          ],
+          [
+            "Transform",
+            "Make a thorough or dramatic change in the form, appearance, or character of",
+            "Convert, Change, Alter, Mutate, Transfigure, Remodel, Revamp"
+          ],
+          [
+            "Transmit",
+            "Cause something to pass on from one place or person to another",
+            "Transfer, Convey, Dispatch, Send, Channel, Relate, Broadcast"
+          ],
+          [
+            "Trap",
+            "Catch an animal or person in a trap or deceptive scheme",
+            "Snare, Capture, Ensnare, Entrap, Corner, Catch, Ambush"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "F",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Fugacious (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Transitory"
+      },
+      {
+        "id": "b",
+        "text": "Lasting"
+      },
+      {
+        "id": "c",
+        "text": "Interim"
+      },
+      {
+        "id": "d",
+        "text": "Momentary"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Fugacious means tending to disappear; fleeting or ephemeral. Its antonym must denote enduring or permanent; lasting. The antonym is Lasting."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Lasting (Correct Answer)",
+            "Enduring or continuing for a long time; permanent",
+            "Fugacious, Transient, Ephemeral, Fleeting, Momentary, Transitory, Evanescent"
+          ],
+          [
+            "Transitory",
+            "Not permanent; temporary",
+            "Permanent, Constant, Perpetual, Enduring, Everlasting, Eternal, Abiding"
+          ],
+          [
+            "Interim",
+            "In or for the intervening period; provisional or temporary",
+            "Permanent, Definitive, Final, Settled, Enduring, Fixed, Established"
+          ],
+          [
+            "Momentary",
+            "Lasting for a very short time; brief",
+            "Permanent, Eternal, Perpetual, Unending, Continuous, Ceaseless, Everlasting"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "F",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Fleeting (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Passing"
+      },
+      {
+        "id": "b",
+        "text": "Brief"
+      },
+      {
+        "id": "c",
+        "text": "Lasting"
+      },
+      {
+        "id": "d",
+        "text": "Feeble"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Fleeting means lasting for a very short time; evanescent or brief. Its antonym must denote enduring or permanent; lasting. The antonym is Lasting."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Lasting (Correct Answer)",
+            "Enduring or continuing for an extended time",
+            "Fleeting, Ephemeral, Transient, Short-lived, Fugacious, Momentary, Passing"
+          ],
+          [
+            "Passing",
+            "Lasting only a short time; brief and transient",
+            "Enduring, Permanent, Long-lived, Stable, Fixed, Perpetual, Unbroken"
+          ],
+          [
+            "Brief",
+            "Of short duration; concise and quick",
+            "Prolonged, Lengthy, Extended, Protracted, Endless, Long, Unending"
+          ],
+          [
+            "Feeble",
+            "Lacking physical strength, especially as a result of age or illness",
+            "Strong, Powerful, Robust, Vigorous, Sturdy, Mighty, Stalwart"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Permanent (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Constant"
+      },
+      {
+        "id": "b",
+        "text": "Stable"
+      },
+      {
+        "id": "c",
+        "text": "Lasting"
+      },
+      {
+        "id": "d",
+        "text": "Temporary"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Permanent means lasting or intended to last or remain unchanged indefinitely. Its antonym must denote lasting for only a limited period of time; temporary. The antonym is Temporary."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Temporary (Correct Answer)",
+            "Lasting for only a limited period of time; not permanent",
+            "Permanent, Perpetual, Everlasting, Eternal, Enduring, Durable, Persistent"
+          ],
+          [
+            "Constant",
+            "Occurring continuously over a period of time",
+            "Intermittent, Sporadic, Fitful, Occasional, Variable, Unstable, Capricious"
+          ],
+          [
+            "Stable",
+            "Not likely to change or fail; firmly established",
+            "Unstable, Volatile, Wobbly, Insecure, Precarious, Frail, Shaky"
+          ],
+          [
+            "Lasting",
+            "Enduring or continuing for a long time",
+            "Fleeting, Transient, Ephemeral, Fugacious, Momentary, Passing, Brief"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Eternal (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Balanced"
+      },
+      {
+        "id": "b",
+        "text": "Limited"
+      },
+      {
+        "id": "c",
+        "text": "Faithful"
+      },
+      {
+        "id": "d",
+        "text": "Everlasting"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Eternal means lasting or existing forever; without end or beginning; everlasting. The synonym is Everlasting."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Everlasting (Correct Answer)",
+            "Lasting forever or a very long time; eternal",
+            "Eternal, Perpetual, Immortal, Infinite, Endless, Abiding, Indestructible"
+          ],
+          [
+            "Balanced",
+            "Taking everything into account; fairly judged or presented",
+            "Fair, Equitable, Impartial, Symmetrical, Proportionate, Level, Even"
+          ],
+          [
+            "Limited",
+            "Restricted in size, amount, or extent; few, small, or short",
+            "Restricted, Finite, Constrained, Bounded, Narrow, Controlled, Minimal"
+          ],
+          [
+            "Faithful",
+            "Remaining loyal and steadfast",
+            "Loyal, Constant, True, Devoted, Dependable, Staunch, Trustworthy"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Caves like Ajanta lie in (perpetual) darkness. (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Permanent"
+      },
+      {
+        "id": "b",
+        "text": "Extreme"
+      },
+      {
+        "id": "c",
+        "text": "Brief"
+      },
+      {
+        "id": "d",
+        "text": "Huge"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Perpetual means never ending or changing; permanent and continuous. The synonym is Permanent."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Permanent (Correct Answer)",
+            "Lasting or remaining unchanged indefinitely; perpetual",
+            "Perpetual, Everlasting, Eternal, Enduring, Persistent, Unending, Ceaseless"
+          ],
+          [
+            "Extreme",
+            "Reaching a high or the highest degree; very severe",
+            "Utmost, Radical, Acute, Ultimate, Fierce, Drastic, Intense"
+          ],
+          [
+            "Brief",
+            "Of short duration; not lasting long",
+            "Short, Fleeting, Momentary, Transient, Ephemeral, Quick, Passing"
+          ],
+          [
+            "Huge",
+            "Extremely large; enormous",
+            "Colossal, Immense, Vast, Massive, Gigantic, Monumental, Mammoth"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Everlasting (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Eternal"
+      },
+      {
+        "id": "b",
+        "text": "Transient"
+      },
+      {
+        "id": "c",
+        "text": "Fatuous"
+      },
+      {
+        "id": "d",
+        "text": "Misled"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Everlasting means lasting forever or a very long time. Its antonym must denote lasting only for a short time; transient. The antonym is Transient."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Transient (Correct Answer)",
+            "Lasting only for a short time; impermanent and fleeting",
+            "Everlasting, Eternal, Perpetual, Immortal, Endless, Permanent, Durable"
+          ],
+          [
+            "Eternal",
+            "Lasting or existing forever",
+            "Ephemeral, Transient, Momentary, Fleeting, Short-lived, Transitory, Passing"
+          ],
+          [
+            "Fatuous",
+            "Silly and pointless; foolish",
+            "Sensible, Wise, Sagacious, Prudent, Judicious, Astute, Shrewd"
+          ],
+          [
+            "Misled",
+            "Cause someone to have a wrong idea or impression",
+            "Guided, Directed, Informed, Advised, Enlightened, Led, Instructed"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Evanescent (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Momentary"
+      },
+      {
+        "id": "b",
+        "text": "Limited"
+      },
+      {
+        "id": "c",
+        "text": "Perennial"
+      },
+      {
+        "id": "d",
+        "text": "Transitory"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Evanescent means soon passing out of sight, memory, or existence; quickly fading or vanishing. Its antonym must denote lasting or existing for a long or infinite time; perennial. The antonym is Perennial."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Perennial (Correct Answer)",
+            "Lasting or existing for a long or apparently infinite time; enduringly perpetual",
+            "Evanescent, Fleeting, Ephemeral, Transient, Fugacious, Momentary, Transitory"
+          ],
+          [
+            "Momentary",
+            "Lasting for a very short time; brief",
+            "Everlasting, Perpetual, Eternal, Permanent, Long-lived, Abiding, Persistent"
+          ],
+          [
+            "Limited",
+            "Restricted in size, amount, or extent",
+            "Boundless, Infinite, Limitless, Unbounded, Immense, Endless, Vast"
+          ],
+          [
+            "Transitory",
+            "Not permanent; temporary",
+            "Permanent, Enduring, Constant, Immutable, Perpetual, Everlasting, Eternal"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "L",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Loyalty (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Faithfulness"
+      },
+      {
+        "id": "b",
+        "text": "Pleasure"
+      },
+      {
+        "id": "c",
+        "text": "Dislike"
+      },
+      {
+        "id": "d",
+        "text": "Hatred"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Loyalty means the quality of being loyal; faithfulness and allegiance. The synonym is Faithfulness."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Faithfulness (Correct Answer)",
+            "The quality of being faithful and loyal; fidelity",
+            "Loyalty, Fidelity, Devotion, Allegiance, Dedication, Fealty, Constancy"
+          ],
+          [
+            "Pleasure",
+            "A feeling of happy satisfaction and enjoyment",
+            "Delight, Joy, Satisfaction, Gladness, Happiness, Amusement, Contentment"
+          ],
+          [
+            "Dislike",
+            "A feeling of distaste or hostility",
+            "Aversion, Distaste, Antipathy, Animosity, Disfavor, Disinclination, Loathing"
+          ],
+          [
+            "Hatred",
+            "Intense dislike or ill will",
+            "Enmity, Animous, Abhorrence, Detestation, Odium, Malice, Spite"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Renegade (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Fugitive"
+      },
+      {
+        "id": "b",
+        "text": "Leader"
+      },
+      {
+        "id": "c",
+        "text": "Criminal"
+      },
+      {
+        "id": "d",
+        "text": "Follower"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "A renegade is a person who deserts and betrays an organization, country, or set of principles. Its antonym is Follower (a loyal adherent or disciple). The antonym is Follower."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Follower (Correct Answer)",
+            "An adherent or devotee of a person, cause, or belief; loyal supporter",
+            "Renegade, Traitor, Turncoat, Deserter, Defector, Betrayer, Apostate"
+          ],
+          [
+            "Fugitive",
+            "A person who has escaped from captivity or is in hiding",
+            "Captive, Prisoner, Inmate, Hostage, Incarcerated, Detainee, Resident"
+          ],
+          [
+            "Leader",
+            "The person who leads or commands a group, organization, or country",
+            "Subordinate, Follower, Underling, Henchman, Disciple, Servant, Minion"
+          ],
+          [
+            "Criminal",
+            "A person who has committed a crime",
+            "Law-abiding, Innocent, Saint, Paragon, Honest citizen, Upright person, Protector"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "F",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Fidelity(ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Disloyalty"
+      },
+      {
+        "id": "b",
+        "text": "Homage"
+      },
+      {
+        "id": "c",
+        "text": "Commitment"
+      },
+      {
+        "id": "d",
+        "text": "Devotion"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Fidelity means faithfulness to a person, cause, or belief, demonstrated by continuing loyalty and support. Its antonym is Disloyalty. The antonym is Disloyalty."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Disloyalty (Correct Answer)",
+            "The state of being disloyal; faithlessness or betrayal",
+            "Fidelity, Loyalty, Faithfulness, Allegiance, Devotion, Fealty, Constancy"
+          ],
+          [
+            "Homage",
+            "Special honor or respect shown publicly",
+            "Disrespect, Scorn, Contempt, Derision, Mockery, Disdain, Slight"
+          ],
+          [
+            "Commitment",
+            "The state or quality of being dedicated to a cause or activity",
+            "Apathy, Indifference, Vacillation, Hesitation, Reluctance, Infidelity, Wavering"
+          ],
+          [
+            "Devotion",
+            "Love, loyalty, or enthusiasm for a person or activity",
+            "Indifference, Apathy, Coldness, Detachment, Aloofness, Hatred, Disregard"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Allegiance(syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Fugacious"
+      },
+      {
+        "id": "b",
+        "text": "Charge"
+      },
+      {
+        "id": "c",
+        "text": "Obeisance"
+      },
+      {
+        "id": "d",
+        "text": "Variance"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Allegiance means loyalty or commitment of a subordinate to a superior or of an individual to a group or cause; homage or obeisance. The synonym is Obeisance."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Obeisance (Correct Answer)",
+            "Deferential respect or homage; acknowledgment of allegiance",
+            "Allegiance, Homage, Fealty, Loyalty, Respect, Deference, Fidelity"
+          ],
+          [
+            "Fugacious",
+            "Tending to disappear; fleeting",
+            "Transient, Ephemeral, Fleeting, Momentary, Transitory, Passing, Short-lived"
+          ],
+          [
+            "Charge",
+            "Demand an amount as a price from someone for a service; or accuse formally",
+            "Indict, Accuse, Inculpate, Impeach, Arraign, Blame, Attack"
+          ],
+          [
+            "Variance",
+            "The fact or quality of being different, divergent, or inconsistent",
+            "Difference, Discrepancy, Disparity, Divergence, Deviation, Variation, Contrast"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "F",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Fealty (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Fallacious"
+      },
+      {
+        "id": "b",
+        "text": "Rapacious"
+      },
+      {
+        "id": "c",
+        "text": "Steadfastness"
+      },
+      {
+        "id": "d",
+        "text": "Enmity"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Fealty means a feudal tenant's or subject's sworn loyalty to a lord; faithfulness and steadfastness. The synonym is Steadfastness."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Steadfastness (Correct Answer)",
+            "The quality of being resolutely firm and unwavering; fidelity",
+            "Fealty, Loyalty, Allegiance, Faithfulness, Fidelity, Devotion, Constancy"
+          ],
+          [
+            "Fallacious",
+            "Based on a mistaken belief or unsound reasoning",
+            "Erroneous, Flawed, Illogical, Untrue, Spurious, Misleading, Deceptive"
+          ],
+          [
+            "Rapacious",
+            "Aggressively greedy or grasping",
+            "Greedy, Avaricious, Covetous, Predatory, Gluttonous, Edacious, Voracious"
+          ],
+          [
+            "Enmity",
+            "The state or feeling of being actively opposed or hostile to someone",
+            "Hostility, Antagonism, Animosity, Antipathy, Hatred, Malice, Rancor"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Constancy (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Amicable"
+      },
+      {
+        "id": "b",
+        "text": "Respect"
+      },
+      {
+        "id": "c",
+        "text": "Treason"
+      },
+      {
+        "id": "d",
+        "text": "Fidelity"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Constancy means the quality of being faithful and dependable. Its antonym must denote the crime of betraying one's country or allegiance; treason. The antonym is Treason."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Treason (Correct Answer)",
+            "The crime of betraying one's country or sovereign; betrayal of trust",
+            "Constancy, Loyalty, Fidelity, Allegiance, Faithfulness, Fealty, Devotion"
+          ],
+          [
+            "Amicable",
+            "Having a spirit of friendliness; without serious disagreement",
+            "Hostile, Unfriendly, Antagonistic, Combative, Belligerent, Contentious, Aggressive"
+          ],
+          [
+            "Respect",
+            "A feeling of deep admiration for someone or something elicited by their abilities",
+            "Contempt, Disdain, Disrespect, Scorn, Derision, Disregard, Insolence"
+          ],
+          [
+            "Fidelity",
+            "Faithfulness to a person, cause, or belief",
+            "Infidelity, Faithlessness, Treachery, Disloyalty, Perfidy, Betrayal, Inconstancy"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Perfidy (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Faithfulness"
+      },
+      {
+        "id": "b",
+        "text": "Languid"
+      },
+      {
+        "id": "c",
+        "text": "Cranky"
+      },
+      {
+        "id": "d",
+        "text": "Fictitious"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Perfidy means deceitfulness and untrustworthiness. Its antonym must denote continuing loyalty and support; faithfulness. The antonym is Faithfulness."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Faithfulness (Correct Answer)",
+            "The quality of being faithful and loyal; trustworthiness",
+            "Perfidy, Treachery, Betrayal, Disloyalty, Deceit, Treason, Infidelity"
+          ],
+          [
+            "Languid",
+            "Displaying a disinclination for physical exertion or effort; slow and relaxed",
+            "Energetic, Active, Vigorous, Dynamic, Brisk, Spirited, Spry"
+          ],
+          [
+            "Cranky",
+            "Bad-tempered, irritable, or eccentric",
+            "Good-natured, Cheerful, Affable, Pleasant, Sweet, Easygoing, Patient"
+          ],
+          [
+            "Fictitious",
+            "Not real or true; being imaginary or fabricated",
+            "Factual, Real, True, Genuine, Authentic, Proven, Established"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "Q",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Quisling (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Sedition"
+      },
+      {
+        "id": "b",
+        "text": "Lacking"
+      },
+      {
+        "id": "c",
+        "text": "Caustic"
+      },
+      {
+        "id": "d",
+        "text": "Follower"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "A quisling is a traitor who collaborates with an enemy force occupying their country, embodying betrayal and sedition. The synonym is Sedition."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Sedition (Correct Answer)",
+            "Conduct or speech inciting people to rebel against the authority; treasonous betrayal",
+            "Quisling, Treason, Perfidy, Subversion, Disloyalty, Insubordination, Treachery"
+          ],
+          [
+            "Lacking",
+            "Not available or in short supply; deficient in something",
+            "Deficient, Missing, Wanting, Short, Scarce, Deprived, Bereft"
+          ],
+          [
+            "Caustic",
+            "Sarcastic in a scathing and bitter way; corrosive",
+            "Corrosive, Mordant, Scathing, Abrasive, Sarcastic, Acerbic, Trenchant"
+          ],
+          [
+            "Follower",
+            "An adherent or devotee of a person, cause, or activity",
+            "Adherent, Disciple, Supporter, Devotee, Fan, Partisan, Voter"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "O",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Overture (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Slander"
+      },
+      {
+        "id": "b",
+        "text": "Conclusion"
+      },
+      {
+        "id": "c",
+        "text": "Preamble"
+      },
+      {
+        "id": "d",
+        "text": "Finish"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Overture means an introductory part of something, or a preliminary approach; preamble. The synonym is Preamble."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Preamble (Correct Answer)",
+            "A preliminary or preparatory statement; an introduction",
+            "Overture, Prelude, Preface, Prologue, Introduction, Foreword, Induction"
+          ],
+          [
+            "Slander",
+            "The action or crime of making a false spoken statement damaging to a person's reputation",
+            "Defamation, Calumny, Libel, Aspersion, Vilification, Smear, Denigration"
+          ],
+          [
+            "Conclusion",
+            "The end or finish of an event or process",
+            "End, Finale, Close, Completion, Termination, Windup, Cessation"
+          ],
+          [
+            "Finish",
+            "Bring a task or activity to an end; complete",
+            "Conclude, End, Complete, Finalize, Terminate, Wrap up, Cease"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Prelude (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Seclude"
+      },
+      {
+        "id": "b",
+        "text": "Occlude"
+      },
+      {
+        "id": "c",
+        "text": "Preface"
+      },
+      {
+        "id": "d",
+        "text": "Prank"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Prelude means an action or event serving as an introduction to something more important; preface. The synonym is Preface."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Preface (Correct Answer)",
+            "An introduction to a book, typically stating its subject and scope; prelude",
+            "Prelude, Foreword, Prologue, Introduction, Preamble, Overture, Proem"
+          ],
+          [
+            "Seclude",
+            "Keep someone away from other people; isolate",
+            "Isolate, Segregate, Cloister, Separate, Quarantine, Confine, Withdraw"
+          ],
+          [
+            "Occlude",
+            "Stop, close up, or obstruct an opening, orifice, or passage",
+            "Block, Obstruct, Clog, Close, Shut, Seal, Choke"
+          ],
+          [
+            "Prank",
+            "A practical joke or mischievous act",
+            "Trick, Hoax, Antics, Practical joke, Capers, Frolic, Mischief"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "F",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Foreword (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Reward"
+      },
+      {
+        "id": "b",
+        "text": "Ahead"
+      },
+      {
+        "id": "c",
+        "text": "Prelude"
+      },
+      {
+        "id": "d",
+        "text": "Epilogue"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Foreword means a short introduction to a book, typically by a person other than the author; prelude or preface. The synonym is Prelude."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Prelude (Correct Answer)",
+            "An introductory event, text, or piece of music; foreword",
+            "Foreword, Preface, Prologue, Introduction, Preamble, Overture, Frontispiece"
+          ],
+          [
+            "Reward",
+            "A thing given in recognition of service, effort, or achievement",
+            "Prize, Bounty, Premium, Award, Remuneration, Recompense, Compensation"
+          ],
+          [
+            "Ahead",
+            "Further forward in space or time; in the lead",
+            "In front, Forward, Advanced, In advance, Before, Leading, Forward-looking"
+          ],
+          [
+            "Epilogue",
+            "A section or speech at the end of a book or play that serves as a comment on or conclusion",
+            "Afterword, Postscript, Conclusion, Coda, Follow-up, Supplement, Finale"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Induction (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Introduction"
+      },
+      {
+        "id": "b",
+        "text": "Culmination"
+      },
+      {
+        "id": "c",
+        "text": "Presage"
+      },
+      {
+        "id": "d",
+        "text": "Inspection"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Induction means the action or process of inducting someone to a post or organization; an introduction or initiation. The synonym is Introduction."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Introduction (Correct Answer)",
+            "The action of introducing something; formal presentation or induction",
+            "Induction, Initiation, Inception, Installation, Inauguration, Admission, Investiture"
+          ],
+          [
+            "Culmination",
+            "The highest or climactic point of something, especially as attained after a long time",
+            "Climax, Peak, Pinnacle, Zenith, Apex, Summit, Height"
+          ],
+          [
+            "Presage",
+            "Be a sign or warning that something bad will happen",
+            "Omen, Portend, Augur, Forebode, Foreshadow, Predict, Herald"
+          ],
+          [
+            "Inspection",
+            "Careful examination or scrutiny",
+            "Examination, Scrutiny, Check, Investigation, Audit, Survey, Probe"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Amiss (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Impeccable"
+      },
+      {
+        "id": "b",
+        "text": "Marred"
+      },
+      {
+        "id": "c",
+        "text": "Careless"
+      },
+      {
+        "id": "d",
+        "text": "Vitiated"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Amiss means not quite right; inappropriate or out of order. Its antonym must denote in accordance with the highest standards; faultless or impeccable. The antonym is Impeccable."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Impeccable (Correct Answer)",
+            "In accordance with the highest standards; faultless and completely correct",
+            "Amiss, Faulty, Defective, Wrong, Flawed, Awry, Blemished"
+          ],
+          [
+            "Marred",
+            "Impaired the appearance or quality of; spoiled",
+            "Flawless, Pristine, Immaculate, Perfect, Unspoiled, Sound, Intact"
+          ],
+          [
+            "Careless",
+            "Not giving sufficient attention or thought to avoiding harm or errors",
+            "Careful, Meticulous, Conscientious, Painstaking, Prudent, Wary, Vigilant"
+          ],
+          [
+            "Vitiated",
+            "Spoiled or impaired the quality or efficiency of",
+            "Pure, Sound, Intact, Healthy, Undefiled, Restored, Valid"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Perfect (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Troublesome"
+      },
+      {
+        "id": "b",
+        "text": "Limited"
+      },
+      {
+        "id": "c",
+        "text": "Seamless"
+      },
+      {
+        "id": "d",
+        "text": "Laughable"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Perfect means having all the required or desirable elements, qualities, or characteristics; flawless and seamless. The synonym is Seamless."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Seamless (Correct Answer)",
+            "Smooth and continuous, with no apparent gaps or flaws; perfect",
+            "Perfect, Flawless, Impeccable, Spotless, Faultless, Pristine, Immaculate"
+          ],
+          [
+            "Troublesome",
+            "Causing difficulty or annoyance",
+            "Bothersome, Vexatious, Irksome, Annoying, Pestiferous, Trying, Difficult"
+          ],
+          [
+            "Limited",
+            "Restricted in size, amount, or extent",
+            "Restricted, Finite, Constrained, Bounded, Defined, Narrow, Minimal"
+          ],
+          [
+            "Laughable",
+            "So ludicrous as to be amusing; ridiculous",
+            "Ludicrous, Ridiculous, Absurd, Preposterous, Comical, Risible, Farce"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Complete (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Plentiful"
+      },
+      {
+        "id": "b",
+        "text": "Bulky"
+      },
+      {
+        "id": "c",
+        "text": "Partial"
+      },
+      {
+        "id": "d",
+        "text": "Vacant"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Complete means having all the necessary or appropriate parts. Its antonym must denote existing only in part; incomplete or partial. The antonym is Partial."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Partial (Correct Answer)",
+            "Existing only in part; incomplete",
+            "Complete, Whole, Total, Full, Comprehensive, Exhaustive, Entire"
+          ],
+          [
+            "Plentiful",
+            "Existing in or yielding great quantities; abundant",
+            "Scarce, Rare, Sparse, Meager, Scant, Deficient, Lacking"
+          ],
+          [
+            "Bulky",
+            "Taking up much space, typically through being large and awkward",
+            "Compact, Tiny, Slim, Slender, Petite, Small, Manageable"
+          ],
+          [
+            "Vacant",
+            "Not filled; unoccupied, or having or showing no intelligence",
+            "Occupied, Full, Inhabited, Crowded, Busy, Packed, Filled"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "D",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4.  Defective (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Perfect"
+      },
+      {
+        "id": "b",
+        "text": "Banter"
+      },
+      {
+        "id": "c",
+        "text": "Faulty"
+      },
+      {
+        "id": "d",
+        "text": "Vicious"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Defective means imperfect or faulty. The synonym is Faulty."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Faulty (Correct Answer)",
+            "Working badly or unreliably because of imperfections; defective",
+            "Defective, Flawed, Imperfect, Damaged, Broken, Blemished, Impaired"
+          ],
+          [
+            "Perfect",
+            "Having all the required or desirable qualities; flawless",
+            "Flawless, Faultless, Impeccable, Immaculate, Spotless, Pure, Exemplary"
+          ],
+          [
+            "Banter",
+            "The playful and friendly exchange of teasing remarks",
+            "Raillery, Badinage, Teasing, Chaff, Jesting, Repartee, Ribbing"
+          ],
+          [
+            "Vicious",
+            "Deliberately cruel or violent",
+            "Cruel, Brutal, Savage, Fierce, Malicious, Heinous, Vile"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "F",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Flawless (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Tainted"
+      },
+      {
+        "id": "b",
+        "text": "Awry"
+      },
+      {
+        "id": "c",
+        "text": "Inappropriate"
+      },
+      {
+        "id": "d",
+        "text": "Impeccable"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Flawless means without any blemishes or imperfections; perfect or impeccable. The synonym is Impeccable."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Impeccable (Correct Answer)",
+            "In accordance with the highest standards; faultless and flawless",
+            "Flawless, Faultless, Spotless, Pristine, Immaculate, Perfect, Unblemished"
+          ],
+          [
+            "Tainted",
+            "Contaminated or polluted; corrupted",
+            "Polluted, Contaminated, Sullied, Impure, Corrupted, Spoiled, Blemished"
+          ],
+          [
+            "Awry",
+            "Away from the usual or expected course; amiss",
+            "Amiss, Askew, Crooked, Wrong, Out of order, Lopsided, Skewed"
+          ],
+          [
+            "Inappropriate",
+            "Not suitable or proper in the circumstances",
+            "Unsuitable, Inapt, Unfitting, Improper, Inadvisable, Ill-suited, Incongruous"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Ravenous (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Starved"
+      },
+      {
+        "id": "b",
+        "text": "Satiated"
+      },
+      {
+        "id": "c",
+        "text": "Full"
+      },
+      {
+        "id": "d",
+        "text": "Content"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Ravenous means extremely hungry; famished or starved. The synonym is Starved."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Starved (Correct Answer)",
+            "Suffering or dying from hunger; extremely ravenous",
+            "Ravenous, Famished, Voracious, Hungry, Esurient, Edacious, Gluttonous"
+          ],
+          [
+            "Satiated",
+            "Satisfied to the full; having satiation",
+            "Full, Glutted, Gorged, Satisfied, Surfeited, Sated, Replete"
+          ],
+          [
+            "Full",
+            "Containing or holding as much or as many as possible",
+            "Filled, Replete, Packed, Crowded, Crammed, Brimful, Sated"
+          ],
+          [
+            "Content",
+            "In a state of peaceful happiness; satisfied",
+            "Satisfied, Pleased, Gratified, Serene, Cheerful, At ease, Fulfilled"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Insatiable (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Fulfilled"
+      },
+      {
+        "id": "b",
+        "text": "Greedy"
+      },
+      {
+        "id": "c",
+        "text": "Urgent"
+      },
+      {
+        "id": "d",
+        "text": "Insistent"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Insatiable means impossible to satisfy. Its antonym must denote satisfied or made fully content; fulfilled. The antonym is Fulfilled."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Fulfilled (Correct Answer)",
+            "Satisfied or happy because of fully realized desires",
+            "Insatiable, Unquenchable, Greedy, Voracious, Ravenous, Rapacious, Edacious"
+          ],
+          [
+            "Greedy",
+            "Having or showing an intense and selfish desire for wealth or food",
+            "Generous, Contented, Selfless, Altruistic, Munificent, Charitable, Philanthropic"
+          ],
+          [
+            "Urgent",
+            "Requiring immediate action or attention",
+            "Trivial, Inconsequential, Unimportant, Casual, Optional, Minor, Leisurely"
+          ],
+          [
+            "Insistent",
+            "Demanding or insisting on something, not allowing refusal",
+            "Hesitant, Reluctant, Yielding, Accommodating, Submissive, Passive, Diffident"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "V",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Voracious (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Restrained"
+      },
+      {
+        "id": "b",
+        "text": "Greedy"
+      },
+      {
+        "id": "c",
+        "text": "Truthful"
+      },
+      {
+        "id": "d",
+        "text": "Moderate"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Voracious means wanting or devouring great quantities of food; exceedingly eager or greedy. The synonym is Greedy."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Greedy (Correct Answer)",
+            "Having an excessive desire or appetite for something; voracious",
+            "Voracious, Ravenous, Rapacious, Edacious, Gluttonous, Avaricious, Covetous"
+          ],
+          [
+            "Restrained",
+            "Characterized by reserve or moderation; unemotional or dispassionate",
+            "Controlled, Moderate, Tempered, Disciplined, Subdued, Sober, Measured"
+          ],
+          [
+            "Truthful",
+            "Telling or expressing the truth; honest",
+            "Honest, Sincere, Candid, Frank, Veracious, Forthright, Trustworthy"
+          ],
+          [
+            "Moderate",
+            "Average in amount, intensity, quality, or degree",
+            "Temperate, Reasonable, Modest, Balanced, Measured, Controlled, Mild"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Edacious (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Sagacious"
+      },
+      {
+        "id": "b",
+        "text": "Gluttonous"
+      },
+      {
+        "id": "c",
+        "text": "Insolvent"
+      },
+      {
+        "id": "d",
+        "text": "Satiated"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Edacious means of or relating to eating, or voracious and devouring; gluttonous. The synonym is Gluttonous."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Gluttonous (Correct Answer)",
+            "Excessively greedy in eating or drinking; edacious",
+            "Edacious, Voracious, Ravenous, Rapacious, Devouring, Greedy, Insatiable"
+          ],
+          [
+            "Sagacious",
+            "Having or showing keen mental discernment and good judgment",
+            "Wise, Judicious, Astute, Sapient, Prudent, Discerning, Shrewd"
+          ],
+          [
+            "Insolvent",
+            "Unable to pay debts owed",
+            "Bankrupt, Penniless, Broke, Ruined, Impoverished, Indigent, Destitute"
+          ],
+          [
+            "Satiated",
+            "Satisfied to the full",
+            "Sated, Replete, Full, Gorged, Surfeited, Glutted, Content"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "G",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Generous (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Selfish"
+      },
+      {
+        "id": "b",
+        "text": "Liberal"
+      },
+      {
+        "id": "c",
+        "text": "Free"
+      },
+      {
+        "id": "d",
+        "text": "Selfless"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Generous means showing a readiness to give more of something than is strictly necessary. Its antonym must denote lacking consideration for other people; selfish. The antonym is Selfish."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Selfish (Correct Answer)",
+            "Lacking consideration for others; concerned chiefly with one's own profit or pleasure",
+            "Generous, Charitable, Magnanimous, Munificent, Altruistic, Selfless, Benevolent"
+          ],
+          [
+            "Liberal",
+            "Willing to respect different behavior; or giving freely",
+            "Miserly, Stingy, Parsimonious, Mean, Illiberal, Bigoted, Narrow-minded"
+          ],
+          [
+            "Free",
+            "Not under the control of another; or without cost",
+            "Bound, Captive, Confined, Enslaved, Costly, Restricted, Dependent"
+          ],
+          [
+            "Selfless",
+            "Concerned more with the needs and wishes of others than with one's own",
+            "Selfish, Greedy, Egoistic, Self-centered, Self-serving, Narcissistic, Inconsiderate"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Avaricious (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Comfortable"
+      },
+      {
+        "id": "b",
+        "text": "Dissatisfied"
+      },
+      {
+        "id": "c",
+        "text": "Thankful"
+      },
+      {
+        "id": "d",
+        "text": "Pleased"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Avaricious means having or showing an extreme greed for wealth or material gain; constantly craving more and dissatisfied with what one has. The synonym is Dissatisfied."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Dissatisfied (Correct Answer)",
+            "Not content or happy with one's circumstances; constantly grasping and avaricious",
+            "Avaricious, Covetous, Greedy, Rapacious, Grasping, Insatiable, Discontented"
+          ],
+          [
+            "Comfortable",
+            "Providing physical ease and relaxation",
+            "Pleasant, Cozy, Relaxing, Restful, Snug, Commodious, Homely"
+          ],
+          [
+            "Thankful",
+            "Expressing gratitude and relief",
+            "Grateful, Appreciative, Obliged, Indebted, Pleased, Glad, Relieved"
+          ],
+          [
+            "Pleased",
+            "Feeling or showing pleasure and satisfaction",
+            "Satisfied, Content, Delighted, Glad, Happy, Gratified, Joyful"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Covetous (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Contented"
+      },
+      {
+        "id": "b",
+        "text": "Rapacious"
+      },
+      {
+        "id": "c",
+        "text": "Gracious"
+      },
+      {
+        "id": "d",
+        "text": "Pugnacious"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Covetous means having or showing a great desire to possess something belonging to someone else; greedy. Its antonym must denote feeling or expressing happiness and satisfaction; contented. The antonym is Contented."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Contented (Correct Answer)",
+            "Feeling or expressing happiness and satisfaction with one's possession",
+            "Covetous, Greedy, Avaricious, Rapacious, Grasping, Voracious, Insatiable"
+          ],
+          [
+            "Rapacious",
+            "Aggressively greedy or grasping",
+            "Generous, Contented, Charitable, Benevolent, Munificent, Satisfied, Mild"
+          ],
+          [
+            "Gracious",
+            "Courteous, kind, and pleasant",
+            "Rude, Impolite, Boorish, Discourteous, Harsh, Uncivil, Churlish"
+          ],
+          [
+            "Pugnacious",
+            "Eager or quick to argue, quarrel, or fight",
+            "Peaceable, Friendly, Amicable, Conciliatory, Mild, Pacifist, Gentle"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Contented (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Comfortable"
+      },
+      {
+        "id": "b",
+        "text": "Dissatisfied"
+      },
+      {
+        "id": "c",
+        "text": "Thankful"
+      },
+      {
+        "id": "d",
+        "text": "Pleased"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Contented means happy and at ease. Its antonym must denote not content or happy with one's situation; dissatisfied. The antonym is Dissatisfied."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Dissatisfied (Correct Answer)",
+            "Not content or happy with something; discontented",
+            "Contented, Satisfied, Pleased, Content, Fulfilled, Happy, Gratified"
+          ],
+          [
+            "Comfortable",
+            "Providing physical ease and relaxation",
+            "Uncomfortable, Unpleasant, Awkward, Painful, Harsh, Rigid, Cramped"
+          ],
+          [
+            "Thankful",
+            "Expressing gratitude and relief",
+            "Ungrateful, Unthankful, Resentful, Bitter, Critical, Dissatisfied, Displeased"
+          ],
+          [
+            "Pleased",
+            "Feeling or showing pleasure and satisfaction",
+            "Displeased, Unhappy, Annoyed, Irritated, Upset, Disgruntled, Cross"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "9. Esurient (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Lenient"
+      },
+      {
+        "id": "b",
+        "text": "Selfless"
+      },
+      {
+        "id": "c",
+        "text": "True"
+      },
+      {
+        "id": "d",
+        "text": "Precious"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Esurient means hungry or greedy. Its antonym must denote concerned more with the needs of others than one's greedy desires; selfless. The antonym is Selfless."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Selfless (Correct Answer)",
+            "Concerned more with the needs and wishes of others; altruistic and generous",
+            "Esurient, Greedy, Avaricious, Covetous, Rapacious, Voracious, Gluttonous"
+          ],
+          [
+            "Lenient",
+            "More merciful or tolerant than expected",
+            "Severe, Strict, Stern, Harsh, Rigorous, Stringent, Draconian"
+          ],
+          [
+            "True",
+            "In accordance with fact or reality",
+            "False, Untrue, Erroneous, Flawed, Fake, Bogus, Spurious"
+          ],
+          [
+            "Precious",
+            "Of great value; not to be wasted",
+            "Worthless, Cheap, Valueless, Common, Trivial, Paltry, Base"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "O",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Obliterate (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Construct"
+      },
+      {
+        "id": "b",
+        "text": "Erase"
+      },
+      {
+        "id": "c",
+        "text": "Assist"
+      },
+      {
+        "id": "d",
+        "text": "Create"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Obliterate means destroy utterly; wipe out or erase completely. The synonym is Erase."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Erase (Correct Answer)",
+            "Rub out or remove all traces of; obliterate",
+            "Obliterate, Expunge, Annihilate, Destroy, Exterminate, Eradicate, Wipe out"
+          ],
+          [
+            "Construct",
+            "Build or erect something",
+            "Build, Erect, Fabricate, Assemble, Create, Manufacture, Form"
+          ],
+          [
+            "Assist",
+            "Help someone, typically by doing a share of the work",
+            "Help, Aid, Support, Back, Facilitate, Encourage, Abet"
+          ],
+          [
+            "Create",
+            "Bring something into existence",
+            "Produce, Generate, Make, Build, Originate, Form, Compose"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Expunge (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Draw"
+      },
+      {
+        "id": "b",
+        "text": "Extirpate"
+      },
+      {
+        "id": "c",
+        "text": "Omit"
+      },
+      {
+        "id": "d",
+        "text": "Add"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Expunge means obliterate or remove completely. Its antonym must denote producing an image or marking by tracing lines; draw. The antonym is Draw."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Draw (Correct Answer)",
+            "Produce a picture or mark by tracing lines; create rather than wipe out",
+            "Expunge, Erase, Obliterate, Delete, Extirpate, Wipe out, Cancel"
+          ],
+          [
+            "Extirpate",
+            "Root out and destroy completely",
+            "Plant, Sow, Establish, Cultivate, Nurture, Foster, Harbor"
+          ],
+          [
+            "Omit",
+            "Leave out or exclude someone or something",
+            "Include, Insert, Add, Introduce, Incorporate, Enter, Feature"
+          ],
+          [
+            "Add",
+            "Join something to something else so as to increase the size, number, or amount",
+            "Subtract, Deduct, Remove, Delete, Detach, Withdraw, Deprive"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "D",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Demolish (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Inferior"
+      },
+      {
+        "id": "b",
+        "text": "Annihilate"
+      },
+      {
+        "id": "c",
+        "text": "Unmethodical"
+      },
+      {
+        "id": "d",
+        "text": "Fabricate"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Demolish means pull or knock down a building; destroy. Its antonym must denote construct or manufacture; fabricate. The antonym is Fabricate."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Fabricate (Correct Answer)",
+            "Construct or manufacture an industrial product; build",
+            "Demolish, Destroy, Raze, Dismantle, Ruin, Annihilate, Wreck"
+          ],
+          [
+            "Inferior",
+            "Lower in rank, status, or quality",
+            "Superior, Supreme, Better, Greater, Higher, Senior, Excellent"
+          ],
+          [
+            "Annihilate",
+            "Destroy utterly; obliterate",
+            "Create, Build, Establish, Construct, Generate, Restore, Preserve"
+          ],
+          [
+            "Unmethodical",
+            "Not systematic; lacking order or method",
+            "Methodical, Systematic, Orderly, Organized, Structured, Disciplined, Regular"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. No one can (exterminate) poverty from this world. (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Secure"
+      },
+      {
+        "id": "b",
+        "text": "Plant"
+      },
+      {
+        "id": "c",
+        "text": "Eradicate"
+      },
+      {
+        "id": "d",
+        "text": "Endure"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Exterminate means destroy completely; eradicate. The synonym is Eradicate."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Eradicate (Correct Answer)",
+            "Destroy completely; put an end to; exterminate",
+            "Exterminate, Annihilate, Obliterate, Extirpate, Root out, Eliminate, Destroy"
+          ],
+          [
+            "Secure",
+            "Certain to remain safe and not exposed to danger",
+            "Safe, Shielded, Defended, Protected, Sound, Impregnable, Guarded"
+          ],
+          [
+            "Plant",
+            "Place a seed or plant in the ground so that it can grow",
+            "Sow, Seed, Embed, Insert, Root, Establish, Set"
+          ],
+          [
+            "Endure",
+            "Suffer something painful or difficult patiently",
+            "Bear, Tolerate, Suffer, Withstand, Sustain, Persist, Abide"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Last week's rain (ravaged) the whole city. (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Retracted"
+      },
+      {
+        "id": "b",
+        "text": "Ruined"
+      },
+      {
+        "id": "c",
+        "text": "Rescinded"
+      },
+      {
+        "id": "d",
+        "text": "Reaffirmed"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Ravaged means severely damaged or devastated; ruined. The synonym is Ruined."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Ruined (Correct Answer)",
+            "Severely damaged, impaired, or devastated; ravaged",
+            "Ravaged, Devastated, Destroyed, Demolished, Wrecked, Shattered, Desolated"
+          ],
+          [
+            "Retracted",
+            "Draw or be drawn back or back in; withdrew a statement",
+            "Withdrew, Recanted, Renounced, Revoked, Disavowed, Cancelled, Reversed"
+          ],
+          [
+            "Rescinded",
+            "Revoked, canceled, or repealed a law or order",
+            "Revoked, Annulled, Countermanded, Repealed, Cancelled, Abolished, Quashed"
+          ],
+          [
+            "Reaffirmed",
+            "State again strongly; assert again",
+            "Restated, Reiterated, Confirmed, Reasserted, Re-endorsed, Maintained, Upheld"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Raze (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Build"
+      },
+      {
+        "id": "b",
+        "text": "Ease"
+      },
+      {
+        "id": "c",
+        "text": "Comfort"
+      },
+      {
+        "id": "d",
+        "text": "Ruin"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Raze means completely destroy a building, town, or other site. Its antonym must denote constructing something; build. The antonym is Build."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Build (Correct Answer)",
+            "Construct something by putting parts or material together; erect",
+            "Raze, Demolish, Destroy, Level, Flatten, Tear down, Dismantle"
+          ],
+          [
+            "Ease",
+            "Absence of difficulty or effort; make less severe",
+            "Worsen, Aggravate, Exacerbate, Complicate, Intensify, Strain, Harden"
+          ],
+          [
+            "Comfort",
+            "A state of physical ease and freedom from pain or constraint",
+            "Discomfort, Distress, Torment, Suffering, Misery, Agony, Pain"
+          ],
+          [
+            "Ruin",
+            "The physical destruction or disintegration of something",
+            "Restore, Reconstruct, Preserve, Mend, Repair, Protect, Maintain"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Abolish (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Eliminate"
+      },
+      {
+        "id": "b",
+        "text": "Establish"
+      },
+      {
+        "id": "c",
+        "text": "Introduce"
+      },
+      {
+        "id": "d",
+        "text": "Continue"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Abolish means formally put an end to a system, practice, or institution; eliminate. The synonym is Eliminate."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Eliminate (Correct Answer)",
+            "Completely remove or get rid of something; eradicate or abolish",
+            "Abolish, Annul, Quash, Eradicate, Extinguish, Terminate, Suppress"
+          ],
+          [
+            "Establish",
+            "Set up an organization, system, or set of rules on a permanent basis",
+            "Found, Institute, Form, Create, Initiate, Set up, Organize"
+          ],
+          [
+            "Introduce",
+            "Bring something into use or operation for the first time",
+            "Institute, Launch, Inaugurate, Pioneer, Present, Unveil, Begin"
+          ],
+          [
+            "Continue",
+            "Persist in an activity or process; carry on",
+            "Persevere, Proceed, Endure, Remain, Maintain, Carry on, Sustain"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Eradicate (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Approve"
+      },
+      {
+        "id": "b",
+        "text": "Magnify"
+      },
+      {
+        "id": "c",
+        "text": "Condense"
+      },
+      {
+        "id": "d",
+        "text": "Uproot"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Eradicate means destroy completely; put an end to; uproot. The synonym is Uproot."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Uproot (Correct Answer)",
+            "Pull a plant with its roots out of the ground; eradicate completely",
+            "Eradicate, Extirpate, Exterminate, Eliminate, Annihilate, Remove, Weed out"
+          ],
+          [
+            "Approve",
+            "Officially agree to or accept as satisfactory",
+            "Sanction, Endorse, Validate, Ratify, Authorize, Commend, Favor"
+          ],
+          [
+            "Magnify",
+            "Make something appear larger than it is",
+            "Enlarge, Amplify, Expand, Augment, Boost, Inflate, Heighten"
+          ],
+          [
+            "Condense",
+            "Make something denser or more concise",
+            "Compress, Abbreviate, Contract, Shorten, Truncate, Compact, Summarize"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  }
+]

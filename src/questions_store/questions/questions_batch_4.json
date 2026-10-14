@@ -1,0 +1,3302 @@
+[
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "10. Enrage (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Show"
+      },
+      {
+        "id": "b",
+        "text": "Outrage"
+      },
+      {
+        "id": "c",
+        "text": "Divert"
+      },
+      {
+        "id": "d",
+        "text": "Lessen"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Enrage means to make someone very angry. The synonym is Outrage."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Outrage (Correct Answer)",
+            "Arouse fierce anger, shock, or indignation",
+            "Enrage, Infuriate, Incense, Madden, Inflame, Provoke, Exasperate"
+          ],
+          [
+            "Show",
+            "Allow or cause to be visible; display",
+            "Exhibit, Display, Manifest, Reveal, Demonstrate, Present, Unveil"
+          ],
+          [
+            "Divert",
+            "Cause someone or something to change course",
+            "Deflect, Reroute, Distract, Turn, Pivot, Deviate, Sidetrack"
+          ],
+          [
+            "Lessen",
+            "Make or become less; diminish",
+            "Decrease, Diminish, Reduce, Abate, Moderate, Curtail, Subside"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "M",
+    "question_type": "standard",
+    "content_json": {
+      "text": "11. Mitigate (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Reform"
+      },
+      {
+        "id": "b",
+        "text": "Gratify"
+      },
+      {
+        "id": "c",
+        "text": "Mend"
+      },
+      {
+        "id": "d",
+        "text": "Aggravate"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Mitigate means make less severe, serious, or painful. In this exercise key, Gratify is given as satisfying/soothing desires to mitigate distress."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Gratify (Correct Answer)",
+            "Give pleasure or satisfy a feeling/need",
+            "Assuage, Placate, Appease, Pacify, Mollify, Content, Please"
+          ],
+          [
+            "Reform",
+            "Make changes in something to improve it",
+            "Improve, Ameliorate, Amend, Rectify, Revamp, Reorganize, Refine"
+          ],
+          [
+            "Mend",
+            "Repair something broken or damaged",
+            "Fix, Patch, Restore, Repair, Heal, Remedy, Correct"
+          ],
+          [
+            "Aggravate",
+            "Make a problem or injury worse or more serious",
+            "Worsen, Exacerbate, Inflame, Intensify, Magnify, Heighten, Irritate"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "12. Soothe (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Move"
+      },
+      {
+        "id": "b",
+        "text": "Pacify"
+      },
+      {
+        "id": "c",
+        "text": "Instigate"
+      },
+      {
+        "id": "d",
+        "text": "Escalate"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Soothe means gently calm someone or relieve pain. Its antonym is Instigate (to stir up or provoke agitation)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Instigate (Correct Answer)",
+            "Incite someone to do something bad; provoke",
+            "Soothe, Pacify, Calm, Appease, Mollify, Placate, Assuage"
+          ],
+          [
+            "Move",
+            "Go in a specified direction or change position",
+            "Freeze, Halt, Stay, Stop, Rest, Stagnate, Settle"
+          ],
+          [
+            "Pacify",
+            "Quell the anger, agitation, or excitement of",
+            "Enrage, Provoke, Inflame, Irritate, Aggravate, Exasperate, Incite"
+          ],
+          [
+            "Escalate",
+            "Increase rapidly or become more intense",
+            "Diminish, Reduce, De-escalate, Weaken, Subside, Ease, Abate"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "13. Agitate (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Dissipate"
+      },
+      {
+        "id": "b",
+        "text": "Understand"
+      },
+      {
+        "id": "c",
+        "text": "Assuage"
+      },
+      {
+        "id": "d",
+        "text": "Question"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Agitate means make someone troubled, nervous, or stir up turmoil. The antonym is Assuage."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Assuage (Correct Answer)",
+            "Make an unpleasant feeling less intense; calm",
+            "Agitate, Ruffle, Provoke, Inflame, Excite, Perturb, Fluster"
+          ],
+          [
+            "Dissipate",
+            "Disappear or cause to disappear; squander",
+            "Accumulate, Amass, Collect, Conserve, Preserve, Hoard, Gather"
+          ],
+          [
+            "Understand",
+            "Perceive the intended meaning or character of",
+            "Misunderstand, Mistake, Misinterpret, Confuse, Confound, Baffle, Misconceive"
+          ],
+          [
+            "Question",
+            "Ask questions of someone or express doubt",
+            "Accept, Believe, Trust, Answer, Reply, Affirm, Confirm"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "14. Aggravate (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Annoy"
+      },
+      {
+        "id": "b",
+        "text": "Mitigate"
+      },
+      {
+        "id": "c",
+        "text": "Enhance"
+      },
+      {
+        "id": "d",
+        "text": "Satisfy"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Aggravate means make a problem worse, or irritate/annoy someone. The synonym is Annoy."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Annoy (Correct Answer)",
+            "Irritate or make someone angry",
+            "Aggravate, Exasperate, Irk, Vex, Nettle, Bother, Churn"
+          ],
+          [
+            "Mitigate",
+            "Make less severe, serious, or painful",
+            "Alleviate, Assuage, Palliate, Relieve, Ease, Temper, Soften"
+          ],
+          [
+            "Enhance",
+            "Intensify, increase, or further improve quality",
+            "Boost, Augment, Elevate, Upgrade, Enrich, Magnify, Amplify"
+          ],
+          [
+            "Satisfy",
+            "Meet the expectations, needs, or desires of",
+            "Content, Gratify, Please, Fulfill, Sate, Quench, Appease"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "15. Exasperate (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Exacerbate"
+      },
+      {
+        "id": "b",
+        "text": "Alleviate"
+      },
+      {
+        "id": "c",
+        "text": "Integrate"
+      },
+      {
+        "id": "d",
+        "text": "Irritate"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Exasperate means irritate and frustrate intensely. The antonym is Alleviate (to relieve, ease, or calm)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Alleviate (Correct Answer)",
+            "Make suffering or problem less severe",
+            "Exasperate, Aggravate, Worsen, Inflame, Intensify, Provoke, Exacerbate"
+          ],
+          [
+            "Exacerbate",
+            "Make a problem or negative feeling worse",
+            "Soothe, Relieve, Mitigate, Calm, Pacify, Assuage, Palliate"
+          ],
+          [
+            "Integrate",
+            "Combine one thing with another to form a whole",
+            "Separate, Divide, Segregate, Detach, Disconnect, Isolate, Disjoin"
+          ],
+          [
+            "Irritate",
+            "Make someone annoyed, impatient, or angry",
+            "Please, Delight, Pacify, Calm, Appease, Soothe, Mollify"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "16. Arouse (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Provoke"
+      },
+      {
+        "id": "b",
+        "text": "Cease"
+      },
+      {
+        "id": "c",
+        "text": "Thrill"
+      },
+      {
+        "id": "d",
+        "text": "Alert"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Arouse means evoke or awaken a feeling, emotion, or response. The synonym is Provoke."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Provoke (Correct Answer)",
+            "Stimulate, elicit, or give rise to a reaction",
+            "Arouse, Incite, Goad, Stir, Agitate, Kindle, Trigger"
+          ],
+          [
+            "Cease",
+            "Bring or come to an end",
+            "Stop, Conclude, Terminate, Halt, Discontinue, End, Desist"
+          ],
+          [
+            "Thrill",
+            "Cause someone to have a sudden feeling of excitement",
+            "Exhilarate, Electrify, Excite, Stimulate, Animate, Enliven, Delight"
+          ],
+          [
+            "Alert",
+            "Warn someone of a possible problem or danger",
+            "Warn, Notify, Forewarn, Apprise, Inform, Caution, Signal"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "G",
+    "question_type": "standard",
+    "content_json": {
+      "text": "17. Goad (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Pacify"
+      },
+      {
+        "id": "b",
+        "text": "Tighten"
+      },
+      {
+        "id": "c",
+        "text": "Inflame"
+      },
+      {
+        "id": "d",
+        "text": "Quote"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Goad means provoke or annoy someone so as to stimulate action. The synonym is Inflame."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Inflame (Correct Answer)",
+            "Provoke or intensify strong feelings; incite",
+            "Goad, Provoke, Incite, Ruffle, Agitate, Foment, Stir"
+          ],
+          [
+            "Pacify",
+            "Quell the anger or excitement of",
+            "Mollify, Assuage, Appease, Placate, Soothe, Tranquilize, Calm"
+          ],
+          [
+            "Tighten",
+            "Make or become tighter or firmer",
+            "Fasten, Secure, Constrict, Clench, Cinch, Compress, Tense"
+          ],
+          [
+            "Quote",
+            "Repeat or copy out a group of words",
+            "Cite, Recite, Extract, Reproduce, Mention, Reference, Name"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "18. Instigate (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Deter"
+      },
+      {
+        "id": "b",
+        "text": "Settle"
+      },
+      {
+        "id": "c",
+        "text": "Rectify"
+      },
+      {
+        "id": "d",
+        "text": "Incite"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Instigate means bring about or initiate an action; incite. The synonym is Incite."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Incite (Correct Answer)",
+            "Encourage or stir up violent or unlawful behavior",
+            "Instigate, Foment, Provoke, Goad, Arouse, Stimulate, Trigger"
+          ],
+          [
+            "Deter",
+            "Discourage someone from doing something",
+            "Dissuade, Prevent, Inhibit, Dishearten, Daunt, Curb, Hinder"
+          ],
+          [
+            "Settle",
+            "Resolve or reach an agreement; establish",
+            "Resolve, Conclude, Reconcile, Decide, Finalize, Fix, Harmonize"
+          ],
+          [
+            "Rectify",
+            "Put something right; correct",
+            "Correct, Amend, Remedy, Reform, Fix, Redress, Repair"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "19. Enraged (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Peaceful"
+      },
+      {
+        "id": "b",
+        "text": "Elated"
+      },
+      {
+        "id": "c",
+        "text": "Fortunate"
+      },
+      {
+        "id": "d",
+        "text": "Furious"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Enraged means very angry; furious. The synonym is Furious."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Furious (Correct Answer)",
+            "Extremely angry; full of fury",
+            "Enraged, Incensed, Infuriated, Wrathful, Irate, Choleric, Seething"
+          ],
+          [
+            "Peaceful",
+            "Free from disturbance; tranquil",
+            "Serene, Calm, Placid, Quiet, Restful, Halcyon, Undisturbed"
+          ],
+          [
+            "Elated",
+            "Ecstatically happy; in high spirits",
+            "Joyful, Ecstatic, Euphoric, Exuberant, Delighted, Overjoyed, Thrilled"
+          ],
+          [
+            "Fortunate",
+            "Favored by or involving good luck",
+            "Lucky, Blessed, Providential, Auspicious, Favored, Happy, Charmed"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "O",
+    "question_type": "standard",
+    "content_json": {
+      "text": "20. Outraged (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Angry"
+      },
+      {
+        "id": "b",
+        "text": "Absurd"
+      },
+      {
+        "id": "c",
+        "text": "Content"
+      },
+      {
+        "id": "d",
+        "text": "Satisfied"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Outraged means fiercely angry and shocked. The synonym is Angry."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Angry (Correct Answer)",
+            "Feeling or showing strong annoyance, displeasure, or hostility",
+            "Outraged, Indignant, Furious, Irate, Cross, Heated, Incensed"
+          ],
+          [
+            "Absurd",
+            "Wildly unreasonable, illogical, or inappropriate",
+            "Ridiculous, Ludicrous, Preposterous, Nonsensical, Bizarre, Irrational, Foolish"
+          ],
+          [
+            "Content",
+            "In a state of peaceful happiness or satisfaction",
+            "Satisfied, Pleased, Gratified, Serene, At ease, Untroubled, Comfortable"
+          ],
+          [
+            "Satisfied",
+            "Pleased because desires or needs have been met",
+            "Fulfilled, Complacent, Cheerful, Contented, Gratified, Pacified, At peace"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "21. Egg on (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Imitate"
+      },
+      {
+        "id": "b",
+        "text": "Appreciate"
+      },
+      {
+        "id": "c",
+        "text": "Desperate"
+      },
+      {
+        "id": "d",
+        "text": "Infuriate"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Egg on means to urge, goad, or provoke someone to act rashly; incite or infuriate. The synonym is Infuriate."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Infuriate (Correct Answer)",
+            "Make someone extremely angry; provoke or goad",
+            "Egg on, Incite, Goad, Provoke, Inflame, Agitate, Exasperate"
+          ],
+          [
+            "Imitate",
+            "Take or follow as a model; copy",
+            "Mimic, Emulate, Simulate, Copy, Echo, Mirror, Parody"
+          ],
+          [
+            "Appreciate",
+            "Recognize the full worth of; be grateful for",
+            "Value, Cherish, Prize, Treasure, Admire, Respect, Acknowledge"
+          ],
+          [
+            "Desperate",
+            "Feeling or showing a hopeless sense that a situation is impossible",
+            "Hopeless, Despairing, Frantic, Reckless, Despondent, Disconsolate, Forlorn"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "22. Provoke (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Hinder"
+      },
+      {
+        "id": "b",
+        "text": "Placate"
+      },
+      {
+        "id": "c",
+        "text": "Enrage"
+      },
+      {
+        "id": "d",
+        "text": "Gratify"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Provoke means stimulate or give rise to anger or indignation. The synonym is Enrage."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Enrage (Correct Answer)",
+            "Make someone intensely angry",
+            "Provoke, Infuriate, Incense, Outrage, Inflame, Irritate, Goad"
+          ],
+          [
+            "Hinder",
+            "Create difficulties for someone or something, resulting in delay",
+            "Impede, Obstruct, Inhibit, Thwart, Block, Check, Curtail"
+          ],
+          [
+            "Placate",
+            "Make someone less angry or hostile",
+            "Pacify, Conciliate, Appease, Assuage, Mollify, Soothe, Propitiate"
+          ],
+          [
+            "Gratify",
+            "Give pleasure or satisfaction to",
+            "Content, Delight, Please, Sate, Fulfill, Gladden, Satisfy"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "23. Ignite (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Light"
+      },
+      {
+        "id": "b",
+        "text": "Burn"
+      },
+      {
+        "id": "c",
+        "text": "Kindle"
+      },
+      {
+        "id": "d",
+        "text": "Sedate"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Ignite means catch fire, or arouse intense passions. The antonym is Sedate (to calm, soothe, or quiet)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Sedate (Correct Answer)",
+            "Calm, dignified, or unhurried; quiet down",
+            "Ignite, Kindle, Inflame, Provoke, Arouse, Incite, Stir"
+          ],
+          [
+            "Light",
+            "Provide with light or ignite a fire",
+            "Extinguish, Douse, Darken, Quench, Smother, Snuff, Dim"
+          ],
+          [
+            "Burn",
+            "Undergo combustion or be destroyed by fire",
+            "Freeze, Extinguish, Quench, Cool, Douse, Smother, Preserve"
+          ],
+          [
+            "Kindle",
+            "Light or set on fire; arouse emotion",
+            "Extinguish, Quench, Douse, Stifle, Dampen, Suppress, Smother"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "T",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Turmoil (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Peace"
+      },
+      {
+        "id": "b",
+        "text": "Commotion"
+      },
+      {
+        "id": "c",
+        "text": "Fuss"
+      },
+      {
+        "id": "d",
+        "text": "Uproar"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Turmoil means a state of great disturbance, confusion, or uncertainty. The antonym is Peace."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Peace (Correct Answer)",
+            "Freedom from disturbance; tranquility",
+            "Turmoil, Chaos, Disorder, Bedlam, Mayhem, Turbulence, Uproar"
+          ],
+          [
+            "Commotion",
+            "A state of confused and noisy disturbance",
+            "Calmness, Serenity, Tranquility, Quiet, Peace, Stillness, Order"
+          ],
+          [
+            "Fuss",
+            "A display of unnecessary or excessive excitement or activity",
+            "Complacency, Indifference, Calm, Quiet, Composure, Peace, Moderation"
+          ],
+          [
+            "Uproar",
+            "A public expression of protest or noisy commotion",
+            "Silence, Hush, Serenity, Tranquility, Calm, Placidity, Stillness"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Chaos (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Fusion"
+      },
+      {
+        "id": "b",
+        "text": "Tension"
+      },
+      {
+        "id": "c",
+        "text": "Confusion"
+      },
+      {
+        "id": "d",
+        "text": "Dirt"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Chaos means complete disorder and confusion. The synonym is Confusion."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Confusion (Correct Answer)",
+            "Lack of certainty or orderly arrangement; bewilderment",
+            "Chaos, Disorder, Disarray, Tumult, Bedlam, Anarchy, Muddle"
+          ],
+          [
+            "Fusion",
+            "The process of joining two or more things together",
+            "Synthesis, Blending, Amalgamation, Union, Merging, Combination, Coalition"
+          ],
+          [
+            "Tension",
+            "Mental or emotional strain; tautness",
+            "Strain, Stress, Pressure, Anxiety, Apprehension, Nervousness, Rigidity"
+          ],
+          [
+            "Dirt",
+            "A substance that soils someone or something",
+            "Filth, Grime, Muck, Dust, Smudge, Foulness, Impurity"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Confusion (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Intrepidity"
+      },
+      {
+        "id": "b",
+        "text": "Stagnation"
+      },
+      {
+        "id": "c",
+        "text": "Perusal"
+      },
+      {
+        "id": "d",
+        "text": "Commotion"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Confusion denotes disorder, agitation, or tumult. The synonym is Commotion."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Commotion (Correct Answer)",
+            "A state of noisy confusion and agitation",
+            "Confusion, Turmoil, Tumult, Hubbub, Uproar, Pandemonium, Flurry"
+          ],
+          [
+            "Intrepidity",
+            "Fearless bravery and resoluteness",
+            "Courage, Bravery, Valour, Audacity, Boldness, Dauntlessness, Fortitude"
+          ],
+          [
+            "Stagnation",
+            "State of not flowing, moving, or developing",
+            "Inactivity, Inertia, Standstill, Sluggishness, Torpor, Dormancy, Quiescence"
+          ],
+          [
+            "Perusal",
+            "The action of reading or examining something carefully",
+            "Scrutiny, Inspection, Examination, Review, Study, Browsing, Audit"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Ruckus (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Placidity"
+      },
+      {
+        "id": "b",
+        "text": "Uproar"
+      },
+      {
+        "id": "c",
+        "text": "Condition"
+      },
+      {
+        "id": "d",
+        "text": "Rancour"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Ruckus means a noisy commotion or disturbance. The synonym is Uproar."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Uproar (Correct Answer)",
+            "A condition of commotion, clamour, or disturbance",
+            "Ruckus, Hullabaloo, Din, Bedlam, Commotion, Rumpus, Furor"
+          ],
+          [
+            "Placidity",
+            "Calmness, peacefulness, or serenity",
+            "Tranquility, Quietude, Serenity, Peace, Composure, Repose, Equanimity"
+          ],
+          [
+            "Condition",
+            "The state of something with regard to its appearance or quality",
+            "State, Situation, Status, Shape, Circumstance, Position, Form"
+          ],
+          [
+            "Rancour",
+            "Bitterness or resentfulness, especially when long-standing",
+            "Bitterness, Malice, Spite, Animosity, Resentment, Hostility, Hatred"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "M",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Mayhem (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Order"
+      },
+      {
+        "id": "b",
+        "text": "Plunder"
+      },
+      {
+        "id": "c",
+        "text": "Commotion"
+      },
+      {
+        "id": "d",
+        "text": "Rebel"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Mayhem means violent or extreme disorder; havoc and commotion. The synonym is Commotion."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Commotion (Correct Answer)",
+            "Violent or tumultuous disorder; uproar",
+            "Mayhem, Havoc, Turmoil, Shambles, Bedlam, Pandemonium, Riot"
+          ],
+          [
+            "Order",
+            "The arrangement or disposition of things neatly",
+            "Organization, System, Structure, Method, Sequence, Discipline, Neatness"
+          ],
+          [
+            "Plunder",
+            "Steal goods typically using force and in a time of war",
+            "Pillage, Loot, Ransack, Rob, Depredate, Despoil, Raid"
+          ],
+          [
+            "Rebel",
+            "A person who rises in opposition against an authority",
+            "Insurgent, Mutineer, Revolutionary, Dissident, Agitator, Renegade, Nonconformist"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Pandemonium (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Turbulence"
+      },
+      {
+        "id": "b",
+        "text": "Harmony"
+      },
+      {
+        "id": "c",
+        "text": "Excitement"
+      },
+      {
+        "id": "d",
+        "text": "Uproar"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Pandemonium means wild and noisy disorder or confusion; uproar. The antonym is Harmony."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Harmony (Correct Answer)",
+            "Agreement, peaceful cooperation, or concord",
+            "Pandemonium, Chaos, Discord, Bedlam, Strife, Conflict, Clamour"
+          ],
+          [
+            "Turbulence",
+            "A state of conflict, confusion, or agitation",
+            "Peace, Tranquility, Calm, Serenity, Stability, Stillness, Order"
+          ],
+          [
+            "Excitement",
+            "A feeling of great enthusiasm and eagerness",
+            "Apathy, Indifference, Boredom, Dullness, Calmness, Monotony, Lethargy"
+          ],
+          [
+            "Uproar",
+            "A loud and impassioned noise or disturbance",
+            "Silence, Quiet, Hush, Peace, Stillness, Placidness, Serenity"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "T",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Tumultuous(Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Unrest"
+      },
+      {
+        "id": "b",
+        "text": "Absurd"
+      },
+      {
+        "id": "c",
+        "text": "Conflict"
+      },
+      {
+        "id": "d",
+        "text": "Issue"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Tumultuous means making a loud, confused noise; uproarious or turbulent. The synonym is Unrest."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Unrest (Correct Answer)",
+            "A state of dissatisfaction, agitation, or turbulent change",
+            "Tumultuous, Turbulent, Riotous, Clamorous, Tempestuous, Agitated, Boisterous"
+          ],
+          [
+            "Absurd",
+            "Wildly unreasonable or ridiculous",
+            "Preposterous, Bizarre, Ludicrous, Senseless, Foolish, Laughable, Inane"
+          ],
+          [
+            "Conflict",
+            "A serious disagreement or argument",
+            "Strife, Friction, Clash, Dispute, Hostility, Discord, Skirmish"
+          ],
+          [
+            "Issue",
+            "An important topic or problem for debate or discussion",
+            "Subject, Matter, Question, Problem, Concern, Dispute, Theme"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "H",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Harmony (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Unrest"
+      },
+      {
+        "id": "b",
+        "text": "Congruity"
+      },
+      {
+        "id": "c",
+        "text": "Consent"
+      },
+      {
+        "id": "d",
+        "text": "Concord"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Harmony means agreement, peace, or accord. The antonym is Unrest."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Unrest (Correct Answer)",
+            "A state of dissatisfaction, turmoil, or strife",
+            "Harmony, Peace, Concord, Serenity, Tranquility, Accord, Unity"
+          ],
+          [
+            "Congruity",
+            "Agreement, consistency, or harmony",
+            "Incongruity, Mismatch, Discrepancy, Inconsistency, Discordance, Conflict, Contrast"
+          ],
+          [
+            "Consent",
+            "Permission for something to happen or agreement to do something",
+            "Refusal, Dissent, Denial, Objection, Veto, Disagreement, Rejection"
+          ],
+          [
+            "Concord",
+            "Agreement or harmony between people or groups",
+            "Discord, Strife, Conflict, Disharmony, Clashing, Dissension, Friction"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "U",
+    "question_type": "standard",
+    "content_json": {
+      "text": "9. Upheaval (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Unruly"
+      },
+      {
+        "id": "b",
+        "text": "Serenity"
+      },
+      {
+        "id": "c",
+        "text": "Mayhem"
+      },
+      {
+        "id": "d",
+        "text": "Discord"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Upheaval means a violent or sudden change or disruption to something. The antonym is Serenity."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Serenity (Correct Answer)",
+            "The state of being calm, peaceful, and untroubled",
+            "Upheaval, Turmoil, Tumult, Agitation, Disruption, Chaos, Bedlam"
+          ],
+          [
+            "Unruly",
+            "Disorderly and disruptive and not amenable to discipline",
+            "Compliant, Orderly, Well-behaved, Disciplined, Docile, Obedient, Tractable"
+          ],
+          [
+            "Mayhem",
+            "Violent or extreme disorder; chaos",
+            "Order, Quiet, Peace, Tranquility, Rest, Serenity, Stability"
+          ],
+          [
+            "Discord",
+            "Disagreement between people; conflict",
+            "Concord, Accord, Harmony, Agreement, Unity, Consensus, Peace"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "T",
+    "question_type": "standard",
+    "content_json": {
+      "text": "10. Turbulence (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Agitation"
+      },
+      {
+        "id": "b",
+        "text": "Shambles"
+      },
+      {
+        "id": "c",
+        "text": "Bedlam"
+      },
+      {
+        "id": "d",
+        "text": "Peace"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Turbulence means state of conflict, confusion, or violent disorder. The antonym is Peace."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Peace (Correct Answer)",
+            "Freedom from disturbance, chaos, or war; tranquility",
+            "Turbulence, Agitation, Commotion, Chaos, Ferment, Uproar, Tempest"
+          ],
+          [
+            "Agitation",
+            "A state of anxiety, excitement, or commotion",
+            "Calmness, Composure, Serenity, Equanimity, Placidity, Stillness, Repose"
+          ],
+          [
+            "Shambles",
+            "A state of total disorder or destruction",
+            "Order, System, Neatness, Symmetry, Organization, Cleanliness, Tidiness"
+          ],
+          [
+            "Bedlam",
+            "A scene of uproar and confusion",
+            "Quietude, Harmony, Tranquility, Peacefulness, Silence, Serenity, Calm"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1.Praise (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Celebrate"
+      },
+      {
+        "id": "b",
+        "text": "Condemn"
+      },
+      {
+        "id": "c",
+        "text": "Hail"
+      },
+      {
+        "id": "d",
+        "text": "Secure"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Praise means express warm approval or admiration of. The antonym is Condemn."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Condemn (Correct Answer)",
+            "Express complete disapproval of, typically in public",
+            "Praise, Applaud, Commend, Extol, Laud, Eulogize, Compliment"
+          ],
+          [
+            "Celebrate",
+            "Acknowledge a significant day or event with ceremony",
+            "Mourn, Ignore, Disregard, Deplore, Overlook, Neglect, Lament"
+          ],
+          [
+            "Hail",
+            "Acclaim enthusiastically as being something",
+            "Criticize, Condemn, Vilify, Disparage, Belittle, Denounce, Scorn"
+          ],
+          [
+            "Secure",
+            "Certain to remain safe and not fail or be lost",
+            "Insecure, Vulnerable, Perilous, Precarious, Risky, Unsafe, Exposed"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2.Applause (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Approval"
+      },
+      {
+        "id": "b",
+        "text": "Condemnation"
+      },
+      {
+        "id": "c",
+        "text": "Attack"
+      },
+      {
+        "id": "d",
+        "text": "Blame"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Applause means approval or praise expressed by clapping or acclaim. The synonym is Approval."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Approval (Correct Answer)",
+            "The belief that someone or something is good or acceptable; acclamation",
+            "Applause, Acclaim, Commendation, Approbation, Plaudit, Praise, Kudos"
+          ],
+          [
+            "Condemnation",
+            "The expression of very strong disapproval; censure",
+            "Censure, Denunciation, Reproval, Castigation, Stricture, Flak, Reprimand"
+          ],
+          [
+            "Attack",
+            "Take aggressive action against",
+            "Assault, Strike, Charge, Onslaught, Ambush, Aggression, Foray"
+          ],
+          [
+            "Blame",
+            "Assign responsibility for a fault or wrong",
+            "Censure, Condemn, Reproach, Fault, Accuse, Incriminate, Denounce"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "O",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Ovation (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Applause"
+      },
+      {
+        "id": "b",
+        "text": "Censure"
+      },
+      {
+        "id": "c",
+        "text": "Creation"
+      },
+      {
+        "id": "d",
+        "text": "Preparation"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Ovation means a sustained and enthusiastic show of appreciation from an audience. The synonym is Applause."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Applause (Correct Answer)",
+            "Enthusiastic approval and cheering",
+            "Ovation, Acclaim, Plaudit, Cheers, Accolade, Commendation, Hurrahs"
+          ],
+          [
+            "Censure",
+            "Express severe disapproval of someone or their actions",
+            "Reprimand, Condemn, Rebuke, Scold, Chide, Admonish, Reproach"
+          ],
+          [
+            "Creation",
+            "The action or process of bringing something into existence",
+            "Formation, Invention, Production, Origination, Genesis, Construction, Conception"
+          ],
+          [
+            "Preparation",
+            "The action or process of making ready or being made ready",
+            "Readiness, Groundwork, Arrangements, Provision, Planning, Anticipation, Priming"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Ignominy (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Beneficial"
+      },
+      {
+        "id": "b",
+        "text": "Restorative"
+      },
+      {
+        "id": "c",
+        "text": "Pejorative"
+      },
+      {
+        "id": "d",
+        "text": "Glorification"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Ignominy means public shame, disgrace, or dishonor. The antonym is Glorification."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Glorification (Correct Answer)",
+            "The act of praising, exalting, or honoring highly",
+            "Ignominy, Shame, Disgrace, Infamy, Opprobrium, Dishonor, Humiliation"
+          ],
+          [
+            "Beneficial",
+            "Resulting in good; favorable or advantageous",
+            "Harmful, Detrimental, Deleterious, Damaging, Hurtful, Injurious, Noxious"
+          ],
+          [
+            "Restorative",
+            "Having the ability to restore health, strength, or well-being",
+            "Weakening, Draining, Debilitating, Exhausting, Enervating, Tiring, Harmful"
+          ],
+          [
+            "Pejorative",
+            "Expressing contempt or disapproval",
+            "Complimentary, Commendatory, Laudatory, Flattering, Approving, Favorable, Praising"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Censure (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Fault"
+      },
+      {
+        "id": "b",
+        "text": "Applause"
+      },
+      {
+        "id": "c",
+        "text": "Blunder"
+      },
+      {
+        "id": "d",
+        "text": "Contempt"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Censure means express severe disapproval of someone or something. The antonym is Applause."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Applause (Correct Answer)",
+            "Expression of warm approval, acclamation, or praise",
+            "Censure, Condemnation, Reproof, Reprimand, Stricture, Castigation, Criticism"
+          ],
+          [
+            "Fault",
+            "An unattractive or unsatisfactory feature; mistake",
+            "Merit, Virtue, Strength, Asset, Perfection, Excellence, Flawlessness"
+          ],
+          [
+            "Blunder",
+            "A stupid or careless mistake",
+            "Success, Triumph, Masterstroke, Accuracy, Precision, Right, Hit"
+          ],
+          [
+            "Contempt",
+            "The feeling that a person or a thing is worthless or beneath consideration",
+            "Respect, Admiration, Regard, Reverence, Esteem, Honor, Deference"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Compliment (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Plaudit"
+      },
+      {
+        "id": "b",
+        "text": "Insult"
+      },
+      {
+        "id": "c",
+        "text": "Criticism"
+      },
+      {
+        "id": "d",
+        "text": "Mockery"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Compliment means a polite expression of praise or admiration. The synonym is Plaudit."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Plaudit (Correct Answer)",
+            "An expression of praise, approval, or commendation",
+            "Compliment, Praise, Commendation, Acclamation, Tribute, Kudos, Flattery"
+          ],
+          [
+            "Insult",
+            "Speak to or treat with disrespect or scornful abuse",
+            "Affront, Slur, Slight, Offence, Slander, Taunt, Abuse"
+          ],
+          [
+            "Criticism",
+            "The expression of disapproval of someone or something on the basis of faults",
+            "Censure, Condemnation, Flak, Stricture, Faultfinding, Denunciation, Reproval"
+          ],
+          [
+            "Mockery",
+            "Teasing and contemptuous or derisive behavior or speech",
+            "Derision, Ridicule, Scoffing, Scorn, Jeering, Sarcasm, Satire"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "K",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Kudos (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Flak"
+      },
+      {
+        "id": "b",
+        "text": "Citation"
+      },
+      {
+        "id": "c",
+        "text": "Ignominy"
+      },
+      {
+        "id": "d",
+        "text": "Blame"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Kudos means praise and honor received for an achievement. The synonym is Citation (an official commendation/mention)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Citation (Correct Answer)",
+            "A formal commendation or official praise for bravery or achievement",
+            "Kudos, Accolade, Commendation, Tribute, Plaudit, Honour, Award"
+          ],
+          [
+            "Flak",
+            "Strong criticism or opposition",
+            "Censure, Attack, Hostility, Disapproval, Scorn, Denunciation, Rebuke"
+          ],
+          [
+            "Ignominy",
+            "Public shame, humiliation, or dishonor",
+            "Infamy, Disgrace, Stigma, Shame, Odium, Obloquy, Degradation"
+          ],
+          [
+            "Blame",
+            "Responsibility for a fault, wrongdoing, or failure",
+            "Culpability, Guilt, Fault, Reproach, Onus, Accusation, Stricture"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Acclamation (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Disorder"
+      },
+      {
+        "id": "b",
+        "text": "Calumny"
+      },
+      {
+        "id": "c",
+        "text": "Approval"
+      },
+      {
+        "id": "d",
+        "text": "Applause"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Acclamation means loud and enthusiastic approval or praise. The antonym is Calumny (false and defamatory statements/slander)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Calumny (Correct Answer)",
+            "The making of false and defamatory statements in order to damage someone's reputation",
+            "Acclamation, Praise, Acclaim, Commendation, Eulogy, Encomium, Honor"
+          ],
+          [
+            "Disorder",
+            "A state of confusion or disruption",
+            "Order, System, Organization, Neatness, Regularity, Method, Discipline"
+          ],
+          [
+            "Approval",
+            "The action of officially agreeing to something or positive assessment",
+            "Disapproval, Censure, Condemnation, Veto, Refusal, Stricture, Objection"
+          ],
+          [
+            "Applause",
+            "Approval or praise expressed by clapping or acclaim",
+            "Hissing, Booing, Derision, Heckling, Taunting, Jeers, Catcalls"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "9. Commendation (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Tirade"
+      },
+      {
+        "id": "b",
+        "text": "Recognition"
+      },
+      {
+        "id": "c",
+        "text": "Disturbance"
+      },
+      {
+        "id": "d",
+        "text": "Ovation"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Commendation means formal praise, approval, or recommendation. The antonym is Tirade (a long, angry speech of criticism)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Tirade (Correct Answer)",
+            "A long, angry speech of criticism or accusation",
+            "Commendation, Eulogy, Plaudit, Panegyric, Praise, Tribute, Encomium"
+          ],
+          [
+            "Recognition",
+            "Acknowledgment of validity, achievement, or identity",
+            "Neglect, Disregard, Ignorance, Obscurity, Denial, Oblivion, Oversight"
+          ],
+          [
+            "Disturbance",
+            "An interruption of a peaceful condition; disorder",
+            "Peace, Tranquility, Calm, Serenity, Quietude, Stability, Order"
+          ],
+          [
+            "Ovation",
+            "Sustained and enthusiastic applause",
+            "Silence, Boos, Jeers, Heckles, Taunts, Condemnation, Hisses"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "10. Encomium (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Dishonor"
+      },
+      {
+        "id": "b",
+        "text": "Accusation"
+      },
+      {
+        "id": "c",
+        "text": "Eulogy"
+      },
+      {
+        "id": "d",
+        "text": "Condemnation"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Encomium means a speech or piece of writing that praises someone highly. The synonym is Eulogy."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Eulogy (Correct Answer)",
+            "A speech or piece of writing that praises someone or something highly",
+            "Encomium, Panegyric, Tribute, Paean, Homage, Commendation, Plaudit"
+          ],
+          [
+            "Dishonor",
+            "A state of shame or disgrace; loss of respect",
+            "Disgrace, Ignominy, Infamy, Shame, Disrepute, Opprobrium, Degradation"
+          ],
+          [
+            "Accusation",
+            "A charge or claim that someone has done something illegal or wrong",
+            "Charge, Indictment, Allegation, Imputation, Claim, Blame, Culpability"
+          ],
+          [
+            "Condemnation",
+            "The expression of very strong disapproval; censure",
+            "Denunciation, Censure, Flak, Reprimand, Stricture, Reproval, Castigation"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "11. Pejorative (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Complimentary"
+      },
+      {
+        "id": "b",
+        "text": "Insulting"
+      },
+      {
+        "id": "c",
+        "text": "Derogatory"
+      },
+      {
+        "id": "d",
+        "text": "Negative"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Pejorative means expressing contempt or disapproval; derogatory. The antonym is Complimentary."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Complimentary (Correct Answer)",
+            "Expressing a compliment; praising or approving",
+            "Pejorative, Derogatory, Disparaging, Insulting, Belittling, Scurrilous, Abusive"
+          ],
+          [
+            "Insulting",
+            "Disrespectful or scornfully abusive",
+            "Respectful, Courteous, Polite, Flattering, Laudatory, Deferential, Civil"
+          ],
+          [
+            "Derogatory",
+            "Showing a critical or disrespectful attitude",
+            "Commendatory, Approving, Favorable, Admiring, Appreciative, Complimentary, Flattering"
+          ],
+          [
+            "Negative",
+            "Expressing or consisting of a negation or refusal; pessimistic",
+            "Positive, Optimistic, Affirmative, Constructive, Hopeful, Cheerful, Bright"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "F",
+    "question_type": "standard",
+    "content_json": {
+      "text": "12. Flak (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Praise"
+      },
+      {
+        "id": "b",
+        "text": "Criticism"
+      },
+      {
+        "id": "c",
+        "text": "Disapproval"
+      },
+      {
+        "id": "d",
+        "text": "Attack"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Flak means strong criticism or opposition. The antonym is Praise."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Praise (Correct Answer)",
+            "Warm approval or admiration expressed toward someone",
+            "Flak, Criticism, Censure, Condemnation, Stricture, Abuse, Rebuke"
+          ],
+          [
+            "Criticism",
+            "The expression of disapproval of faults or mistakes",
+            "Approval, Acclaim, Commendation, Compliment, Flattery, Tribute, Eulogy"
+          ],
+          [
+            "Disapproval",
+            "Possession or expression of an unfavorable opinion",
+            "Approval, Sanction, Consent, Endorsement, Acceptance, Agreement, Support"
+          ],
+          [
+            "Attack",
+            "Aggressive criticism or action against someone",
+            "Defense, Protection, Shield, Support, Endorsement, Safeguard, Vindication"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "H",
+    "question_type": "standard",
+    "content_json": {
+      "text": "13. Harangue (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Compliment"
+      },
+      {
+        "id": "b",
+        "text": "Rant"
+      },
+      {
+        "id": "c",
+        "text": "Citation"
+      },
+      {
+        "id": "d",
+        "text": "Opposer"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Harangue means a lengthy and aggressive speech; tirade or rant. The synonym is Rant."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Rant (Correct Answer)",
+            "Speak or shout at length in a wild, impassioned way",
+            "Harangue, Tirade, Diatribe, Invective, Jeremiad, Screed, Outburst"
+          ],
+          [
+            "Compliment",
+            "A polite expression of praise or admiration",
+            "Tribute, Plaudit, Accolade, Commendation, Kudos, Eulogy, Flattery"
+          ],
+          [
+            "Citation",
+            "A quotation or formal commendation of praise",
+            "Quotation, Excerpt, Reference, Mention, Award, Commendation, Honour"
+          ],
+          [
+            "Opposer",
+            "One that opposes, contends with, or resists",
+            "Adversary, Opponent, Antagonist, Rival, Combatant, Foe, Enemy"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "D",
+    "question_type": "standard",
+    "content_json": {
+      "text": "14. Diatribe (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Praise"
+      },
+      {
+        "id": "b",
+        "text": "Rant"
+      },
+      {
+        "id": "c",
+        "text": "Criticism"
+      },
+      {
+        "id": "d",
+        "text": "Tirade"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Diatribe means a forceful and bitter verbal attack. The antonym is Praise."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Praise (Correct Answer)",
+            "Expression of approval, admiration, or respect",
+            "Diatribe, Invective, Tirade, Harangue, Jeremiad, Castigation, Censure"
+          ],
+          [
+            "Rant",
+            "An impassioned, angry, and wild speech",
+            "Praise, Eulogy, Commendation, Plaudit, Panegyric, Compliment, Paean"
+          ],
+          [
+            "Criticism",
+            "Disapproval expressed based on perceived faults",
+            "Acclaim, Commendation, Approbation, Compliment, Extolment, Kudos, Eulogy"
+          ],
+          [
+            "Tirade",
+            "A long, angry speech of criticism or accusation",
+            "Panegyric, Encomium, Eulogy, Tribute, Plaudit, Acclamation, Praise"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "T",
+    "question_type": "standard",
+    "content_json": {
+      "text": "15.Tirade (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Compliment"
+      },
+      {
+        "id": "b",
+        "text": "Outburst"
+      },
+      {
+        "id": "c",
+        "text": "Censure"
+      },
+      {
+        "id": "d",
+        "text": "Lecture"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Tirade means a long, angry speech of harsh criticism or accusation; censure. The synonym is Censure."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Censure (Correct Answer)",
+            "Strong expression of disapproval; condemnation or harsh criticism",
+            "Tirade, Diatribe, Harangue, Castigation, Condemnation, Stricture, Invective"
+          ],
+          [
+            "Compliment",
+            "A polite expression of praise or congratulations",
+            "Praise, Flattery, Plaudit, Kudos, Tribute, Accolade, Commendation"
+          ],
+          [
+            "Outburst",
+            "A sudden release of strong emotion",
+            "Eruption, Explosion, Flare-up, Surge, Flare, Outpouring, Fit"
+          ],
+          [
+            "Lecture",
+            "An educational talk to an audience, or a formal reproof",
+            "Discourse, Address, Presentation, Sermon, Speech, Talk, Exhortation"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "T",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Tenacious (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Steadfast"
+      },
+      {
+        "id": "b",
+        "text": "Relentless"
+      },
+      {
+        "id": "c",
+        "text": "Persistent"
+      },
+      {
+        "id": "d",
+        "text": "Yielding"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Tenacious means tending to keep a firm hold of something; clinging or persistent. The antonym is Yielding."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Yielding (Correct Answer)",
+            "Giving way under pressure; submissive or compliant",
+            "Tenacious, Stubborn, Obstinate, Persistent, Dogged, Resolute, Firm"
+          ],
+          [
+            "Steadfast",
+            "Resolutely or dutifully firm and unwavering",
+            "Fickle, Wavering, Vacillating, Capricious, Irresolute, Unsteady, Changeable"
+          ],
+          [
+            "Relentless",
+            "Oppressively constant; unyielding in severity",
+            "Merciful, Lenient, Yielding, Compassionate, Forgiving, Gentle, Clement"
+          ],
+          [
+            "Persistent",
+            "Continuing firmly in a course of action despite difficulty",
+            "Fleeting, Sporadic, Irresolute, Hesitant, Surrendering, Yielding, Quitting"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "O",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Obstinate (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Generous"
+      },
+      {
+        "id": "b",
+        "text": "Pliable"
+      },
+      {
+        "id": "c",
+        "text": "Flexible"
+      },
+      {
+        "id": "d",
+        "text": "Adamant"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Obstinate means stubbornly refusing to change one's opinion or chosen course. The synonym is Adamant."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Adamant (Correct Answer)",
+            "Refusing to be persuaded or to change one's mind",
+            "Obstinate, Stubborn, Obdurate, Inflexible, Unyielding, Pertinacious, Mulish"
+          ],
+          [
+            "Generous",
+            "Showing a readiness to give more of something than is necessary",
+            "Magnanimous, Munificent, Charitable, Bountiful, Benevolent, Unselfish, Altruistic"
+          ],
+          [
+            "Pliable",
+            "Easily bent; flexible or easily influenced",
+            "Supple, Bending, Malleable, Ductile, Tractable, Yielding, Compliant"
+          ],
+          [
+            "Flexible",
+            "Capable of bending easily without breaking; adaptable",
+            "Adaptable, Versatile, Elastic, Pliant, Limber, Adjustable, Amenable"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "O",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Obdurate (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Rigid"
+      },
+      {
+        "id": "b",
+        "text": "Callous"
+      },
+      {
+        "id": "c",
+        "text": "Amenable"
+      },
+      {
+        "id": "d",
+        "text": "Secure"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Obdurate means stubbornly refusing to change one's opinion or course of action. The antonym is Amenable."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Amenable (Correct Answer)",
+            "Open and responsive to suggestion; easily persuaded",
+            "Obdurate, Stubborn, Intransigent, Unyielding, Inflexible, Adamant, Obstinate"
+          ],
+          [
+            "Rigid",
+            "Unable to bend or be forced out of shape; inflexible",
+            "Flexible, Pliant, Elastic, Adaptable, Supple, Yielding, Malleable"
+          ],
+          [
+            "Callous",
+            "Showing or having an insensitive and cruel disregard for others",
+            "Compassionate, Sensitive, Empathetic, Tender, Sympathetic, Caring, Gentle"
+          ],
+          [
+            "Secure",
+            "Fixed or fastened so as not to give way, become loose, or be lost",
+            "Precarious, Unstable, Insecure, Vulnerable, Perilous, Hazardous, Shaky"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Steadfast (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Dishonest"
+      },
+      {
+        "id": "b",
+        "text": "Immobile"
+      },
+      {
+        "id": "c",
+        "text": "Unwavering"
+      },
+      {
+        "id": "d",
+        "text": "Docile"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Steadfast means resolutely firm and unwavering (stubborn in commitment). The antonym is Docile (submissive, easily influenced or yielding)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Docile (Correct Answer)",
+            "Ready to accept control or instruction; submissive",
+            "Steadfast, Stubborn, Adamant, Inflexible, Unyielding, Headstrong, Obstinate"
+          ],
+          [
+            "Dishonest",
+            "Behaving or prone to behave in an untrustworthy or fraudulent way",
+            "Honest, Truthful, Upright, Frank, Sincere, Trustworthy, Honorable"
+          ],
+          [
+            "Immobile",
+            "Not moving; motionless",
+            "Mobile, Active, Moving, Fluid, Agile, Dynamic, Nimble"
+          ],
+          [
+            "Unwavering",
+            "Continuing in a strong and steady way; not faltering",
+            "Wavering, Hesitant, Vacillating, Fickle, Irresolute, Shaky, Inconstant"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Adamant (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Soft"
+      },
+      {
+        "id": "b",
+        "text": "Stubborn"
+      },
+      {
+        "id": "c",
+        "text": "Adaptable"
+      },
+      {
+        "id": "d",
+        "text": "Flexible"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Adamant means refusing to be persuaded or to change one's mind. The synonym is Stubborn."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Stubborn (Correct Answer)",
+            "Having or showing dogged determination not to change attitude or position",
+            "Adamant, Obstinate, Obdurate, Inflexible, Tenacious, Mulish, Pig-headed"
+          ],
+          [
+            "Soft",
+            "Easy to mold, cut, compress, or fold; yielding",
+            "Gentle, Tender, Cushioning, Supple, Pliant, Malleable, Yielding"
+          ],
+          [
+            "Adaptable",
+            "Able to adjust to new conditions",
+            "Flexible, Versatile, Accommodating, Malleable, Pliable, Elastic, Adjustable"
+          ],
+          [
+            "Flexible",
+            "Capable of bending easily without breaking; responsive to change",
+            "Supple, Limber, Ductile, Pliant, Tractable, Bending, Elastic"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Rigid (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Definite"
+      },
+      {
+        "id": "b",
+        "text": "Flexible"
+      },
+      {
+        "id": "c",
+        "text": "Adamant"
+      },
+      {
+        "id": "d",
+        "text": "Firm"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Rigid means unable to bend or be forced out of shape; not adaptable. The antonym is Flexible."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Flexible (Correct Answer)",
+            "Capable of bending easily without breaking; adaptable",
+            "Rigid, Inflexible, Stiff, Unbending, Hard, Unyielding, Solid"
+          ],
+          [
+            "Definite",
+            "Clearly stated or decided; not vague or doubtful",
+            "Indefinite, Vague, Ambiguous, Uncertain, Equivocal, Unclear, Obscure"
+          ],
+          [
+            "Adamant",
+            "Refusing to be persuaded or to change one's mind",
+            "Pliable, Yielding, Compliant, Submissive, Amenable, Tractable, Flexible"
+          ],
+          [
+            "Firm",
+            "Solid, almost unyielding surface or structure; resolute",
+            "Loose, Soft, Shaky, Fickle, Flabby, Yielding, Weak"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Resolute (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Bulky"
+      },
+      {
+        "id": "b",
+        "text": "Agreeable"
+      },
+      {
+        "id": "c",
+        "text": "Victorious"
+      },
+      {
+        "id": "d",
+        "text": "Strong"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Resolute means admirably purposeful, determined, and unwavering; possessing strong will. The synonym is Strong."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Strong (Correct Answer)",
+            "Possessing great force, determination, or moral firmness",
+            "Resolute, Determined, Steadfast, Staunch, Firm, Tenacious, Unyielding"
+          ],
+          [
+            "Bulky",
+            "Taking up much space, typically inconveniently; large",
+            "Massive, Hefty, Cumbersome, Hulking, Unwieldy, Enormous, Heavy"
+          ],
+          [
+            "Agreeable",
+            "Enjoyable and pleasurable; willing to agree",
+            "Pleasant, Convivial, Charming, Amiable, Accommodating, Affable, Genial"
+          ],
+          [
+            "Victorious",
+            "Having won a victory; triumphant",
+            "Triumphant, Winning, Successful, Champion, Conquering, Prevailing, Vanquishing"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "D",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Determined (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Famous"
+      },
+      {
+        "id": "b",
+        "text": "Flexible"
+      },
+      {
+        "id": "c",
+        "text": "Unflinching"
+      },
+      {
+        "id": "d",
+        "text": "Decisive"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Determined means having made a firm decision and being resolved not to change it. The synonym is Unflinching."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Unflinching (Correct Answer)",
+            "Not showing fear or hesitation in the face of danger or difficulty",
+            "Determined, Resolute, Steadfast, Dogged, Persistent, Adamant, Unfaltering"
+          ],
+          [
+            "Famous",
+            "Known about by many people",
+            "Renowned, Celebrated, Prominent, Noted, Distinguished, Illustrious, Eminent"
+          ],
+          [
+            "Flexible",
+            "Ready and able to change so as to adapt to different circumstances",
+            "Pliable, Adaptable, Supple, Elastic, Versatile, Limber, Yielding"
+          ],
+          [
+            "Decisive",
+            "Settling an issue; producing a definite result",
+            "Conclusive, Final, Crucial, Critical, Definite, Pivotal, Absolute"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "T",
+    "question_type": "standard",
+    "content_json": {
+      "text": "9. Tenacious (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Supple"
+      },
+      {
+        "id": "b",
+        "text": "Determined"
+      },
+      {
+        "id": "c",
+        "text": "Intractable"
+      },
+      {
+        "id": "d",
+        "text": "Swarming"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Tenacious means firm, stubborn, or unyielding. The antonym is Supple (flexible, yielding, or compliant)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Supple (Correct Answer)",
+            "Bending and moving easily and gracefully; flexible and yielding",
+            "Tenacious, Inflexible, Rigid, Stubborn, Adamant, Stiff, Unyielding"
+          ],
+          [
+            "Determined",
+            "Possessing or displaying resolve; purposeful",
+            "Irresolute, Fickle, Wavering, Vacillating, Aimless, Weak-willed, Hesitant"
+          ],
+          [
+            "Intractable",
+            "Hard to control or deal with; stubborn",
+            "Tractable, Manageable, Compliant, Submissive, Amenable, Docile, Yielding"
+          ],
+          [
+            "Swarming",
+            "Moving in large numbers; thronging",
+            "Sparse, Few, Scattered, Deserted, Empty, Solitary, Barren"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "D",
+    "question_type": "standard",
+    "content_json": {
+      "text": "10. Docile (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Pliant"
+      },
+      {
+        "id": "b",
+        "text": "Phony"
+      },
+      {
+        "id": "c",
+        "text": "Modest"
+      },
+      {
+        "id": "d",
+        "text": "Stubborn"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Docile means ready to accept control or instruction; submissive. The antonym is Stubborn."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Stubborn (Correct Answer)",
+            "Having or showing dogged determination not to change one's attitude or position",
+            "Docile, Compliant, Submissive, Tractable, Amenable, Pliable, Yielding"
+          ],
+          [
+            "Pliant",
+            "Easily bent or influenced",
+            "Rigid, Inflexible, Stiff, Adamant, Firm, Unbending, Hardened"
+          ],
+          [
+            "Modest",
+            "Unassuming or moderate in the estimation of one's abilities or achievements",
+            "Arrogant, Boastful, Conceited, Proud, Vain, Ostentatious, Pretentious"
+          ],
+          [
+            "Phony",
+            "Not genuine; fraudulent or bogus",
+            "Genuine, Authentic, Real, Sincere, Bona fide, True, Valid"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "11. Submissive (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Adamant"
+      },
+      {
+        "id": "b",
+        "text": "Obedient"
+      },
+      {
+        "id": "c",
+        "text": "Obdurate"
+      },
+      {
+        "id": "d",
+        "text": "Obstinate"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Submissive means ready to conform to the authority or will of others; obedient. The synonym is Obedient."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Obedient (Correct Answer)",
+            "Complying with or willing to comply with orders or requests",
+            "Submissive, Docile, Compliant, Tractable, Dutiful, Yielding, Subservient"
+          ],
+          [
+            "Adamant",
+            "Refusing to be persuaded or to change one's mind",
+            "Stubborn, Inflexible, Unyielding, Resolute, Obstinate, Immovable, Firm"
+          ],
+          [
+            "Obdurate",
+            "Stubbornly refusing to change one's opinion or course of action",
+            "Pigheaded, Bullheaded, Intransigent, Headstrong, Mulish, Unbending, Hardened"
+          ],
+          [
+            "Obstinate",
+            "Firmly or stubbornly adhering to one's purpose or opinion",
+            "Dogged, Pertinacious, Inexorable, Refractory, Recalcitrant, Persistent, Tenacious"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  }
+]

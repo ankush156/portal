@@ -1,0 +1,43 @@
+[
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "subject": "Maths",
+            "sub_subject": "Advanced Maths",
+            "topic": "Trigonometry",
+            "sub_topic": "Trigonometric Identities",
+            "question_type": "standard",
+            "content_json": {
+                "text": "If $\\tan^2 a = 3 + Q^2$, then $\\sec a + \\tan^3 a \\csc a = ?$"
+            },
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "$(3 + Q^2)^{3/2}$"
+                },
+                {
+                    "id": "b",
+                    "text": "$(7 + Q^2)^{3/2}$"
+                },
+                {
+                    "id": "c",
+                    "text": "$(5 - Q^2)^{3/2}$"
+                },
+                {
+                    "id": "d",
+                    "text": "$(4 + Q^2)^{3/2}$"
+                }
+            ],
+            "correct_answer": "d",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Given $\\tan^2 a = 3 + Q^2$, we can visualize this using a right-angled triangle.\n\nWe know that $\\tan a = \\frac{\\text{Perpendicular}}{\\text{Base}}$.\nLet Perpendicular $= \\sqrt{3 + Q^2}$ and Base $= 1$.\n\nUsing Pythagoras theorem, Hypotenuse $= \\sqrt{(\\text{Base})^2 + (\\text{Perpendicular})^2} = \\sqrt{1^2 + (\\sqrt{3 + Q^2})^2} = \\sqrt{1 + 3 + Q^2} = \\sqrt{4 + Q^2}$.\n\nNow, we need to find the value of $\\sec a + \\tan^3 a \\csc a$.\nSubstitute the values derived from the triangle:\n$\\sec a = \\frac{\\text{Hypotenuse}}{\\text{Base}} = \\sqrt{4 + Q^2}$\n$\\tan a = \\sqrt{3 + Q^2}$\n$\\csc a = \\frac{\\text{Hypotenuse}}{\\text{Perpendicular}} = \\frac{\\sqrt{4 + Q^2}}{\\sqrt{3 + Q^2}}$\n\nExpression:\n$\\sqrt{4 + Q^2} + (\\sqrt{3 + Q^2})^3 \\cdot \\frac{\\sqrt{4 + Q^2}}{\\sqrt{3 + Q^2}}$\n$= \\sqrt{4 + Q^2} + (3 + Q^2) \\cdot \\sqrt{4 + Q^2}$\n$= (4 + Q^2)^{1/2} \\cdot [1 + 3 + Q^2]$\n$= (4 + Q^2)^{1/2} \\cdot (4 + Q^2)^1$\n$= (4 + Q^2)^{3/2}$"
+                }
+            ],
+            "asked_in": "Recent Exam",
+            "source": "Maths Mania"
+        }
+    }
+]

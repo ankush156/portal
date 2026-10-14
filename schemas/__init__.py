@@ -77,11 +77,11 @@ class GenerateTestRequest(CamelModel):
     # Advanced Filters — use Literal so invalid values are rejected with 422
     # instead of silently falling through all if/elif chains.
     difficulty: Literal["easy", "medium", "hard"] | None = None
-    rating: Literal["low", "medium", "high"] | None = None
+    rating: Literal["easy", "medium", "hard"] | None = None
     asked_in: str | None = None
     source: str | None = None
-    history: Literal["new", "seen", "wrong"] | None = None
-    popularity: Literal["low", "medium", "high"] | None = None
+    history: Literal["unattempted", "mistakes", "watch_out"] | None = None
+    popularity: Literal["most_attempted", "least_attempted"] | None = None
 
 
 class QuestionOut(CamelModel):

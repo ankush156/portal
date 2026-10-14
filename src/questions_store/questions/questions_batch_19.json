@@ -1,0 +1,464 @@
+[
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "D",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Disregard (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Spit"
+      },
+      {
+        "id": "b",
+        "text": "Ignore"
+      },
+      {
+        "id": "c",
+        "text": "Hidden"
+      },
+      {
+        "id": "d",
+        "text": "Curiosity"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Disregard means pay no attention to; ignore. The synonym is Ignore."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Ignore (Correct Answer)",
+            "Refuse to take notice of or acknowledge; disregard",
+            "Disregard, Overlook, Neglect, Skip, Bypass, Dismiss, Omit"
+          ],
+          [
+            "Spit",
+            "Eject saliva forcibly from one's mouth",
+            "Eject, Discharge, Spew, Expel, Spurt, Gush, Hiss"
+          ],
+          [
+            "Hidden",
+            "Kept out of sight; concealed",
+            "Concealed, Shrouded, Masked, Secret, Veiled, Obscured, Camouflaged"
+          ],
+          [
+            "Curiosity",
+            "A strong desire to know or learn something",
+            "Inquisitiveness, Interest, Wonder, Wonderment, Enquiry, Intrigue, Thirst"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Pioneer (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Follower"
+      },
+      {
+        "id": "b",
+        "text": "Originator"
+      },
+      {
+        "id": "c",
+        "text": "Disciple"
+      },
+      {
+        "id": "d",
+        "text": "Supporter"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "A pioneer is a person who is among the first to explore or settle a new country or area; a developer, founder, or originator. The synonym is Originator."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Originator (Correct Answer)",
+            "A person who creates or initiates something; pioneer",
+            "Pioneer, Founder, Innovator, Trailblazer, Creator, Developer, Architect"
+          ],
+          [
+            "Follower",
+            "An adherent or devotee of a person, cause, or activity",
+            "Disciple, Supporter, Adherent, Devotee, Admirer, Henchman, partisan"
+          ],
+          [
+            "Disciple",
+            "A personal follower of an established teacher or leader",
+            "Follower, Student, Pupil, Learner, Adherent, Devotee, Believer"
+          ],
+          [
+            "Supporter",
+            "A person who approves of and encourages a person or cause",
+            "Advocate, Backer, Champion, Promotor, Ally, Sponsor, Proponent"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "D",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Disciple (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Founder"
+      },
+      {
+        "id": "b",
+        "text": "Follower"
+      },
+      {
+        "id": "c",
+        "text": "Successor"
+      },
+      {
+        "id": "d",
+        "text": "Supporter"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "A disciple is a personal follower or student of a leader or teacher. Its antonym must denote a person who establishes an institution, doctrine, or movement; founder. The antonym is Founder."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Founder (Correct Answer)",
+            "A person who establishes an institution, organization, or movement",
+            "Disciple, Follower, Student, Pupil, Successor, Adherent, Devotee"
+          ],
+          [
+            "Follower",
+            "An adherent or devotee of a person or cause",
+            "Leader, Pioneer, Innovator, Originator, Master, Guide, Chief"
+          ],
+          [
+            "Successor",
+            "A person or thing that succeeds another",
+            "Predecessor, Antecedent, Forerunner, Ancestor, Precursor, Founder, Pioneer"
+          ],
+          [
+            "Supporter",
+            "A person who approves of and encourages a person or cause",
+            "Opponent, Adversary, Critic, Rival, Antagonist, Enemy, Detractor"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Assault (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Attack"
+      },
+      {
+        "id": "b",
+        "text": "Alibi"
+      },
+      {
+        "id": "c",
+        "text": "Anger"
+      },
+      {
+        "id": "d",
+        "text": "Anxiety"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Assault means make a physical attack on; strike or attack. The synonym is Attack."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Attack (Correct Answer)",
+            "Take aggressive military action against; assault",
+            "Assault, Onslaught, Assailment, Strike, Invasion, Charge, Incursion"
+          ],
+          [
+            "Alibi",
+            "A claim or piece of evidence that one was elsewhere when an act is alleged to have taken place",
+            "Defense, Justification, Plea, Excuse, Vindication, Explanation, Cover"
+          ],
+          [
+            "Anger",
+            "A strong feeling of annoyance, displeasure, or hostility",
+            "Rage, Wrath, Fury, Ire, Indignation, Resentment, Outrage"
+          ],
+          [
+            "Anxiety",
+            "A feeling of worry, nervousness, or unease",
+            "Apprehension, Dread, Trepidation, Worry, Unease, Nervousness, Fear"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Assail (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Strike"
+      },
+      {
+        "id": "b",
+        "text": "Abandon"
+      },
+      {
+        "id": "c",
+        "text": "Save"
+      },
+      {
+        "id": "d",
+        "text": "Protect"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Assail means make a concerted or violent attack on; strike. The synonym is Strike."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Strike (Correct Answer)",
+            "Hit forcibly and deliberately with one's hand or an offensive weapon; assail",
+            "Assail, Assault, Attack, Hit, Bombard, Invade, Charge"
+          ],
+          [
+            "Abandon",
+            "Cease to support or look after; desert",
+            "Desert, Forsake, Leave, Relinquish, Renounce, Cast off, Quit"
+          ],
+          [
+            "Save",
+            "Keep safe or rescue from harm or danger",
+            "Rescue, Deliver, Protect, Salvage, Preserve, Spare, Guard"
+          ],
+          [
+            "Protect",
+            "Keep safe from harm or injury",
+            "Shield, Defend, Guard, Safeguard, Secure, Shelter, Screen"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. There is no need to (attack) our guest. (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Mark"
+      },
+      {
+        "id": "b",
+        "text": "Generate"
+      },
+      {
+        "id": "c",
+        "text": "Assault"
+      },
+      {
+        "id": "d",
+        "text": "Adore"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Attack means take aggressive action against with force; assault. The synonym is Assault."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Assault (Correct Answer)",
+            "Make a physical or verbal attack on; assail",
+            "Attack, Assail, Bombard, Charge, Invade, Raid, Strike"
+          ],
+          [
+            "Mark",
+            "Make a visible impression or stain on",
+            "Brand, Stamp, Label, Identify, Scar, Trace, Note"
+          ],
+          [
+            "Generate",
+            "Cause something, especially an emotion or situation, to arise",
+            "Produce, Create, Spawn, Originate, Engender, Breed, Induce"
+          ],
+          [
+            "Adore",
+            "Love and respect someone deeply and warmly",
+            "Cherish, Worship, Idolize, Love, Revere, Treasure, Admire"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "D",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Defence (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Offence"
+      },
+      {
+        "id": "b",
+        "text": "Guard"
+      },
+      {
+        "id": "c",
+        "text": "Protection"
+      },
+      {
+        "id": "d",
+        "text": "Security"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Defence means the action of defending from or resisting attack. Its antonym must denote an attacking action; offence. The antonym is Offence."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Offence (Correct Answer)",
+            "An aggressive or attacking maneuver or campaign",
+            "Defence, Protection, Shield, Guard, Bulwark, Shelter, Safeguard"
+          ],
+          [
+            "Guard",
+            "Watch over in order to protect or monitor",
+            "Neglect, Abandon, Disregard, Expose, Imperil, Endanger, Attack"
+          ],
+          [
+            "Protection",
+            "The action of protecting or the state of being protected",
+            "Exposure, Danger, Peril, Hazard, Harm, Vulnerability, Attack"
+          ],
+          [
+            "Security",
+            "The state of being free from danger or threat",
+            "Insecurity, Peril, Jeopardy, Danger, Exposure, Vulnerability, Risk"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  }
+]

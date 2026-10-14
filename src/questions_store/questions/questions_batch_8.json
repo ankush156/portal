@@ -1,0 +1,3302 @@
+[
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. The old house was so ________(sturdy) that it could be shattered into pieces with a single blow. (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Feeble"
+      },
+      {
+        "id": "b",
+        "text": "Wry"
+      },
+      {
+        "id": "c",
+        "text": "Competent"
+      },
+      {
+        "id": "d",
+        "text": "Subdued"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Sturdy means strongly and solidly built; robust. The antonym is Feeble."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Feeble (Correct Answer)",
+            "Lacking physical strength, especially as a result of age or illness; frail",
+            "Sturdy, Robust, Strong, Tough, Resilient, Muscular, Hardy"
+          ],
+          [
+            "Wry",
+            "Using or expressing dry, especially mocking, humor",
+            "Straight, Serious, Earnest, Solemn, Direct, Grave, Sincere"
+          ],
+          [
+            "Competent",
+            "Having the necessary ability, knowledge, or skill to do something successfully",
+            "Incompetent, Inept, Incapable, Inadequate, Clumsy, Inefficient, Unskilled"
+          ],
+          [
+            "Subdued",
+            "Quiet and rather reflective or depressed; soft and restrained",
+            "Boisterous, Loud, Wild, Rowdy, Unruly, Clamorous, Spirited"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "O",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Obese (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Large"
+      },
+      {
+        "id": "b",
+        "text": "Stout"
+      },
+      {
+        "id": "c",
+        "text": "Slim"
+      },
+      {
+        "id": "d",
+        "text": "Greasy"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Obese means grossly fat or overweight. The antonym is Slim."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Slim (Correct Answer)",
+            "Gracefully thin; slender",
+            "Obese, Corpulent, Stout, Plump, Portly, Fleshy, Chubby"
+          ],
+          [
+            "Large",
+            "Of considerable or relatively great size, extent, or capacity",
+            "Small, Tiny, Miniature, Minute, Little, Diminutive, Petite"
+          ],
+          [
+            "Stout",
+            "Somewhat fat or of heavy build",
+            "Skinny, Slender, Lean, Gaunt, Thin, Lanky, Slight"
+          ],
+          [
+            "Greasy",
+            "Covered with, resembling, or producing grease",
+            "Dry, Clean, Lean, Sterile, Barren, Arid, Rough"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. The chubby player was clearly told to bring his (corpulent) body into a good shape. (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Rotund"
+      },
+      {
+        "id": "b",
+        "text": "Lanky"
+      },
+      {
+        "id": "c",
+        "text": "Deformed"
+      },
+      {
+        "id": "d",
+        "text": "Plush"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Corpulent means fat or bulky; rotund. The synonym is Rotund."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Rotund (Correct Answer)",
+            "Large and plump; round or corpulent",
+            "Corpulent, Chubby, Stout, Obese, Plump, Portly, Fleshy"
+          ],
+          [
+            "Lanky",
+            "Ungracefully thin and tall",
+            "Tall, Gangling, Spindly, Rangy, Thin, Scrawny, Skeletal"
+          ],
+          [
+            "Deformed",
+            "Distorted or misshapen",
+            "Distorted, Misshapen, Malformed, Twisted, Contorted, Warped, Crooked"
+          ],
+          [
+            "Plush",
+            "Richly luxurious and expensive",
+            "Luxurious, Sumptuous, Opulent, Deluxe, Lavish, Elegant, Rich"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Stout (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Obese"
+      },
+      {
+        "id": "b",
+        "text": "Thin"
+      },
+      {
+        "id": "c",
+        "text": "Bulky"
+      },
+      {
+        "id": "d",
+        "text": "Heavy"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Stout means somewhat fat or of heavy build. The antonym is Thin."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Thin (Correct Answer)",
+            "Having little flesh or fat on the body; slender",
+            "Stout, Corpulent, Obese, Plump, Hefty, Bulky, Portly"
+          ],
+          [
+            "Obese",
+            "Grossly fat or overweight",
+            "Lean, Slim, Slender, Skinny, Gaunt, Emaciated, Underweight"
+          ],
+          [
+            "Bulky",
+            "Taking up much space; large and awkward",
+            "Compact, Slim, Light, Slender, Petite, Diminutive, Neat"
+          ],
+          [
+            "Heavy",
+            "Of great weight; difficult to lift or move",
+            "Light, Weightless, Featherweight, Delicate, Airiness, Buoyant, Feathery"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "F",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Frail (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Unreliable"
+      },
+      {
+        "id": "b",
+        "text": "Fresh"
+      },
+      {
+        "id": "c",
+        "text": "Fragile"
+      },
+      {
+        "id": "d",
+        "text": "Robust"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Frail means easily damaged or broken; weak. The antonym is Robust."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Robust (Correct Answer)",
+            "Strong and healthy; vigorous and sturdy",
+            "Frail, Feeble, Delicate, Fragile, Weak, Infirm, Puny"
+          ],
+          [
+            "Unreliable",
+            "Not able to be relied upon",
+            "Reliable, Dependable, Trustworthy, Faithful, Staunch, Steadfast, Sound"
+          ],
+          [
+            "Fresh",
+            "Not previously known or used; new or invigorated",
+            "Stale, Withered, Decayed, Old, Fatigued, Weary, Tainted"
+          ],
+          [
+            "Fragile",
+            "Easily broken or damaged",
+            "Sturdy, Durable, Tough, Resilient, Robust, Unbreakable, Strong"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Infirm (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Strong"
+      },
+      {
+        "id": "b",
+        "text": "Weak"
+      },
+      {
+        "id": "c",
+        "text": "Frail"
+      },
+      {
+        "id": "d",
+        "text": "Feeble"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Infirm means not physically or mentally strong, especially through age or illness. The antonym is Strong."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Strong (Correct Answer)",
+            "Having the power to move heavy weights or endure physical stress",
+            "Infirm, Frail, Feeble, Debilitated, Enervated, Weak, Sickly"
+          ],
+          [
+            "Weak",
+            "Lacking the power to perform physically demanding tasks",
+            "Mighty, Robust, Resilient, Powerful, Vigorous, Sturdy, Athletic"
+          ],
+          [
+            "Frail",
+            "Easily broken or weak",
+            "Durable, Resilient, Tough, Sturdy, Robust, Hardy, Solid"
+          ],
+          [
+            "Feeble",
+            "Lacking physical strength or energy",
+            "Powerful, Stalwart, Energetic, Strenuous, Hardy, Robust, Potent"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "F",
+    "question_type": "standard",
+    "content_json": {
+      "text": "9. Feeble (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Weak"
+      },
+      {
+        "id": "b",
+        "text": "Strong"
+      },
+      {
+        "id": "c",
+        "text": "Unheedful"
+      },
+      {
+        "id": "d",
+        "text": "Baneful"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Feeble means lacking physical strength, especially as a result of age or illness; weak. The synonym is Weak."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Weak (Correct Answer)",
+            "Lacking physical strength or energy; feeble",
+            "Feeble, Frail, Infirm, Puny, Delicate, Enervated, Decrepit"
+          ],
+          [
+            "Strong",
+            "Able to exert great force or endure strain",
+            "Mighty, Muscular, Sturdy, Powerful, Resilient, Tough, Hardy"
+          ],
+          [
+            "Unheedful",
+            "Not paying careful attention",
+            "Inattentive, Careless, Heedless, Reckless, Negligent, Thoughtless, Impetuous"
+          ],
+          [
+            "Baneful",
+            "Harmful or destructive",
+            "Pernicious, Deadly, Destructive, Fatal, Toxic, Harmful, Ruinous"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "10. The hot sun (enervated) the labourer to the extent that he collapsed. (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Energised"
+      },
+      {
+        "id": "b",
+        "text": "Weakened"
+      },
+      {
+        "id": "c",
+        "text": "Alleviated"
+      },
+      {
+        "id": "d",
+        "text": "Elevated"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Enervated means drained of energy or vitality; weakened. The synonym is Weakened."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Weakened (Correct Answer)",
+            "Made less strong or powerful; enfeebled",
+            "Enervated, Debilitated, Exhausted, Sapped, Drained, Fatigued, Prostrated"
+          ],
+          [
+            "Energised",
+            "Gave vitality and enthusiasm to",
+            "Invigorated, Vitalized, Animated, Rejuvenated, Strengthened, Stimulated, Enlivened"
+          ],
+          [
+            "Alleviated",
+            "Made suffering, deficiency, or problem less severe",
+            "Relieved, Mitigated, Assuaged, Palliated, Soothed, Eased, Lightened"
+          ],
+          [
+            "Elevated",
+            "Situated higher than the surrounding area; exalted",
+            "Raised, Lifted, Exalted, Promoted, Heightened, Boosted, Upgraded"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "F",
+    "question_type": "standard",
+    "content_json": {
+      "text": "11. Fragile (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Fanatic"
+      },
+      {
+        "id": "b",
+        "text": "Firm"
+      },
+      {
+        "id": "c",
+        "text": "Composed"
+      },
+      {
+        "id": "d",
+        "text": "Delicate"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Fragile means easily broken or damaged; delicate. The synonym is Delicate."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Delicate (Correct Answer)",
+            "Easily broken or damaged; fragile",
+            "Fragile, Frail, Brittle, Flimsy, Dainty, Breakable, Vulnerable"
+          ],
+          [
+            "Fanatic",
+            "A person filled with excessive and single-minded zeal",
+            "Zealot, Extremist, Dogmatist, Devotee, Militant, Partisan, Radical"
+          ],
+          [
+            "Firm",
+            "Solid, sturdy, or securely fixed in place",
+            "Solid, Hard, Compact, Stiff, Resolute, Unwavering, Rigid"
+          ],
+          [
+            "Composed",
+            "Having one's feelings and expression under control; calm",
+            "Calm, Serene, Placid, Collected, Tranquil, Poised, Imperturbable"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "F",
+    "question_type": "standard",
+    "content_json": {
+      "text": "12. Flimsy (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Tiny"
+      },
+      {
+        "id": "b",
+        "text": "Strong"
+      },
+      {
+        "id": "c",
+        "text": "Weak"
+      },
+      {
+        "id": "d",
+        "text": "Clumsy"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Flimsy means insubstantial and easily damaged; fragile. The antonym is Strong."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Strong (Correct Answer)",
+            "Solidly made or durable; capable of withstanding great force",
+            "Flimsy, Fragile, Insubstantial, Feeble, Frail, Brittle, Puny"
+          ],
+          [
+            "Tiny",
+            "Very small in size",
+            "Huge, Enormous, Gigantic, Immense, Colossal, Vast, Tremendous"
+          ],
+          [
+            "Weak",
+            "Lacking physical strength or vigor",
+            "Mighty, Robust, Resilient, Powerful, Vigorous, Sturdy, Tough"
+          ],
+          [
+            "Clumsy",
+            "Awkward in movement or handling",
+            "Graceful, Deft, Adroit, Agile, Dexterous, Nimble, Sleek"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "13. Slender (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Lively"
+      },
+      {
+        "id": "b",
+        "text": "Energetic"
+      },
+      {
+        "id": "c",
+        "text": "Defame"
+      },
+      {
+        "id": "d",
+        "text": "Frail"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Slender means gracefully thin, or barely sufficient/frail. In this set on body build and strength, Frail is given as the synonym."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Frail (Correct Answer)",
+            "Delicate, slight, or slim in body; fragile",
+            "Slender, Slight, Delicate, Slim, Lean, Lanky, Thin"
+          ],
+          [
+            "Lively",
+            "Full of life and energy; active",
+            "Spirited, Animated, Vivacious, Peppy, Vibrant, Buoyant, Sprightly"
+          ],
+          [
+            "Energetic",
+            "Showing or involving great activity or vitality",
+            "Active, Dynamic, Vigorous, Forceful, Spirited, Zestful, Strenuous"
+          ],
+          [
+            "Defame",
+            "Damage the good reputation of someone",
+            "Slander, Libel, Malign, Vilify, Disparage, Smear, Denigrate"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "L",
+    "question_type": "standard",
+    "content_json": {
+      "text": "14. Lanky (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Lively"
+      },
+      {
+        "id": "b",
+        "text": "Energetic"
+      },
+      {
+        "id": "c",
+        "text": "Defame"
+      },
+      {
+        "id": "d",
+        "text": "Frail"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Lanky means ungracefully thin and tall; slender and frail. The synonym is Frail."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Frail (Correct Answer)",
+            "Delicate and thin; lacking physical bulk or strength",
+            "Lanky, Gangling, Thin, Scrawny, Spindly, Slender, Gaunt"
+          ],
+          [
+            "Lively",
+            "Full of life and energy",
+            "Animated, Vibrant, Vivacious, Spirited, Cheerful, Bubbly, Dynamic"
+          ],
+          [
+            "Energetic",
+            "Possessing or exhibiting energy",
+            "Vigorous, Active, Dynamic, Tiresome, Strenuous, Hardy, Robust"
+          ],
+          [
+            "Defame",
+            "Damage someone's reputation through false statements",
+            "Vilify, Discredit, Slander, Calumniate, Besmirch, Tarnish, Blacken"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "15. Sleek (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Smooth"
+      },
+      {
+        "id": "b",
+        "text": "Flat"
+      },
+      {
+        "id": "c",
+        "text": "Easy"
+      },
+      {
+        "id": "d",
+        "text": "Dull"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Sleek means smooth and glossy; having an elegant, streamlined shape. The antonym is Dull."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Dull (Correct Answer)",
+            "Lacking brightness, luster, or sheen; rough and plain",
+            "Sleek, Glossy, Shiny, Lustrous, Polished, Gleaming, Glazed"
+          ],
+          [
+            "Smooth",
+            "Having an even surface; free from roughness",
+            "Rough, Jagged, Uneven, Coarse, Bumpy, Rugged, Gritty"
+          ],
+          [
+            "Flat",
+            "Having a level and even surface without raised areas",
+            "Steep, Mountainous, Bumpy, Uneven, Tilted, Sloping, Raised"
+          ],
+          [
+            "Easy",
+            "Achieved without great effort; presenting few difficulties",
+            "Hard, Difficult, Arduous, Demanding, Tough, Laborious, Strenuous"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Ramification(Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Inception"
+      },
+      {
+        "id": "b",
+        "text": "Consequence"
+      },
+      {
+        "id": "c",
+        "text": "Source"
+      },
+      {
+        "id": "d",
+        "text": "Satisfaction"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Ramification means a consequence of an action or event, especially when complex. The synonym is Consequence."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Consequence (Correct Answer)",
+            "A result or effect, typically one that is unwelcome",
+            "Ramification, Outcome, Repercussion, Result, Fallout, Upshot, Aftermath"
+          ],
+          [
+            "Inception",
+            "The establishment or starting point of an institution or activity",
+            "Beginning, Commencement, Origin, Dawn, Birth, Inchoation, Genesis"
+          ],
+          [
+            "Source",
+            "A place, person, or thing from which something comes or can be obtained",
+            "Origin, Root, Wellspring, Fountainhead, Cause, Derivation, Basis"
+          ],
+          [
+            "Satisfaction",
+            "Fulfillment of one's wishes, expectations, or needs",
+            "Contentment, Gratification, Pleasure, Delight, Fulfillment, Joy, Serenity"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Aftermath(Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Outcome"
+      },
+      {
+        "id": "b",
+        "text": "Cause"
+      },
+      {
+        "id": "c",
+        "text": "Corollary"
+      },
+      {
+        "id": "d",
+        "text": "Fallout"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Aftermath means the consequences or aftereffects of a significant unpleasant event. The antonym is Cause."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Cause (Correct Answer)",
+            "A person or thing that gives rise to an action, phenomenon, or condition",
+            "Aftermath, Consequence, Outcome, Result, Fallout, Product, Repercussion"
+          ],
+          [
+            "Outcome",
+            "The way a thing turns out; a consequence",
+            "Origin, Source, Seed, Root, Cause, Premise, Inception"
+          ],
+          [
+            "Corollary",
+            "A proposition that follows from one already proved; a natural consequence",
+            "Source, Prerequisite, Origin, Basis, Ground, Catalyst, Cause"
+          ],
+          [
+            "Fallout",
+            "Adverse side effects or results of an event",
+            "Genesis, Origin, Beginning, Inception, Creation, Cause, Root"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "B",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Backlash (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Bargain"
+      },
+      {
+        "id": "b",
+        "text": "Laud"
+      },
+      {
+        "id": "c",
+        "text": "Turgid"
+      },
+      {
+        "id": "d",
+        "text": "Result"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Backlash means a strong and adverse reaction by a large number of people; a resulting adverse reaction. The synonym is Result."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Result (Correct Answer)",
+            "A thing that is caused or produced by something else; outcome",
+            "Backlash, Repercussion, Outcome, Consequence, Reaction, Fallout, Upshot"
+          ],
+          [
+            "Bargain",
+            "An agreement between two or more parties as to what each does for the other",
+            "Agreement, Deal, Compact, Covenant, Contract, Transaction, Pact"
+          ],
+          [
+            "Laud",
+            "Praise highly, especially in a public context",
+            "Praise, Extol, Commend, Applaud, Eulogize, Hail, Acclaim"
+          ],
+          [
+            "Turgid",
+            "Swollen and distended or congested; pompous or bombastic",
+            "Swollen, Pompous, Bloated, Bombastic, Distended, Grandiloquent, Tumid"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Inception (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Beginning"
+      },
+      {
+        "id": "b",
+        "text": "Launch"
+      },
+      {
+        "id": "c",
+        "text": "Termination"
+      },
+      {
+        "id": "d",
+        "text": "Regression"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Inception means the establishment or starting point of an institution or activity. The antonym is Termination."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Termination (Correct Answer)",
+            "The action of terminating something or the end of something",
+            "Inception, Beginning, Commencement, Dawn, Inchoation, Start, Outset"
+          ],
+          [
+            "Beginning",
+            "The point in time or space at which something starts",
+            "Ending, Finish, Conclusion, Finale, Close, Completion, Termination"
+          ],
+          [
+            "Launch",
+            "Set in motion an activity or enterprise",
+            "Cease, Cancel, Terminate, Halt, Conclude, Abort, Stop"
+          ],
+          [
+            "Regression",
+            "A return to a former or less developed state",
+            "Progression, Advance, Evolution, Development, Growth, Improvement, Rise"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Corollary (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Backlash"
+      },
+      {
+        "id": "b",
+        "text": "Lavish"
+      },
+      {
+        "id": "c",
+        "text": "Imaginary"
+      },
+      {
+        "id": "d",
+        "text": "Recovery"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Corollary means a direct or natural consequence or result; backlash/outcome. The synonym is Backlash."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Backlash (Correct Answer)",
+            "A strong or adverse reaction/consequence to an event",
+            "Corollary, Result, Repercussion, Consequence, Effect, Fallout, Aftermath"
+          ],
+          [
+            "Lavish",
+            "Sumptuously rich, elaborate, or luxurious",
+            "Luxurious, Prolific, Opulent, Generous, Bountiful, Prodigal, Sumptuous"
+          ],
+          [
+            "Imaginary",
+            "Existing only in the imagination",
+            "Fictional, Fanciful, Illusory, Unreal, Mythical, Fabricated, Chimerical"
+          ],
+          [
+            "Recovery",
+            "A return to a normal state of health, mind, or strength",
+            "Restoration, Recuperation, Healing, Convalescence, Revival, Rehabilitation, Rally"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Repercussions (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Reaction"
+      },
+      {
+        "id": "b",
+        "text": "Inception"
+      },
+      {
+        "id": "c",
+        "text": "Arrival"
+      },
+      {
+        "id": "d",
+        "text": "Introspection"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Repercussions means unintended consequences or reactions occurring after an event. The synonym is Reaction."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Reaction (Correct Answer)",
+            "An action performed or a feeling experienced in response to an event",
+            "Repercussions, Consequences, Effects, Backlash, Outcome, Fallout, Ramifications"
+          ],
+          [
+            "Inception",
+            "The starting point of an activity",
+            "Origin, Genesis, Beginning, Dawn, Outset, Commencement, Creation"
+          ],
+          [
+            "Arrival",
+            "The action of arriving; coming",
+            "Appearance, Entry, Advent, Approach, Coming, Landing, Influx"
+          ],
+          [
+            "Introspection",
+            "The examination or observation of one's own mental and emotional processes",
+            "Self-examination, Contemplation, Reflection, Soul-searching, Cogitation, Meditation, Pondering"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "U",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Upshot (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Beginning"
+      },
+      {
+        "id": "b",
+        "text": "Lassitude"
+      },
+      {
+        "id": "c",
+        "text": "Tension"
+      },
+      {
+        "id": "d",
+        "text": "Respect"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Upshot means the final or eventual outcome or conclusion of a discussion, action, or event. The antonym is Beginning."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Beginning (Correct Answer)",
+            "The point in time or space at which something starts",
+            "Upshot, Outcome, End, Result, Conclusion, Aftermath, Finale"
+          ],
+          [
+            "Lassitude",
+            "A state of physical or mental weariness; lack of energy",
+            "Vigor, Energy, Vitality, Dynamism, Liveliness, Zest, Animation"
+          ],
+          [
+            "Tension",
+            "Mental or emotional strain",
+            "Relaxation, Calmness, Serenity, Peace, Ease, Tranquility, Equanimity"
+          ],
+          [
+            "Respect",
+            "A feeling of deep admiration for someone or something",
+            "Contempt, Scorn, Disdain, Disrespect, Derision, Slight, Disregard"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "B",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. She was completely (baffled) by his strange behaviour. (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Confused"
+      },
+      {
+        "id": "b",
+        "text": "Unfazed"
+      },
+      {
+        "id": "c",
+        "text": "Relieved"
+      },
+      {
+        "id": "d",
+        "text": "Angered"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Baffled means totally bewildered or perplexed; confused. The synonym is Confused."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Confused (Correct Answer)",
+            "Unable to think clearly; bewildered or perplexed",
+            "Baffled, Perplexed, Mystified, Puzzled, Bemused, Confounded, Flummoxed"
+          ],
+          [
+            "Unfazed",
+            "Not disconcerted or perturbed",
+            "Unperturbed, Calm, Composed, Unruffled, Collected, Undaunted, Nonchalant"
+          ],
+          [
+            "Relieved",
+            "No longer feeling distressed or anxious",
+            "Reassured, Comforted, Calmed, Cheered, Pacified, At ease, Satisfied"
+          ],
+          [
+            "Angered",
+            "Made angry; irritated or provoked",
+            "Enraged, Infuriated, Incensed, Provoked, Outraged, Irritated, Exasperated"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. He hesitated, studying her face with a (confused) expression. (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Explicated"
+      },
+      {
+        "id": "b",
+        "text": "Puzzled"
+      },
+      {
+        "id": "c",
+        "text": "Calm"
+      },
+      {
+        "id": "d",
+        "text": "Assisted"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Confused means bewildered or perplexed; puzzled. The synonym is Puzzled."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Puzzled (Correct Answer)",
+            "Unable to understand; perplexed or bewildered",
+            "Confused, Baffled, Perplexed, Nonplussed, Flummoxed, Befuddled, Mystified"
+          ],
+          [
+            "Explicated",
+            "Analyzed and developed an idea or principle in detail",
+            "Explained, Clarified, Interpreted, Elucidated, Detailed, Decoded, Expounded"
+          ],
+          [
+            "Calm",
+            "Not showing or feeling nervousness, anger, or other strong emotions",
+            "Serene, Placid, Tranquil, Composed, Peaceful, Unruffled, Relaxed"
+          ],
+          [
+            "Assisted",
+            "Helped someone, typically by doing a share of the work",
+            "Helped, Aided, Supported, Facilitated, Backed, Boosted, Succored"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Puzzled(Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Confused"
+      },
+      {
+        "id": "b",
+        "text": "Doubtless"
+      },
+      {
+        "id": "c",
+        "text": "Certain"
+      },
+      {
+        "id": "d",
+        "text": "Sure"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Puzzled means unable to understand; confused. The synonym is Confused."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Confused (Correct Answer)",
+            "Bewildered or lacking understanding",
+            "Puzzled, Baffled, Bewildered, Perplexed, Flummoxed, Befuddled, Stymied"
+          ],
+          [
+            "Doubtless",
+            "Certainly; without doubt",
+            "Undoubtedly, Certainly, Surely, Definitively, Clearly, Indisputably, Decidedly"
+          ],
+          [
+            "Certain",
+            "Known for sure; established beyond doubt",
+            "Sure, Confident, Convinced, Decided, Positive, Assured, Definite"
+          ],
+          [
+            "Sure",
+            "Confident in what one thinks or knows",
+            "Certain, Confident, Convinced, Secure, Positive, Unwavering, Firm"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Confounded(Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Muddled"
+      },
+      {
+        "id": "b",
+        "text": "Depressed"
+      },
+      {
+        "id": "c",
+        "text": "Established"
+      },
+      {
+        "id": "d",
+        "text": "Eased"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Confounded means caused surprise or confusion in; bewildered or muddled. The synonym is Muddled."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Muddled (Correct Answer)",
+            "In a state of bewildered or bewildering confusion or disorder",
+            "Confounded, Bewildered, Perplexed, Jumbled, Baffled, Confused, Flustered"
+          ],
+          [
+            "Depressed",
+            "In a state of unhappiness and despondency",
+            "Dejected, Downcast, Melancholic, Glum, Morose, Crestfallen, Despondent"
+          ],
+          [
+            "Established",
+            "Having existed or done something for a long time and respected",
+            "Settled, Fixed, Entrenched, Traditional, Founded, Secure, Rooted"
+          ],
+          [
+            "Eased",
+            "Made less serious or severe",
+            "Relieved, Alleviated, Softened, Mitigated, Assuaged, Calmed, Lightened"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "D",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Dazed (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Confused"
+      },
+      {
+        "id": "b",
+        "text": "Disturbed"
+      },
+      {
+        "id": "c",
+        "text": "Facilitated"
+      },
+      {
+        "id": "d",
+        "text": "Muddled"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Dazed means unable to think or react properly; confused or obstructed in mental function. The antonym in this set is Facilitated (made clear, smooth, and unobstructed)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Facilitated (Correct Answer)",
+            "Made easy or easier; assisted and cleared of confusion",
+            "Dazed, Stupefied, Bewildered, Confused, Muddled, Flummoxed, Perplexed"
+          ],
+          [
+            "Confused",
+            "Unable to think clearly",
+            "Clearheaded, Lucid, Alert, Focused, Rational, Discerning, Astute"
+          ],
+          [
+            "Disturbed",
+            "Having the normal arrangement or function disrupted",
+            "Serene, Peaceful, Placid, Untroubled, Orderly, Stable, Tranquil"
+          ],
+          [
+            "Muddled",
+            "Confused or jumbled",
+            "Organized, Clear, Lucid, Methodical, Systematic, Coherent, Neat"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "B",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Befuddled(Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Confused"
+      },
+      {
+        "id": "b",
+        "text": "Distressed"
+      },
+      {
+        "id": "c",
+        "text": "Censured"
+      },
+      {
+        "id": "d",
+        "text": "Assured"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Befuddled means unable to think clearly; confused. The synonym is Confused."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Confused (Correct Answer)",
+            "Bewildered or perplexed; muddled",
+            "Befuddled, Baffled, Perplexed, Flummoxed, Nonplussed, Disoriented, Addled"
+          ],
+          [
+            "Distressed",
+            "Suffering from extreme anxiety, sorrow, or pain",
+            "Troubled, Agonized, Anguished, Tormented, Afflicted, Upset, Grieved"
+          ],
+          [
+            "Censured",
+            "Expressed severe disapproval of, typically in a formal statement",
+            "Rebuked, Reprimanded, Condemned, Scolded, Castigated, Chided, Criticized"
+          ],
+          [
+            "Assured",
+            "Confident; protected against failure",
+            "Confident, Certain, Sure, Poised, Guaranteed, Secure, Positive"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Perplexed (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Contributed"
+      },
+      {
+        "id": "b",
+        "text": "Dazed"
+      },
+      {
+        "id": "c",
+        "text": "Eased"
+      },
+      {
+        "id": "d",
+        "text": "Sanctioned"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Perplexed means completely baffled or puzzled; dazed. The synonym is Dazed."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Dazed (Correct Answer)",
+            "Unable to think clearly; stupefied or perplexed",
+            "Perplexed, Baffled, Bewildered, Stupefied, Flummoxed, Confounded, Nonplussed"
+          ],
+          [
+            "Contributed",
+            "Gave in order to help achieve or provide something",
+            "Donated, Provided, Subscribed, Bestowed, Granted, Supplied, Accorded"
+          ],
+          [
+            "Eased",
+            "Made less severe or serious",
+            "Lightened, Relieved, Mitigated, Softened, Pacified, Calmed, Assuaged"
+          ],
+          [
+            "Sanctioned",
+            "Gave official permission or approval for",
+            "Authorized, Approved, Endorsed, Permitted, Validated, Ratified, Warrants"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "F",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. The uneducated man was (flummoxed) by the legal document. (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Harsh"
+      },
+      {
+        "id": "b",
+        "text": "Annoyed"
+      },
+      {
+        "id": "c",
+        "text": "Comfortable"
+      },
+      {
+        "id": "d",
+        "text": "Scared"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Flummoxed means bewildered or perplexed; utterly confused. The antonym is Comfortable (at ease, untroubled, and fully comprehending)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Comfortable (Correct Answer)",
+            "Feeling at ease, calm, and free from perplexity",
+            "Flummoxed, Perplexed, Baffled, Bewildered, Confused, Befuddled, Nonplussed"
+          ],
+          [
+            "Harsh",
+            "Unpleasantly rough or jarring to the senses",
+            "Mild, Gentle, Soft, Pleasant, Lenient, Forgiving, Tender"
+          ],
+          [
+            "Annoyed",
+            "Slightly angry; irritated",
+            "Pleased, Delighted, Content, Grateful, Satisfied, Thrilled, Glad"
+          ],
+          [
+            "Scared",
+            "Fearful; frightened",
+            "Brave, Fearless, Dauntless, Confident, Bold, Courageous, Intrepid"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "F",
+    "question_type": "standard",
+    "content_json": {
+      "text": "9. Select the most appropriate antonym of the word (“facilitated”) from the given sentence. The author’s recent bout of writer’s block had hindered her typically prolific output of novels. (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Bantered"
+      },
+      {
+        "id": "b",
+        "text": "Prolific"
+      },
+      {
+        "id": "c",
+        "text": "Hindered"
+      },
+      {
+        "id": "d",
+        "text": "Output"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Facilitated means made an action or process easy or easier. The antonym is Hindered."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Hindered (Correct Answer)",
+            "Created difficulties for someone or something, resulting in delay",
+            "Facilitated, Assisted, Aided, Promoted, Helped, Expedited, Fostered"
+          ],
+          [
+            "Bantered",
+            "Exchanged playful remarks",
+            "Argued, Quarrelled, Disputed, Brawled, Clashed, Scolded, Censured"
+          ],
+          [
+            "Prolific",
+            "Present in large numbers or quantities; productive",
+            "Barren, Infertile, Unproductive, Sterile, Sparse, Scarce, Fruitless"
+          ],
+          [
+            "Output",
+            "The amount of something produced by a person, machine, or industry",
+            "Input, Absorption, Intake, Consumption, Inflow, Receipt, Ingestion"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. It was (Inevitable) that the team management would sack him after his rude behaviour. (SYN)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Impassionate"
+      },
+      {
+        "id": "b",
+        "text": "Amiable"
+      },
+      {
+        "id": "c",
+        "text": "Measurable"
+      },
+      {
+        "id": "d",
+        "text": "Unavoidable"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Inevitable means certain to happen; unavoidable. The synonym is Unavoidable."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Unavoidable (Correct Answer)",
+            "Not able to be avoided, prevented, or ignored; inevitable",
+            "Inevitable, Inescapable, Inexorable, Certain, Assured, Predetermined, Fated"
+          ],
+          [
+            "Impassionate",
+            "Filled with passion; ardent",
+            "Passionate, Ardent, Fervent, Zealous, Emotional, Intense, Vehement"
+          ],
+          [
+            "Amiable",
+            "Having or displaying a friendly and pleasant manner",
+            "Friendly, Genial, Cordial, Affable, Pleasant, Warm, Sociable"
+          ],
+          [
+            "Measurable",
+            "Able to be measured",
+            "Quantifiable, Computable, Determinate, Significant, Appreciable, Gaugeable, Assessable"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "O",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Obligatory (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Unnecessary"
+      },
+      {
+        "id": "b",
+        "text": "Compulsory"
+      },
+      {
+        "id": "c",
+        "text": "Chosen"
+      },
+      {
+        "id": "d",
+        "text": "Optional"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Obligatory means required by a legal, moral, or other rule; compulsory. The synonym is Compulsory."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Compulsory (Correct Answer)",
+            "Required by law or a rule; obligatory",
+            "Obligatory, Mandatory, Imperative, Requisite, Enforced, Binding, Necessary"
+          ],
+          [
+            "Unnecessary",
+            "Not needed; superfluous",
+            "Redundant, Superfluous, Dispensable, Useless, Inessential, Pointless, Gratuitous"
+          ],
+          [
+            "Chosen",
+            "Selected as the best or most appropriate",
+            "Preferred, Selected, Elected, Designated, Preferred, Handpicked, Favored"
+          ],
+          [
+            "Optional",
+            "Available to be chosen but not obligatory",
+            "Voluntary, Discretionary, Noncompulsory, Elective, Arbitrary, Open, Unforced"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "M",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Mandatory (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Optional"
+      },
+      {
+        "id": "b",
+        "text": "Requisite"
+      },
+      {
+        "id": "c",
+        "text": "Unavoidable"
+      },
+      {
+        "id": "d",
+        "text": "Imperative"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Mandatory means required by law or rules; compulsory. The antonym is Optional."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Optional (Correct Answer)",
+            "Available to be chosen but not compulsory",
+            "Mandatory, Compulsory, Obligatory, Imperative, Enforced, Requisite, Binding"
+          ],
+          [
+            "Requisite",
+            "Made necessary by particular circumstances or regulations",
+            "Dispensable, Unnecessary, Inessential, Superfluous, Redundant, Optional, Extraneous"
+          ],
+          [
+            "Unavoidable",
+            "Not able to be avoided or prevented",
+            "Avoidable, Preventable, Eludable, Evadable, Escapable, Unnecessary, Precarious"
+          ],
+          [
+            "Imperative",
+            "Of vital importance; crucial",
+            "Optional, Inessential, Trivial, Unimportant, Minor, Secondary, Negligible"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Incumbent (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Prophet"
+      },
+      {
+        "id": "b",
+        "text": "Adventurer"
+      },
+      {
+        "id": "c",
+        "text": "Contestant"
+      },
+      {
+        "id": "d",
+        "text": "Occupant"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Incumbent means the holder of an office or post; occupant. The synonym is Occupant."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Occupant (Correct Answer)",
+            "A person who resides in or holds a particular position or place",
+            "Incumbent, Holder, Inhabitant, Resident, Tenant, Possessor, Bearer"
+          ],
+          [
+            "Prophet",
+            "A person regarded as an inspired teacher or proclaimer of the will of God",
+            "Seer, Soothsayer, Oracle, Diviner, Augur, Visionary, Forecaster"
+          ],
+          [
+            "Adventurer",
+            "A person who enjoys or seeks adventure",
+            "Explorer, Voyager, Pioneer, Daredevil, Swashbuckler, Wanderer, Traveler"
+          ],
+          [
+            "Contestant",
+            "A person who takes part in a contest or competition",
+            "Competitor, Participant, Contender, Rival, Opponent, Player, Candidate"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Indispensable (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Memorable"
+      },
+      {
+        "id": "b",
+        "text": "Eternal"
+      },
+      {
+        "id": "c",
+        "text": "Essential"
+      },
+      {
+        "id": "d",
+        "text": "Forceful"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Indispensable means absolutely necessary; essential. The synonym is Essential."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Essential (Correct Answer)",
+            "Absolutely necessary; extremely important",
+            "Indispensable, Crucial, Vital, Necessary, Requisite, Imperative, Paramount"
+          ],
+          [
+            "Memorable",
+            "Worth remembering or easily remembered",
+            "Unforgettable, Notable, Remarkable, Impressive, Signal, Significant, Historic"
+          ],
+          [
+            "Eternal",
+            "Lasting or existing forever; without end",
+            "Perpetual, Everlasting, Endless, Immortal, Timeless, Infinite, Ceaseless"
+          ],
+          [
+            "Forceful",
+            "Strong and assertive; vigorous and powerful",
+            "Powerful, Dynamic, Vigorous, Assertive, Compelling, Potent, Impactful"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "O",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Optional (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Voluntary"
+      },
+      {
+        "id": "b",
+        "text": "Compulsory"
+      },
+      {
+        "id": "c",
+        "text": "Arbitrary"
+      },
+      {
+        "id": "d",
+        "text": "Elective"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Optional means available to be chosen but not obligatory. The antonym is Compulsory."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Compulsory (Correct Answer)",
+            "Required by law or a rule; obligatory",
+            "Optional, Voluntary, Discretionary, Elective, Noncompulsory, Arbitrary, Open"
+          ],
+          [
+            "Voluntary",
+            "Done, given, or acting of one's own free will",
+            "Forced, Compelled, Coerced, Mandatory, Involuntary, Obligatory, Bound"
+          ],
+          [
+            "Arbitrary",
+            "Based on random choice or personal whim, rather than any reason or system",
+            "Rational, Systematic, Reasoned, Methodical, Consistent, Regular, Principled"
+          ],
+          [
+            "Elective",
+            "Related to or appointed by election; optional",
+            "Compulsory, Mandatory, Involuntary, Prescribed, Obligatory, Imposed, Fixed"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "V",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Voluntary (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Uncompelled"
+      },
+      {
+        "id": "b",
+        "text": "Discretional"
+      },
+      {
+        "id": "c",
+        "text": "Mandatory"
+      },
+      {
+        "id": "d",
+        "text": "Optional"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Voluntary means done or acting of one's own free will. The antonym is Mandatory."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Mandatory (Correct Answer)",
+            "Required by law or rules; compulsory",
+            "Voluntary, Discretionary, Optional, Unforced, Elective, Spontaneous, Willing"
+          ],
+          [
+            "Uncompelled",
+            "Not forced or constrained to do something",
+            "Forced, Compelled, Coerced, Obligated, Commanded, Pressured, Driven"
+          ],
+          [
+            "Discretional",
+            "Available for use at the discretion of the user",
+            "Compulsory, Enforced, Obligatory, Mandatory, Prescribed, Rigid, Fixed"
+          ],
+          [
+            "Optional",
+            "Available to be chosen but not obligatory",
+            "Compulsory, Mandatory, Enforced, Inevitable, Necessary, Binding, Requisite"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Intentional (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Inanimate"
+      },
+      {
+        "id": "b",
+        "text": "Amiable"
+      },
+      {
+        "id": "c",
+        "text": "Unplanned"
+      },
+      {
+        "id": "d",
+        "text": "Cordial"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Intentional means done on purpose; deliberate. The antonym is Unplanned."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Unplanned (Correct Answer)",
+            "Not planned in advance; inadvertent or unintended",
+            "Intentional, Deliberate, Calculated, Premeditated, Designed, Willful, Purposive"
+          ],
+          [
+            "Inanimate",
+            "Not alive, especially not in the manner of animals and humans",
+            "Living, Alive, Animate, Breathing, Vital, Conscious, Dynamic"
+          ],
+          [
+            "Amiable",
+            "Having or displaying a friendly and pleasant manner",
+            "Hostile, Disagreeable, Unpleasant, Surly, Churlish, Rude, Antagonistic"
+          ],
+          [
+            "Cordial",
+            "Warm and friendly",
+            "Cold, Distant, Chilly, Aloof, Cool, Unfriendly, Hostile"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "B",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Brace (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Oppose"
+      },
+      {
+        "id": "b",
+        "text": "Undermine"
+      },
+      {
+        "id": "c",
+        "text": "Buttress"
+      },
+      {
+        "id": "d",
+        "text": "Strike"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Brace means prepare or support for something difficult; reinforce or buttress. The synonym is Buttress."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Buttress (Correct Answer)",
+            "Provide a structure with supporting architecture; reinforce",
+            "Brace, Reinforce, Strengthen, Bolster, Fortify, Prop, Underpin"
+          ],
+          [
+            "Oppose",
+            "Disapprove of and attempt to prevent, especially by argument",
+            "Resist, Defy, Combat, Withstand, Counter, Check, Contend"
+          ],
+          [
+            "Undermine",
+            "Erode the base or foundation of; weaken gradually",
+            "Weaken, Subvert, Sabotage, Erode, Sap, Cripple, Invalidate"
+          ],
+          [
+            "Strike",
+            "Hit forcibly and deliberately with one's hand or a weapon",
+            "Hit, Smite, Beat, Assault, Knock, Pound, Cuff"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "B",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Bolster (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Strengthen"
+      },
+      {
+        "id": "b",
+        "text": "Weaken"
+      },
+      {
+        "id": "c",
+        "text": "Discourage"
+      },
+      {
+        "id": "d",
+        "text": "Enfeeble"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Bolster means support or strengthen; prop up. The synonym is Strengthen."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Strengthen (Correct Answer)",
+            "Make or become stronger; bolster",
+            "Bolster, Reinforce, Fortify, Boost, Support, Buttress, Toughen"
+          ],
+          [
+            "Weaken",
+            "Make or become weaker in power, resolve, or physical strength",
+            "Debilitate, Enfeeble, Sap, Erode, Undermine, Diminish, Subvert"
+          ],
+          [
+            "Discourage",
+            "Cause someone to lose confidence or enthusiasm",
+            "Dishearten, Daunt, Deter, Dismay, Demoralize, Deject, Dispirit"
+          ],
+          [
+            "Enfeeble",
+            "Make someone or something very weak",
+            "Weaken, Debilitate, Drain, Enervate, Incapacitate, Paralyze, Exhaust"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Strengthen (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Debilitate"
+      },
+      {
+        "id": "b",
+        "text": "Fortify"
+      },
+      {
+        "id": "c",
+        "text": "Strain"
+      },
+      {
+        "id": "d",
+        "text": "Ascend"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Strengthen means make or become stronger. The antonym is Debilitate."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Debilitate (Correct Answer)",
+            "Make someone very weak and infirm",
+            "Strengthen, Fortify, Bolster, Reinforce, Toughen, Invigorate, Solidify"
+          ],
+          [
+            "Fortify",
+            "Strengthen a place with defensive works; invigorate",
+            "Weaken, Undermine, Enfeeble, Subvert, Erode, Sap, Invalidate"
+          ],
+          [
+            "Strain",
+            "Force someone or something to make an unusually great effort",
+            "Relax, Loosen, Ease, Unwind, Rest, Comfort, Slacken"
+          ],
+          [
+            "Ascend",
+            "Go up or climb",
+            "Descend, Drop, Plunge, Fall, Plummet, Sink, Tumble"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "F",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Fortify (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Enervate"
+      },
+      {
+        "id": "b",
+        "text": "Extend"
+      },
+      {
+        "id": "c",
+        "text": "Embolden"
+      },
+      {
+        "id": "d",
+        "text": "Spread"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Fortify means strengthen physically or mentally. The antonym is Enervate (to drain of energy or weaken)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Enervate (Correct Answer)",
+            "Cause someone to feel drained of energy or vitality; weaken",
+            "Fortify, Strengthen, Invigorate, Bolster, Vitalize, Rejuvenate, Animate"
+          ],
+          [
+            "Extend",
+            "Cause to cover a wider area; make larger",
+            "Curtail, Shorten, Shrink, Contract, Truncate, Reduce, Narrow"
+          ],
+          [
+            "Embolden",
+            "Give someone the courage or confidence to do something",
+            "Daunt, Intimidate, Discourage, Dishearten, Cow, Dispirit, Frighten"
+          ],
+          [
+            "Spread",
+            "Open out so as to extend its reach",
+            "Collect, Concentrate, Gather, Consolidate, Converge, Centralize, Cluster"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. He (consolidated) his position as the leader of the political party. (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Weakened"
+      },
+      {
+        "id": "b",
+        "text": "Devised"
+      },
+      {
+        "id": "c",
+        "text": "Strengthened"
+      },
+      {
+        "id": "d",
+        "text": "Formulated"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Consolidated means reinforced or strengthened a position of power. The antonym is Weakened."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Weakened (Correct Answer)",
+            "Made less secure, stable, or powerful",
+            "Consolidated, Strengthened, Fortified, Solidified, Reinforced, Bolstered, Secured"
+          ],
+          [
+            "Devised",
+            "Planned or invented by careful thought",
+            "Copied, Imitated, Borrowed, Bungled, Ruined, Discarded, Neglected"
+          ],
+          [
+            "Strengthened",
+            "Made stronger or more determined",
+            "Weakened, Sapped, Enfeebled, Subverted, Undermined, Eroded, Debilitated"
+          ],
+          [
+            "Formulated",
+            "Created or prepared methodically",
+            "Disorganized, Neglected, Disbanded, Destroyed, Ruined, Botched, Smashed"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "U",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. The new government’s domestic policies could easily (undermine) the main foreign policy. (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Enhance"
+      },
+      {
+        "id": "b",
+        "text": "Weaken"
+      },
+      {
+        "id": "c",
+        "text": "Spoil"
+      },
+      {
+        "id": "d",
+        "text": "Cripple"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Undermine means erode the base or foundation of; weaken gradually. The antonym is Enhance."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Enhance (Correct Answer)",
+            "Intensify, increase, or further improve quality or strength",
+            "Undermine, Weaken, Subvert, Erode, Diminish, Sap, Compromise"
+          ],
+          [
+            "Weaken",
+            "Make or become weaker in resolve or power",
+            "Fortify, Strengthen, Bolster, Support, Toughen, Consolidate, Boost"
+          ],
+          [
+            "Spoil",
+            "Diminish or destroy the value or quality of",
+            "Improve, Ameliorate, Better, Enrich, Perfect, Repair, Enhance"
+          ],
+          [
+            "Cripple",
+            "Deprive of the ability to function normally",
+            "Heal, Cure, Restore, Rehabilitate, Strengthen, Assist, Empower"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "D",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Debilitate (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Fail"
+      },
+      {
+        "id": "b",
+        "text": "Consolidate"
+      },
+      {
+        "id": "c",
+        "text": "Omit"
+      },
+      {
+        "id": "d",
+        "text": "Trust"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Debilitate means make someone very weak and infirm. The antonym is Consolidate (to make solid or strong)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Consolidate (Correct Answer)",
+            "Make something physically stronger or more solid; reinforce",
+            "Debilitate, Weaken, Enfeeble, Sap, Erode, Incapacitate, Exhaust"
+          ],
+          [
+            "Fail",
+            "Be unsuccessful in achieving one's goal",
+            "Succeed, Triumph, Prevail, Prosper, Flourish, Win, Overcome"
+          ],
+          [
+            "Omit",
+            "Leave out or exclude someone or something",
+            "Include, Insert, Add, Incorporate, Retain, Count, Admit"
+          ],
+          [
+            "Trust",
+            "Firm belief in the reliability or truth of someone",
+            "Distrust, Mistrust, Suspect, Doubt, Disbelieve, Skepticism, Cynicism"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Incapacitate (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Boost"
+      },
+      {
+        "id": "b",
+        "text": "Persuade"
+      },
+      {
+        "id": "c",
+        "text": "Construe"
+      },
+      {
+        "id": "d",
+        "text": "Injure"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Incapacitate means prevent from functioning in a normal way; disable. The antonym is Boost (to help, encourage, or increase strength)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Boost (Correct Answer)",
+            "Help or encourage to increase or improve; invigorate",
+            "Incapacitate, Cripple, Paralyze, Debilitate, Weaken, Immobilize, Disable"
+          ],
+          [
+            "Persuade",
+            "Cause someone to do something through reasoning or argument",
+            "Dissuade, Deter, Discourage, Repel, Dishearten, Stop, Hinder"
+          ],
+          [
+            "Construe",
+            "Interpret a word or action in a particular way",
+            "Misinterpret, Misunderstand, Confuse, Obscure, Misconceive, Distort, Muddle"
+          ],
+          [
+            "Injure",
+            "Do physical harm or damage to",
+            "Heal, Cure, Remedy, Repair, Soothe, Mend, Restore"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "B",
+    "question_type": "standard",
+    "content_json": {
+      "text": "9. Beef up (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Sustained"
+      },
+      {
+        "id": "b",
+        "text": "Weakened"
+      },
+      {
+        "id": "c",
+        "text": "Animateed"
+      },
+      {
+        "id": "d",
+        "text": "V italised"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Beef up means give more substance or strength to something; reinforce. The antonym is Weakened."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Weakened (Correct Answer)",
+            "Made weaker, less substantial, or fragile",
+            "Beefed up, Reinforced, Bolstered, Fortified, Strengthened, Toughened, Boosted"
+          ],
+          [
+            "Sustained",
+            "Continuing for an extended period or supported",
+            "Intermittent, Sporadic, Broken, Discontinued, Halted, Ceased, Abated"
+          ],
+          [
+            "Animateed",
+            "Full of life or excitement; lively",
+            "Lifeless, Dull, Sluggish, Lethargic, Passive, Inert, Inactive"
+          ],
+          [
+            "V italised",
+            "Endowed with life, strength, or vigor",
+            "Drained, Enervated, Weakened, Sapped, Debilitated, Exhausted, Paralyzed"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "10. The hot sun (enervated) the labourer to the extent that he collapsed. (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Energised"
+      },
+      {
+        "id": "b",
+        "text": "Weakened"
+      },
+      {
+        "id": "c",
+        "text": "Alleviated"
+      },
+      {
+        "id": "d",
+        "text": "Elevated"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Enervated means drained of energy or vitality; weakened. The synonym is Weakened."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Weakened (Correct Answer)",
+            "Made less strong or powerful; sapped of vigor",
+            "Enervated, Debilitated, Fatigued, Exhausted, Prostrated, Sapped, Drained"
+          ],
+          [
+            "Energised",
+            "Gave vitality, force, or energy to",
+            "Invigorated, Stimulated, Vitalized, Animated, Enlivened, Recharged, Roused"
+          ],
+          [
+            "Alleviated",
+            "Made an unpleasant feeling or condition less severe",
+            "Relieved, Lightened, Mitigated, Assuaged, Palliated, Soothed, Eased"
+          ],
+          [
+            "Elevated",
+            "Raised to a higher level or position; exalted",
+            "Raised, Promoted, Exalted, Uplifted, Heightened, Upgraded, Boosted"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "J",
+    "question_type": "standard",
+    "content_json": {
+      "text": "11. I felt terribly (jaded) after working all weekend. (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Glutted"
+      },
+      {
+        "id": "b",
+        "text": "Refreshed"
+      },
+      {
+        "id": "c",
+        "text": "Spent"
+      },
+      {
+        "id": "d",
+        "text": "Destroyed"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Jaded means bored or lacking enthusiasm, typically after having had too much of something; worn out. The antonym is Refreshed."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Refreshed (Correct Answer)",
+            "Having regained strength or energy; invigorated",
+            "Jaded, Fatigued, Worn-out, Sated, Exhausted, Weary, Spent"
+          ],
+          [
+            "Glutted",
+            "Supplied with more than is desired or needed; sated",
+            "Deprived, Starved, Deficient, Hungry, Lacking, Scarce, Depleted"
+          ],
+          [
+            "Spent",
+            "Having no power or energy left; exhausted",
+            "Energetic, Fresh, Invigorated, Lively, Active, Dynamic, Rested"
+          ],
+          [
+            "Destroyed",
+            "Ended the existence of something by damaging or attacking it",
+            "Created, Built, Constructed, Repaired, Restored, Preserved, Maintained"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Seize (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Grab"
+      },
+      {
+        "id": "b",
+        "text": "Loosen"
+      },
+      {
+        "id": "c",
+        "text": "Snatch"
+      },
+      {
+        "id": "d",
+        "text": "Catch"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Seize means take hold of suddenly and forcibly. The antonym is Loosen."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Loosen (Correct Answer)",
+            "Make or become less tight or firm; release hold of",
+            "Seize, Grab, Clench, Clasp, Grip, Snatch, Confiscate"
+          ],
+          [
+            "Grab",
+            "Grasp or seize suddenly and roughly",
+            "Release, Relinquish, Free, Drop, Yield, Let go, Surrender"
+          ],
+          [
+            "Snatch",
+            "Quickly seize something in a rude or eager way",
+            "Surrender, Relinquish, Release, Bestow, Hand over, Yield, Give"
+          ],
+          [
+            "Catch",
+            "Intercept and hold something which has been thrown",
+            "Drop, Release, Miss, Lose, Let go, Free, Fumble"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "G",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Grab (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Lose"
+      },
+      {
+        "id": "b",
+        "text": "Seize"
+      },
+      {
+        "id": "c",
+        "text": "Free"
+      },
+      {
+        "id": "d",
+        "text": "Offer"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Grab means grasp or seize suddenly and roughly. The synonym is Seize."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Seize (Correct Answer)",
+            "Take hold of suddenly and forcibly; grasp or grab",
+            "Grab, Snatch, Clasp, Grip, Clutch, Capture, Commandeer"
+          ],
+          [
+            "Lose",
+            "Be deprived of or cease to have or retain something",
+            "Misplace, Forfeit, Drop, Relinquish, Surrender, Yield, Miss"
+          ],
+          [
+            "Free",
+            "Not under the control or in the power of another; release",
+            "Liberate, Emancipate, Release, Unshackle, Discharge, Extricate, Unchain"
+          ],
+          [
+            "Offer",
+            "Present or proffer something for someone to accept or reject",
+            "Proffer, Present, Tender, Provide, Extend, Propose, Suggest"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  }
+]

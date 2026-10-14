@@ -1,0 +1,3302 @@
+[
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. The robbers were (captured) and brought to the jail. (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Seized"
+      },
+      {
+        "id": "b",
+        "text": "Released"
+      },
+      {
+        "id": "c",
+        "text": "Composed"
+      },
+      {
+        "id": "d",
+        "text": "Destroyed"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Captured means taken into custody by force. The antonym is Released."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Released (Correct Answer)",
+            "Set free from confinement or restraint",
+            "Captured, Seized, Apprehended, Arrested, Imprisoned, Detained, Confined"
+          ],
+          [
+            "Seized",
+            "Taken hold of suddenly and forcibly",
+            "Relinquished, Surrendered, Released, Forfeited, Abandoned, Dropped, Freed"
+          ],
+          [
+            "Composed",
+            "Calm and in control of one's emotions",
+            "Agitated, Flustered, Disturbed, Hysterical, Frantic, Ruffled, Perturbed"
+          ],
+          [
+            "Destroyed",
+            "Ended the existence of something by damaging it",
+            "Constructed, Built, Created, Repaired, Preserved, Maintained, Restored"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Annex (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Clasp"
+      },
+      {
+        "id": "b",
+        "text": "Extricate"
+      },
+      {
+        "id": "c",
+        "text": "Grip"
+      },
+      {
+        "id": "d",
+        "text": "Propose"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Annex means take possession of territory or seize something. In this exercise on seizure and detachment, the antonym is Extricate (to free or release from entanglement)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Extricate (Correct Answer)",
+            "Free someone or something from a constraint or difficulty; release",
+            "Annex, Seize, Capture, Appropriate, Confiscate, Usurp, Ensnare"
+          ],
+          [
+            "Clasp",
+            "Grasp something tightly with one's hand",
+            "Release, Drop, Loosen, Let go, Relinquish, Free, Yield"
+          ],
+          [
+            "Grip",
+            "Take and keep a firm hold of",
+            "Loosen, Slacken, Drop, Release, Abandon, Surrender, Free"
+          ],
+          [
+            "Propose",
+            "Put forward for consideration or discussion by others",
+            "Withdraw, Retract, Reject, Refuse, Revoke, Suppress, Dismiss"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Confiscate(Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Sequestrate"
+      },
+      {
+        "id": "b",
+        "text": "Attract"
+      },
+      {
+        "id": "c",
+        "text": "Destroy"
+      },
+      {
+        "id": "d",
+        "text": "Liberate"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Confiscate means take or seize someone's property with authority; sequestrate. The synonym is Sequestrate."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Sequestrate (Correct Answer)",
+            "Take legal possession of assets until a debt is paid; confiscate",
+            "Confiscate, Seize, Impound, Commandeer, Expropriate, Annex, Appropriate"
+          ],
+          [
+            "Attract",
+            "Cause to come to a place or participate by offering something",
+            "Entice, Draw, Allure, Lure, Charm, Fascinate, Magnetize"
+          ],
+          [
+            "Destroy",
+            "End the existence of something by damaging or attacking it",
+            "Demolish, Annihilate, Raze, Devastate, Shatter, Ruin, Obliterate"
+          ],
+          [
+            "Liberate",
+            "Set someone free from imprisonment or oppression",
+            "Free, Release, Emancipate, Unchain, Discharge, Rescue, Deliver"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "U",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Usurp (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Wrest"
+      },
+      {
+        "id": "b",
+        "text": "Annex"
+      },
+      {
+        "id": "c",
+        "text": "Assume"
+      },
+      {
+        "id": "d",
+        "text": "Release"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Usurp means take a position of power or importance illegally or by force. The antonym is Release."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Release (Correct Answer)",
+            "Allow or enable to escape from confinement; surrender",
+            "Usurp, Seize, Appropriate, Arrogate, Commandeer, Wrest, Subjugate"
+          ],
+          [
+            "Wrest",
+            "Forcibly pull something from someone's grasp",
+            "Relinquish, Yield, Surrender, Bestow, Hand over, Deliver, Grant"
+          ],
+          [
+            "Annex",
+            "Add territory to one's own by appropriation",
+            "Relinquish, Abandon, Return, Cede, Surrender, Disown, Disclaim"
+          ],
+          [
+            "Assume",
+            "Take on or accept responsibility; take control without right",
+            "Relinquish, Abdicate, Forfeit, Renounce, Surrender, Resign, Disavow"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. There is an unhealthy tendency to (subjugate) films to the dictates of raising public awareness. (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Liberate"
+      },
+      {
+        "id": "b",
+        "text": "Modest"
+      },
+      {
+        "id": "c",
+        "text": "Control"
+      },
+      {
+        "id": "d",
+        "text": "Vanquish"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Subjugate means bring under domination or control, especially by conquest. The antonym is Liberate."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Liberate (Correct Answer)",
+            "Set someone free from situation, control, or oppression",
+            "Subjugate, Enslave, Dominate, Control, Oppress, Vanquish, Subdue"
+          ],
+          [
+            "Modest",
+            "Unassuming or moderate in the estimation of one's abilities",
+            "Arrogant, Conceited, Proud, Boastful, Ostentatious, Pretentious, Haughty"
+          ],
+          [
+            "Control",
+            "Determine the behavior or supervise the running of",
+            "Abandon, Relinquish, Release, Free, Surrender, Yield, Forego"
+          ],
+          [
+            "Vanquish",
+            "Defeat thoroughly in a conflict",
+            "Surrender, Capitulate, Succumb, Yield, Lose, Fail, Submit"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Clench (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Tighten"
+      },
+      {
+        "id": "b",
+        "text": "Clasp"
+      },
+      {
+        "id": "c",
+        "text": "Hold"
+      },
+      {
+        "id": "d",
+        "text": "Relax"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Clench means close into a tight ball, or grasp tightly. The antonym is Relax."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Relax (Correct Answer)",
+            "Make or become less tense, rigid, or tight; loosen",
+            "Clench, Grip, Tighten, Grasp, Clasp, Squeeze, Constrict"
+          ],
+          [
+            "Tighten",
+            "Make or become tight or tighter",
+            "Loosen, Slacken, Ease, Untie, Free, Release, Relax"
+          ],
+          [
+            "Clasp",
+            "Grasp something tightly with one's hand",
+            "Release, Drop, Loosen, Let go, Free, Relinquish, Unclench"
+          ],
+          [
+            "Hold",
+            "Grasp, carry, or support with one's hands",
+            "Drop, Release, Surrender, Abandon, Relinquish, Yield, Let go"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "9. Impounded(Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Liberated"
+      },
+      {
+        "id": "b",
+        "text": "Marred"
+      },
+      {
+        "id": "c",
+        "text": "Seized"
+      },
+      {
+        "id": "d",
+        "text": "Acquitted"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Impounded means seized and taken into legal custody. The synonym is Seized."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Seized (Correct Answer)",
+            "Taken hold of suddenly and forcibly or confiscated by law",
+            "Impounded, Confiscated, Sequestrated, Appropriated, Commandeered, Annexed, Detained"
+          ],
+          [
+            "Liberated",
+            "Freed from imprisonment or domination",
+            "Freed, Released, Emancipated, Unchained, Discharged, Delivered, Rescued"
+          ],
+          [
+            "Marred",
+            "Impaired the appearance or quality of; spoiled",
+            "Spoiled, Ruined, Blemished, Damaged, Flawed, Tainted, Scarred"
+          ],
+          [
+            "Acquitted",
+            "Freed from a criminal charge by a verdict of not guilty",
+            "Absolved, Exonerated, Cleared, Exculpated, Vindicated, Discharged, Pardoned"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "10. Commandeer(Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Revoke"
+      },
+      {
+        "id": "b",
+        "text": "Restrict"
+      },
+      {
+        "id": "c",
+        "text": "Confine"
+      },
+      {
+        "id": "d",
+        "text": "Emancipate"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Commandeer means officially take possession or control of something. The antonym is Emancipate (to set free)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Emancipate (Correct Answer)",
+            "Set free, especially from legal, social, or political restrictions",
+            "Commandeer, Seize, Confiscate, Impound, Enslave, Subjugate, Appropriate"
+          ],
+          [
+            "Revoke",
+            "Officially cancel a decree, decision, or promise",
+            "Enact, Validate, Ratify, Authorize, Implement, Establish, Mandate"
+          ],
+          [
+            "Restrict",
+            "Put a limit on; keep under control",
+            "Broaden, Expand, Extend, Release, Liberate, Widen, Free"
+          ],
+          [
+            "Confine",
+            "Keep or restrict someone or something within certain limits",
+            "Free, Release, Liberate, Broaden, Disperse, Unbind, Discharge"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Innate (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Natural"
+      },
+      {
+        "id": "b",
+        "text": "Replete"
+      },
+      {
+        "id": "c",
+        "text": "Learned"
+      },
+      {
+        "id": "d",
+        "text": "Aquatic"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Innate means inborn; natural. The antonym is Learned."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Learned (Correct Answer)",
+            "Acquired by study, experience, or instruction",
+            "Innate, Inborn, Natural, Inherent, Congenital, Intrinsic, Native"
+          ],
+          [
+            "Natural",
+            "Existing in or caused by nature; not artificial",
+            "Artificial, Synthetic, Unnatural, Factitious, Affected, Manufactured, Strained"
+          ],
+          [
+            "Replete",
+            "Filled or well-supplied with something",
+            "Empty, Vacant, Bereft, Devoid, Lacking, Destitute, Depleted"
+          ],
+          [
+            "Aquatic",
+            "Relating to water; living in or near water",
+            "Terrestrial, Land-dwelling, Airborne, Earthly, Celestial, Aerial, Surface"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Inherent (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Increase"
+      },
+      {
+        "id": "b",
+        "text": "Superficial"
+      },
+      {
+        "id": "c",
+        "text": "Inborn"
+      },
+      {
+        "id": "d",
+        "text": "Conclusion"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Inherent means existing in something as a permanent, essential attribute; inborn. The synonym is Inborn."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Inborn (Correct Answer)",
+            "Existing from birth; natural and innate",
+            "Inherent, Innate, Congenital, Intrinsic, Native, Deep-seated, Essential"
+          ],
+          [
+            "Increase",
+            "Become or make greater in size, amount, or degree",
+            "Augment, Enlarge, Expand, Boost, Multiply, Elevate, Heighten"
+          ],
+          [
+            "Superficial",
+            "Existing or occurring at or on the surface; shallow",
+            "Shallow, External, Surface, Cursory, Frivolous, Cosmetic, Skin-deep"
+          ],
+          [
+            "Conclusion",
+            "The end or finish of an event or process",
+            "Finale, Ending, Termination, Climax, Result, Outcome, Resolution"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. One must aim to develop (intrinsic) motivation within learners for better retention of knowledge. (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Elemental"
+      },
+      {
+        "id": "b",
+        "text": "Internal"
+      },
+      {
+        "id": "c",
+        "text": "Extrinsic"
+      },
+      {
+        "id": "d",
+        "text": "Inherent"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Intrinsic means belonging naturally; essential and internal. The antonym is Extrinsic."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Extrinsic (Correct Answer)",
+            "Not part of the essential nature of someone or something; coming from outside",
+            "Intrinsic, Inherent, Inborn, Innate, Congenital, Deep-rooted, Natural"
+          ],
+          [
+            "Elemental",
+            "Primary or basic; relating to fundamental constituents",
+            "Complex, Secondary, Derivative, Elaborate, Advanced, Complicated, Superficial"
+          ],
+          [
+            "Internal",
+            "Of or situated on the inside",
+            "External, Outer, Exterior, Superficial, Peripheral, Surface, Outward"
+          ],
+          [
+            "Inherent",
+            "Existing as a natural, permanent quality",
+            "Alien, External, Extraneous, Acquired, Incidental, Foreign, Extrinsic"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "N",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Native (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Vicinity"
+      },
+      {
+        "id": "b",
+        "text": "Realm"
+      },
+      {
+        "id": "c",
+        "text": "Foreign"
+      },
+      {
+        "id": "d",
+        "text": "Aboriginal"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Native means associated with the place or circumstances of a person's birth; indigenous. The antonym is Foreign."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Foreign (Correct Answer)",
+            "Of, from, in, or characteristic of a country other than one's own; alien",
+            "Native, Indigenous, Aboriginal, Local, Homegrown, Inherent, Endemic"
+          ],
+          [
+            "Vicinity",
+            "The area near or surrounding a particular place",
+            "Distance, Remoteness, Expanse, Faraway, Periphery, Wilderness, Boundary"
+          ],
+          [
+            "Realm",
+            "A kingdom or a field or domain of activity",
+            "Void, Chaos, Emptiness, Lawlessness, Anarchy, Abyss, Disorder"
+          ],
+          [
+            "Aboriginal",
+            "Inhabiting or existing in a land from the earliest times; native",
+            "Foreign, Alien, Immigrant, Exotic, Non-native, Imported, Settler"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Inbred (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Inborn"
+      },
+      {
+        "id": "b",
+        "text": "External"
+      },
+      {
+        "id": "c",
+        "text": "Superficial"
+      },
+      {
+        "id": "d",
+        "text": "Anterior"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Inbred means existing from birth or deeply ingrained; inborn. The synonym is Inborn."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Inborn (Correct Answer)",
+            "Natural to a person since birth; innate",
+            "Inbred, Innate, Inherent, Congenital, Deep-rooted, Ingrained, Intrinsic"
+          ],
+          [
+            "External",
+            "Belonging to or forming the outer surface or structure of something",
+            "Outer, Exterior, Surface, Outside, Outward, Superficial, Peripheral"
+          ],
+          [
+            "Superficial",
+            "Existing on the surface; lacking depth",
+            "Skin-deep, Shallow, Cursory, Frivolous, Slight, Cosmetic, Artificial"
+          ],
+          [
+            "Anterior",
+            "Nearer the front, especially of the body in anatomy",
+            "Front, Forward, Prior, Preceding, Fore, Antecedent, Forefront"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Immanent (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Congenital"
+      },
+      {
+        "id": "b",
+        "text": "Obtained"
+      },
+      {
+        "id": "c",
+        "text": "Foreign"
+      },
+      {
+        "id": "d",
+        "text": "Acquired"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Immanent means existing or remaining within; inherent or congenital. The synonym is Congenital."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Congenital (Correct Answer)",
+            "Present from birth; inherent and inborn",
+            "Immanent, Innate, Inborn, Intrinsic, Deep-seated, Inbred, Inherent"
+          ],
+          [
+            "Obtained",
+            "Acquired or secured as a result of effort",
+            "Acquired, Gained, Earned, Procured, Secured, Derived, Attained"
+          ],
+          [
+            "Foreign",
+            "From another country or unfamiliar; alien",
+            "Alien, Exotic, Unfamiliar, External, Extraneous, Strange, Outlying"
+          ],
+          [
+            "Acquired",
+            "Learned or developed rather than natural",
+            "Gained, Learned, Procured, Cultivated, Adopted, Formed, Gathered"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Inveterate (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Unnatural"
+      },
+      {
+        "id": "b",
+        "text": "Rancid"
+      },
+      {
+        "id": "c",
+        "text": "Fetish"
+      },
+      {
+        "id": "d",
+        "text": "Abhorrent"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Inveterate means having a particular habit or interest that is long-established and unlikely to change; deeply naturalized. The antonym is Unnatural."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Unnatural (Correct Answer)",
+            "Not in accordance with nature or established habit; artificial",
+            "Inveterate, Deep-seated, Ingrained, Habitual, Natural, Entrenched, Chronic"
+          ],
+          [
+            "Rancid",
+            "Smelling or tasting unpleasant as a result of being old and stale",
+            "Fresh, Sweet, Fragrant, Pure, Untainted, Clean, Delicious"
+          ],
+          [
+            "Fetish",
+            "An excessive or irrational devotion or commitment to something",
+            "Disinterest, Indifference, Antipathy, Aversion, Disregard, Neutrality, Hate"
+          ],
+          [
+            "Abhorrent",
+            "Inspiring disgust and loathing; repugnant",
+            "Pleasant, Charming, Appealing, Delightful, Attractive, Lovely, Admirable"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Instead of studying rules and definitions, helen (acquired) language through experience and habit. (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Admired"
+      },
+      {
+        "id": "b",
+        "text": "Awarded"
+      },
+      {
+        "id": "c",
+        "text": "Forfeited"
+      },
+      {
+        "id": "d",
+        "text": "Obtained"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Acquired means buy or obtain an asset or object for oneself; learn or develop. The synonym is Obtained."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Obtained (Correct Answer)",
+            "Got, acquired, or secured something",
+            "Acquired, Gained, Attained, Procured, Gathered, Secured, Earned"
+          ],
+          [
+            "Admired",
+            "Regarded with respect or warm approval",
+            "Respected, Esteemed, Revered, Praised, Lauded, Honored, Appreciated"
+          ],
+          [
+            "Awarded",
+            "Gave or ordered the giving of something as an official payment or reward",
+            "Granted, Bestowed, Conferred, Accorded, Presented, Gifted, Assigned"
+          ],
+          [
+            "Forfeited",
+            "Lost or gave up as a consequence of crime or error",
+            "Surrendered, Lost, Relinquished, Sacrificed, Yielded, Forgone, Abandoned"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "O",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Onerous (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Arduous"
+      },
+      {
+        "id": "b",
+        "text": "Abundant"
+      },
+      {
+        "id": "c",
+        "text": "Honourable"
+      },
+      {
+        "id": "d",
+        "text": "Accessible"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Onerous means involving an amount of effort and difficulty that is oppressively burdensome; arduous. The synonym is Arduous."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Arduous (Correct Answer)",
+            "Involving or requiring strenuous effort; difficult and tiring",
+            "Onerous, Burdensome, Heavy, Toilsome, Taxing, Demanding, Oppressive"
+          ],
+          [
+            "Abundant",
+            "Existing or available in large quantities; plentiful",
+            "Plentiful, Copious, Ample, Profuse, Bountiful, Prolific, Lavish"
+          ],
+          [
+            "Honourable",
+            "Bringing or worthy of honor; respectable",
+            "Noble, Respectable, Upright, Ethical, Virtuous, Principled, Worthy"
+          ],
+          [
+            "Accessible",
+            "Able to be reached or entered; easily understood",
+            "Attainable, Reachable, Available, Approachable, Open, Comprehensible, Feasible"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "H",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. The truck was carrying a (heavy) load .(Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Massive"
+      },
+      {
+        "id": "b",
+        "text": "Big"
+      },
+      {
+        "id": "c",
+        "text": "Large"
+      },
+      {
+        "id": "d",
+        "text": "Light"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Heavy means of great weight; difficult to lift or move. The antonym is Light."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Light (Correct Answer)",
+            "Of little weight; not heavy",
+            "Heavy, Weighty, Burdensome, Ponderous, Massive, Hefty, Cumbersome"
+          ],
+          [
+            "Massive",
+            "Large and heavy or solid",
+            "Tiny, Light, Diminutive, Slender, Petite, Delicate, Flimsy"
+          ],
+          [
+            "Big",
+            "Of considerable size, extent, or intensity",
+            "Small, Miniature, Tiny, Minute, Little, Diminutive, Slight"
+          ],
+          [
+            "Large",
+            "Of great size or extent",
+            "Small, Little, Petite, Compact, Minute, Modest, Narrow"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Cumbersome (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Clumsy"
+      },
+      {
+        "id": "b",
+        "text": "Fatigue"
+      },
+      {
+        "id": "c",
+        "text": "Easy"
+      },
+      {
+        "id": "d",
+        "text": "Light"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Cumbersome means large or heavy and therefore difficult to carry or use; clumsy. The synonym is Clumsy."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Clumsy (Correct Answer)",
+            "Awkward in use or movement; unmanageable and cumbersome",
+            "Cumbersome, Unwieldy, Ponderous, Inconvenient, Burdensome, Heavy, Awkward"
+          ],
+          [
+            "Fatigue",
+            "Extreme tiredness resulting from mental or physical exertion",
+            "Exhaustion, Weariness, Tiredness, Lassitude, Enervation, Lethargy, Torpor"
+          ],
+          [
+            "Easy",
+            "Achieved without great effort; presenting few difficulties",
+            "Simple, Effortless, Straightforward, Uncomplicated, Facile, Smooth, Light"
+          ],
+          [
+            "Light",
+            "Of little weight; easy to lift",
+            "Featherweight, Portable, Buoyant, Weightless, Dainty, Slight, Airy"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "B",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Burdensome (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Flat"
+      },
+      {
+        "id": "b",
+        "text": "Unmanageable"
+      },
+      {
+        "id": "c",
+        "text": "Restive"
+      },
+      {
+        "id": "d",
+        "text": "Broken"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Burdensome means difficult to carry out or fulfill; oppressive or unmanageable. The synonym is Unmanageable."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Unmanageable (Correct Answer)",
+            "Difficult or impossible to manage, manipulate, or use; burdensome",
+            "Burdensome, Onerous, Cumbersome, Oppressive, Arduous, Troublesome, Toilsome"
+          ],
+          [
+            "Flat",
+            "Having a level surface; smooth and even",
+            "Level, Smooth, Plane, Flush, Horizontal, Even, Uniform"
+          ],
+          [
+            "Restive",
+            "Unable to keep still or silent and becoming difficult to control",
+            "Restless, Fidgety, Edgy, Uneasy, Impatient, Agitated, Anxious"
+          ],
+          [
+            "Broken",
+            "Having been fractured or damaged and no longer in one piece",
+            "Shattered, Fractured, Fragmented, Damaged, Crushed, Ruined, Busted"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "W",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Weighty (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Smooth"
+      },
+      {
+        "id": "b",
+        "text": "Unmanageable"
+      },
+      {
+        "id": "c",
+        "text": "Reactive"
+      },
+      {
+        "id": "d",
+        "text": "Brash"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Weighty means heavy or onerous; troublesome. In this set contrasted with ease of handling, Smooth (effortless, facile, free of difficulty) is the antonym."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Smooth (Correct Answer)",
+            "Happening without any problems, difficulty, or heavy burden",
+            "Weighty, Onerous, Burdensome, Heavy, Arduous, Cumbersome, Oppressive"
+          ],
+          [
+            "Unmanageable",
+            "Difficult or impossible to control or manage",
+            "Manageable, Docile, Compliant, Easy, Tractable, Yielding, Obedient"
+          ],
+          [
+            "Reactive",
+            "Acting in response to a situation rather than creating it",
+            "Proactive, Active, Forward-looking, Dynamic, Initiating, Aggressive, Leading"
+          ],
+          [
+            "Brash",
+            "Self-assertive in a rude, noisy, or overbearing way",
+            "Modest, Reserved, Polite, Timid, Meek, Humble, Courteous"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "F",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Gregory’s experiment at the may science fair turned out to be a (facile) one. (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Oversimplified"
+      },
+      {
+        "id": "b",
+        "text": "Spurious"
+      },
+      {
+        "id": "c",
+        "text": "Unequivocal"
+      },
+      {
+        "id": "d",
+        "text": "Complicated"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Facile means achieved without effort, or superficial/oversimplified. The synonym is Oversimplified."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Oversimplified (Correct Answer)",
+            "Simplified to such an extent as to bring about distortion; superficial or facile",
+            "Facile, Superficial, Simplistic, Glib, Shallow, Effortless, Simple"
+          ],
+          [
+            "Spurious",
+            "Not being what it purports to be; false or fake",
+            "Bogus, Fake, False, Counterfeit, Fraudulent, Forged, Sham"
+          ],
+          [
+            "Unequivocal",
+            "Leaving no doubt; unambiguous",
+            "Clear, Unambiguous, Plain, Explicit, Distinct, Decisive, Definite"
+          ],
+          [
+            "Complicated",
+            "Consisting of many interconnecting parts or elements; intricate",
+            "Complex, Intricate, Involved, Knotty, Tangled, Convoluted, Elaborate"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "G",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Gainsay (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Allay"
+      },
+      {
+        "id": "b",
+        "text": "Visit"
+      },
+      {
+        "id": "c",
+        "text": "Affirm"
+      },
+      {
+        "id": "d",
+        "text": "Repudiate"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Gainsay means deny or contradict a fact or statement; repudiate. The synonym is Repudiate."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Repudiate (Correct Answer)",
+            "Refuse to accept or be associated with; deny or contradict",
+            "Gainsay, Contradict, Deny, Disavow, Refute, Reject, Renounce"
+          ],
+          [
+            "Allay",
+            "Diminish or put at rest fear, suspicion, or worry",
+            "Calm, Soothe, Assuage, Alleviate, Mitigate, Relieve, Pacify"
+          ],
+          [
+            "Visit",
+            "Go to see and spend time with someone socially",
+            "Call on, Drop by, Stay with, Tour, Inspect, See, Frequent"
+          ],
+          [
+            "Affirm",
+            "State as a fact strongly and publicly",
+            "Assert, Declare, Proclaim, Confirm, Ratify, Endorse, Maintain"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Refute (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Acknowledge"
+      },
+      {
+        "id": "b",
+        "text": "Deny"
+      },
+      {
+        "id": "c",
+        "text": "Dispute"
+      },
+      {
+        "id": "d",
+        "text": "Controvert"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Refute means prove a statement or theory to be wrong or false. The antonym is Acknowledge."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Acknowledge (Correct Answer)",
+            "Accept or admit the existence or truth of; validate",
+            "Refute, Deny, Contradict, Confute, Disprove, Rebuke, Rebut"
+          ],
+          [
+            "Deny",
+            "State that one refuses to admit the truth or existence of",
+            "Confirm, Admit, Concede, Accept, Affirm, Endorse, Acknowledge"
+          ],
+          [
+            "Dispute",
+            "Argue about something; discuss heatedly",
+            "Agree, Concur, Harmonize, Accept, Concede, Reconcile, Assent"
+          ],
+          [
+            "Controvert",
+            "Deny the truth of something; dispute",
+            "Confirm, Validate, Corroborate, Substantiate, Affirm, Endorse, Prove"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "V",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Veto (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Block"
+      },
+      {
+        "id": "b",
+        "text": "Accept"
+      },
+      {
+        "id": "c",
+        "text": "Check"
+      },
+      {
+        "id": "d",
+        "text": "Prevent"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Veto means a constitutional right to reject a decision or proposal; disallow. The antonym is Accept."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Accept (Correct Answer)",
+            "Consent to receive or agree to; ratify or approve",
+            "Veto, Reject, Prohibit, Forbid, Disallow, Ban, Nullify"
+          ],
+          [
+            "Block",
+            "Make transmission or movement difficult or impossible",
+            "Open, Facilitate, Clear, Assist, Unclog, Free, Allow"
+          ],
+          [
+            "Check",
+            "Stop or slow down the progress of something undesirable",
+            "Permit, Encourage, Spur, Advance, Promote, Accelerate, Release"
+          ],
+          [
+            "Prevent",
+            "Keep something from happening or arising",
+            "Allow, Enable, Facilitate, Encourage, Permit, Promote, Cause"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Contradict (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Permit"
+      },
+      {
+        "id": "b",
+        "text": "Contravene"
+      },
+      {
+        "id": "c",
+        "text": "Vouch"
+      },
+      {
+        "id": "d",
+        "text": "Verify"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Contradict means deny the truth of a statement, or conflict with; contravene. The synonym is Contravene."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Contravene (Correct Answer)",
+            "Conflict with a right or principle, or break a law; contradict",
+            "Contradict, Deny, Oppose, Infringe, Breach, Counter, Transgress"
+          ],
+          [
+            "Permit",
+            "Give authorization or consent to someone to do something",
+            "Allow, Authorize, Sanction, Warrant, License, Endorse, Grant"
+          ],
+          [
+            "Vouch",
+            "Assert or confirm as a result of one's own experience that something is true",
+            "Attest, Confirm, Certify, Guarantee, Substantiate, Corroborate, Witness"
+          ],
+          [
+            "Verify",
+            "Make sure or demonstrate that something is true, accurate, or justified",
+            "Authenticate, Validate, Confirm, Substantiate, Corroborate, Prove, Check"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Ratify (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Agree"
+      },
+      {
+        "id": "b",
+        "text": "Respond"
+      },
+      {
+        "id": "c",
+        "text": "Deny"
+      },
+      {
+        "id": "d",
+        "text": "Confirm"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Ratify means sign or give formal consent to a treaty, contract, or agreement. The antonym is Deny."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Deny (Correct Answer)",
+            "Refuse to agree to or validate; reject",
+            "Ratify, Approve, Endorse, Sanction, Validate, Confirm, Authorize"
+          ],
+          [
+            "Agree",
+            "Have the same opinion about something; concur",
+            "Disagree, Dissent, Dispute, Quarrel, Differ, Contradict, Oppose"
+          ],
+          [
+            "Respond",
+            "Say something in reply",
+            "Ignore, Disregard, Overlook, Neglect, Shun, Bypass, Silence"
+          ],
+          [
+            "Confirm",
+            "Establish the truth or correctness of something",
+            "Disprove, Invalidate, Refute, Deny, Negate, Contradict, Reject"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Execute (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Implement"
+      },
+      {
+        "id": "b",
+        "text": "Destroy"
+      },
+      {
+        "id": "c",
+        "text": "Employ"
+      },
+      {
+        "id": "d",
+        "text": "Organise"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Execute means carry out or put into effect a plan, order, or course of action; implement. The synonym is Implement."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Implement (Correct Answer)",
+            "Put a decision, plan, or agreement into effect; execute",
+            "Execute, Enact, Administer, Fulfill, Perform, Carry out, Apply"
+          ],
+          [
+            "Destroy",
+            "End the existence of something by damaging or attacking it",
+            "Demolish, Shatter, Annihilate, Obliterate, Ruin, Wreck, Devastate"
+          ],
+          [
+            "Employ",
+            "Give work to someone and pay them for it; make use of",
+            "Hire, Utilize, Engage, Retain, Commission, Recruit, Apply"
+          ],
+          [
+            "Organise",
+            "Arrange into a structured whole; order",
+            "Coordinate, Systematize, Arrange, Classify, Structure, Regulate, Assemble"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Sanction (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Permit"
+      },
+      {
+        "id": "b",
+        "text": "Condone"
+      },
+      {
+        "id": "c",
+        "text": "Degrade"
+      },
+      {
+        "id": "d",
+        "text": "Reward"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Sanction means give official permission or approval for; permit. The synonym is Permit."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Permit (Correct Answer)",
+            "Authorize or give permission for; sanction",
+            "Sanction, Authorize, License, Warrant, Allow, Endorse, Approve"
+          ],
+          [
+            "Condone",
+            "Accept and allow behavior that is considered morally wrong to continue",
+            "Overlook, Excuse, Forgive, Tolerate, Disregard, Pardon, Blink at"
+          ],
+          [
+            "Degrade",
+            "Treat or regard someone with contempt or disrespect; lower",
+            "Demean, Humiliate, Disgrace, Lower, Shame, Demote, Debase"
+          ],
+          [
+            "Reward",
+            "Give something to someone in recognition of their services or efforts",
+            "Compensate, Recompense, Remunerate, Award, Bestow, Grant, Reimburse"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Concede (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Permit"
+      },
+      {
+        "id": "b",
+        "text": "Fascinate"
+      },
+      {
+        "id": "c",
+        "text": "Reject"
+      },
+      {
+        "id": "d",
+        "text": "Deny"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Concede means admit that something is true, or surrender/grant/permit. The synonym is Permit."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Permit (Correct Answer)",
+            "Allow or yield; grant or concede",
+            "Concede, Allow, Grant, Yield, Cede, Accede, Surrender"
+          ],
+          [
+            "Fascinate",
+            "Draw irresistibly the attention and interest of",
+            "Captivate, Enchant, Beguile, Charm, Entrance, Allure, Mesmerize"
+          ],
+          [
+            "Reject",
+            "Dismiss as inadequate, inappropriate, or not to one's taste",
+            "Refuse, Turn down, Decline, Spurn, Discard, Rebuff, Dismiss"
+          ],
+          [
+            "Deny",
+            "State that one refuses to admit the truth",
+            "Disown, Repudiate, Contradict, Refute, Confute, Rebut, Disavow"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "9. Rebut (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Grant"
+      },
+      {
+        "id": "b",
+        "text": "Allow"
+      },
+      {
+        "id": "c",
+        "text": "Refute"
+      },
+      {
+        "id": "d",
+        "text": "Admit"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Rebut means claim or prove that evidence or an accusation is false; refute. The synonym is Refute."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Refute (Correct Answer)",
+            "Prove a statement or theory to be wrong or false",
+            "Rebut, Disprove, Confute, Contradict, Debunk, Invalidate, Negate"
+          ],
+          [
+            "Grant",
+            "Agree to give or allow something requested to someone",
+            "Bestow, Accord, Award, Concede, Permit, Provide, Allocate"
+          ],
+          [
+            "Allow",
+            "Give the necessary time or opportunity for; permit",
+            "Permit, Authorize, Tolerate, Sanction, Consent to, Grant, Warrant"
+          ],
+          [
+            "Admit",
+            "Confess to be true or to be the case",
+            "Acknowledge, Concede, Own, Confess, Avow, Accept, Divulge"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "10. Espouse (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Adept"
+      },
+      {
+        "id": "b",
+        "text": "Accept"
+      },
+      {
+        "id": "c",
+        "text": "Adapt"
+      },
+      {
+        "id": "d",
+        "text": "Acclimatise"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Espouse means adopt or support a cause, belief, or way of life; accept. The synonym is Accept."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Accept (Correct Answer)",
+            "Consent to receive or agree to; adopt or support",
+            "Espouse, Adopt, Embrace, Champion, Uphold, Support, Back"
+          ],
+          [
+            "Adept",
+            "Very skilled or proficient at something",
+            "Skilled, Proficient, Masterly, Expert, Adroit, Deft, Dexterous"
+          ],
+          [
+            "Adapt",
+            "Make something suitable for a new use or purpose; modify",
+            "Adjust, Modify, Alter, Tailor, Accommodate, Shape, Acclimate"
+          ],
+          [
+            "Acclimatise",
+            "Become accustomed to a new climate or to new conditions",
+            "Adjust, Conform, Habituate, Adapt, Familiarize, Condition, Season"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "11. Professed (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Rejected"
+      },
+      {
+        "id": "b",
+        "text": "Headed"
+      },
+      {
+        "id": "c",
+        "text": "Established"
+      },
+      {
+        "id": "d",
+        "text": "Inducted"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Professed means self-acknowledged or openly declared; claimed. The antonym is Rejected."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Rejected (Correct Answer)",
+            "Dismissed, refused, or denied recognition",
+            "Professed, Declared, Acknowledged, Affirmed, Avowed, Claimed, Accepted"
+          ],
+          [
+            "Headed",
+            "Moved in a specified direction, or had a heading",
+            "Followed, Trailed, Retreated, Yielded, Abandoned, Backtracked, Stagnated"
+          ],
+          [
+            "Established",
+            "Settled comfortably and firmly",
+            "Unstable, Disorganized, Ruined, Abolished, Insecure, Questionable, Uprooted"
+          ],
+          [
+            "Inducted",
+            "Admitted someone formally to a post or organization",
+            "Expelled, Discharged, Ousted, Removed, Rejected, Dismissed, Excluded"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "12. Confute (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Eliminate"
+      },
+      {
+        "id": "b",
+        "text": "Compensate"
+      },
+      {
+        "id": "c",
+        "text": "Confuse"
+      },
+      {
+        "id": "d",
+        "text": "Acknowledge"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Confute means prove a person or an assertion to be wrong. The antonym is Acknowledge."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Acknowledge (Correct Answer)",
+            "Accept or admit the existence or truth of; ratify",
+            "Confute, Refute, Disprove, Contradict, Invalidate, Rebut, Negate"
+          ],
+          [
+            "Eliminate",
+            "Completely remove or get rid of",
+            "Add, Incorporate, Insert, Introduce, Include, Adopt, Welcome"
+          ],
+          [
+            "Compensate",
+            "Give someone something, typically money, in recognition of loss",
+            "Deprive, Penalize, Seize, Fine, Harm, Extort, Rob"
+          ],
+          [
+            "Confuse",
+            "Make someone bewildered or perplexed",
+            "Clarify, Explain, Elucidate, Enlighten, Simplify, Demystify, Clear up"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "D",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. This style is ideal for men of all ages who wish to convey a (dapper) look. (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Filthy"
+      },
+      {
+        "id": "b",
+        "text": "Messy"
+      },
+      {
+        "id": "c",
+        "text": "Stylish"
+      },
+      {
+        "id": "d",
+        "text": "Healthy"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Dapper means neat and trim in dress, appearance, or bearing; stylish. The synonym is Stylish."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Stylish (Correct Answer)",
+            "Fashionably elegant and sophisticated; dapper",
+            "Dapper, Spruce, Natty, Neat, Trim, Snappy, Debonair"
+          ],
+          [
+            "Filthy",
+            "Disgustingly dirty",
+            "Grimy, Grubby, Squalid, Unclean, Muddy, Soiled, Foul"
+          ],
+          [
+            "Messy",
+            "Untidy or dirty",
+            "Disordered, Disheveled, Chaotic, Sloppy, Slovenly, Ruffled, Cluttered"
+          ],
+          [
+            "Healthy",
+            "In good physical or mental condition; in good health",
+            "Robust, Sound, Vigorous, Hale, Hardy, Fit, Blooming"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Smart (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Elegant"
+      },
+      {
+        "id": "b",
+        "text": "Shabby"
+      },
+      {
+        "id": "c",
+        "text": "Leisurely"
+      },
+      {
+        "id": "d",
+        "text": "Speedy"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Smart means neat, well-dressed, and attractive. The antonym is Shabby."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Shabby (Correct Answer)",
+            "In poor condition through long use or lack of care; untidy in dress",
+            "Smart, Dapper, Spruce, Neat, Elegant, Chic, Trim"
+          ],
+          [
+            "Elegant",
+            "Graceful and stylish in appearance or manner",
+            "Clumsy, Inelegant, Crude, Awkward, Gaudy, Unrefined, Dowdy"
+          ],
+          [
+            "Leisurely",
+            "Acting or done at an unhurried, relaxed pace",
+            "Hurried, Hasty, Rushed, Rapid, Swift, Fast, Frenetic"
+          ],
+          [
+            "Speedy",
+            "Done or occurring quickly",
+            "Slow, Sluggish, Tardy, Delayed, Lethargic, Dilatory, Languid"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "D",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Her (debonair) combined with quick wit added to her oratory skills. (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Amorous"
+      },
+      {
+        "id": "b",
+        "text": "Churlish"
+      },
+      {
+        "id": "c",
+        "text": "Corpulent"
+      },
+      {
+        "id": "d",
+        "text": "Charming"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Debonair means confident, stylish, and charming. The synonym is Charming."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Charming (Correct Answer)",
+            "Pleasant or attractive; suave and debonair",
+            "Debonair, Suave, Urbane, Stylish, Elegant, Sophisticated, Engaging"
+          ],
+          [
+            "Amorous",
+            "Showing, feeling, or relating to sexual desire or romantic love",
+            "Romantic, Erotic, Passionate, Affectionate, Loving, Lustful, Amorous"
+          ],
+          [
+            "Churlish",
+            "Rude in a mean-spirited and surly way",
+            "Surly, Gruff, Brusque, Impolite, Rude, Cantankerous, Uncivil"
+          ],
+          [
+            "Corpulent",
+            "Fat or obese",
+            "Rotund, Chubby, Obese, Stout, Portly, Fleshy, Plump"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Prim (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Muddy"
+      },
+      {
+        "id": "b",
+        "text": "Orderly"
+      },
+      {
+        "id": "c",
+        "text": "Petty"
+      },
+      {
+        "id": "d",
+        "text": "Nominal"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Prim means feeling or showing disapproval of anything regarded as improper; stiffly tidy and orderly. The synonym is Orderly."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Orderly (Correct Answer)",
+            "Neat and tidy; well-organized or prim",
+            "Prim, Tidy, Neat, Trim, Demure, Proper, Spick-and-span"
+          ],
+          [
+            "Muddy",
+            "Covered in or full of mud; not clear",
+            "Mucky, Slimy, Turbid, Murky, Cloudy, Boggy, Soiled"
+          ],
+          [
+            "Petty",
+            "Of little importance; trivial",
+            "Trivial, Inconsequential, Paltry, Negligible, Minor, Insignificant, Trite"
+          ],
+          [
+            "Nominal",
+            "Existing in name only; very small",
+            "In name only, Titular, Minimal, Symbolic, Tiny, Small, Token"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Immaculate (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Messy"
+      },
+      {
+        "id": "b",
+        "text": "Spruce"
+      },
+      {
+        "id": "c",
+        "text": "Pester"
+      },
+      {
+        "id": "d",
+        "text": "Novice"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Immaculate means perfectly clean, neat, or tidy; spruce. The synonym is Spruce."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Spruce (Correct Answer)",
+            "Neat in dress and appearance; trim and tidy",
+            "Immaculate, Dapper, Trim, Tidy, Natty, Smart, Elegant"
+          ],
+          [
+            "Messy",
+            "Untidy or dirty",
+            "Disheveled, Chaotic, Slovenly, Sloppy, Disordered, Grimy, Murky"
+          ],
+          [
+            "Pester",
+            "Trouble or annoy someone with frequent or persistent requests",
+            "Annoy, Plague, Bother, Vex, Nettle, Harass, Torment"
+          ],
+          [
+            "Novice",
+            "A person new to or inexperienced in a field or situation",
+            "Beginner, Neophyte, Learner, Apprentice, Newcomer, Initiate, Greenhorn"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "T",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Tidy (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Unkempt"
+      },
+      {
+        "id": "b",
+        "text": "Orderly"
+      },
+      {
+        "id": "c",
+        "text": "Paltry"
+      },
+      {
+        "id": "d",
+        "text": "Adept"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Tidy means arranged neatly and in order. The antonym is Unkempt."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Unkempt (Correct Answer)",
+            "Having an untidy or disheveled appearance",
+            "Tidy, Orderly, Prim, Neat, Spruce, Dapper, Kempt"
+          ],
+          [
+            "Orderly",
+            "Neat and methodical",
+            "Chaotic, Disorganized, Messy, Jumbled, Deranged, Scatterbrained, Confused"
+          ],
+          [
+            "Paltry",
+            "Petty; trivial or ridiculously small",
+            "Substantial, Significant, Plentiful, Generous, Abundant, Huge, Massive"
+          ],
+          [
+            "Adept",
+            "Very skilled or proficient",
+            "Clumsy, Inept, Inexpert, Maladroit, Awkward, Unskilled, Incompetent"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "M",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Her room looks very (messy) (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Organised"
+      },
+      {
+        "id": "b",
+        "text": "Untidy"
+      },
+      {
+        "id": "c",
+        "text": "Disordered"
+      },
+      {
+        "id": "d",
+        "text": "Chaotic"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Messy means untidy or dirty. The antonym is Organised."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Organised (Correct Answer)",
+            "Arranged systematically; orderly and neat",
+            "Messy, Untidy, Disheveled, Disordered, Chaotic, Sloppy, Cluttered"
+          ],
+          [
+            "Untidy",
+            "Not arranged neatly and in order",
+            "Tidy, Neat, Orderly, Prim, Spruce, Clean, Methodical"
+          ],
+          [
+            "Disordered",
+            "Not arranged in order and messy",
+            "Systematic, Structured, Neat, Trim, Regular, Balanced, Orderly"
+          ],
+          [
+            "Chaotic",
+            "In a state of complete confusion and disorder",
+            "Peaceful, Orderly, Harmonious, Calm, Settled, Controlled, Systematic"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Shabby (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Messy"
+      },
+      {
+        "id": "b",
+        "text": "Miserable"
+      },
+      {
+        "id": "c",
+        "text": "Prim"
+      },
+      {
+        "id": "d",
+        "text": "Impoverished"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Shabby means in poor condition through long use or lack of care; untidy or messy. The synonym is Messy."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Messy (Correct Answer)",
+            "Untidy or disheveled; shabby in appearance",
+            "Shabby, Untidy, Scruffy, Slovenly, Disheveled, Unkempt, Tatty"
+          ],
+          [
+            "Miserable",
+            "Wretchedly unhappy or uncomfortable",
+            "Unhappy, Sad, Sorrowful, Dejected, Depressed, Despondent, Glum"
+          ],
+          [
+            "Prim",
+            "Stiffly formal and respectable",
+            "Demure, Proper, Orderly, Formal, Priggish, Puritanical, Staid"
+          ],
+          [
+            "Impoverished",
+            "Made poor; destitute",
+            "Destitute, Penniless, Indigent, Poor, Needy, Insolvent, Bankrupt"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "D",
+    "question_type": "standard",
+    "content_json": {
+      "text": "9. The boy looked (disheveled) and lost.(Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Tidy"
+      },
+      {
+        "id": "b",
+        "text": "Infuriated"
+      },
+      {
+        "id": "c",
+        "text": "Clumsy"
+      },
+      {
+        "id": "d",
+        "text": "Excited"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Disheveled means untidy; disordered in hair, clothes, or appearance. The antonym is Tidy."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Tidy (Correct Answer)",
+            "Arranged neatly and in order; smart and well-groomed",
+            "Disheveled, Unkempt, Sloppy, Slovenly, Scruffy, Messy, Disordered"
+          ],
+          [
+            "Infuriated",
+            "Extremely angry and impatient",
+            "Calm, Pacified, Pleased, Delighted, Content, Serene, Soothed"
+          ],
+          [
+            "Clumsy",
+            "Awkward in movement or in handling things",
+            "Adroit, Dexterous, Graceful, Deft, Agile, Nimble, Sleek"
+          ],
+          [
+            "Excited",
+            "Very enthusiastic and eager",
+            "Apathetic, Indifferent, Bored, Calm, Composed, Unmoved, Passive"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "G",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Generous (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Selfish"
+      },
+      {
+        "id": "b",
+        "text": "Liberal"
+      },
+      {
+        "id": "c",
+        "text": "Free"
+      },
+      {
+        "id": "d",
+        "text": "Selfless"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Generous means showing a readiness to give more than is necessary; benevolent. The antonym is Selfish."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Selfish (Correct Answer)",
+            "Lacking consideration for others; concerned chiefly with personal profit or pleasure",
+            "Generous, Altruistic, Munificent, Charitable, Philanthropic, Benevolent, Selfless"
+          ],
+          [
+            "Liberal",
+            "Willing to respect or accept behaviour or opinions different from one's own; generous",
+            "Narrow-minded, Bigoted, Intolerant, Stingy, Strict, Illiberal, Dogmatic"
+          ],
+          [
+            "Free",
+            "Able to act at will; not under the control of another",
+            "Bound, Constrained, Enslaved, Imprisoned, Captive, Restricted, Tethered"
+          ],
+          [
+            "Selfless",
+            "Concerned more with the needs of others than with one's own",
+            "Self-centered, Egotistical, Greedy, Narcissistic, Self-absorbed, Mean, Selfish"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "M",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Magnanimous (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Charitable"
+      },
+      {
+        "id": "b",
+        "text": "Malicious"
+      },
+      {
+        "id": "c",
+        "text": "Unstable"
+      },
+      {
+        "id": "d",
+        "text": "Suspicious"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Magnanimous means generous or forgiving, especially toward a rival or less powerful person; charitable. The synonym is Charitable."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Charitable (Correct Answer)",
+            "Generous in giving to those in need; forgiving or benevolent",
+            "Magnanimous, Beneficent, Munificent, Generous, Altruistic, Philanthropic, Bountiful"
+          ],
+          [
+            "Malicious",
+            "Intending or intended to do harm",
+            "Spiteful, Malevolent, Vindictive, Baleful, Vicious, Malign, Venomous"
+          ],
+          [
+            "Unstable",
+            "Prone to change, fail, or give way; not firmly established",
+            "Precarious, Volatile, Shaky, Fickle, Erratic, Capricious, Inconstant"
+          ],
+          [
+            "Suspicious",
+            "Having or showing a cautious distrust of someone or something",
+            "Distrustful, Skeptical, Wary, Chary, Doubtful, Leery, Cynical"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "L",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. He was a (liberal)who believed that men were inherently superior to women in every aspect of life. (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Conservative"
+      },
+      {
+        "id": "b",
+        "text": "Tolerant"
+      },
+      {
+        "id": "c",
+        "text": "Republican"
+      },
+      {
+        "id": "d",
+        "text": "Philanthropist"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Liberal means open to new behavior or opinions and willing to discard traditional values. The antonym is Conservative."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Conservative (Correct Answer)",
+            "Holding to traditional attitudes and values and cautious about change",
+            "Liberal, Progressive, Radical, Broad-minded, Open-minded, Reformist, Forward-thinking"
+          ],
+          [
+            "Tolerant",
+            "Showing willingness to allow the existence of opinions one does not agree with",
+            "Intolerant, Bigoted, Narrow-minded, Prejudiced, Dogmatic, Biased, Fanatical"
+          ],
+          [
+            "Republican",
+            "Belonging to, characteristic of, or supporting a republic",
+            "Monarchical, Royalist, Autocratic, Imperial, Dictatorial, Despotic, Aristocratic"
+          ],
+          [
+            "Philanthropist",
+            "A person who seeks to promote the welfare of others",
+            "Misanthrope, Egoist, Cynic, Exploiter, Extortioner, Usurer, Skinflint"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Compassionate(Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Fashionable"
+      },
+      {
+        "id": "b",
+        "text": "Merciful"
+      },
+      {
+        "id": "c",
+        "text": "Likeable"
+      },
+      {
+        "id": "d",
+        "text": "Cruel"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Compassionate means feeling or showing sympathy and concern for others. The antonym is Cruel."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Cruel (Correct Answer)",
+            "Willfully causing pain or suffering to others, or feeling no concern about it",
+            "Compassionate, Kind, Merciful, Tenderhearted, Humane, Benevolent, Sympathetic"
+          ],
+          [
+            "Fashionable",
+            "Characteristic of, influenced by, or representing a current popular style",
+            "Unfashionable, Outdated, Obsolete, Dowdy, Passé, Archaic, Rustic"
+          ],
+          [
+            "Merciful",
+            "Showing or exercising mercy; compassionate",
+            "Cruel, Ruthless, Relentless, Heartless, Inhumane, Merciless, Pitiless"
+          ],
+          [
+            "Likeable",
+            "Pleasant, friendly, and easy to like",
+            "Unpleasant, Disagreeable, Repulsive, Hateful, Obnoxious, Odious, Irksome"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "M",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Mean (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Minute"
+      },
+      {
+        "id": "b",
+        "text": "Noble"
+      },
+      {
+        "id": "c",
+        "text": "Notorious"
+      },
+      {
+        "id": "d",
+        "text": "Novel"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Mean means unwilling to give or share things; unkind, spiteful, or ignoble. The antonym is Noble."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Noble (Correct Answer)",
+            "Having or showing fine personal qualities or high moral principles; generous",
+            "Mean, Petty, Malicious, Stingy, Ignoble, Despicable, Shabby"
+          ],
+          [
+            "Minute",
+            "Extremely small; insignificant",
+            "Gigantic, Huge, Vast, Enormous, Massive, Immense, Colossal"
+          ],
+          [
+            "Notorious",
+            "Famous or well known, typically for some bad quality or deed",
+            "Renowned, Celebrated, Acclaimed, Reputable, Honored, Esteemed, Distinguished"
+          ],
+          [
+            "Novel",
+            "New or unusual in an interesting way",
+            "Traditional, Old, Familiar, Stale, Commonplace, Hackneyed, Routine"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "M",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Misanthropic (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Antisocial"
+      },
+      {
+        "id": "b",
+        "text": "Philanthropic"
+      },
+      {
+        "id": "c",
+        "text": "Sociable"
+      },
+      {
+        "id": "d",
+        "text": "Humanitarian"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Misanthropic means disliking humankind and avoiding human society; antisocial. The synonym is Antisocial."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Antisocial (Correct Answer)",
+            "Not wanting the company of others; unsociable or misanthropic",
+            "Misanthropic, Cynical, Unfriendly, Reclusive, Solitary, Sullen, Morose"
+          ],
+          [
+            "Philanthropic",
+            "Seeking to promote the welfare of others; generous",
+            "Benevolent, Charitable, Altruistic, Magnanimous, Humanitarian, Bountiful, Munificent"
+          ],
+          [
+            "Sociable",
+            "Willing to talk and engage in activities with other people",
+            "Gregarious, Friendly, Convivial, Affable, Cordial, Outgoing, Genial"
+          ],
+          [
+            "Humanitarian",
+            "Concerned with or seeking to promote human welfare",
+            "Altruistic, Benevolent, Charitable, Compassionate, Generous, Humane, Beneficent"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "L",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Largesse (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Beneficent"
+      },
+      {
+        "id": "b",
+        "text": "Selfish"
+      },
+      {
+        "id": "c",
+        "text": "Saucy"
+      },
+      {
+        "id": "d",
+        "text": "Humane"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Largesse means generosity in bestowing money or gifts upon others; beneficent. The synonym is Beneficent."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Beneficent (Correct Answer)",
+            "Generous or doing good; bestowing largesse",
+            "Largesse, Munificent, Altruistic, Charitable, Magnanimous, Philanthropic, Bountiful"
+          ],
+          [
+            "Selfish",
+            "Lacking consideration for other people; greedy",
+            "Greedy, Egotistic, Self-centered, Mean, Avaricious, Parsimonious, Miserly"
+          ],
+          [
+            "Saucy",
+            "Impudent, flippant, or cheeky",
+            "Impudent, Insolent, Cheeky, Impertinent, Brazen, Pert, Flout"
+          ],
+          [
+            "Humane",
+            "Having or showing compassion or benevolence",
+            "Kind, Merciful, Compassionate, Benevolent, Sympathetic, Tender, Considerate"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  }
+]

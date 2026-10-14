@@ -1,0 +1,142 @@
+[
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "subject": "English",
+            "sub_subject": "Vocabulary",
+            "topic": "Synonym",
+            "sub_topic": "E",
+            "question_type": "standard",
+            "content_json": {
+                "text": "6. Execute (Syn)"
+            },
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Implement"
+                },
+                {
+                    "id": "b",
+                    "text": "Destroy"
+                },
+                {
+                    "id": "c",
+                    "text": "Employ"
+                },
+                {
+                    "id": "d",
+                    "text": "Organise"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Execute means carry out or put into effect a plan, order, or course of action; implement. The synonym is Implement."
+                },
+                {
+                    "type": "table",
+                    "headers": [
+                        "Word",
+                        "Meaning",
+                        "7 Synonyms"
+                    ],
+                    "rows": [
+                        [
+                            "Implement (Correct Answer)",
+                            "Put a decision, plan, or agreement into effect; execute",
+                            "Execute, Enact, Administer, Fulfill, Perform, Carry out, Apply"
+                        ],
+                        [
+                            "Destroy",
+                            "End the existence of something by damaging or attacking it",
+                            "Demolish, Shatter, Annihilate, Obliterate, Ruin, Wreck, Devastate"
+                        ],
+                        [
+                            "Employ",
+                            "Give work to someone and pay them for it; make use of",
+                            "Hire, Utilize, Engage, Retain, Commission, Recruit, Apply"
+                        ],
+                        [
+                            "Organise",
+                            "Arrange into a structured whole; order",
+                            "Coordinate, Systematize, Arrange, Classify, Structure, Regulate, Assemble"
+                        ]
+                    ]
+                }
+            ],
+            "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "subject": "English",
+            "sub_subject": "Vocabulary",
+            "topic": "Antonym",
+            "sub_topic": "M",
+            "question_type": "standard",
+            "content_json": {
+                "text": "7. Her room looks very (messy) (Ant)"
+            },
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Organised"
+                },
+                {
+                    "id": "b",
+                    "text": "Untidy"
+                },
+                {
+                    "id": "c",
+                    "text": "Disordered"
+                },
+                {
+                    "id": "d",
+                    "text": "Chaotic"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Messy means untidy or dirty. The antonym is Organised."
+                },
+                {
+                    "type": "table",
+                    "headers": [
+                        "Word",
+                        "Meaning",
+                        "7 Antonyms"
+                    ],
+                    "rows": [
+                        [
+                            "Organised (Correct Answer)",
+                            "Arranged systematically; orderly and neat",
+                            "Messy, Untidy, Disheveled, Disordered, Chaotic, Sloppy, Cluttered"
+                        ],
+                        [
+                            "Untidy",
+                            "Not arranged neatly and in order",
+                            "Tidy, Neat, Orderly, Prim, Spruce, Clean, Methodical"
+                        ],
+                        [
+                            "Disordered",
+                            "Not arranged in order and messy",
+                            "Systematic, Structured, Neat, Trim, Regular, Balanced, Orderly"
+                        ],
+                        [
+                            "Chaotic",
+                            "In a state of complete confusion and disorder",
+                            "Peaceful, Orderly, Harmonious, Calm, Settled, Controlled, Systematic"
+                        ]
+                    ]
+                }
+            ],
+            "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+        }
+    }
+]

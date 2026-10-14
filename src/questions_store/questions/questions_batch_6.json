@@ -1,0 +1,3302 @@
+[
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "17. Conventional (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Customary"
+      },
+      {
+        "id": "b",
+        "text": "Contemporary"
+      },
+      {
+        "id": "c",
+        "text": "Unusual"
+      },
+      {
+        "id": "d",
+        "text": "Abnormal"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Conventional means based on or in accordance with what is generally done or believed; customary. The synonym is Customary."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Customary (Correct Answer)",
+            "According to custom or usual practice; traditional",
+            "Conventional, Traditional, Standard, Established, Habitual, Routine, Prescribed"
+          ],
+          [
+            "Contemporary",
+            "Living or occurring at the same time; modern",
+            "Modern, Present-day, Current, Contemporaneous, Up-to-date, Fashionable, Coexistent"
+          ],
+          [
+            "Unusual",
+            "Not habitually or commonly occurring or done",
+            "Uncommon, Rare, Strange, Extraordinary, Novel, Exceptional, Bizarre"
+          ],
+          [
+            "Abnormal",
+            "Deviating from what is normal or usual, typically undesirably",
+            "Aberrant, Atypical, Anomalous, Irregular, Deviant, Unnatural, Peculiar"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "O",
+    "question_type": "standard",
+    "content_json": {
+      "text": "18. Outre (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Uncommon"
+      },
+      {
+        "id": "b",
+        "text": "Usual"
+      },
+      {
+        "id": "c",
+        "text": "Particular"
+      },
+      {
+        "id": "d",
+        "text": "Scarce"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Outre means unusual and startling; unconventional or eccentric. The synonym is Uncommon."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Uncommon (Correct Answer)",
+            "Out of the ordinary; unusual or strange",
+            "Outre, Bizarre, Eccentric, Peculiar, Extraordinary, Rare, Unconventional"
+          ],
+          [
+            "Usual",
+            "Habitually or typically occurring or done",
+            "Normal, Regular, Standard, Routine, Customary, Typical, Everyday"
+          ],
+          [
+            "Particular",
+            "Used to single out an individual member of a specified group; specific",
+            "Specific, Exact, Distinct, Precise, Special, Individual, Selective"
+          ],
+          [
+            "Scarce",
+            "Insufficient for the demand; rare",
+            "Sparse, Deficient, Inadequate, Meager, Scant, Rare, Infrequent"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "W",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Worthless (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Ineffective"
+      },
+      {
+        "id": "b",
+        "text": "Productive"
+      },
+      {
+        "id": "c",
+        "text": "Insult"
+      },
+      {
+        "id": "d",
+        "text": "Kind"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Worthless means having no real value or use; unproductive. The antonym is Productive."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Productive (Correct Answer)",
+            "Producing or able to produce large amounts of goods or valuable results",
+            "Worthless, Useless, Futile, Fruitless, Ineffective, Inefficacious, Vain"
+          ],
+          [
+            "Ineffective",
+            "Not producing any significant or the desired effect",
+            "Effective, Potent, Efficient, Successful, Fruitful, Capable, Powerful"
+          ],
+          [
+            "Insult",
+            "Speak to or treat with disrespect or scornful abuse",
+            "Praise, Compliment, Flatter, Commend, Honor, Exalt, Acclaim"
+          ],
+          [
+            "Kind",
+            "Having or showing a friendly, generous, and considerate nature",
+            "Cruel, Harsh, Mean, Inconsiderate, Callous, Malicious, Spiteful"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "F",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Futile (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Fruitless"
+      },
+      {
+        "id": "b",
+        "text": "Enriching"
+      },
+      {
+        "id": "c",
+        "text": "Startling"
+      },
+      {
+        "id": "d",
+        "text": "Terrifying"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Futile means incapable of producing any useful result; pointless or fruitless. The synonym is Fruitless."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Fruitless (Correct Answer)",
+            "Failing to achieve the desired results; unproductive",
+            "Futile, Vain, Pointless, Ineffective, Useless, Unavailing, Barren"
+          ],
+          [
+            "Enriching",
+            "Improving or enhancing the quality or value of",
+            "Rewarding, Enhancing, Elevating, Cultivating, Fulfilling, Improving, Upgrading"
+          ],
+          [
+            "Startling",
+            "Very surprising, astonishing, or remarkable",
+            "Shocking, Staggering, Astonishing, Astounding, Stunning, Surprising, Jaw-dropping"
+          ],
+          [
+            "Terrifying",
+            "Causing extreme terror; horrifying",
+            "Frightening, Horrifying, Dreadful, Appalling, Scary, Daunting, Intimidating"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Arid (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Dry"
+      },
+      {
+        "id": "b",
+        "text": "Lively"
+      },
+      {
+        "id": "c",
+        "text": "Damp"
+      },
+      {
+        "id": "d",
+        "text": "Fertile"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Arid means having little or no rain; too dry or barren to support vegetation. The synonym is Dry."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Dry (Correct Answer)",
+            "Free from moisture or liquid; lacking rain",
+            "Arid, Parched, Waterless, Desiccated, Barren, Sere, Moistureless"
+          ],
+          [
+            "Lively",
+            "Full of life and energy; active and outgoing",
+            "Animated, Vivacious, Spirited, Dynamic, Effervescent, Vibrant, Sprightly"
+          ],
+          [
+            "Damp",
+            "Slightly wet",
+            "Moist, Humid, Wet, Clammy, Soggy, Misty, Soaked"
+          ],
+          [
+            "Fertile",
+            "Producing or capable of producing abundant vegetation or crops",
+            "Fecund, Productive, Fruitful, Rich, Prolific, Lush, Teeming"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Parched (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Arid"
+      },
+      {
+        "id": "b",
+        "text": "Rustic"
+      },
+      {
+        "id": "c",
+        "text": "Lush"
+      },
+      {
+        "id": "d",
+        "text": "Only"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Parched means dried out with heat; extremely dry or arid. The synonym is Arid."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Arid (Correct Answer)",
+            "Excessively dry and parched; barren",
+            "Parched, Scorched, Dried-up, Desiccated, Dehydrated, Sunbaked, Thirsty"
+          ],
+          [
+            "Rustic",
+            "Relating to the countryside; rural and simple",
+            "Rural, Pastoral, Bucolic, Country, Simple, Unrefined, Agrarian"
+          ],
+          [
+            "Lush",
+            "Growing luxuriantly; abundant in green vegetation",
+            "Verdant, Luxuriant, Dense, Profuse, Rich, Thriving, Flourishing"
+          ],
+          [
+            "Only",
+            "And no someone or something else; solely",
+            "Solely, Exclusively, Merely, Singly, Simply, Just, Uniquely"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Prolific (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Productive"
+      },
+      {
+        "id": "b",
+        "text": "Lazy"
+      },
+      {
+        "id": "c",
+        "text": "Unproductive"
+      },
+      {
+        "id": "d",
+        "text": "Unsuccessful"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Prolific means producing much fruit or foliage or many works; highly productive. The synonym is Productive."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Productive (Correct Answer)",
+            "Producing or generating large amounts of results or crops",
+            "Prolific, Fecund, Fertile, Fruitful, Inventive, Generative, Creative"
+          ],
+          [
+            "Lazy",
+            "Unwilling to work or use energy; indolent",
+            "Indolent, Slothful, Idle, Inactive, Shiftless, Sluggish, Lethargic"
+          ],
+          [
+            "Unproductive",
+            "Not producing or generating good results or crops",
+            "Barren, Fruitless, Sterile, Idle, Ineffective, Futile, Unprofitable"
+          ],
+          [
+            "Unsuccessful",
+            "Not achieving the desired outcome or goal",
+            "Failed, Abortive, Defeated, Fruitless, Vain, Ineffectual, Thwarted"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "N",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Nugatory (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Fertile"
+      },
+      {
+        "id": "b",
+        "text": "Fruitless"
+      },
+      {
+        "id": "c",
+        "text": "Futile"
+      },
+      {
+        "id": "d",
+        "text": "Lush"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Nugatory means of no value or importance; useless or futile. In this exercise contrasted with fertility and fruitfulness, the antonym is Fertile."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Fertile (Correct Answer)",
+            "Producing abundant results or vegetation; fruitful and worthy",
+            "Nugatory, Barren, Sterile, Worthless, Fruitless, Futile, Inconsequential"
+          ],
+          [
+            "Fruitless",
+            "Failing to achieve the desired results; barren",
+            "Fruitful, Productive, Rewarding, Successful, Effective, Profitable, Efficacious"
+          ],
+          [
+            "Futile",
+            "Incapable of producing any useful result",
+            "Worthwhile, Productive, Fruitful, Effective, Useful, Helpful, Significant"
+          ],
+          [
+            "Lush",
+            "Growing luxuriantly; abundant in green growth",
+            "Barren, Arid, Sparse, Withered, Desolate, Bleak, Infertile"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "F",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Fecund (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Barren"
+      },
+      {
+        "id": "b",
+        "text": "Polite"
+      },
+      {
+        "id": "c",
+        "text": "Genial"
+      },
+      {
+        "id": "d",
+        "text": "Rude"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Fecund means producing or capable of producing an abundance of offspring or new growth; fertile. The antonym is Barren."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Barren (Correct Answer)",
+            "Too poor to produce much or any vegetation; sterile",
+            "Fecund, Fertile, Fruitful, Productive, Prolific, Lush, Teeming"
+          ],
+          [
+            "Polite",
+            "Having or showing behaviour that is respectful and considerate",
+            "Rude, Impolite, Discourteous, Insolent, Impertinent, Churlish, Impudent"
+          ],
+          [
+            "Genial",
+            "Friendly and cheerful",
+            "Morose, Surly, Cantankerous, Glum, Hostile, Unfriendly, Sulky"
+          ],
+          [
+            "Rude",
+            "Offensively impolite or bad-mannered",
+            "Polite, Courteous, Gracious, Civil, Deferential, Respectful, Well-mannered"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Arable (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Sterile"
+      },
+      {
+        "id": "b",
+        "text": "Polite"
+      },
+      {
+        "id": "c",
+        "text": "Genial"
+      },
+      {
+        "id": "d",
+        "text": "Rude"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Arable means used or suitable for growing crops; fertile. The antonym is Sterile."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Sterile (Correct Answer)",
+            "Not able to produce children or young; unproductive and barren land",
+            "Arable, Fertile, Fecund, Fruitful, Productive, Cultivable, Tillable"
+          ],
+          [
+            "Polite",
+            "Respectful and considerate in manner",
+            "Rude, Churlish, Boorish, Brusque, Impudent, Insolent, Abrupt"
+          ],
+          [
+            "Genial",
+            "Warm, pleasantly cheerful, and friendly",
+            "Sour, Sullen, Cold, Unfriendly, Aloof, Gruff, Harsh"
+          ],
+          [
+            "Rude",
+            "Lacking manners, refinement, or civility",
+            "Courteous, Well-behaved, Refined, Gentle, Considerate, Affable, Gracious"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "9. Sterile (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Inconsequential"
+      },
+      {
+        "id": "b",
+        "text": "Polite"
+      },
+      {
+        "id": "c",
+        "text": "Genial"
+      },
+      {
+        "id": "d",
+        "text": "Rude"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Sterile means not productive of results or ideas; barren and of no value. In this exercise on nugatory/useless words, the synonym is Inconsequential."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Inconsequential (Correct Answer)",
+            "Not important or significant; fruitless or nugatory",
+            "Sterile, Nugatory, Trifling, Trivial, Pointless, Worthless, Futile"
+          ],
+          [
+            "Polite",
+            "Showing courteous behavior toward others",
+            "Civil, Courteous, Respectful, Well-bred, Considerate, Deferential, Mannerly"
+          ],
+          [
+            "Genial",
+            "Extremely nice, pleasant, or cheerful",
+            "Affable, Cordial, Amiable, Warm, Sunny, Good-humored, Cheerful"
+          ],
+          [
+            "Rude",
+            "Rough, disparaging, or impolite in behavior",
+            "Insolent, Discourteous, Impertinent, Scurrilous, Offensive, Blunt, Brazen"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Augment (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Expand"
+      },
+      {
+        "id": "b",
+        "text": "Extend"
+      },
+      {
+        "id": "c",
+        "text": "Diminish"
+      },
+      {
+        "id": "d",
+        "text": "Spread"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Augment means make something greater by adding to it; increase. The antonym is Diminish."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Diminish (Correct Answer)",
+            "Make or become less; reduce",
+            "Augment, Enlarge, Increase, Expand, Amplify, Boost, Multiply"
+          ],
+          [
+            "Expand",
+            "Become or make larger or more extensive",
+            "Contract, Shrink, Narrow, Compress, Constrict, Deflate, Condense"
+          ],
+          [
+            "Extend",
+            "Cause to cover a wider area; make longer",
+            "Shorten, Curtail, Abbreviate, Contract, Truncate, Reduce, Narrow"
+          ],
+          [
+            "Spread",
+            "Open out so as to extend its reach; disperse",
+            "Collect, Concentrate, Gather, Consolidate, Converge, Centralize, Cluster"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Increase (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Collect"
+      },
+      {
+        "id": "b",
+        "text": "Truncate"
+      },
+      {
+        "id": "c",
+        "text": "Widen"
+      },
+      {
+        "id": "d",
+        "text": "Expand"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Increase means become or make greater in size, amount, or intensity. The antonym is Truncate (shorten or reduce by cutting off)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Truncate (Correct Answer)",
+            "Shorten by cutting off the top or the end; reduce",
+            "Increase, Lengthen, Extend, Expand, Prolong, Elongate, Augment"
+          ],
+          [
+            "Collect",
+            "Bring or gather together a quantity of things",
+            "Disperse, Scatter, Distribute, Dissipate, Broadcast, Disseminate, Divide"
+          ],
+          [
+            "Widen",
+            "Make or become wider or broader",
+            "Narrow, Constrict, Contract, Squeeze, Taper, Compress, Limit"
+          ],
+          [
+            "Expand",
+            "Increase in size, volume, or scope",
+            "Shrink, Contract, Curtail, Condense, Diminish, Wither, Dwindle"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Select the most appropriate synonym of the word given below to fill in the blank in the following sentence.\n(Propel) Paddles are used to ---- the boat. (SYN)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Rush"
+      },
+      {
+        "id": "b",
+        "text": "Move"
+      },
+      {
+        "id": "c",
+        "text": "Carry"
+      },
+      {
+        "id": "d",
+        "text": "Run"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Propel means drive, push, or cause to move forward. The synonym is Move."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Move (Correct Answer)",
+            "Go in a specified direction or propel along",
+            "Propel, Drive, Push, Thrust, Shove, Impel, Launch"
+          ],
+          [
+            "Rush",
+            "Move or act with urgent haste",
+            "Dash, Sprint, Hurtled, Speed, Race, Scamper, Scramble"
+          ],
+          [
+            "Carry",
+            "Support and move someone or something from one place to another",
+            "Transport, Convey, Bear, Ferry, Haul, Shift, Cart"
+          ],
+          [
+            "Run",
+            "Move at a speed faster than a walk",
+            "Sprint, Gallop, Bolt, Jog, Trot, Dart, Scurry"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Intensify (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Eliminate"
+      },
+      {
+        "id": "b",
+        "text": "Destroy"
+      },
+      {
+        "id": "c",
+        "text": "Terminate"
+      },
+      {
+        "id": "d",
+        "text": "Strengthen"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Intensify means become or make more intense; strengthen. The synonym is Strengthen."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Strengthen (Correct Answer)",
+            "Make or become stronger or more intense",
+            "Intensify, Reinforce, Boost, Heighten, Fortify, Magnify, Escalate"
+          ],
+          [
+            "Eliminate",
+            "Completely remove or get rid of something",
+            "Abolish, Eradicate, Expel, Discard, Remove, Extinguish, Oust"
+          ],
+          [
+            "Destroy",
+            "End the existence of something by damaging or attacking it",
+            "Demolish, Ruin, Wreck, Devastate, Shatter, Annihilate, Obliterate"
+          ],
+          [
+            "Terminate",
+            "Bring to an end; conclude",
+            "End, Conclude, Close, Discontinue, Stop, Cease, Halt"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Soar (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Sweet"
+      },
+      {
+        "id": "b",
+        "text": "Fly"
+      },
+      {
+        "id": "c",
+        "text": "Bitter"
+      },
+      {
+        "id": "d",
+        "text": "Sour"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Soar means fly or rise high in the air; increase rapidly. The synonym is Fly."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Fly (Correct Answer)",
+            "Move through the air using wings; ascend high or soar",
+            "Soar, Ascend, Rise, Glide, Mount, Spiral, Climb"
+          ],
+          [
+            "Sweet",
+            "Having the pleasant taste characteristic of sugar",
+            "Sugary, Honeyed, Luscious, Pleasant, Melodious, Syrupy, Dulcet"
+          ],
+          [
+            "Bitter",
+            "Having a sharp, pungent taste or smell; resentful",
+            "Acrid, Tart, Sour, Resentful, Caustic, Harsh, Biting"
+          ],
+          [
+            "Sour",
+            "Having an acid taste like lemon or vinegar",
+            "Acid, Tart, Tangy, Pungent, Acidic, Acerbic, Vinegary"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Augment (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Grow"
+      },
+      {
+        "id": "b",
+        "text": "Increase"
+      },
+      {
+        "id": "c",
+        "text": "Ascend"
+      },
+      {
+        "id": "d",
+        "text": "Decline"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Augment means make something greater by adding to it; increase. The synonym is Increase."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Increase (Correct Answer)",
+            "Become or make greater in size, amount, or intensity",
+            "Augment, Expand, Enlarge, Boost, Elevate, Multiply, Amplify"
+          ],
+          [
+            "Grow",
+            "Undergo natural development by increasing in size and changing physically",
+            "Develop, Mature, Flourish, Sprout, Burgeon, Expand, Blossom"
+          ],
+          [
+            "Ascend",
+            "Go up or climb",
+            "Climb, Mount, Rise, Scale, Conquer, Soar, Escalate"
+          ],
+          [
+            "Decline",
+            "Diminish in strength or quality; deteriorate",
+            "Decrease, Drop, Slump, Plummet, Deteriorate, Wane, Dwindle"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Abridge (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Elongate"
+      },
+      {
+        "id": "b",
+        "text": "Fortify"
+      },
+      {
+        "id": "c",
+        "text": "Stimulate"
+      },
+      {
+        "id": "d",
+        "text": "Taper"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Abridge means shorten a book, movie, or speech without losing the sense. The antonym is Elongate."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Elongate (Correct Answer)",
+            "Make something longer, especially in relation to its width; lengthen",
+            "Abridge, Shorten, Curtail, Truncate, Abbreviate, Condense, Prune"
+          ],
+          [
+            "Fortify",
+            "Strengthen a place with defensive works; encourage",
+            "Weaken, Subvert, Undermine, Debilitate, Demolish, Sap, Enfeeble"
+          ],
+          [
+            "Stimulate",
+            "Raise levels of physiological or nervous activity in the body",
+            "Depress, Discourage, Dampen, Inhibit, Stifle, Subdue, Deaden"
+          ],
+          [
+            "Taper",
+            "Diminish or reduce in thickness toward one end",
+            "Widen, Broaden, Expand, Swell, Enlarge, Flare, Thicken"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "9. Aggrandize (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Weaken"
+      },
+      {
+        "id": "b",
+        "text": "Relegate"
+      },
+      {
+        "id": "c",
+        "text": "Demote"
+      },
+      {
+        "id": "d",
+        "text": "Enhance"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Aggrandize means increase the power, status, or wealth of; enhance. The synonym is Enhance."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Enhance (Correct Answer)",
+            "Intensify, increase, or further improve the quality or status of",
+            "Aggrandize, Elevate, Magnify, Exalt, Augment, Amplify, Dignify"
+          ],
+          [
+            "Weaken",
+            "Make or become weaker in power or resolve",
+            "Debilitate, Sap, Enfeeble, Erode, Undermine, Diminish, Subvert"
+          ],
+          [
+            "Relegate",
+            "Assign an inferior rank or position to",
+            "Downgrade, Lower, Demote, Banished, Displace, Depose, Marginalize"
+          ],
+          [
+            "Demote",
+            "Give someone a lower rank or less senior position",
+            "Downgrade, Degrade, Subordinate, Relegate, Bust, Devalue, Humble"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "D",
+    "question_type": "standard",
+    "content_json": {
+      "text": "10. Dwindle (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Expand"
+      },
+      {
+        "id": "b",
+        "text": "Reduce"
+      },
+      {
+        "id": "c",
+        "text": "Approve"
+      },
+      {
+        "id": "d",
+        "text": "Neglect"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Dwindle means diminish gradually in size, amount, or strength. The synonym is Reduce."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Reduce (Correct Answer)",
+            "Make smaller or less in amount, degree, or size",
+            "Dwindle, Diminish, Decrease, Wane, Shrink, Abate, Decline"
+          ],
+          [
+            "Expand",
+            "Become or make larger or more extensive",
+            "Enlarge, Broaden, Multiply, Extend, Amplify, Magnify, Dilate"
+          ],
+          [
+            "Approve",
+            "Officially agree to or accept as satisfactory",
+            "Sanction, Endorse, Validate, Authorize, Commend, Ratify, Accept"
+          ],
+          [
+            "Neglect",
+            "Fail to care for properly",
+            "Disregard, Overlook, Ignore, Slight, Abandon, Forget, Spurn"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "11. Crescendo (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Escalation"
+      },
+      {
+        "id": "b",
+        "text": "Revere"
+      },
+      {
+        "id": "c",
+        "text": "Dominate"
+      },
+      {
+        "id": "d",
+        "text": "Squander"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Crescendo means a progressive increase in intensity or loudness; escalation. The synonym is Escalation."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Escalation (Correct Answer)",
+            "A rapid increase or rise; crescendo",
+            "Crescendo, Upsurge, Peak, Culmination, Surge, Elevation, Augmentation"
+          ],
+          [
+            "Revere",
+            "Feel deep respect or admiration for",
+            "Venerate, Worship, Idolize, Adore, Honor, Esteem, Defer"
+          ],
+          [
+            "Dominate",
+            "Have power and influence over; be the most important feature",
+            "Control, Rule, Govern, Command, Prevail, Master, Reign"
+          ],
+          [
+            "Squander",
+            "Waste something in a reckless and foolish manner",
+            "Waste, Dissipate, Fritter, Lavish, Misspend, Exhaust, Consume"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "W",
+    "question_type": "standard",
+    "content_json": {
+      "text": "12. Waned (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Grew"
+      },
+      {
+        "id": "b",
+        "text": "Declined"
+      },
+      {
+        "id": "c",
+        "text": "Abated"
+      },
+      {
+        "id": "d",
+        "text": "Dimmed"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Waned means decreased in size, extent, or degree; dwindled. The antonym is Grew."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Grew (Correct Answer)",
+            "Increased in size, amount, or strength",
+            "Waned, Diminished, Dwindled, Abated, Decreased, Ebbed, Faded"
+          ],
+          [
+            "Declined",
+            "Became smaller, fewer, or less; decreased",
+            "Increased, Rose, Surged, Ascended, Flourished, Expanded, Boomed"
+          ],
+          [
+            "Abated",
+            "Became less intense or widespread",
+            "Intensified, Heightened, Escalated, Strengthened, Rose, Surged, Grew"
+          ],
+          [
+            "Dimmed",
+            "Made or became less bright or distinct",
+            "Brightened, Illuminated, Lighted, Cleared, Radiated, Shone, Sparkled"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "13. Abate (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Subside"
+      },
+      {
+        "id": "b",
+        "text": "Sustain"
+      },
+      {
+        "id": "c",
+        "text": "Increase"
+      },
+      {
+        "id": "d",
+        "text": "Lessen"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Abate means become less intense or widespread. The antonym is Increase."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Increase (Correct Answer)",
+            "Become greater in size, amount, or degree",
+            "Abate, Subside, Wane, Slacken, Dwindle, Relent, Diminish"
+          ],
+          [
+            "Subside",
+            "Become less intense, violent, or severe",
+            "Intensify, Flare, Ignite, Erupt, Rise, Grow, Swell"
+          ],
+          [
+            "Sustain",
+            "Strengthen or support physically or mentally",
+            "Abandon, Cease, Hinder, Destroy, Weaken, Topple, Relinquish"
+          ],
+          [
+            "Lessen",
+            "Make or become less",
+            "Enlarge, Augment, Boost, Elevate, Multiply, Amplify, Expand"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "14. Attenuate (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Intense"
+      },
+      {
+        "id": "b",
+        "text": "Weaken"
+      },
+      {
+        "id": "c",
+        "text": "Increase"
+      },
+      {
+        "id": "d",
+        "text": "Innate"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Attenuate means reduce the force, effect, or value of; weaken. The synonym is Weaken."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Weaken (Correct Answer)",
+            "Make or become less strong or powerful",
+            "Attenuate, Enfeeble, Debilitate, Sap, Diminish, Mitigate, Eviscerate"
+          ],
+          [
+            "Intense",
+            "Of extreme force, degree, or strength",
+            "Fierce, Extreme, Severe, Acute, Powerful, Concentrated, Passionate"
+          ],
+          [
+            "Increase",
+            "Make greater in size, amount, or intensity",
+            "Augment, Enlarge, Multiply, Boost, Elevate, Expand, Escalate"
+          ],
+          [
+            "Innate",
+            "Inborn; natural",
+            "Inherent, Inbred, Congenital, Intrinsic, Native, Natural, Deep-seated"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "15. Recede (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Ransack"
+      },
+      {
+        "id": "b",
+        "text": "Irritate"
+      },
+      {
+        "id": "c",
+        "text": "Advance"
+      },
+      {
+        "id": "d",
+        "text": "Argue"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Recede means go or move back or further away from a previous position. The antonym is Advance."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Advance (Correct Answer)",
+            "Move forwards in a purposeful way; approach",
+            "Recede, Retreat, Withdraw, Retrograde, Ebb, Diminish, Subside"
+          ],
+          [
+            "Ransack",
+            "Go through a place stealing things and causing damage",
+            "Protect, Clean, Tidy, Arrange, Restore, Guard, Safeguard"
+          ],
+          [
+            "Irritate",
+            "Make someone annoyed, impatient, or angry",
+            "Soothe, Pacify, Calm, Mollify, Delight, Appease, Please"
+          ],
+          [
+            "Argue",
+            "Give reasons or cite evidence in support of an idea or dispute",
+            "Agree, Concur, Harmonize, Consent, Acquiesce, Comply, Yield"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "M",
+    "question_type": "standard",
+    "content_json": {
+      "text": "16. Mitigate (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Show"
+      },
+      {
+        "id": "b",
+        "text": "Accelerate"
+      },
+      {
+        "id": "c",
+        "text": "Divert"
+      },
+      {
+        "id": "d",
+        "text": "Lessen"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Mitigate means make less severe, serious, or painful. The synonym is Lessen."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Lessen (Correct Answer)",
+            "Make or become less in severity or intensity",
+            "Mitigate, Alleviate, Palliate, Relieve, Ease, Soften, Moderate"
+          ],
+          [
+            "Show",
+            "Allow or cause to be visible; exhibit",
+            "Demonstrate, Exhibit, Reveal, Display, Present, Manifest, Unveil"
+          ],
+          [
+            "Accelerate",
+            "Begin to move more quickly; increase in speed",
+            "Hasten, Quicken, Expedite, Speed up, Spur, Rush, Advance"
+          ],
+          [
+            "Divert",
+            "Cause someone or something to change course or turn from one direction",
+            "Deflect, Reroute, Distract, Turn, Sidetrack, Pivot, Switch"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "T",
+    "question_type": "standard",
+    "content_json": {
+      "text": "17. Tumble (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Supply"
+      },
+      {
+        "id": "b",
+        "text": "Apply"
+      },
+      {
+        "id": "c",
+        "text": "Resume"
+      },
+      {
+        "id": "d",
+        "text": "Expand"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Tumble means fall rapidly in amount, value, or price. The antonym is Expand (to increase, rise, or grow)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Expand (Correct Answer)",
+            "Increase in size, value, or quantity; soar",
+            "Tumble, Fall, Plummet, Slump, Drop, Plunge, Descend"
+          ],
+          [
+            "Supply",
+            "Make something needed or wanted available to someone",
+            "Withhold, Deprive, Deny, Confiscate, Retain, Seize, Drain"
+          ],
+          [
+            "Apply",
+            "Make a formal application or put to practical use",
+            "Misapply, Disregard, Ignore, Neglect, Remove, Withdraw, Detach"
+          ],
+          [
+            "Resume",
+            "Begin again or continue after a pause or interruption",
+            "Suspend, Halt, Stop, Cease, Interrupt, Discontinue, Abandon"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "18. Subside (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Disturb"
+      },
+      {
+        "id": "b",
+        "text": "Aggravate"
+      },
+      {
+        "id": "c",
+        "text": "Ebb"
+      },
+      {
+        "id": "d",
+        "text": "Enlarge"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Subside means become less intense, violent, or severe; ebb. The synonym is Ebb."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Ebb (Correct Answer)",
+            "Gradually lessen or reduce; move away from",
+            "Subside, Recede, Abate, Wane, Dwindle, Diminish, Decline"
+          ],
+          [
+            "Disturb",
+            "Interfere with the normal arrangement or functioning of",
+            "Disrupt, Agitate, Bother, Trouble, Ruffle, Perturb, Fluster"
+          ],
+          [
+            "Aggravate",
+            "Make a problem or injury worse or more serious",
+            "Worsen, Exacerbate, Inflame, Intensify, Heighten, Irritate, Provoke"
+          ],
+          [
+            "Enlarge",
+            "Make or become bigger or more extensive",
+            "Expand, Magnify, Amplify, Broaden, Augment, Increase, Dilate"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Erudite (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Learned"
+      },
+      {
+        "id": "b",
+        "text": "Illiterate"
+      },
+      {
+        "id": "c",
+        "text": "Fashionable"
+      },
+      {
+        "id": "d",
+        "text": "Strong"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Erudite means having or showing great knowledge or learning; learned. The synonym is Learned."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Learned (Correct Answer)",
+            "Having acquired much knowledge through study; scholarly",
+            "Erudite, Scholarly, Intellectual, Knowledgeable, Cultured, Lettered, Wise"
+          ],
+          [
+            "Illiterate",
+            "Unable to read or write; uneducated",
+            "Ignorant, Unlettered, Uneducated, Benighted, Unschooled, Untutored, Inexpert"
+          ],
+          [
+            "Fashionable",
+            "Characteristic of, influenced by, or representing a current popular style",
+            "Stylish, Trendy, Chic, Vogue, Modish, Contemporary, In-vogue"
+          ],
+          [
+            "Strong",
+            "Having the power to move heavy weights or perform other physically demanding tasks",
+            "Mighty, Robust, Powerful, Sturdy, Tough, Resilient, Brawny"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "K",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Knowledgeable (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Ignorant"
+      },
+      {
+        "id": "b",
+        "text": "Wise"
+      },
+      {
+        "id": "c",
+        "text": "Intelligent"
+      },
+      {
+        "id": "d",
+        "text": "Thoughtful"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Knowledgeable means intelligent and well informed. The antonym is Ignorant."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Ignorant (Correct Answer)",
+            "Lacking knowledge or awareness in general; uneducated",
+            "Knowledgeable, Erudite, Well-informed, Learned, Wise, Educated, Literate"
+          ],
+          [
+            "Wise",
+            "Having or showing experience, knowledge, and good judgment",
+            "Foolish, Silly, Inane, Senseless, Unwise, Rash, Short-sighted"
+          ],
+          [
+            "Intelligent",
+            "Having or showing intelligence, especially of a high level",
+            "Stupid, Dense, Slow-witted, Dim, Dull, Simple-minded, Vacuous"
+          ],
+          [
+            "Thoughtful",
+            "Absorbed in or involving thought; considerate",
+            "Thoughtless, Inconsiderate, Careless, Heedless, Rash, Impetuous, Callous"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "L",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Literate (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Educated"
+      },
+      {
+        "id": "b",
+        "text": "Uninformed"
+      },
+      {
+        "id": "c",
+        "text": "Unlettered"
+      },
+      {
+        "id": "d",
+        "text": "Careless"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Literate means able to read and write; educated and knowledgeable. The synonym is Educated."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Educated (Correct Answer)",
+            "Having acquired knowledge and skills through instruction",
+            "Literate, Cultured, Enlightened, Lettered, Instructed, Schoold, Informed"
+          ],
+          [
+            "Uninformed",
+            "Not having or showing awareness or understanding of facts",
+            "Ignorant, Clueless, Blind, Unaware, Benighted, Unlettered, Oblivious"
+          ],
+          [
+            "Unlettered",
+            "Unable to read or write; uneducated",
+            "Illiterate, Untaught, Unschooled, Ignorant, Ignoble, Simple, Naive"
+          ],
+          [
+            "Careless",
+            "Not giving sufficient attention or thought to avoiding harm or errors",
+            "Heedless, Reckless, Negligent, Remiss, Slapdash, Inattentive, Lax"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Scholarly (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Erudite"
+      },
+      {
+        "id": "b",
+        "text": "Illiterate"
+      },
+      {
+        "id": "c",
+        "text": "Bookish"
+      },
+      {
+        "id": "d",
+        "text": "Intellectual"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Scholarly means involving or relating to serious academic study; learned. The antonym is Illiterate."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Illiterate (Correct Answer)",
+            "Unable to read or write; uneducated and unlearned",
+            "Scholarly, Academic, Erudite, Learned, Bookish, Intellectual, Literate"
+          ],
+          [
+            "Erudite",
+            "Having or showing great knowledge or learning",
+            "Ignorant, Illiterate, Benighted, Untutored, Naive, Uneducated, Unschooled"
+          ],
+          [
+            "Bookish",
+            "Devoted to reading and studying rather than more active pursuits",
+            "Uneducated, Practical, Anti-intellectual, Non-academic, Ignorant, Simple, Worldly"
+          ],
+          [
+            "Intellectual",
+            "Appealing to or requiring use of the intellect; cerebral",
+            "Unreflective, Mindless, Simple, Emotional, Sensual, Shallow, Vapid"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "B",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Brainy (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Stupid"
+      },
+      {
+        "id": "b",
+        "text": "Smart"
+      },
+      {
+        "id": "c",
+        "text": "Dull"
+      },
+      {
+        "id": "d",
+        "text": "Lazy"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Brainy means having or showing a high degree of intelligence; smart. The synonym is Smart."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Smart (Correct Answer)",
+            "Having or showing a quick-witted intelligence",
+            "Brainy, Clever, Intelligent, Sharp, Bright, Astute, Quick-witted"
+          ],
+          [
+            "Stupid",
+            "Lacking intelligence or common sense",
+            "Dull, Dense, Foolish, Asinine, Vacuous, Simple, Mindless"
+          ],
+          [
+            "Dull",
+            "Lacking interest or excitement; slow to understand",
+            "Boring, Tedious, Monotonous, Slow, Dim, Blunt, Obtuse"
+          ],
+          [
+            "Lazy",
+            "Unwilling to work or use energy",
+            "Indolent, Slothful, Idle, Inactive, Shiftless, Sluggish, Passive"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Educated (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Literate"
+      },
+      {
+        "id": "b",
+        "text": "Scholarly"
+      },
+      {
+        "id": "c",
+        "text": "Uneducated"
+      },
+      {
+        "id": "d",
+        "text": "Intellectual"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Educated means having acquired knowledge, learning, or schooling. The antonym is Uneducated."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Uneducated (Correct Answer)",
+            "Poorly educated or unlearned; lacking formal schooling",
+            "Educated, Enlightened, Learned, Literate, Scholarly, Cultured, Cultivated"
+          ],
+          [
+            "Literate",
+            "Able to read and write; educated",
+            "Illiterate, Unlettered, Ignorant, Untaught, Unschooled, Benighted, Dense"
+          ],
+          [
+            "Scholarly",
+            "Devoted to or characteristic of academic learning",
+            "Inexpert, Ignorant, Illiterate, Anti-intellectual, Simple, Boorish, Dull"
+          ],
+          [
+            "Intellectual",
+            "Characterized by or showing high intellect",
+            "Mindless, Shallow, Unthinking, Superficial, Silly, Brainless, Simple"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "H",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Highbrow (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Academic"
+      },
+      {
+        "id": "b",
+        "text": "Simple"
+      },
+      {
+        "id": "c",
+        "text": "Ordinary"
+      },
+      {
+        "id": "d",
+        "text": "Unrefined"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Highbrow means scholarly or intellectual in taste; academic. The synonym is Academic."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Academic (Correct Answer)",
+            "Relating to education and scholarship; intellectual",
+            "Highbrow, Intellectual, Scholarly, Erudite, Cerebral, Cultured, Bookish"
+          ],
+          [
+            "Simple",
+            "Easily understood or done; presenting no difficulty",
+            "Straightforward, Easy, Uncomplicated, Plain, Basic, Modest, Humble"
+          ],
+          [
+            "Ordinary",
+            "With no special or distinctive features; normal",
+            "Commonplace, Average, Typical, Regular, Routine, Standard, Everyday"
+          ],
+          [
+            "Unrefined",
+            "Not having been processed or refined; lacking culture",
+            "Crude, Raw, Vulgar, Boorish, Coarse, Uncultured, Rough"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "L",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Learned (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Wise"
+      },
+      {
+        "id": "b",
+        "text": "Ignorant"
+      },
+      {
+        "id": "c",
+        "text": "Intelligent"
+      },
+      {
+        "id": "d",
+        "text": "Genius"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Learned means having acquired much knowledge through study. The antonym is Ignorant."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Ignorant (Correct Answer)",
+            "Lacking knowledge, information, or education",
+            "Learned, Scholarly, Erudite, Educated, Literate, Knowledgeable, Wise"
+          ],
+          [
+            "Wise",
+            "Possessing wisdom and deep insight",
+            "Foolish, Rash, Reckless, Imprudent, Thoughtless, Senseless, Naive"
+          ],
+          [
+            "Intelligent",
+            "Having mental sharpness and ability to reason",
+            "Stupid, Dense, Dull, Inane, Slow, Asinine, Thick"
+          ],
+          [
+            "Genius",
+            "Exceptional intellectual or creative power",
+            "Imbecile, Dunce, Simpleton, Blockhead, Fool, Dolt, Idiot"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "B",
+    "question_type": "standard",
+    "content_json": {
+      "text": "9. Bookish (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Studious"
+      },
+      {
+        "id": "b",
+        "text": "Athletic"
+      },
+      {
+        "id": "c",
+        "text": "Careless"
+      },
+      {
+        "id": "d",
+        "text": "Active"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Bookish means devoted to reading and studying; studious. The synonym is Studious."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Studious (Correct Answer)",
+            "Spending a lot of time studying or reading",
+            "Bookish, Scholarly, Academic, Erudite, Intellectual, Diligent, Earnest"
+          ],
+          [
+            "Athletic",
+            "Physically strong, fit, and active",
+            "Muscular, Agile, Fit, Robust, Brawny, Energetic, Vigor"
+          ],
+          [
+            "Careless",
+            "Not giving sufficient attention or care",
+            "Heedless, Reckless, Remiss, Inattentive, Rash, Carefree, Slipshod"
+          ],
+          [
+            "Active",
+            "Engaging or ready to engage in physically energetic pursuits",
+            "Energetic, Dynamic, Lively, Vigorous, Sprightly, Agile, Busy"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "10. Cerebral (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Intellectual"
+      },
+      {
+        "id": "b",
+        "text": "Brainy"
+      },
+      {
+        "id": "c",
+        "text": "Mindless"
+      },
+      {
+        "id": "d",
+        "text": "Thoughtful"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Cerebral means intellectual rather than emotional or physical. The antonym is Mindless."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Mindless (Correct Answer)",
+            "Acting or done without justification and without concern for consequences; lacking intellect",
+            "Cerebral, Intellectual, Brainy, Intelligent, Deep, Thoughtful, Analytical"
+          ],
+          [
+            "Intellectual",
+            "Requiring or showing mental intellect",
+            "Brainless, Thoughtless, Superficial, Shallow, Silly, Mindless, Inane"
+          ],
+          [
+            "Brainy",
+            "Having or showing quick intellect",
+            "Stupid, Dense, Dim, Dull, Thick, Obtuse, Witless"
+          ],
+          [
+            "Thoughtful",
+            "Characterized by careful consideration and depth of thought",
+            "Thoughtless, Rash, Careless, Flippant, Shallow, Inconsiderate, Heedless"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "11. Academic (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Scholarly"
+      },
+      {
+        "id": "b",
+        "text": "Practical"
+      },
+      {
+        "id": "c",
+        "text": "Uneducated"
+      },
+      {
+        "id": "d",
+        "text": "Illiterate"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Academic means relating to education and scholarship; scholarly. The synonym is Scholarly."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Scholarly (Correct Answer)",
+            "Involving or relating to serious academic study",
+            "Academic, Erudite, Intellectual, Learned, Bookish, Highbrow, Pedantic"
+          ],
+          [
+            "Practical",
+            "Of or concerned with the actual doing or use of something rather than with theory",
+            "Pragmatic, Applied, Functional, Empirical, Workable, Concrete, Realistic"
+          ],
+          [
+            "Uneducated",
+            "Lacking education and scholarly training",
+            "Ignorant, Illiterate, Benighted, Unschooled, Untutored, Inexpert, Primitive"
+          ],
+          [
+            "Illiterate",
+            "Unable to read or write",
+            "Unlettered, Ignorant, Unschooled, Untaught, Dense, Simple, Unenlightened"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "12. Ignorant (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Unaware"
+      },
+      {
+        "id": "b",
+        "text": "Knowledgeable"
+      },
+      {
+        "id": "c",
+        "text": "Uninformed"
+      },
+      {
+        "id": "d",
+        "text": "Foolish"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Ignorant means lacking knowledge or awareness. The antonym is Knowledgeable."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Knowledgeable (Correct Answer)",
+            "Intelligent and well informed",
+            "Ignorant, Uninformed, Benighted, Unaware, Blind, Oblivious, Clueless"
+          ],
+          [
+            "Unaware",
+            "Having no knowledge of a situation or fact",
+            "Aware, Conscious, Mindful, Cognizant, Apprised, Informed, Sensible"
+          ],
+          [
+            "Uninformed",
+            "Not having or showing awareness of facts",
+            "Informed, Enlightened, Apprised, Educated, Literate, Briefed, Acquainted"
+          ],
+          [
+            "Foolish",
+            "Lacking good sense or judgment; unwise",
+            "Sensible, Prudent, Sagacious, Wise, Judicious, Astute, Shrewd"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "U",
+    "question_type": "standard",
+    "content_json": {
+      "text": "13. Unlettered (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Literate"
+      },
+      {
+        "id": "b",
+        "text": "Bookish"
+      },
+      {
+        "id": "c",
+        "text": "Mindless"
+      },
+      {
+        "id": "d",
+        "text": "Ignorant"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Unlettered means not educated or unable to read and write. The antonym is Literate."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Literate (Correct Answer)",
+            "Able to read and write; educated and cultivated",
+            "Unlettered, Illiterate, Ignorant, Untaught, Unschooled, Benighted, Inexpert"
+          ],
+          [
+            "Bookish",
+            "Devoted to reading and studying rather than active pursuits",
+            "Uneducated, Ignorant, Practical, Non-academic, Simple, Worldly, Casual"
+          ],
+          [
+            "Mindless",
+            "Lacking intellect or done without thought",
+            "Mindful, Intelligent, Cerebral, Thoughtful, Conscious, Perceptive, Astute"
+          ],
+          [
+            "Ignorant",
+            "Lacking knowledge or awareness",
+            "Educated, Learned, Wise, Erudite, Informed, Knowledgeable, Cultured"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "B",
+    "question_type": "standard",
+    "content_json": {
+      "text": "14. Benighted (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Enlightened"
+      },
+      {
+        "id": "b",
+        "text": "Uninformed"
+      },
+      {
+        "id": "c",
+        "text": "Wise"
+      },
+      {
+        "id": "d",
+        "text": "Cerebral"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Benighted means in a state of pitiful or contemptible intellectual or moral ignorance; uninformed. The synonym is Uninformed."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Uninformed (Correct Answer)",
+            "Lacking knowledge or awareness of facts; benighted",
+            "Benighted, Ignorant, Untaught, Unschooled, Illiterate, Clueless, Blind"
+          ],
+          [
+            "Enlightened",
+            "Having or showing a rational, modern, and well-informed outlook",
+            "Aware, Educated, Wise, Informed, Cultured, Progressive, Civilized"
+          ],
+          [
+            "Wise",
+            "Having or showing experience, knowledge, and good judgment",
+            "Sagacious, Prudent, Insightful, Astute, Sensible, Judicious, Shrewd"
+          ],
+          [
+            "Cerebral",
+            "Intellectual rather than emotional or physical",
+            "Intellectual, Analytical, Academic, Brainy, Deep, Highbrow, Learned"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "B",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Beneficial (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Fearful"
+      },
+      {
+        "id": "b",
+        "text": "Hopeful"
+      },
+      {
+        "id": "c",
+        "text": "Harmful"
+      },
+      {
+        "id": "d",
+        "text": "Careful"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Beneficial means resulting in good; favorable or advantageous. The antonym is Harmful."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Harmful (Correct Answer)",
+            "Causing or likely to cause harm; detrimental",
+            "Beneficial, Advantageous, Helpful, Wholesome, Salubrious, Favorable, Benign"
+          ],
+          [
+            "Fearful",
+            "Feeling or showing fear or anxiety",
+            "Bold, Fearless, Dauntless, Courageous, Brave, Intrepid, Valiant"
+          ],
+          [
+            "Hopeful",
+            "Feeling or inspiring optimism about a future event",
+            "Despairing, Pessimistic, Hopeless, Bleak, Gloomy, Dejected, Cynical"
+          ],
+          [
+            "Careful",
+            "Making sure of avoiding potential danger, mishap, or harm",
+            "Careless, Rash, Reckless, Imprudent, Heedless, Precipitate, Inattentive"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Salubrious (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Beneficial"
+      },
+      {
+        "id": "b",
+        "text": "Vicarious"
+      },
+      {
+        "id": "c",
+        "text": "Insidious"
+      },
+      {
+        "id": "d",
+        "text": "Septic"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Salubrious means health-giving; healthy or beneficial. The synonym is Beneficial."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Beneficial (Correct Answer)",
+            "Favorable or advantageous; promoting health or well-being",
+            "Salubrious, Wholesome, Healthy, Salutary, Restorative, Invigorating, Benign"
+          ],
+          [
+            "Vicarious",
+            "Experienced in the imagination through the feelings or actions of another person",
+            "Indirect, Derivative, Secondary, Surrogate, Substituted, Empathic, Sympathetic"
+          ],
+          [
+            "Insidious",
+            "Proceeding in a gradual, subtle way, but with harmful effects",
+            "Treacherous, Deceitful, Cunning, Stealthy, Pernicious, Crafty, Menacing"
+          ],
+          [
+            "Septic",
+            "Infected with bacteria or other microorganisms",
+            "Infected, Putrid, Diseased, Festering, Contaminated, Poisonous, Toxic"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Propitious (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Inimical"
+      },
+      {
+        "id": "b",
+        "text": "Cogent"
+      },
+      {
+        "id": "c",
+        "text": "Auspicious"
+      },
+      {
+        "id": "d",
+        "text": "Conciliatory"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Propitious means giving or indicating a good chance of success; auspicious. The synonym is Auspicious."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Auspicious (Correct Answer)",
+            "Conducive to success; favorable and promising",
+            "Propitious, Favorable, Promising, Providential, Fortunate, Advantageous, Hopeful"
+          ],
+          [
+            "Inimical",
+            "Tending to obstruct or harm; hostile",
+            "Harmful, Detrimental, Hostile, Adverse, Destructive, Injurious, Antagonistic"
+          ],
+          [
+            "Cogent",
+            "Clear, logical, and convincing",
+            "Compelling, Convincing, Persuasive, Forceful, Potent, Sound, Valid"
+          ],
+          [
+            "Conciliatory",
+            "Intended or likely to placate or pacify",
+            "Appeasing, Placatory, Peacemaking, Pacifying, Mollifying, Assuaging, Propitiatory"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "D",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Select the most appropriate synonym of the given word from the sentence.\n(Dangerous)\nThe traffic police have released a safe advisory that driving without seat belts is risky, beneficial, and fearful for human life. (SYN)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Risky"
+      },
+      {
+        "id": "b",
+        "text": "Released"
+      },
+      {
+        "id": "c",
+        "text": "Safe"
+      },
+      {
+        "id": "d",
+        "text": "Beneficial"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Dangerous means able or likely to cause harm or injury; risky. The synonym is Risky."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Risky (Correct Answer)",
+            "Full of the possibility of danger, failure, or loss",
+            "Dangerous, Perilous, Hazardous, Precarious, Treacherous, Insecure, Unsafe"
+          ],
+          [
+            "Released",
+            "Allowed to escape or set free",
+            "Liberated, Freed, Discharged, Emancipated, Unshackled, Delivered, Dropped"
+          ],
+          [
+            "Safe",
+            "Protected from or not exposed to danger or risk",
+            "Secure, Shielded, Protected, Harmless, Guarded, Sound, Invulnerable"
+          ],
+          [
+            "Beneficial",
+            "Resulting in good; advantageous",
+            "Helpful, Favorable, Salutary, Wholesome, Gainful, Productive, Profitable"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "D",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Detrimental (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Friendly"
+      },
+      {
+        "id": "b",
+        "text": "Smart"
+      },
+      {
+        "id": "c",
+        "text": "Intellectual"
+      },
+      {
+        "id": "d",
+        "text": "Harmful"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Detrimental means tending to cause harm; harmful. The synonym is Harmful."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Harmful (Correct Answer)",
+            "Causing or likely to cause harm",
+            "Detrimental, Deleterious, Damaging, Injurious, Pernicious, Inimical, Hurtful"
+          ],
+          [
+            "Friendly",
+            "Kind and pleasant; showing goodwill",
+            "Amicable, Affable, Cordial, Genial, Amiable, Warm, Sociable"
+          ],
+          [
+            "Smart",
+            "Having or showing a quick-witted intelligence",
+            "Clever, Intelligent, Sharp, Bright, Astute, Quick-witted, Keen"
+          ],
+          [
+            "Intellectual",
+            "Relating to the intellect; scholarly",
+            "Academic, Scholarly, Cerebral, Highbrow, Erudite, Learned, Cultured"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Pernicious (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Malicious"
+      },
+      {
+        "id": "b",
+        "text": "Wicked"
+      },
+      {
+        "id": "c",
+        "text": "Injurious"
+      },
+      {
+        "id": "d",
+        "text": "Compassionate"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Pernicious means having a harmful effect, especially in a gradual or subtle way. The antonym is Compassionate (feeling or showing sympathy and concern; benign)."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Compassionate (Correct Answer)",
+            "Feeling or showing sympathy and kindness; caring and harmless",
+            "Pernicious, Harmful, Malicious, Deleterious, Destructive, Malevolent, Ruinous"
+          ],
+          [
+            "Malicious",
+            "Characterized by malice; intending or intended to do harm",
+            "Benevolent, Kind, Forgiving, Charitable, Good-natured, Amicable, Sympathetic"
+          ],
+          [
+            "Wicked",
+            "Evil or morally wrong",
+            "Virtuous, Moral, Good, Righteous, Noble, Upright, Pure"
+          ],
+          [
+            "Injurious",
+            "Causing or likely to cause damage or harm",
+            "Innocuous, Beneficial, Harmless, Salutary, Benign, Curative, Safe"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. All the employees feel that continuing working there is (perilous) to their careers. (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Convenient"
+      },
+      {
+        "id": "b",
+        "text": "Dangerous"
+      },
+      {
+        "id": "c",
+        "text": "Helpful"
+      },
+      {
+        "id": "d",
+        "text": "Suitable"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Perilous means full of danger or risk. The synonym is Dangerous."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Dangerous (Correct Answer)",
+            "Able or likely to cause harm or damage; perilous",
+            "Perilous, Hazardous, Precarious, Treacherous, Risky, Menacing, Jeopardous"
+          ],
+          [
+            "Convenient",
+            "Fitting in well with a person's needs, activities, and plans",
+            "Handy, Suitable, Favorable, Opportunistic, Useful, Accessible, User-friendly"
+          ],
+          [
+            "Helpful",
+            "Giving or ready to give help; beneficial",
+            "Useful, Advantageous, Beneficial, Productive, Conducive, Favorable, Cooperative"
+          ],
+          [
+            "Suitable",
+            "Right or appropriate for a particular person, purpose, or situation",
+            "Appropriate, Fitting, Apt, Proper, Congruous, Relevant, Befitting"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "H",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Hazardous (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Uncaring"
+      },
+      {
+        "id": "b",
+        "text": "Dangerous"
+      },
+      {
+        "id": "c",
+        "text": "Smooth"
+      },
+      {
+        "id": "d",
+        "text": "Predictable"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Hazardous means risky; dangerous. The synonym is Dangerous."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Dangerous (Correct Answer)",
+            "Likely to cause problems or injury; hazardous",
+            "Hazardous, Perilous, Risky, Precarious, Threatening, Insecure, Harmful"
+          ],
+          [
+            "Uncaring",
+            "Not displaying sympathy or concern for others",
+            "Callous, Cold, Indifferent, Insensitive, Heartless, Dispassionate, Aloof"
+          ],
+          [
+            "Smooth",
+            "Having an even surface; free from difficulties",
+            "Level, Flat, Plane, Effortless, Trouble-free, Unbroken, Polished"
+          ],
+          [
+            "Predictable",
+            "Able to be predicted; expected",
+            "Expected, Foreseeable, Reliable, Dependable, Certain, Anticipated, Standard"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  }
+]

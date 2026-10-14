@@ -23,6 +23,7 @@ separate Live Server instance being involved.
 from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+import uvicorn
 
 from database.models import create_tables, seed_guest_user
 from routes.questions import router as questions_router
@@ -110,3 +111,12 @@ app.mount(
     StaticFiles(directory="frontend"),
     name="static",
 )
+
+
+if __name__ == "__main__":
+    uvicorn.run(
+        "main:app",
+        host="127.0.0.1",
+        port=8000,
+        reload=True
+    )

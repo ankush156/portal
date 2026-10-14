@@ -1,0 +1,72 @@
+[
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "subject": "English",
+            "sub_subject": "Vocabulary",
+            "topic": "Synonym",
+            "sub_topic": "R",
+            "question_type": "standard",
+            "content_json": {
+                "text": "7. Retain (syn)"
+            },
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Gain"
+                },
+                {
+                    "id": "b",
+                    "text": "Convey"
+                },
+                {
+                    "id": "c",
+                    "text": "Maintain"
+                },
+                {
+                    "id": "d",
+                    "text": "Destroy"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Retain means continue to have something; keep possession of or maintain. The synonym is Maintain."
+                },
+                {
+                    "type": "table",
+                    "headers": [
+                        "Word",
+                        "Meaning",
+                        "7 Synonyms"
+                    ],
+                    "rows": [
+                        [
+                            "Maintain (Correct Answer)",
+                            "Cause or enable a condition or situation to continue; keep and retain",
+                            "Retain, Preserve, Keep, Hold, Sustain, Conserve, Guard"
+                        ],
+                        [
+                            "Gain",
+                            "Obtain or secure something desired, favorable, or profitable",
+                            "Acquire, Obtain, Procure, Secure, Attain, Win, Earn"
+                        ],
+                        [
+                            "Convey",
+                            "Transport or carry to a place; communicate",
+                            "Transport, Carry, Deliver, Transmit, Impart, Relate, Channel"
+                        ],
+                        [
+                            "Destroy",
+                            "End the existence of something by damaging or attacking it",
+                            "Demolish, Wreck, Obliterate, Annihilate, Ruin, Decimate, Shatter"
+                        ]
+                    ]
+                }
+            ],
+            "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+        }
+    }
+]

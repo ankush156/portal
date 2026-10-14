@@ -1,0 +1,212 @@
+[
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "subject": "English",
+            "sub_subject": "Vocabulary",
+            "topic": "Antonym",
+            "sub_topic": "I",
+            "question_type": "standard",
+            "content_json": {
+                "text": "1. All these rules seem to be (irrelevant). (ant)"
+            },
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Meagre"
+                },
+                {
+                    "id": "b",
+                    "text": "Meaningful"
+                },
+                {
+                    "id": "c",
+                    "text": "Reluctant"
+                },
+                {
+                    "id": "d",
+                    "text": "Incidental"
+                }
+            ],
+            "correct_answer": "b",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Irrelevant means not connected with or relevant to something. Its antonym must denote having a serious, important, or useful purpose; meaningful. The antonym is Meaningful."
+                },
+                {
+                    "type": "table",
+                    "headers": [
+                        "Word",
+                        "Meaning",
+                        "7 Antonyms"
+                    ],
+                    "rows": [
+                        [
+                            "Meaningful (Correct Answer)",
+                            "Having a serious, important, or useful quality; pertinent",
+                            "Irrelevant, Extraneous, Immaterial, Superfluous, Inapplicable, Trivial, Pointless"
+                        ],
+                        [
+                            "Meagre",
+                            "Lacking in quantity or quality; lean",
+                            "Abundant, Plentiful, Copious, Ample, Substantial, Generous, Lavish"
+                        ],
+                        [
+                            "Reluctant",
+                            "Unwilling and hesitant; disinclined",
+                            "Willing, Eager, Keen, Enthusiastic, Ready, Inclined, Disposed"
+                        ],
+                        [
+                            "Incidental",
+                            "Accompanying but not a major part of something",
+                            "Essential, Central, Core, Primary, Fundamental, Vital, Crucial"
+                        ]
+                    ]
+                }
+            ],
+            "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "subject": "English",
+            "sub_subject": "Vocabulary",
+            "topic": "Synonym",
+            "sub_topic": "R",
+            "question_type": "standard",
+            "content_json": {
+                "text": "2. Redundant (syn)"
+            },
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Superfluous"
+                },
+                {
+                    "id": "b",
+                    "text": "Arrogant"
+                },
+                {
+                    "id": "c",
+                    "text": "Essential"
+                },
+                {
+                    "id": "d",
+                    "text": "Ignorant"
+                }
+            ],
+            "correct_answer": "a",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Redundant means not or no longer needed or useful; superfluous. The synonym is Superfluous."
+                },
+                {
+                    "type": "table",
+                    "headers": [
+                        "Word",
+                        "Meaning",
+                        "7 Synonyms"
+                    ],
+                    "rows": [
+                        [
+                            "Superfluous (Correct Answer)",
+                            "Unnecessary, especially through being more than enough; redundant",
+                            "Redundant, Extraneous, Surplus, Dispensable, Extra, Unneeded, Excessive"
+                        ],
+                        [
+                            "Arrogant",
+                            "Having or revealing an exaggerated sense of one's own importance",
+                            "Haughty, Conceited, Proud, Pompous, Overbearing, Presumptuous, Vain"
+                        ],
+                        [
+                            "Essential",
+                            "Absolutely necessary; extremely important",
+                            "Crucial, Vital, Indispensable, Key, Imperative, Fundamental, Core"
+                        ],
+                        [
+                            "Ignorant",
+                            "Lacking knowledge or awareness in general",
+                            "Uneducated, Uninformed, Benighted, Naive, Unaware, Blind, Illiterate"
+                        ]
+                    ]
+                }
+            ],
+            "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+        }
+    },
+    {
+        "reason": "duplicate",
+        "details": "Question already exists under this sub-topic",
+        "entry": {
+            "subject": "English",
+            "sub_subject": "Vocabulary",
+            "topic": "Synonym",
+            "sub_topic": "P",
+            "question_type": "standard",
+            "content_json": {
+                "text": "4. Pertinent (syn)"
+            },
+            "options_json": [
+                {
+                    "id": "a",
+                    "text": "Improper"
+                },
+                {
+                    "id": "b",
+                    "text": "Overblown"
+                },
+                {
+                    "id": "c",
+                    "text": "Applicable"
+                },
+                {
+                    "id": "d",
+                    "text": "Presentable"
+                }
+            ],
+            "correct_answer": "c",
+            "explanation_json": [
+                {
+                    "type": "text",
+                    "content": "Pertinent means relevant or applicable to a particular matter; apposite. The synonym is Applicable."
+                },
+                {
+                    "type": "table",
+                    "headers": [
+                        "Word",
+                        "Meaning",
+                        "7 Synonyms"
+                    ],
+                    "rows": [
+                        [
+                            "Applicable (Correct Answer)",
+                            "Relevant or appropriate; pertinent",
+                            "Pertinent, Relevant, Apposite, Germane, Fitting, Suitable, Material"
+                        ],
+                        [
+                            "Improper",
+                            "Not in accordance with accepted rules or standards",
+                            "Unfitting, Inappropriate, Indecent, Unsuitable, Wrong, Unseemly, Indecorous"
+                        ],
+                        [
+                            "Overblown",
+                            "Made to seem more important or impressive than is really the case",
+                            "Exaggerated, Overstated, Inflated, Pretentious, Bombastic, Grandiose, Turgid"
+                        ],
+                        [
+                            "Presentable",
+                            "Clean, well dressed, or decent enough to be seen in public",
+                            "Tidy, Clean, Neat, Smart, Respectable, Comely, Decent"
+                        ]
+                    ]
+                }
+            ],
+            "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+        }
+    }
+]

@@ -1,0 +1,3302 @@
+[
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "B",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. The teacher was accused of (brazen) favouritism in assigning the grades. (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Modest"
+      },
+      {
+        "id": "b",
+        "text": "Shy"
+      },
+      {
+        "id": "c",
+        "text": "Brash"
+      },
+      {
+        "id": "d",
+        "text": "Polite"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Brazen means bold and without shame; brash, audacious, or insolent. The synonym is Brash."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Brash (Correct Answer)",
+            "Self-assertive in a rude, noisy, or overbearing way; brazen",
+            "Brazen, Impudent, Insolent, Audacious, Cheeky, Impertinent, Forward"
+          ],
+          [
+            "Modest",
+            "Unassuming or moderate in the estimation of one's abilities or achievements",
+            "Humble, Unpretentious, Retiring, Reserved, Meek, Self-effacing, Demure"
+          ],
+          [
+            "Shy",
+            "Being reserved or having or showing nervousness or timidity in the company of other people",
+            "Timid, Diffident, Bashful, Reticent, Withdrawn, Apprehensive, Coy"
+          ],
+          [
+            "Polite",
+            "Having or showing behavior that is respectful and considerate",
+            "Courteous, Civil, Respectful, Well-mannered, Gracious, Gentlemanly, Considerate"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "B",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Brash (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Dishonour"
+      },
+      {
+        "id": "b",
+        "text": "Pleasant"
+      },
+      {
+        "id": "c",
+        "text": "Modest"
+      },
+      {
+        "id": "d",
+        "text": "Arrogant"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Brash means self-assertive in a rude, noisy, or overbearing way. Its antonym must denote modesty, humility, or reservedness; modest. The antonym is Modest."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Modest (Correct Answer)",
+            "Unassuming or moderate in estimation of one's achievements; humble",
+            "Brash, Arrogant, Audacious, Insolent, Brazen, Presumptuous, Cocky"
+          ],
+          [
+            "Dishonour",
+            "A state of shame or disgrace",
+            "Honor, Glory, Prestige, Repute, Dignity, Esteem, Acclaim"
+          ],
+          [
+            "Pleasant",
+            "Giving a sense of happy satisfaction or enjoyment",
+            "Unpleasant, Disagreeable, Horrible, Grating, Offensive, Nasty, Repulsive"
+          ],
+          [
+            "Arrogant",
+            "Having or revealing an exaggerated sense of one's own importance or abilities",
+            "Humble, Modest, Meek, Submissive, Unassuming, Deferential, Self-effacing"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "9. He was absolutely (courtly)------ to me. (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Discourteous"
+      },
+      {
+        "id": "b",
+        "text": "Solicitous"
+      },
+      {
+        "id": "c",
+        "text": "Polite"
+      },
+      {
+        "id": "d",
+        "text": "Genteel"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Courtly means very polite, dignified, or refined. Its antonym must denote showing rudeness and a lack of respect; discourteous. The antonym is Discourteous."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Discourteous (Correct Answer)",
+            "Showing rudeness and a lack of consideration for other people",
+            "Courtly, Polite, Gracious, Respectful, Chivalrous, Civil, Urbane"
+          ],
+          [
+            "Solicitous",
+            "Characterized by or showing interest or concern",
+            "Indifferent, Unconcerned, Careless, Heedless, Inattentive, Neglectful, Aloof"
+          ],
+          [
+            "Polite",
+            "Having or showing behavior that is respectful and considerate",
+            "Rude, Impudent, Impolite, Insolent, Discourteous, Churlish, Boorish"
+          ],
+          [
+            "Genteel",
+            "Polite, refined, or respectable, often in an affected or ostentatious way",
+            "Unrefined, Vulgar, Coarse, Boorish, Rough, Crude, Lowly"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "10. I always enjoy the company of (respectful) teachers. (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Sociable"
+      },
+      {
+        "id": "b",
+        "text": "Deferential"
+      },
+      {
+        "id": "c",
+        "text": "Insolent"
+      },
+      {
+        "id": "d",
+        "text": "Admiring"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Respectful means feeling or showing deference and respect; deferential. The synonym is Deferential."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Deferential (Correct Answer)",
+            "Showing deference; respectful",
+            "Respectful, Courteous, Polite, Civil, Reverent, Duty-bound, Submissive"
+          ],
+          [
+            "Sociable",
+            "Willing to talk and engage in activities with other people; friendly",
+            "Friendly, Affable, Cordial, Gregarious, Genial, Amiable, Outgoing"
+          ],
+          [
+            "Insolent",
+            "Showing a rude and arrogant lack of respect",
+            "Impertinent, Impudent, Cheeky, Brazen, Rude, Churlish, Defiant"
+          ],
+          [
+            "Admiring",
+            "Warmly approving; feeling or showing admiration",
+            "Appreciative, Laudatory, Praising, Commendatory, Approving, Favorable, Respectful"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "D",
+    "question_type": "standard",
+    "content_json": {
+      "text": "11. Dignified (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Regal"
+      },
+      {
+        "id": "b",
+        "text": "Ordinary"
+      },
+      {
+        "id": "c",
+        "text": "Grand"
+      },
+      {
+        "id": "d",
+        "text": "Noble"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Dignified means having or showing a composed or serious manner that is worthy of respect; stately or noble. Its antonym is Ordinary (commonplace, lacking distinction or grandeur). The antonym is Ordinary."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Ordinary (Correct Answer)",
+            "With no special or distinctive features; normal, common, and unremarkable",
+            "Dignified, Stately, Noble, Regal, Majestic, Grand, Imposing"
+          ],
+          [
+            "Regal",
+            "Of, resembling, or fit for a monarch, especially in being magnificent or dignified",
+            "Lowly, Humble, Modest, Plain, Common, Plebeian, Poor"
+          ],
+          [
+            "Grand",
+            "Magnificent and imposing in appearance, size, or style",
+            "Petty, Insignificant, Trivial, Small, Modest, Mean, Unimpressive"
+          ],
+          [
+            "Noble",
+            "Belonging to a hereditary class with high social or political status; having fine personal qualities",
+            "Ignoble, Base, Dishonorable, Low-born, Vulgar, Mean, Contemptible"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Sagacious (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Precious"
+      },
+      {
+        "id": "b",
+        "text": "Delicious"
+      },
+      {
+        "id": "c",
+        "text": "Malicious"
+      },
+      {
+        "id": "d",
+        "text": "Judicious"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Sagacious means having or showing keen mental discernment and good judgment; judicious or wise. The synonym is Judicious."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Judicious (Correct Answer)",
+            "Having, showing, or done with good sense or judgment",
+            "Sagacious, Wise, Astute, Sapient, Sensible, Prudent, Discerning"
+          ],
+          [
+            "Precious",
+            "Of great value; not to be wasted or treated carelessly",
+            "Valuable, Priceless, Invaluable, Treasured, Cherished, Costly, Rare"
+          ],
+          [
+            "Delicious",
+            "Highly pleasant to the taste",
+            "Scrumptious, Palatable, Delectable, Toothsome, Tasty, Luscious, Yummy"
+          ],
+          [
+            "Malicious",
+            "Characterized by malice; intending or intended to do harm",
+            "Spiteful, Malevolent, Vindictive, Venomous, Malign, Wicked, Hostile"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Provident(syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Careless"
+      },
+      {
+        "id": "b",
+        "text": "Short-sighted"
+      },
+      {
+        "id": "c",
+        "text": "Sensible"
+      },
+      {
+        "id": "d",
+        "text": "Imprudent"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Provident means making or indicating timely preparation for the future; sensible and prudent. The synonym is Sensible."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Sensible (Correct Answer)",
+            "Possessing or displaying prudence and wise judgment; provident",
+            "Provident, Prudent, Cautious, Far-sighted, Thrifty, Sagacious, Discerning"
+          ],
+          [
+            "Careless",
+            "Not giving sufficient attention or thought to avoiding harm or errors",
+            "Negligent, Heedless, Remiss, Reckless, Slapdash, Inattentive, Rash"
+          ],
+          [
+            "Short-sighted",
+            "Lacking foresight or intellectual scope",
+            "Myopic, Improvident, Reckless, Narrow-minded, Careless, Blind, Rash"
+          ],
+          [
+            "Imprudent",
+            "Not showing care for the consequences of an action; rash",
+            "Unwise, Injudicious, Indiscreet, Foolish, Careless, Thoughtless, Reckless"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Prudent (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Reckless"
+      },
+      {
+        "id": "b",
+        "text": "Rude"
+      },
+      {
+        "id": "c",
+        "text": "Hasty"
+      },
+      {
+        "id": "d",
+        "text": "Cautious"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Prudent means acting with or showing care and thought for the future; cautious and sensible. The synonym is Cautious."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Cautious (Correct Answer)",
+            "Careful to avoid potential problems or dangers",
+            "Prudent, Wary, Circumspect, Vigilant, Guarded, Heedful, Chary"
+          ],
+          [
+            "Reckless",
+            "Heedless of danger or the consequences of one's actions",
+            "Rash, Careless, Impetuous, Foolhardy, Headlong, Audacious, Wild"
+          ],
+          [
+            "Rude",
+            "Offensively impolite or ill-mannered",
+            "Impertinent, Insolent, Discourteous, Brusque, Churlish, Boorish, Impudent"
+          ],
+          [
+            "Hasty",
+            "Done with excessive speed or urgency; hurried",
+            "Precipitous, Rushed, Headlong, Fleeting, Cursory, Rash, Impulsive"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Sane (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Paranoid"
+      },
+      {
+        "id": "b",
+        "text": "Reposeful"
+      },
+      {
+        "id": "c",
+        "text": "Stoical"
+      },
+      {
+        "id": "d",
+        "text": "Halcyon"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Sane means of sound mind; not mad or mentally ill; rational. Its antonym is Paranoid (unreasonably or obsessively anxious, suspicious, or irrational). The antonym is Paranoid."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Paranoid (Correct Answer)",
+            "Characterized by unreasonable or obsessive anxiety and suspicion; irrational",
+            "Sane, Rational, Lucid, Balanced, Level-headed, Sensible, Sound"
+          ],
+          [
+            "Reposeful",
+            "Having a calm and soothing quality; tranquil",
+            "Agitated, Restless, Disturbed, Turbulent, Chaotic, Frantic, Chaotic"
+          ],
+          [
+            "Stoical",
+            "Enduring pain and hardship without showing one's feelings or complaining",
+            "Emotional, Fragile, Complaining, Demonstrative, Whining, Impatient, Weak"
+          ],
+          [
+            "Halcyon",
+            "Denoting a period of time in the past that was idyllically happy and peaceful",
+            "Turbulent, Stormy, Troubled, Miserable, Agitated, Chaotic, Tempestuous"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "D",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Discreet (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Reckless"
+      },
+      {
+        "id": "b",
+        "text": "Watchful"
+      },
+      {
+        "id": "c",
+        "text": "Alert"
+      },
+      {
+        "id": "d",
+        "text": "Vigilant"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Discreet means careful and circumspect in one's speech or actions, especially in order to avoid causing offense or revealing secrets. Its antonym must denote without thinking or caring about consequences; reckless. The antonym is Reckless."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Reckless (Correct Answer)",
+            "Heedless of danger or consequences; rash and careless",
+            "Discreet, Prudent, Cautious, Circumspect, Guarded, Wary, Judicious"
+          ],
+          [
+            "Watchful",
+            "Watching or observing someone or something closely; alert and vigilant",
+            "Inattentive, Careless, Oblivious, Unaware, Distracted, Asleep, Blind"
+          ],
+          [
+            "Alert",
+            "Quick to notice any unusual and potentially dangerous circumstances; vigilant",
+            "Drowsy, Heedless, Unobservant, Sluggish, Inattentive, Oblivious, Torpid"
+          ],
+          [
+            "Vigilant",
+            "Keeping careful watch for possible danger or difficulties",
+            "Unwary, Careless, Lax, Neglectful, Inobservant, Sleeping, Remiss"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "D",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Discerning (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Rancid"
+      },
+      {
+        "id": "b",
+        "text": "Wanton"
+      },
+      {
+        "id": "c",
+        "text": "Atrocious"
+      },
+      {
+        "id": "d",
+        "text": "Foresighted"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Discerning means having or showing good judgment and acute perception; foresighted or astute. The synonym is Foresighted."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Foresighted (Correct Answer)",
+            "Having or showing a prudent awareness of future possibilities; discerning",
+            "Discerning, Sagacious, Astute, Perceptive, Judicious, Sharp, Shrewd"
+          ],
+          [
+            "Rancid",
+            "Smelling or tasting unpleasant as a result of being old and stale",
+            "Stale, Rotten, Putrid, Sour, Foul, Spoiled, Decomposed"
+          ],
+          [
+            "Wanton",
+            "Deliberate and unprovoked; or sexually unrestrained",
+            "Malicious, Spiteful, Lewd, Licentious, Immoral, Reckless, Gratuitous"
+          ],
+          [
+            "Atrocious",
+            "Horrifyingly wicked; extremely bad or unpleasant",
+            "Appalling, Dreadful, Abominable, Terrible, Horrific, Heinous, Monstrons"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Select the most appropriate ANTONYM of the word (IMMORAL) from the given sentence.\nThe city of Hamburg and its surrounding region have generally decent health, with no pandemic illnesses having lately developed to any significant degree. (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Degree"
+      },
+      {
+        "id": "b",
+        "text": "Decent"
+      },
+      {
+        "id": "c",
+        "text": "Illness"
+      },
+      {
+        "id": "d",
+        "text": "Region"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Immoral means not conforming to accepted standards of morality. Its antonym must denote conforming with generally accepted standards of respectable or moral behavior; decent. The antonym is Decent."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Decent (Correct Answer)",
+            "Conforming with generally accepted standards of respectable or moral behavior",
+            "Immoral, Licentious, Corrupt, Dissolute, Depraved, Dishonorable, Sinful"
+          ],
+          [
+            "Degree",
+            "The amount, level, or extent to which something happens or is present",
+            "Totality, Absolute, Limit, Boundary, Extremity, Whole, Entirety"
+          ],
+          [
+            "Illness",
+            "A disease or period of sickness affecting the body or mind",
+            "Wellness, Health, Robustness, Fitness, Strength, Wholeness, Salubrity"
+          ],
+          [
+            "Region",
+            "An area or division, especially part of a country or the world",
+            "Whole, Globe, Earth, Universe, Entity, Realm, Totality"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Chaste (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Cruel"
+      },
+      {
+        "id": "b",
+        "text": "Vicious"
+      },
+      {
+        "id": "c",
+        "text": "Corrupt"
+      },
+      {
+        "id": "d",
+        "text": "Virtuous"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Chaste means abstaining from extramarital or all sexual intercourse; morally pure, decent, and virtuous. The synonym is Virtuous."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Virtuous (Correct Answer)",
+            "Having or showing high moral standards; morally good and pure",
+            "Chaste, Pure, Upright, Moral, Principled, Ethical, Spotless"
+          ],
+          [
+            "Cruel",
+            "Willfully causing pain or suffering to others, or feeling no concern about it",
+            "Brutal, Callous, Merciless, Ruthless, Savage, Inhumane, Heartless"
+          ],
+          [
+            "Vicious",
+            "Deliberately cruel or violent; immoral or malicious",
+            "Malicious, Fierce, Brutal, Spiteful, Savage, Heinous, Wicked"
+          ],
+          [
+            "Corrupt",
+            "Having or showing a willingness to act dishonestly in return for money or personal gain",
+            "Depraved, Degenerate, Dishonest, Untrustworthy, Crooked, Rotten, Base"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "M",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Moral (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Ethical"
+      },
+      {
+        "id": "b",
+        "text": "Honourable"
+      },
+      {
+        "id": "c",
+        "text": "Godliness"
+      },
+      {
+        "id": "d",
+        "text": "Symphony"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Moral means concerned with the principles of right and wrong behavior and the goodness or badness of human character; ethical. The synonym is Ethical."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Ethical (Correct Answer)",
+            "Relating to moral principles or the branch of knowledge dealing with these",
+            "Moral, Principled, Righteous, Honorable, Virtuous, Just, Noble"
+          ],
+          [
+            "Honourable",
+            "Bringing or worthy of honor; respectable",
+            "Respected, Prestigious, Reputable, Estimable, Venerable, Worthy, Noble"
+          ],
+          [
+            "Godliness",
+            "The quality or practice of being devoutly religious; piety",
+            "Piety, Devoutness, Righteousness, Holiness, Reverence, Faith, Sanctity"
+          ],
+          [
+            "Symphony",
+            "An elaborate musical composition for full orchestra",
+            "Harmony, Concert, Melody, Tune, Composition, Orchestration, Opus"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Pure (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Lucid"
+      },
+      {
+        "id": "b",
+        "text": "Flawless"
+      },
+      {
+        "id": "c",
+        "text": "Complex"
+      },
+      {
+        "id": "d",
+        "text": "Indecent"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Pure means not mixed or adulterated with any other substance or material; morally stainless or wholesome. Its antonym is Indecent (not conforming with generally accepted standards of morality). The antonym is Indecent."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Indecent (Correct Answer)",
+            "Not conforming with generally accepted standards of morality, modesty, or decency",
+            "Pure, Chaste, Virtuous, Clean, Decent, Spotless, Moral"
+          ],
+          [
+            "Lucid",
+            "Expressed clearly; easy to understand",
+            "Confusing, Ambiguous, Obscure, Vague, Muddled, Incoherent, Unclear"
+          ],
+          [
+            "Flawless",
+            "Without any blemishes or imperfections; perfect",
+            "Defective, Flawed, Faulty, Damaged, Blemished, Imperfect, Inaccurate"
+          ],
+          [
+            "Complex",
+            "Consisting of many different and connected parts; complicated",
+            "Simple, Straightforward, Elementary, Direct, Uncomplicated, Basic, Clear"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "L",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Licentious (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Discord"
+      },
+      {
+        "id": "b",
+        "text": "Joyous"
+      },
+      {
+        "id": "c",
+        "text": "Mourning"
+      },
+      {
+        "id": "d",
+        "text": "Honest"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Licentious means promiscuous and unprincipled in sexual matters; lacking moral discipline. Its antonym must denote upright, honorable, and conforming to moral rules; honest. The antonym is Honest."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Honest (Correct Answer)",
+            "Free of deceit and untruthfulness; morally upright and principled",
+            "Licentious, Immoral, Dissolute, Profligate, Debauched, Corrupt, Lewd"
+          ],
+          [
+            "Discord",
+            "Disagreement between people; lack of harmony",
+            "Harmony, Accord, Concord, Agreement, Peace, Unity, Consensus"
+          ],
+          [
+            "Joyous",
+            "Full of happiness and joy",
+            "Sorrowful, Gloomy, Depressed, Mournful, Dejected, Miserable, Woeful"
+          ],
+          [
+            "Mourning",
+            "The expression of deep sorrow for someone who has died",
+            "Celebration, Rejoicing, Exultation, Jubilation, Triumph, Revelry, Festivity"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Salacious (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Libertine"
+      },
+      {
+        "id": "b",
+        "text": "Upright"
+      },
+      {
+        "id": "c",
+        "text": "Scrupulous"
+      },
+      {
+        "id": "d",
+        "text": "Precious"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Salacious means having or conveying undue or inappropriate interest in sexual matters; lewd or libertine. The synonym is Libertine."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Libertine (Correct Answer)",
+            "Characterized by a disregard of morality, especially in sexual matters; dissolute",
+            "Salacious, Lewd, Licentious, Lustful, Wanton, Lascivious, Ribald"
+          ],
+          [
+            "Upright",
+            "Strictly honorable or moral; respectable",
+            "Moral, Honest, Principled, Righteous, Virtuous, Just, Good"
+          ],
+          [
+            "Scrupulous",
+            "Diligent, thorough, and extremely attentive to details or moral standards",
+            "Meticulous, Thorough, Conscientious, Painstaking, Rigorous, Exact, Careful"
+          ],
+          [
+            "Precious",
+            "Of great value; not to be wasted or treated carelessly",
+            "Valuable, Priceless, Treasured, Cherished, Invaluable, Costly, Dear"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "U",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Upright (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Discerning"
+      },
+      {
+        "id": "b",
+        "text": "Jaunty"
+      },
+      {
+        "id": "c",
+        "text": "Morose"
+      },
+      {
+        "id": "d",
+        "text": "Libidinous"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Upright means strictly honorable or moral. Its antonym must denote showing excessive sexual drive or immorality; libidinous. The antonym is Libidinous."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Libidinous (Correct Answer)",
+            "Showing excessive sexual drive; lustful, immoral, and licentious",
+            "Upright, Virtuous, Chaste, Moral, Pure, Decent, Principled"
+          ],
+          [
+            "Discerning",
+            "Having or showing good judgment",
+            "Indiscriminate, Undiscerning, Blind, Uncritical, Imperceptive, Obtuse, Dull"
+          ],
+          [
+            "Jaunty",
+            "Having or expressing a lively, cheerful, and self-confident manner",
+            "Depressed, Solemn, Serious, Morose, Somber, Dejected, Melancholy"
+          ],
+          [
+            "Morose",
+            "Sullen and ill-tempered",
+            "Cheerful, Happy, Jovial, Sunny, Amiable, Buoyant, Gleeful"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Profligate (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Depraved"
+      },
+      {
+        "id": "b",
+        "text": "Chaste"
+      },
+      {
+        "id": "c",
+        "text": "Mourning"
+      },
+      {
+        "id": "d",
+        "text": "Doleful"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Profligate means recklessly extravagant or wastefully dissolute; immoral and depraved. The synonym is Depraved."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Depraved (Correct Answer)",
+            "Morally corrupt; wicked and dissolute",
+            "Profligate, Licentious, Dissolute, Corrupt, Debauched, Reprobate, Degenerate"
+          ],
+          [
+            "Chaste",
+            "Abstaining from extramarital sexual intercourse; pure and modest",
+            "Pure, Virtuous, Celibate, Clean, Virgin, Spotless, Untainted"
+          ],
+          [
+            "Mourning",
+            "Grieving or lamenting deeply",
+            "Grieving, Sorrowing, Lamenting, Weeping, Wailing, Desolate, Bereaved"
+          ],
+          [
+            "Doleful",
+            "Expressing sorrow; mournful",
+            "Sorrowful, Dejected, Melancholy, Gloomy, Despondent, Woeful, Downcast"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "L",
+    "question_type": "standard",
+    "content_json": {
+      "text": "9. Lewd (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Virtuous"
+      },
+      {
+        "id": "b",
+        "text": "Reprobate"
+      },
+      {
+        "id": "c",
+        "text": "Misleading"
+      },
+      {
+        "id": "d",
+        "text": "Unprincipled"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Lewd means crude and offensive in a sexual way; licentious. Its antonym must denote having or showing high moral standards; virtuous. The antonym is Virtuous."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Virtuous (Correct Answer)",
+            "Having or showing high moral standards; chaste and morally good",
+            "Lewd, Licentious, Ribald, Wanton, Salacious, Lascivious, Dissolute"
+          ],
+          [
+            "Reprobate",
+            "An unprincipled person, often used humorously or affectionately",
+            "Saint, Upright person, Paragon, Model, Moralist, Virtuous person, Exemplar"
+          ],
+          [
+            "Misleading",
+            "Giving the wrong idea or impression",
+            "Accurate, Direct, Clear, Honest, Frank, Forthright, Truthful"
+          ],
+          [
+            "Unprincipled",
+            "Not acting in accordance with moral principles",
+            "Principled, Ethical, Honorable, Upright, Scrupulous, Righteous, Conscientious"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "10. Ribald (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Wanton"
+      },
+      {
+        "id": "b",
+        "text": "Jovial"
+      },
+      {
+        "id": "c",
+        "text": "Chaste"
+      },
+      {
+        "id": "d",
+        "text": "Immoral"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Ribald means referring to sexual matters in an amusingly coarse or irreverent way. Its antonym must denote morally pure, modest, and decent; chaste. The antonym is Chaste."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Chaste (Correct Answer)",
+            "Simple, restrained, and morally pure; free of vulgarity or indecency",
+            "Ribald, Lewd, Coarse, Vulgar, Licentious, Obscene, Indecent"
+          ],
+          [
+            "Wanton",
+            "Deliberate and unprovoked; or lustful and sexually unrestrained",
+            "Restrained, Chaste, Controlled, Modest, Disciplined, Pure, Decent"
+          ],
+          [
+            "Jovial",
+            "Cheerful and friendly",
+            "Miserable, Morose, Gloomy, Grumpy, Sulky, Downcast, Sullen"
+          ],
+          [
+            "Immoral",
+            "Not conforming to accepted standards of morality",
+            "Moral, Upright, Ethical, Pure, Righteous, Virtuous, Principled"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. The interviewee tackled the question of the interviewer with substantia (aplomb). (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Sanctity"
+      },
+      {
+        "id": "b",
+        "text": "Camaraderie"
+      },
+      {
+        "id": "c",
+        "text": "Hostility"
+      },
+      {
+        "id": "d",
+        "text": "Self assurance"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Aplomb means self-confidence or assurance, especially when in a demanding situation. The synonym is Self assurance."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Self assurance (Correct Answer)",
+            "Confidence in one's own abilities or character; aplomb",
+            "Aplomb, Poise, Composure, Equanimity, Coolness, Confidence, Sangfroid"
+          ],
+          [
+            "Sanctity",
+            "The state or quality of being holy, sacred, or saintly",
+            "Holiness, Sacredness, Purity, Divinity, Piety, Reverence, Inviolability"
+          ],
+          [
+            "Camaraderie",
+            "Mutual trust and friendship among people who spend a lot of time together",
+            "Comradeship, Fellowship, Brotherhood, Amity, Solidarity, Companionship, Friendship"
+          ],
+          [
+            "Hostility",
+            "Hostile behavior; unfriendliness or opposition",
+            "Antagonism, Enmity, Bitterness, Rancor, Ill will, Malevolence, Spite"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Equilibrium (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Stability"
+      },
+      {
+        "id": "b",
+        "text": "Imbalance"
+      },
+      {
+        "id": "c",
+        "text": "Adherence"
+      },
+      {
+        "id": "d",
+        "text": "Coolness"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Equilibrium means a state in which opposing forces or influences are balanced; composure. Its antonym is Imbalance. The antonym is Imbalance."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Imbalance (Correct Answer)",
+            "Lack of proportion or relation between corresponding things; lack of balance",
+            "Equilibrium, Balance, Stability, Poise, Equanimity, Symmetry, Evenness"
+          ],
+          [
+            "Stability",
+            "The state of being stable or firmly established",
+            "Instability, Volatility, Insecurity, Frailty, Precariousness, Flux, Unsteadiness"
+          ],
+          [
+            "Adherence",
+            "Attachment or commitment to a person, cause, or belief",
+            "Departure, Defection, Betrayal, Abandonment, Violation, Relinquishment, Renunciation"
+          ],
+          [
+            "Coolness",
+            "The quality of being calm, composed, and unexcited",
+            "Heat, Excitement, Agitation, Fury, Passion, Perturbation, Nervousness"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Sanguinity (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Acrimony"
+      },
+      {
+        "id": "b",
+        "text": "Despondence"
+      },
+      {
+        "id": "c",
+        "text": "Optimism"
+      },
+      {
+        "id": "d",
+        "text": "Distrust"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Sanguinity means the state of being optimistic, hopeful, and confident. The synonym is Optimism."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Optimism (Correct Answer)",
+            "Hopefulness and confidence about the future or the successful outcome of something",
+            "Sanguinity, Hopefulness, Confidence, Cheerfulness, Positivity, Assurance, Expectancy"
+          ],
+          [
+            "Acrimony",
+            "Bitterness or ill feeling",
+            "Bitterness, Rancor, Resentment, Animosity, Ill will, Spite, Malevolence"
+          ],
+          [
+            "Despondence",
+            "A state of profound depression or despair",
+            "Dejection, Despair, Gloom, Melancholy, Hopelessness, Misery, Sorrow"
+          ],
+          [
+            "Distrust",
+            "The feeling that someone or something cannot be relied upon",
+            "Suspicion, Skepticism, Mistrust, Doubt, Cynicism, Disbelief, Wariness"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Anxiety (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Discomfort"
+      },
+      {
+        "id": "b",
+        "text": "Relief"
+      },
+      {
+        "id": "c",
+        "text": "Agitation"
+      },
+      {
+        "id": "d",
+        "text": "Stress"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Anxiety means a feeling of worry, nervousness, or unease. Its antonym must denote reassurance, relaxation, and ease from distress; relief. The antonym is Relief."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Relief (Correct Answer)",
+            "A feeling of reassurance and relaxation following release from anxiety or distress",
+            "Anxiety, Worry, Dread, Trepidation, Apprehension, Nervousness, Distress"
+          ],
+          [
+            "Discomfort",
+            "A feeling of being uncomfortable, worried, or embarrassed",
+            "Comfort, Ease, Relief, Solace, Serenity, Contentment, Pleasure"
+          ],
+          [
+            "Agitation",
+            "A state of anxiety or nervous excitement",
+            "Calmness, Tranquility, Peace, Serenity, Placidity, Equanimity, Poise"
+          ],
+          [
+            "Stress",
+            "A state of mental or emotional strain or tension",
+            "Relaxation, Calm, Peace, Rest, Solace, Repose, Tranquility"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "F",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Fright (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Bravery"
+      },
+      {
+        "id": "b",
+        "text": "Dread"
+      },
+      {
+        "id": "c",
+        "text": "Mockery"
+      },
+      {
+        "id": "d",
+        "text": "Composure"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Fright means a sudden intense feeling of fear; dread or terror. The synonym is Dread."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Dread (Correct Answer)",
+            "Anticipate with great apprehension or fear; fright",
+            "Fright, Fear, Terror, Horror, Trepidation, Panic, Alarm"
+          ],
+          [
+            "Bravery",
+            "Courageous behavior or character",
+            "Courage, Valor, Fortitude, Gallantry, Daring, Intrepidity, Audacity"
+          ],
+          [
+            "Mockery",
+            "Teasing and contemptuous language or behavior directed at a person or thing",
+            "Ridicule, Derision, Scorn, Jeering, Sarcasm, Satire, Taunting"
+          ],
+          [
+            "Composure",
+            "The state or feeling of being calm and in control of oneself",
+            "Poise, Equanimity, Aplomb, Sangfroid, Calm, Serenity, Tranquility"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Select the most appropriate antonym for (apprehension) in the given sentence.\nShradha was never in such a situation before; her excitement was understandable for her peers. (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Before"
+      },
+      {
+        "id": "b",
+        "text": "Excitement"
+      },
+      {
+        "id": "c",
+        "text": "Peers"
+      },
+      {
+        "id": "d",
+        "text": "Situation"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Apprehension means anxiety or fear that something bad or unpleasant will happen. In this context, its antonym is Excitement (a feeling of great enthusiasm and eagerness). The antonym is Excitement."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Excitement (Correct Answer)",
+            "A feeling of great enthusiasm and eagerness; positive anticipation",
+            "Apprehension, Dread, Trepidation, Unease, Worry, Fear, Nervousness"
+          ],
+          [
+            "Before",
+            "During the period of time preceding a particular event or time",
+            "After, Afterward, Later, Following, Subsequent, Behind, Succeeding"
+          ],
+          [
+            "Peers",
+            "People of the same age, status, or ability as another specified person",
+            "Superiors, Inferiors, Leaders, Subordinates, Masters, Rulers, Elders"
+          ],
+          [
+            "Situation",
+            "A set of circumstances in which one finds oneself",
+            "Chaos, Vacuum, Void, Nothingness, Unrelatedness, Isolation, Disconnection"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Colossal (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Immense"
+      },
+      {
+        "id": "b",
+        "text": "Fantastic"
+      },
+      {
+        "id": "c",
+        "text": "Joyous"
+      },
+      {
+        "id": "d",
+        "text": "Entertaining"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Colossal means extremely large, gigantic, or immense. The synonym is Immense."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Immense (Correct Answer)",
+            "Extremely large or great, especially in scale or degree; colossal",
+            "Colossal, Gigantic, Huge, Massive, Monumental, Vast, Enormous"
+          ],
+          [
+            "Fantastic",
+            "Extraordinarily good or attractive; fanciful",
+            "Wonderful, Marvelous, Superb, Fabulous, Tremendous, Stellar, Splendid"
+          ],
+          [
+            "Joyous",
+            "Full of happiness and joy",
+            "Ecstatic, Cheerful, Gleeful, Jubilant, Elated, Delighted, Blithe"
+          ],
+          [
+            "Entertaining",
+            "Providing amusement or enjoyment",
+            "Amusing, Engaging, Delightful, Diverting, Absorbing, Pleasing, Interesting"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "H",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. The boss wanted complete information. He asked about every ------- (huge) detail. (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Mighty"
+      },
+      {
+        "id": "b",
+        "text": "Solid"
+      },
+      {
+        "id": "c",
+        "text": "Minute"
+      },
+      {
+        "id": "d",
+        "text": "Significant"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Huge means extremely large; enormous. Its antonym must denote extremely small or detailed; minute. The antonym is Minute."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Minute (Correct Answer)",
+            "Extremely small, tiny, or fine in detail",
+            "Huge, Massive, Gigantic, Colossal, Enormous, Vast, Immense"
+          ],
+          [
+            "Mighty",
+            "Possessing great and impressive power or strength",
+            "Weak, Feeble, Powerless, Frail, Puny, Impotent, Helpless"
+          ],
+          [
+            "Solid",
+            "Firm and stable in shape; not liquid or fluid",
+            "Hollow, Fluid, Fragile, Soft, Porous, Airy, Liquid"
+          ],
+          [
+            "Significant",
+            "Sufficiently great or important to be worthy of attention",
+            "Insignificant, Petty, Trivial, Meaningless, Minor, Negligible, Inconsequential"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Enormous (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Irrelevant"
+      },
+      {
+        "id": "b",
+        "text": "Inapposite"
+      },
+      {
+        "id": "c",
+        "text": "Gigantic"
+      },
+      {
+        "id": "d",
+        "text": "Tiny"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Enormous means very large in size, quantity, or extent. Its antonym must denote very small; tiny. The antonym is Tiny."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Tiny (Correct Answer)",
+            "Very small in size or amount; minute",
+            "Enormous, Immense, Colossal, Mammoth, Gigantic, Vast, Tremendous"
+          ],
+          [
+            "Irrelevant",
+            "Not connected with or relevant to something",
+            "Relevant, Pertinent, Applicable, Germane, Fitting, Apposite, Material"
+          ],
+          [
+            "Inapposite",
+            "Not suitable or appropriate in the circumstances",
+            "Apposite, Fitting, Appropriate, Suitable, Pertinent, Apt, Proper"
+          ],
+          [
+            "Gigantic",
+            "Of very great size or extent; huge or enormous",
+            "Tiny, Miniature, Small, Minute, Petite, Wee, Microscopic"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "M",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Monumental (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Enormous"
+      },
+      {
+        "id": "b",
+        "text": "Insignificant"
+      },
+      {
+        "id": "c",
+        "text": "Important"
+      },
+      {
+        "id": "d",
+        "text": "Mysterious"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Monumental means great in importance, extent, or size. Its antonym must denote too small or unimportant to be worth consideration; insignificant. The antonym is Insignificant."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Insignificant (Correct Answer)",
+            "Too small or unimportant to be worth consideration; petty",
+            "Monumental, Colossal, Immense, Significant, Great, Vast, Historic"
+          ],
+          [
+            "Enormous",
+            "Very large in size, quantity, or extent",
+            "Tiny, Minute, Miniature, Little, Small, Petty, Microscopic"
+          ],
+          [
+            "Important",
+            "Of great significance or value; likely to have a profound effect",
+            "Unimportant, Trivial, Petty, Inconsequential, Negligible, Minor, Frivolous"
+          ],
+          [
+            "Mysterious",
+            "Difficult or impossible to understand, explain, or identify",
+            "Obvious, Plain, Clear, Comprehensible, Evident, Transparent, Explicit"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "V",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Vast (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Gigantic"
+      },
+      {
+        "id": "b",
+        "text": "Huge"
+      },
+      {
+        "id": "c",
+        "text": "Limitless"
+      },
+      {
+        "id": "d",
+        "text": "Petite"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Vast means of very great extent or quantity; immense. Its antonym must denote having a small and dainty build or size; petite. The antonym is Petite."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Petite (Correct Answer)",
+            "Attractively small and dainty; little",
+            "Vast, Immense, Colossal, Enormous, Massive, Gigantic, Monumental"
+          ],
+          [
+            "Gigantic",
+            "Of very great size or extent; huge or enormous",
+            "Tiny, Diminutive, Minute, Microscopic, Wee, Little, Dwarf"
+          ],
+          [
+            "Huge",
+            "Extremely large; enormous",
+            "Small, Miniature, Tiny, Minute, Little, Petite, Puny"
+          ],
+          [
+            "Limitless",
+            "Without end, limit, or boundary",
+            "Limited, Finite, Restricted, Bounded, Narrow, Confined, Circumscribed"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "T",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Tremendous (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Eligible"
+      },
+      {
+        "id": "b",
+        "text": "Mammoth"
+      },
+      {
+        "id": "c",
+        "text": "Minute"
+      },
+      {
+        "id": "d",
+        "text": "Fortunate"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Tremendous means very great in scale or intensity; huge, colossal, or mammoth. The synonym is Mammoth."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Mammoth (Correct Answer)",
+            "Huge, gigantic, or colossal; enormous",
+            "Tremendous, Colossal, Immense, Gigantic, Massive, Vast, Humongous"
+          ],
+          [
+            "Eligible",
+            "Having the right to do or obtain something; satisfying the conditions",
+            "Qualified, Entitled, Suitable, Fitting, Acceptable, Capable, Appropriate"
+          ],
+          [
+            "Minute",
+            "Extremely small in size or extent",
+            "Tiny, Microscopic, Diminutive, Little, Wee, Infinitesimal, Petite"
+          ],
+          [
+            "Fortunate",
+            "Favored by or involving good luck; lucky",
+            "Lucky, Blessed, Favorable, Propitious, Providential, Happy, Advantageous"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "B",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Any book on any subject risks irrelevance or smallness compared to this (behemoth).(ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Colossal"
+      },
+      {
+        "id": "b",
+        "text": "Midget"
+      },
+      {
+        "id": "c",
+        "text": "Monster"
+      },
+      {
+        "id": "d",
+        "text": "Elephantine"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Behemoth means something enormous, especially a large and powerful organization or thing. Its antonym must denote a person or thing that is unusually small; midget. The antonym is Midget."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Midget (Correct Answer)",
+            "A person or thing that is unusually or remarkably small",
+            "Behemoth, Giant, Colossus, Titan, Leviathan, Monster, Goliath"
+          ],
+          [
+            "Colossal",
+            "Extremely large; gigantic",
+            "Tiny, Minute, Miniature, Wee, Petite, Small, Microscopic"
+          ],
+          [
+            "Monster",
+            "A thing of extraordinarily or dauntingly large size",
+            "Pygmy, Dwarf, Midget, Speck, Atom, Miniature, Smidgen"
+          ],
+          [
+            "Elephantine",
+            "Of, resembling, or characteristic of an elephant or its great size",
+            "Slender, Dainty, Petite, Graceful, Tiny, Delicate, Svelte"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "M",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Miniature (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Average"
+      },
+      {
+        "id": "b",
+        "text": "Humongous"
+      },
+      {
+        "id": "c",
+        "text": "Teeny"
+      },
+      {
+        "id": "d",
+        "text": "Miniscule"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Miniature means of a much smaller size than normal; very small. Its antonym must denote huge or enormous; humongous. The antonym is Humongous."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Humongous (Correct Answer)",
+            "Huge, enormous, or colossal",
+            "Miniature, Minute, Tiny, Petite, Wee, Dwarfish, Teeny"
+          ],
+          [
+            "Average",
+            "A number expressing the central or typical value in a set of data; ordinary",
+            "Exceptional, Extraordinary, Extreme, Unusual, Outstanding, Rare, Stellar"
+          ],
+          [
+            "Teeny",
+            "Tiny or miniature",
+            "Huge, Giant, Massive, Immense, Colossal, Enormous, Vast"
+          ],
+          [
+            "Miniscule",
+            "Extremely small; tiny",
+            "Gigantic, Vast, Massive, Huge, Monumental, Immense, Great"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "D",
+    "question_type": "standard",
+    "content_json": {
+      "text": "9. Diminutive (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Petite"
+      },
+      {
+        "id": "b",
+        "text": "Expeditious"
+      },
+      {
+        "id": "c",
+        "text": "Dangerous"
+      },
+      {
+        "id": "d",
+        "text": "Fallacious"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Diminutive means extremely or unusually small; petite. The synonym is Petite."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Petite (Correct Answer)",
+            "Attractively small and dainty; diminutive",
+            "Diminutive, Tiny, Miniature, Small, Little, Wee, Elfin"
+          ],
+          [
+            "Expeditious",
+            "Done with speed and efficiency",
+            "Prompt, Speedy, Rapid, Swift, Quick, Fleet, Brisk"
+          ],
+          [
+            "Dangerous",
+            "Able or likely to cause harm or injury",
+            "Hazardous, Perilous, Risky, Precarious, Treacherous, Menacing, Threatening"
+          ],
+          [
+            "Fallacious",
+            "Based on a mistaken belief or unsound reasoning",
+            "False, Erroneous, Flawed, Misleading, Deceptive, Illusory, Spurious"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "N",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. The actor was ridiculed for her (nonchalant) attitude towards her work. (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Boisterous"
+      },
+      {
+        "id": "b",
+        "text": "Unconcerned"
+      },
+      {
+        "id": "c",
+        "text": "Considerate"
+      },
+      {
+        "id": "d",
+        "text": "Indifferent"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Nonchalant means feeling or appearing casually calm and relaxed; not displaying anxiety, interest, or enthusiasm; unconcerned. Its antonym must denote careful, thoughtful, and attentive; considerate. The antonym is Considerate."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Considerate (Correct Answer)",
+            "Carefully thoughtful of others and showing attentiveness or care",
+            "Nonchalant, Indifferent, Unconcerned, Careless, Apathetic, Aloof, Heedless"
+          ],
+          [
+            "Boisterous",
+            "Noisy, energetic, and rowdy",
+            "Quiet, Subdued, Restrained, Peaceful, Calm, Serene, Placid"
+          ],
+          [
+            "Unconcerned",
+            "Not showing worry, interest, or care about something",
+            "Concerned, Anxious, Apprehensive, Solicitous, Worried, Heedful, Mindful"
+          ],
+          [
+            "Indifferent",
+            "Having no particular interest or sympathy; unconcerned",
+            "Enthusiastic, Passionate, Interested, Caring, Eager, Responsive, Attentive"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Apathetic (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Instantaneous"
+      },
+      {
+        "id": "b",
+        "text": "Irrelevant"
+      },
+      {
+        "id": "c",
+        "text": "Irregular"
+      },
+      {
+        "id": "d",
+        "text": "Indifferent"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Apathetic means showing or feeling no interest, enthusiasm, or concern; indifferent. The synonym is Indifferent."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Indifferent (Correct Answer)",
+            "Having no particular interest or sympathy; unconcerned and apathetic",
+            "Apathetic, Nonchalant, Unconcerned, Stoic, Impassive, Lukewarm, Dispassionate"
+          ],
+          [
+            "Instantaneous",
+            "Occurring or done in an instant or immediately",
+            "Immediate, Instant, Prompt, Direct, Swift, Rapid, Momentary"
+          ],
+          [
+            "Irrelevant",
+            "Not connected with or relevant to something",
+            "Immaterial, Extraneous, Inapplicable, Inapposite, Peripheral, Unrelated, Trivial"
+          ],
+          [
+            "Irregular",
+            "Not even or balanced in shape or arrangement; contrary to the rules",
+            "Asymmetrical, Uneven, Erratic, Patchy, Sporadic, Fitful, Intermittent"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. You have made only (perfunctory) attempts to understand me. (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Adamant"
+      },
+      {
+        "id": "b",
+        "text": "Careful"
+      },
+      {
+        "id": "c",
+        "text": "Basic"
+      },
+      {
+        "id": "d",
+        "text": "Casual"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Perfunctory means carried out with a minimum of effort or reflection; superficial or careless. Its antonym must denote taking great pains and showing attention to detail; careful. The antonym is Careful."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Careful (Correct Answer)",
+            "Done with or showing thought and attention; thorough and painstaking",
+            "Perfunctory, Cursory, Superficial, Slapdash, Casual, Careless, Slipshod"
+          ],
+          [
+            "Adamant",
+            "Refusing to be persuaded or to change one's mind",
+            "Pliant, Yielding, Flexible, Accommodating, Compliant, Submissive, Tractable"
+          ],
+          [
+            "Basic",
+            "Forming an essential foundation or starting point; fundamental",
+            "Advanced, Complex, Secondary, Peripheral, Sophisticated, Elaborate, Higher"
+          ],
+          [
+            "Casual",
+            "Relaxed and unconcerned; or done without serious intention",
+            "Deliberate, Formal, Serious, Solemn, Intentional, Rigid, Planned"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. We were very much (enthusiastic) about our tour to Agra. (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Obsessed"
+      },
+      {
+        "id": "b",
+        "text": "Anxious"
+      },
+      {
+        "id": "c",
+        "text": "Nonchalant"
+      },
+      {
+        "id": "d",
+        "text": "Inclined"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Enthusiastic means having or showing intense and eager enjoyment, interest, or approval. Its antonym must denote feeling or appearing casually calm, unconcerned, or indifferent; nonchalant. The antonym is Nonchalant."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Nonchalant (Correct Answer)",
+            "Feeling or appearing casually calm and relaxed; not displaying enthusiasm or interest",
+            "Enthusiastic, Eager, Passionate, Keen, Excited, Ardent, Fervent"
+          ],
+          [
+            "Obsessed",
+            "Preoccupied with or haunted by a particular idea or interest to an unreasonable degree",
+            "Indifferent, Detached, Dispassionate, Unconcerned, Free, Oblivious, Apathetic"
+          ],
+          [
+            "Anxious",
+            "Experiencing worry, unease, or nervousness",
+            "Calm, Serene, Confident, Composed, Tranquil, Assured, Unworried"
+          ],
+          [
+            "Inclined",
+            "Leaning or turning, or favorably disposed towards",
+            "Averse, Reluctant, Disinclined, Unwilling, Opposed, Hesitant, Resistant"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Don't sound so (excited). (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Casual"
+      },
+      {
+        "id": "b",
+        "text": "Eager"
+      },
+      {
+        "id": "c",
+        "text": "Composed"
+      },
+      {
+        "id": "d",
+        "text": "Tired"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Excited means very enthusiastic and eager. The synonym is Eager."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Eager (Correct Answer)",
+            "Wanting to do or have something very much; keenly expectant and excited",
+            "Excited, Enthusiastic, Keen, Ardent, Impatient, Fervent, Animated"
+          ],
+          [
+            "Casual",
+            "Relaxed and unconcerned; without formality",
+            "Nonchalant, Informal, Unconcerned, Easygoing, Breezy, Natural, Relaxed"
+          ],
+          [
+            "Composed",
+            "Having one's feelings and expression under control; calm",
+            "Calm, Serene, Placid, Tranquil, Collected, Poised, Unruffled"
+          ],
+          [
+            "Tired",
+            "In need of sleep or rest; weary",
+            "Exhausted, Fatigued, Weary, Drained, Worn out, Spent, Enervated"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Intense (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Thrifty"
+      },
+      {
+        "id": "b",
+        "text": "Moderate"
+      },
+      {
+        "id": "c",
+        "text": "Stately"
+      },
+      {
+        "id": "d",
+        "text": "Lavish"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Intense means of extreme force, degree, or strength. Its antonym must denote average in amount, intensity, quality, or degree; moderate. The antonym is Moderate."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Moderate (Correct Answer)",
+            "Average in amount, intensity, quality, or degree; not extreme or intense",
+            "Intense, Extreme, Severe, Acute, Fierce, Vehement, Violent"
+          ],
+          [
+            "Thrifty",
+            "Using money and other resources carefully and not wastefully",
+            "Extravagant, Wasteful, Profligate, Spendthrift, Prodigal, Lavish, Careless"
+          ],
+          [
+            "Stately",
+            "Having a noble and dignified quality or manner",
+            "Unimpressive, Lowly, Humble, Modest, Ordinary, Plain, Shabby"
+          ],
+          [
+            "Lavish",
+            "Sumptuously rich, elaborate, or luxurious; spending or bestowing profusely",
+            "Meager, Scant, Frugal, Sparse, Economical, Thrifty, Modest"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Captivity (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Accused"
+      },
+      {
+        "id": "b",
+        "text": "Persistent"
+      },
+      {
+        "id": "c",
+        "text": "Haemorrhage"
+      },
+      {
+        "id": "d",
+        "text": "Liberty"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Captivity means the condition of being imprisoned or confined. Its antonym must denote the state of being free within society from oppressive restrictions; liberty. The antonym is Liberty."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Liberty (Correct Answer)",
+            "The state of being free within society from oppressive restrictions; freedom",
+            "Captivity, Imprisonment, Incarceration, Confinement, Bondage, Serfdom, Internment"
+          ],
+          [
+            "Accused",
+            "A person or group in a court of law who are accused of committing a crime",
+            "Acquitted, Exonerated, Vindicated, Cleared, Pardoned, Absolved, Blameless"
+          ],
+          [
+            "Persistent",
+            "Continuing firmly or obstinately in a course of action in spite of difficulty",
+            "Fleeting, Intermittent, Yielding, Faltering, Wavering, Ephemeral, Transient"
+          ],
+          [
+            "Haemorrhage",
+            "An escape of blood from a ruptured blood vessel",
+            "Clotting, Coagulation, Stanching, Healing, Hemostasis, Sealing, Occlusion"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Imprisonment (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Incapacitation"
+      },
+      {
+        "id": "b",
+        "text": "Incarceration"
+      },
+      {
+        "id": "c",
+        "text": "Emancipation"
+      },
+      {
+        "id": "d",
+        "text": "Release"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Imprisonment means the state of being imprisoned; captivity or incarceration. The synonym is Incarceration."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Incarceration (Correct Answer)",
+            "The state of being confined in prison; imprisonment",
+            "Imprisonment, Confinement, Custody, Detention, Internment, Captivity, Bondage"
+          ],
+          [
+            "Incapacitation",
+            "The state of not having the necessary ability, qualification, or strength to perform a specified act",
+            "Disability, Impairment, Weakness, Debility, Helplessness, Paralysis, Inability"
+          ],
+          [
+            "Emancipation",
+            "The fact or process of being set free from legal, social, or political restrictions",
+            "Liberation, Freedom, Deliverance, Release, Discharge, Manumission, Independence"
+          ],
+          [
+            "Release",
+            "Allow or enable to escape from confinement; set free",
+            "Liberation, Emancipation, Discharge, Freedom, Exemption, Pardon, Acquittal"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "B",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Bondage(Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Courage"
+      },
+      {
+        "id": "b",
+        "text": "Impoundment"
+      },
+      {
+        "id": "c",
+        "text": "Starvation"
+      },
+      {
+        "id": "d",
+        "text": "Scarcity"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Bondage means the state of being a slave, or being confined and deprived of liberty; impoundment or servitude. The synonym is Impoundment."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Impoundment (Correct Answer)",
+            "The act of seizing and taking legal or physical custody of something/someone; confinement",
+            "Bondage, Captivity, Confinement, Detention, Incarceration, Internment, Seizure"
+          ],
+          [
+            "Courage",
+            "The ability to do something that frightens one; bravery",
+            "Bravery, Valor, Boldness, Daring, Intrepidity, Fortitude, Gallantry"
+          ],
+          [
+            "Starvation",
+            "Suffering or death caused by hunger",
+            "Famine, Hunger, Malnutrition, Underfeeding, Deprivation, Destitution, Fasting"
+          ],
+          [
+            "Scarcity",
+            "The state of being scarce or in short supply; shortage",
+            "Shortage, Dearth, Lack, Paucity, Deficit, Deficiency, Insufficiency"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Serfdom (Syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Independence"
+      },
+      {
+        "id": "b",
+        "text": "Deliverance"
+      },
+      {
+        "id": "c",
+        "text": "Convenience"
+      },
+      {
+        "id": "d",
+        "text": "Dependence"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Serfdom means the state of being a serf or feudal laborer bound to land; bondage and subjugated dependence. The synonym is Dependence."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Dependence (Correct Answer)",
+            "The state of relying on or being controlled by someone or something else; servitude",
+            "Serfdom, Subjugation, Bondage, Servitude, Subjection, Vassalage, Thralldom"
+          ],
+          [
+            "Independence",
+            "The fact or state of being independent; freedom from outside control",
+            "Freedom, Liberty, Autonomy, Sovereignty, Self-determination, Self-rule, Emancipation"
+          ],
+          [
+            "Deliverance",
+            "The action of being rescued or set free",
+            "Rescue, Salvation, Liberation, Release, Redemption, Emancipation, Extrication"
+          ],
+          [
+            "Convenience",
+            "The state of being able to proceed with something with little effort or difficulty",
+            "Ease, Advantage, Comfort, Handiness, Utility, Accommodation, Benefit"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Emancipation (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Retaliation"
+      },
+      {
+        "id": "b",
+        "text": "Restrain"
+      },
+      {
+        "id": "c",
+        "text": "Confinement"
+      },
+      {
+        "id": "d",
+        "text": "Freedom"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Emancipation means the fact or process of being set free from legal, social, or political restrictions; liberation or freedom. The synonym is Freedom."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Freedom (Correct Answer)",
+            "The power or right to act, speak, or think as one wants without hindrance or restraint",
+            "Emancipation, Liberty, Liberation, Deliverance, Release, Independence, Discharge"
+          ],
+          [
+            "Retaliation",
+            "The action of returning a military attack; counterattack, or harm for harm",
+            "Revenge, Vengeance, Reprisal, Counterattack, Recrimination, Retribution, Payback"
+          ],
+          [
+            "Restrain",
+            "Prevent someone or something from doing something; keep under control",
+            "Constrain, Curb, Check, Hold back, Repress, Inhibit, Suppress"
+          ],
+          [
+            "Confinement",
+            "The state of being confined in a space or restricted; captivity",
+            "Imprisonment, Incarceration, Detention, Custody, Captivity, Bondage, Internment"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "H",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Hostage (Ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Guest"
+      },
+      {
+        "id": "b",
+        "text": "Presage"
+      },
+      {
+        "id": "c",
+        "text": "Adage"
+      },
+      {
+        "id": "d",
+        "text": "Liberty"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "A hostage is a person seized or held as a security for the fulfillment of a condition. Its antonym denotes freedom, emancipation, or liberty. The antonym is Liberty."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Liberty (Correct Answer)",
+            "The state of being free within society from oppressive restrictions",
+            "Hostage, Captive, Prisoner, Inmate, Detainee, Serf, Convictee"
+          ],
+          [
+            "Guest",
+            "A person who is invited to visit someone's home or to attend a particular social occasion",
+            "Host, Inviter, Landlord, Proprietor, Master, Keeper, Innkeeper"
+          ],
+          [
+            "Presage",
+            "Be a sign or warning that something bad will happen; omen",
+            "Hindsight, Retrospect, Outcome, Consequence, Result, Fulfillment, Aftermath"
+          ],
+          [
+            "Adage",
+            "A proverb or short statement expressing a general truth",
+            "Novelty, Fallacy, Fabrication, Paradox, Misconception, Blunder, Distortion"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Confinement (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Restive"
+      },
+      {
+        "id": "b",
+        "text": "Release"
+      },
+      {
+        "id": "c",
+        "text": "Controversy"
+      },
+      {
+        "id": "d",
+        "text": "Impoundment"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Confinement means the state of being confined in a space; imprisonment or impoundment. The synonym is Impoundment."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Impoundment (Correct Answer)",
+            "The legal taking or confinement of person or property into custody",
+            "Confinement, Imprisonment, Incarceration, Detention, Internment, Custody, Captivity"
+          ],
+          [
+            "Restive",
+            "Unable to keep still or silent and becoming increasingly difficult to control",
+            "Restless, Fidgety, Edgy, Uneasy, Unruly, Intractable, Nervous"
+          ],
+          [
+            "Release",
+            "Allow or enable to escape from confinement; set free",
+            "Freedom, Liberation, Discharge, Exemption, Absolution, Pardon, Emancipation"
+          ],
+          [
+            "Controversy",
+            "Prolonged public disagreement or heated discussion",
+            "Dispute, Argument, Debate, Contention, Disagreement, Discord, Quarrel"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Internment (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Improvement"
+      },
+      {
+        "id": "b",
+        "text": "Enjoyment"
+      },
+      {
+        "id": "c",
+        "text": "Slavery"
+      },
+      {
+        "id": "d",
+        "text": "Merriment"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Internment means the state of being confined as a prisoner, especially for political reasons; captivity, bondage, or slavery. The synonym is Slavery."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Slavery (Correct Answer)",
+            "The condition of being a slave or held in involuntary servitude and confinement",
+            "Internment, Captivity, Bondage, Serfdom, Incarceration, Subjugation, Servitude"
+          ],
+          [
+            "Improvement",
+            "The action of improving or being improved",
+            "Advancement, Betterment, Enhancement, Refinement, Progress, Upgrade, Amelioration"
+          ],
+          [
+            "Enjoyment",
+            "The state or process of taking pleasure in something",
+            "Pleasure, Delight, Joy, Satisfaction, Entertainment, Gratification, Relish"
+          ],
+          [
+            "Merriment",
+            "Gaiety and fun",
+            "Cheerfulness, Joy, Hilarity, Jollity, Festivity, Amusement, Levity"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  }
+]

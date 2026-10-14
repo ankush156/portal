@@ -1,0 +1,3302 @@
+[
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "D",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Defend (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Assail"
+      },
+      {
+        "id": "b",
+        "text": "Abet"
+      },
+      {
+        "id": "c",
+        "text": "Shield"
+      },
+      {
+        "id": "d",
+        "text": "Deranged"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Defend means protect from harm or danger; speak or write in favor of. Its antonym must denote make a concerted or violent attack on; assail. The antonym is Assail."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Assail (Correct Answer)",
+            "Make a concerted or violent attack on; criticize strongly",
+            "Defend, Protect, Shield, Guard, Champion, Safeguard, Uphold"
+          ],
+          [
+            "Abet",
+            "Encourage or assist someone to do something wrong, in particular to commit a crime",
+            "Hinder, Deter, Impede, Inhibit, Discourage, Thwart, Obstruct"
+          ],
+          [
+            "Shield",
+            "Protect from a danger, risk, or another unpleasant experience",
+            "Expose, Endanger, Imperil, Threaten, Harm, Attack, Uncover"
+          ],
+          [
+            "Deranged",
+            "Mad or insane",
+            "Sane, Rational, Balanced, Lucid, Normal, Sound, Composed"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Exonerate (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Exempt"
+      },
+      {
+        "id": "b",
+        "text": "Absolve"
+      },
+      {
+        "id": "c",
+        "text": "Engage"
+      },
+      {
+        "id": "d",
+        "text": "Acquit"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Exonerate means officially absolve from blame or release from an obligation. In legal contexts, its antonym can be Engage (bind, hold liable, or charge). The antonym is Engage."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Engage (Correct Answer)",
+            "Participate or become involved in; bind or hold liable",
+            "Exonerate, Absolve, Acquit, Clear, Discharge, Exempt, Release"
+          ],
+          [
+            "Exempt",
+            "Free from an obligation or liability imposed on others",
+            "Liable, Subject, Bound, Obligated, Answerable, Accountable, Compelled"
+          ],
+          [
+            "Absolve",
+            "Set or declare someone free from blame, guilt, or responsibility",
+            "Blame, Condemn, Inculpate, Incriminate, Convict, Accuse, Indict"
+          ],
+          [
+            "Acquit",
+            "Free someone from a criminal charge by a verdict of not guilty",
+            "Convict, Sentence, Condemn, Inculpate, Damn, Punish, Censure"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "9. Pardon (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Exempt"
+      },
+      {
+        "id": "b",
+        "text": "Condemn"
+      },
+      {
+        "id": "c",
+        "text": "Boast"
+      },
+      {
+        "id": "d",
+        "text": "Surge"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Pardon means the action of forgiving or being forgiven for an error or offense; exempt from liability or punishment. The synonym is Exempt."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Exempt (Correct Answer)",
+            "Free from an obligation or liability; forgive or pardon",
+            "Pardon, Absolve, Forgive, Excuse, Release, Discharge, Spare"
+          ],
+          [
+            "Condemn",
+            "Express complete disapproval of, typically in public; censure",
+            "Censure, Criticize, Denounce, Reproach, Blame, Castigate, Sentence"
+          ],
+          [
+            "Boast",
+            "Talk with excessive pride and self-satisfaction about one's achievements",
+            "Brag, Crow, Swagger, Gloat, Flaunt, Blow, Trumpet"
+          ],
+          [
+            "Surge",
+            "A sudden powerful forward or upward movement",
+            "Rush, Pour, Stream, Flow, Burst, Deluge, Gush"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "10. Exculpate (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Exonerate"
+      },
+      {
+        "id": "b",
+        "text": "Restrain"
+      },
+      {
+        "id": "c",
+        "text": "Confine"
+      },
+      {
+        "id": "d",
+        "text": "Allege"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Exculpate means show or declare that someone is not guilty of wrongdoing; exonerate. The synonym is Exonerate."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Exonerate (Correct Answer)",
+            "Absolve someone from blame for a fault or wrongdoing; exculpate",
+            "Exculpate, Absolve, Acquit, Vindicate, Clear, Discharge, Pardon"
+          ],
+          [
+            "Restrain",
+            "Prevent someone or something from doing something; keep under control",
+            "Hold back, Curb, Check, Constrain, Inhibit, Suppress, Reins"
+          ],
+          [
+            "Confine",
+            "Keep or restrict someone or something within certain limits",
+            "Incarcerate, Imprison, Enclose, Detain, Cage, Restrict, Limit"
+          ],
+          [
+            "Allege",
+            "Claim or assert that someone has done something illegal or wrong",
+            "Assert, Claim, Declare, State, Proclaim, Contend, Charge"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Contemplate (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Ruminate"
+      },
+      {
+        "id": "b",
+        "text": "Disregard"
+      },
+      {
+        "id": "c",
+        "text": "Meditate"
+      },
+      {
+        "id": "d",
+        "text": "Retract"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Contemplate means look thoughtfully for a long time at, or think deeply and at length about. Its antonym must denote paying no attention to; disregard. The antonym is Disregard."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Disregard (Correct Answer)",
+            "Pay no attention to; ignore",
+            "Contemplate, Consider, Ponder, Meditate, Ruminate, Deliberate, Cogitate"
+          ],
+          [
+            "Ruminate",
+            "Think deeply about something",
+            "Ignore, Neglect, Forget, Overlook, Dismiss, Disregard, Bypass"
+          ],
+          [
+            "Meditate",
+            "Think deeply or focus one's mind for a period of time",
+            "Distract, Disregard, Ignore, Dismiss, Overlook, Forget, Neglect"
+          ],
+          [
+            "Retract",
+            "Draw or be drawn back or back in; withdraw",
+            "Assert, Maintain, Reiterate, Affirm, Reassert, Advance, Enforce"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Ponder (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Terminate"
+      },
+      {
+        "id": "b",
+        "text": "Celebrate"
+      },
+      {
+        "id": "c",
+        "text": "Agitate"
+      },
+      {
+        "id": "d",
+        "text": "Meditate"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Ponder means think about something carefully, especially before making a decision; meditate. The synonym is Meditate."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Meditate (Correct Answer)",
+            "Think deeply or focus one's mind; ponder",
+            "Ponder, Contemplate, Ruminate, Cogitate, Deliberate, Reflect, Mull"
+          ],
+          [
+            "Terminate",
+            "Bring to an end",
+            "Conclude, End, Cease, Finish, Stop, Close, Abort"
+          ],
+          [
+            "Celebrate",
+            "Acknowledge a significant event with a social gathering",
+            "Commemorate, Observe, Honor, Toast, Revere, Rejoice, Mark"
+          ],
+          [
+            "Agitate",
+            "Make someone troubled or nervous; stir up",
+            "Upset, Perturb, Fluster, Ruffle, Disconcert, Disturbed, Shake"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "D",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Disregard (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Overlook"
+      },
+      {
+        "id": "b",
+        "text": "Demote"
+      },
+      {
+        "id": "c",
+        "text": "Hide"
+      },
+      {
+        "id": "d",
+        "text": "Mull"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Disregard means pay no attention to; ignore or overlook. The synonym is Overlook."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Overlook (Correct Answer)",
+            "Fail to notice or deliberately ignore; disregard",
+            "Disregard, Ignore, Neglect, Skip, Bypass, Dismiss, Omit"
+          ],
+          [
+            "Demote",
+            "Give someone a lower rank or less senior position, usually as a punishment",
+            "Degrade, Downgrade, Relegate, Strip, Bust, Depose, Lower"
+          ],
+          [
+            "Hide",
+            "Put or keep out of sight; conceal",
+            "Conceal, Cover, Screen, Shroud, Mask, Camouflage, Veil"
+          ],
+          [
+            "Mull",
+            "Think about a fact, proposal, or request deeply and at length",
+            "Ponder, Contemplate, Cogitate, Meditate, Ruminate, Weigh, Deliberate"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "N",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Neglect (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Fail"
+      },
+      {
+        "id": "b",
+        "text": "Cogitate"
+      },
+      {
+        "id": "c",
+        "text": "Omit"
+      },
+      {
+        "id": "d",
+        "text": "Trust"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Neglect means fail to care for properly, or pay no attention to. Its antonym must denote thinking deeply and giving careful mental attention; cogitate. The antonym is Cogitate."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Cogitate (Correct Answer)",
+            "Think deeply about something; meditate or reflect with care",
+            "Neglect, Ignore, Overlook, Disregard, Forget, Omit, Dismiss"
+          ],
+          [
+            "Fail",
+            "Be unsuccessful in achieving one's goal",
+            "Succeed, Triumph, Prevail, Prosper, Win, Flourish, Achieve"
+          ],
+          [
+            "Omit",
+            "Leave out or exclude someone or something",
+            "Include, Insert, Add, Incorporate, Retain, Enter, Feature"
+          ],
+          [
+            "Trust",
+            "Firm belief in the reliability, truth, ability, or strength of someone or something",
+            "Distrust, Mistrust, Suspect, Doubt, Skepticism, Disbelief, Cynicism"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Ponder(syn )"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Adopt"
+      },
+      {
+        "id": "b",
+        "text": "Brood"
+      },
+      {
+        "id": "c",
+        "text": "Waste"
+      },
+      {
+        "id": "d",
+        "text": "Distribute"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Ponder means think about something carefully and deeply; brood or dwell on. The synonym is Brood."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Brood (Correct Answer)",
+            "Think deeply about something that makes one unhappy; ponder",
+            "Ponder, Contemplate, Ruminate, Dwell on, Mull, Meditate, Cogitate"
+          ],
+          [
+            "Adopt",
+            "Legally take another's child and bring it up as one's own; or choose to take up a method",
+            "Embrace, Take on, Espouse, Assume, Follow, Acquire, Choose"
+          ],
+          [
+            "Waste",
+            "Use or expend carelessly, extravagantly, or to no purpose",
+            "Squander, Dissipate, Fritter, Lavish, Misspend, Exhaust, Deplete"
+          ],
+          [
+            "Distribute",
+            "Give shares of something; deal out",
+            "Disperse, Disseminate, Allocate, Dispense, Share, Hand out, Circulate"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Ruminate (syn )"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Muse"
+      },
+      {
+        "id": "b",
+        "text": "Dismiss"
+      },
+      {
+        "id": "c",
+        "text": "Wither"
+      },
+      {
+        "id": "d",
+        "text": "Dither"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Ruminate means think deeply about something; meditate or muse. The synonym is Muse."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Muse (Correct Answer)",
+            "Be absorbed in thought; ruminate or meditate",
+            "Ruminate, Ponder, Contemplate, Meditate, Cogitate, Brood, Mull"
+          ],
+          [
+            "Dismiss",
+            "Order or allow to leave; send away or reject",
+            "Reject, Discard, Discharge, Spurn, Disregard, Shunt, Oust"
+          ],
+          [
+            "Wither",
+            "Become dry and shriveled; fall into decay or decline",
+            "Shrivel, Wilt, Droop, Decay, Fade, Perish, Languish"
+          ],
+          [
+            "Dither",
+            "Be indecisive or vacillate",
+            "Hesitate, Vacillate, Waver, Fluctuate, Falter, Teeter, Oscillate"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Reprimand (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Command"
+      },
+      {
+        "id": "b",
+        "text": "Rebuke"
+      },
+      {
+        "id": "c",
+        "text": "Repeat"
+      },
+      {
+        "id": "d",
+        "text": "Complete"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Reprimand means a formal expression of sharp disapproval; rebuke or scold. The synonym is Rebuke."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Rebuke (Correct Answer)",
+            "Express sharp disapproval or criticism of someone; reprimand",
+            "Reprimand, Scold, Chide, Chastise, Admonish, Upbraid, Reprove"
+          ],
+          [
+            "Command",
+            "Give an authoritative order",
+            "Order, Direct, Instruct, Bid, Charge, Dictate, Enjoin"
+          ],
+          [
+            "Repeat",
+            "Say or do something again",
+            "Reiterate, Restate, Rehash, Echo, Redo, Replay, Recap"
+          ],
+          [
+            "Complete",
+            "Finish making or doing something",
+            "Finish, Conclude, Finalize, Accomplish, Achieve, Fulfill, Terminate"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. I am not going to (scold) you anymore. (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Laud"
+      },
+      {
+        "id": "b",
+        "text": "Startle"
+      },
+      {
+        "id": "c",
+        "text": "Chide"
+      },
+      {
+        "id": "d",
+        "text": "Placate"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Scold means remonstrate with or rebuke someone angrily; chide. The synonym is Chide."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Chide (Correct Answer)",
+            "Scold or rebuke someone gently or angrily",
+            "Scold, Rebuke, Reprimand, Admonish, Upbraid, Reprove, Berate"
+          ],
+          [
+            "Laud",
+            "Praise a person or their achievements highly, especially in a public context",
+            "Praise, Extol, Commend, Applaud, Exalt, Eulogize, Honor"
+          ],
+          [
+            "Startle",
+            "Cause a person or animal to feel sudden shock or alarm",
+            "Frighten, Scare, Shock, Alarm, Surprise, Astonish, Rattle"
+          ],
+          [
+            "Placate",
+            "Make someone less angry or hostile",
+            "Pacify, Calm, Appease, Mollify, Propitiate, Assuage, Conciliate"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Chide (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Prevent"
+      },
+      {
+        "id": "b",
+        "text": "Rescue"
+      },
+      {
+        "id": "c",
+        "text": "Scold"
+      },
+      {
+        "id": "d",
+        "text": "Follow"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Chide means scold or rebuke; reprimand. The synonym is Scold."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Scold (Correct Answer)",
+            "Rebuke someone angrily or severely; chide",
+            "Chide, Rebuke, Reprimand, Admonish, Upbraid, Berate, Reprove"
+          ],
+          [
+            "Prevent",
+            "Keep something from happening or arising",
+            "Hinder, Stop, Forestall, Avert, Impede, Block, Thwart"
+          ],
+          [
+            "Rescue",
+            "Save someone from a dangerous or difficult situation",
+            "Save, Deliver, Extricate, Liberate, Free, Redeem, Salvage"
+          ],
+          [
+            "Follow",
+            "Go or come after a person or thing proceeding ahead",
+            "Pursue, Track, Trail, Shadow, Obey, Comply, Heed"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Rebuke (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Scold"
+      },
+      {
+        "id": "b",
+        "text": "Commend"
+      },
+      {
+        "id": "c",
+        "text": "Recall"
+      },
+      {
+        "id": "d",
+        "text": "Coerce"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Rebuke means express sharp disapproval or criticism of someone; scold. The synonym is Scold."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Scold (Correct Answer)",
+            "Remonstrate with or rebuke someone angrily",
+            "Rebuke, Reprimand, Chide, Chastise, Admonish, Upbraid, Reprove"
+          ],
+          [
+            "Commend",
+            "Praise someone or something formally or publicly",
+            "Praise, Applaud, Compliment, Laud, Extol, Endorse, Approve"
+          ],
+          [
+            "Recall",
+            "Bring a fact, event, or situation back into one's mind; remember",
+            "Remember, Recollect, Reminisce, Retain, Retrieve, Review, Relive"
+          ],
+          [
+            "Coerce",
+            "Persuade an unwilling person to do something by using force or threats",
+            "Compel, Force, Pressurize, Intimidate, Dragoon, Constrain, Bully"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Chastise (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Discipline"
+      },
+      {
+        "id": "b",
+        "text": "Order"
+      },
+      {
+        "id": "c",
+        "text": "Several ties"
+      },
+      {
+        "id": "d",
+        "text": "Chase"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Chastise means rebuke or reprimand severely, or punish; discipline. The synonym is Discipline."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Discipline (Correct Answer)",
+            "Punish or rebuke someone in order to correct behavior; chastise",
+            "Chastise, Reprimand, Scold, Punish, Castigate, Upbraid, Admonish"
+          ],
+          [
+            "Order",
+            "Give an authoritative instruction to do something",
+            "Command, Direct, Instruct, Require, Dictate, Decrees, Prescribe"
+          ],
+          [
+            "Several ties",
+            "Multiple connections or bonds",
+            "Connections, Links, Attachments, Associations, Relationships, Affiliations, Bonds"
+          ],
+          [
+            "Chase",
+            "Pursue in order to catch or catch up with",
+            "Pursue, Follow, Hunt, Trail, Track, Course, Hound"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Admonish (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Applaud"
+      },
+      {
+        "id": "b",
+        "text": "Scold"
+      },
+      {
+        "id": "c",
+        "text": "Warn"
+      },
+      {
+        "id": "d",
+        "text": "Chide"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Admonish means warn or reprimand someone firmly. Its antonym must denote expressing praise or approval; applaud. The antonym is Applaud."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Applaud (Correct Answer)",
+            "Show approval not by clapping alone but by praising highly",
+            "Admonish, Reprimand, Scold, Chide, Berate, Upbraid, Censure"
+          ],
+          [
+            "Scold",
+            "Remonstrate with or rebuke someone angrily",
+            "Praise, Extol, Laud, Compliment, Commend, Flatter, Eulogize"
+          ],
+          [
+            "Warn",
+            "Inform someone in advance of an impending or possible danger or problem",
+            "Encourage, Entice, Mislead, Reassure, Prompt, Incite, Instigate"
+          ],
+          [
+            "Chide",
+            "Scold or rebuke someone",
+            "Praise, Applaud, Commend, Approve, Compliment, Extol, Exalt"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Reprove (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Rap"
+      },
+      {
+        "id": "b",
+        "text": "Eulogize"
+      },
+      {
+        "id": "c",
+        "text": "Pummel"
+      },
+      {
+        "id": "d",
+        "text": "Keelhaul"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Reprove means reprimand or censure someone. Its antonym must denote praising someone or something highly; eulogize. The antonym is Eulogize."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Eulogize (Correct Answer)",
+            "Praise highly in speech or writing; extol",
+            "Reprove, Reprimand, Scold, Censure, Berate, Chide, Rebuke"
+          ],
+          [
+            "Rap",
+            "Strike a hard surface with a series of rapid audible blows; or sharply reprimand",
+            "Praise, Commend, Compliment, Applaud, Laud, Acclaim, Extol"
+          ],
+          [
+            "Pummel",
+            "Strike repeatedly with the fists",
+            "Caress, Stroke, Gentle, Soothe, Comfort, Pet, Fondle"
+          ],
+          [
+            "Keelhaul",
+            "Punish severely by dragging under a ship; punish or reprimand harshly",
+            "Reward, Pardon, Forgive, Honor, Exalt, Acquit, Commend"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Extol (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Dismay"
+      },
+      {
+        "id": "b",
+        "text": "Praise"
+      },
+      {
+        "id": "c",
+        "text": "Reward"
+      },
+      {
+        "id": "d",
+        "text": "Punish"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Extol means praise enthusiastically and lavishly. The synonym is Praise."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Praise (Correct Answer)",
+            "Express warm approval or admiration of; extol",
+            "Extol, Laud, Eulogize, Acclaim, Commend, Applaud, Exalt"
+          ],
+          [
+            "Dismay",
+            "Consternation and distress, typically that caused by something unexpected",
+            "Distress, Shock, Concern, Alarm, Dread, Apprehension, Trepidation"
+          ],
+          [
+            "Reward",
+            "A thing given in recognition of service, effort, or achievement",
+            "Prize, Bounty, Bonus, Premium, Honor, Award, Remuneration"
+          ],
+          [
+            "Punish",
+            "Inflict a penalty or sanction on someone as retribution for an offense",
+            "Penalize, Discipline, Chastise, Castigate, Sentence, Correct, Fine"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "9. Applaud (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Commend"
+      },
+      {
+        "id": "b",
+        "text": "Magnify"
+      },
+      {
+        "id": "c",
+        "text": "Denounce"
+      },
+      {
+        "id": "d",
+        "text": "Approve"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Applaud means show approval not only by clapping but by praising publicly. Its antonym must denote publicly declaring to be wrong or evil; denounce. The antonym is Denounce."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Denounce (Correct Answer)",
+            "Publicly declare to be wrong or evil; criticize sharply",
+            "Applaud, Praise, Commend, Extol, Laud, Endorse, Acclaim"
+          ],
+          [
+            "Commend",
+            "Praise formally or officially",
+            "Criticize, Censure, Condemn, Blame, Reproach, Rebuked, Scold"
+          ],
+          [
+            "Magnify",
+            "Make something appear larger than it is; or praise",
+            "Reduce, Shrink, Minimize, Diminish, Belittle, Condense, Depreciate"
+          ],
+          [
+            "Approve",
+            "Officially agree to or accept as satisfactory",
+            "Disapprove, Reject, Disallow, Refuse, Spurn, Decline, Dismiss"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "10. Sanction (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Permit"
+      },
+      {
+        "id": "b",
+        "text": "Cancel"
+      },
+      {
+        "id": "c",
+        "text": "Degrade"
+      },
+      {
+        "id": "d",
+        "text": "Reward"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Sanction in this positive sense means give official permission or approval for an action; permit. The synonym is Permit."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Permit (Correct Answer)",
+            "Give authorization or consent to someone to do something; sanction",
+            "Sanction, Authorize, Approve, Allow, Endorse, License, Warrant"
+          ],
+          [
+            "Cancel",
+            "Decide or announce that a planned event will not take place",
+            "Annul, Nullify, Revoke, Rescind, Abrogate, Invalidate, Repeal"
+          ],
+          [
+            "Degrade",
+            "Treat or regard someone with contempt or disrespect; lower in dignity",
+            "Demean, Debase, Lower, Humiliate, Disgrace, Dishonor, Cheapen"
+          ],
+          [
+            "Reward",
+            "Give something to someone in recognition of their services or achievements",
+            "Recompense, Compensate, Remunerate, Award, Bestow, Prize, Repay"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "11. They (praised) her for her bravery. (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Acclaimed"
+      },
+      {
+        "id": "b",
+        "text": "Assaulted"
+      },
+      {
+        "id": "c",
+        "text": "Defended"
+      },
+      {
+        "id": "d",
+        "text": "Rebuked"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Praised means expressed warm approval or admiration of. Its antonym must denote expressing sharp disapproval; rebuked. The antonym is Rebuked."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Rebuked (Correct Answer)",
+            "Expressed sharp disapproval or criticism of someone",
+            "Praised, Commended, Extolled, Applauded, Lauded, Eulogized, Honored"
+          ],
+          [
+            "Acclaimed",
+            "Publicly praised or celebrated",
+            "Criticized, Booed, Condemned, Censured, Denounced, Reviled, Slated"
+          ],
+          [
+            "Assaulted",
+            "Made a physical or verbal attack on",
+            "Defended, Protected, Shielded, Guarded, Rescued, Saved, Aided"
+          ],
+          [
+            "Defended",
+            "Protected from harm, attack, or danger",
+            "Attacked, Assailed, Besieged, Combated, Ambushed, Invaded, Bombarded"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "M",
+    "question_type": "standard",
+    "content_json": {
+      "text": "12. Magnify (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Expand"
+      },
+      {
+        "id": "b",
+        "text": "Magnanimous"
+      },
+      {
+        "id": "c",
+        "text": "Miniature"
+      },
+      {
+        "id": "d",
+        "text": "Underemphasise"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Magnify means make something appear larger, or increase in size or importance; expand. The synonym is Expand."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Expand (Correct Answer)",
+            "Become or make larger or more extensive; magnify",
+            "Magnify, Enlarge, Amplify, Augment, Inflate, Boost, Multiply"
+          ],
+          [
+            "Magnanimous",
+            "Generous or forgiving, especially towards a rival or less powerful person",
+            "Generous, Charitable, Benevolent, Big-hearted, Noble, Forgiving, Unselfish"
+          ],
+          [
+            "Miniature",
+            "Of a much smaller size than normal; very small",
+            "Small, Tiny, Minute, Diminutive, Little, Microscopic, Petite"
+          ],
+          [
+            "Underemphasise",
+            "Draw less attention to than is deserved; downplay",
+            "Minimize, Downplay, Understate, Diminish, Trivialize, Soft-pedal, Devalue"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Abrogate (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Endure"
+      },
+      {
+        "id": "b",
+        "text": "Reveal"
+      },
+      {
+        "id": "c",
+        "text": "Extend"
+      },
+      {
+        "id": "d",
+        "text": "Repeal"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Abrogate means repeal or do away with a law, right, or formal agreement; repeal. The synonym is Repeal."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Repeal (Correct Answer)",
+            "Revoke or annul a law or congressional act; abrogate",
+            "Abrogate, Revoke, Rescind, Annul, Nullify, Countermand, Quash"
+          ],
+          [
+            "Endure",
+            "Suffer something painful or difficult patiently; last for a long time",
+            "Bear, Tolerate, Suffer, Withstand, Sustain, Persist, Abide"
+          ],
+          [
+            "Reveal",
+            "Make previously unknown or secret information known to others",
+            "Disclose, Divulge, Unveil, Uncover, Expose, Impart, Show"
+          ],
+          [
+            "Extend",
+            "Cause to cover a wider area; make larger or longer",
+            "Expand, Lengthen, Enlarge, Prolong, Stretch, Broaden, Widen"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Abolish (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Eliminate"
+      },
+      {
+        "id": "b",
+        "text": "Establish"
+      },
+      {
+        "id": "c",
+        "text": "Introduce"
+      },
+      {
+        "id": "d",
+        "text": "Continue"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Abolish means formally put an end to a system, practice, or institution; eliminate. The synonym is Eliminate."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Eliminate (Correct Answer)",
+            "Completely remove or get rid of something; abolish",
+            "Abolish, Annul, Quash, Eradicate, Extinguish, Terminate, Suppress"
+          ],
+          [
+            "Establish",
+            "Set up an organization, system, or set of rules on a firm or permanent basis",
+            "Found, Institute, Form, Create, Initiate, Set up, Organize"
+          ],
+          [
+            "Introduce",
+            "Bring something, especially a product, measure, or concept, into use or operation for the first time",
+            "Institute, Launch, Inaugurate, Pioneer, Unveil, Present, Begin"
+          ],
+          [
+            "Continue",
+            "Persist in an activity or process; carry on without stopping",
+            "Persevere, Proceed, Endure, Remain, Maintain, Carry on, Sustain"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Rescind (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Revoke"
+      },
+      {
+        "id": "b",
+        "text": "Sign"
+      },
+      {
+        "id": "c",
+        "text": "Validate"
+      },
+      {
+        "id": "d",
+        "text": "Accredit"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Rescind means revoke, cancel, or repeal a law, order, or agreement; revoke. The synonym is Revoke."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Revoke (Correct Answer)",
+            "Officially cancel a decree, decision, or promise; rescind",
+            "Rescind, Annul, Abrogate, Countermand, Nullify, Repeal, Invalidate"
+          ],
+          [
+            "Sign",
+            "Write one's name on a letter, card, or document to identify oneself as the writer or to agree to something",
+            "Endorse, Inscribe, Initial, Autograph, Ratify, Validate, Countersign"
+          ],
+          [
+            "Validate",
+            "Check or prove the validity or accuracy of something",
+            "Confirm, Ratify, Verify, Authenticate, Endorse, Corroborate, Substantiate"
+          ],
+          [
+            "Accredit",
+            "Give official authorization to or approval of",
+            "Authorize, License, Certify, Endorse, Sanction, Recognize, Warrant"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Repeal (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Approve"
+      },
+      {
+        "id": "b",
+        "text": "Extend"
+      },
+      {
+        "id": "c",
+        "text": "Cancel"
+      },
+      {
+        "id": "d",
+        "text": "Annex"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Repeal means revoke or annul a law or formal act. Its antonym must denote officially agreeing to or confirming; approve. The antonym is Approve."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Approve (Correct Answer)",
+            "Officially agree to or accept as satisfactory; sanction and enact",
+            "Repeal, Revoke, Rescind, Abrogate, Annul, Nullify, Invalidate"
+          ],
+          [
+            "Extend",
+            "Cause to cover a wider area; make longer",
+            "Shorten, Curtail, Abbreviate, Contract, Reduce, Shrink, Narrow"
+          ],
+          [
+            "Cancel",
+            "Decide or announce that an event will not take place; void",
+            "Enact, Establish, Confirm, Ratify, Validate, Uphold, Enforce"
+          ],
+          [
+            "Annex",
+            "Add as an extra or subordinate part, especially to a document or territory",
+            "Detach, Separate, Sever, Disconnect, Divest, Alienate, Release"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Revoke (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Sustain"
+      },
+      {
+        "id": "b",
+        "text": "Regret"
+      },
+      {
+        "id": "c",
+        "text": "Annul"
+      },
+      {
+        "id": "d",
+        "text": "Repeat"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Revoke means officially cancel a decree, decision, or promise; annul. The synonym is Annul."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Annul (Correct Answer)",
+            "Declare invalid an official agreement, decision, or result; revoke",
+            "Revoke, Rescind, Abrogate, Invalidate, Nullify, Repeal, Cancel"
+          ],
+          [
+            "Sustain",
+            "Strengthen or support physically or mentally; uphold",
+            "Maintain, Support, Uphold, Endure, Preserve, Nourish, Bear"
+          ],
+          [
+            "Regret",
+            "Feel sad, repentant, or disappointed over something done or not done",
+            "RUE, Mourn, Lament, Deplore, Repent, Grieve, Sorrow"
+          ],
+          [
+            "Repeat",
+            "Say or do something again",
+            "Reiterate, Rehash, Restate, Replay, Echo, Duplicate, Recap"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Execute (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Implement"
+      },
+      {
+        "id": "b",
+        "text": "Destroy"
+      },
+      {
+        "id": "c",
+        "text": "Employ"
+      },
+      {
+        "id": "d",
+        "text": "Organise"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Execute means put a plan, order, or course of action into effect; implement. The synonym is Implement."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Implement (Correct Answer)",
+            "Put a decision, plan, or agreement into effect; execute",
+            "Execute, Enact, Enforce, Perform, Accomplish, Fulfill, Apply"
+          ],
+          [
+            "Destroy",
+            "End the existence of something by damaging or attacking it",
+            "Demolish, Ruin, Shatter, Annihilate, Obliterate, Decimate, Wreck"
+          ],
+          [
+            "Employ",
+            "Give work to someone and pay them for it; or make use of",
+            "Hire, Utilize, Engage, Use, Apply, Commission, Occupy"
+          ],
+          [
+            "Organise",
+            "Make arrangements or preparations for an event or activity",
+            "Arrange, Coordinate, Order, Structure, Sort, Systematize, Classify"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Retain (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Gain"
+      },
+      {
+        "id": "b",
+        "text": "Convey"
+      },
+      {
+        "id": "c",
+        "text": "Maintain"
+      },
+      {
+        "id": "d",
+        "text": "Destroy"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Retain means continue to have something; keep possession of or maintain. The synonym is Maintain."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Maintain (Correct Answer)",
+            "Cause or enable a condition or situation to continue; keep and retain",
+            "Retain, Preserve, Keep, Hold, Sustain, Conserve, Guard"
+          ],
+          [
+            "Gain",
+            "Obtain or secure something desired, favorable, or profitable",
+            "Acquire, Obtain, Procure, Secure, Attain, Win, Earn"
+          ],
+          [
+            "Convey",
+            "Transport or carry to a place; communicate",
+            "Transport, Carry, Deliver, Transmit, Impart, Relate, Channel"
+          ],
+          [
+            "Destroy",
+            "End the existence of something by damaging or attacking it",
+            "Demolish, Wreck, Obliterate, Annihilate, Ruin, Decimate, Shatter"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "U",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. Uphold (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Support"
+      },
+      {
+        "id": "b",
+        "text": "Maintain"
+      },
+      {
+        "id": "c",
+        "text": "Endorse"
+      },
+      {
+        "id": "d",
+        "text": "Oppose"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Uphold means confirm or support something which has been questioned; maintain. Its antonym must denote disagreeing with and attempting to prevent; oppose. The antonym is Oppose."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Oppose (Correct Answer)",
+            "Disagree with and attempt to prevent, especially by argument or action",
+            "Uphold, Support, Endorse, Champion, Back, Maintain, Defend"
+          ],
+          [
+            "Support",
+            "Bear all or part of the weight of; give assistance to",
+            "Oppose, Undermine, Abandon, Betray, Deser, Sabotage, Weaken"
+          ],
+          [
+            "Maintain",
+            "Cause or enable a condition to continue",
+            "Discontinue, Abandon, Terminate, Drop, Relinquish, Yield, Quit"
+          ],
+          [
+            "Endorse",
+            "Declare one's public approval or support of",
+            "Denounce, Reject, Condemn, Disavow, Censure, Spurn, Disapprove"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "9. Repudiate (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Surge"
+      },
+      {
+        "id": "b",
+        "text": "Nullify"
+      },
+      {
+        "id": "c",
+        "text": "Endorse"
+      },
+      {
+        "id": "d",
+        "text": "Obstruct"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Repudiate means refuse to accept or be associated with; deny the truth or validity of; nullify. The synonym is Nullify."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Nullify (Correct Answer)",
+            "Make legally null and void; invalidate and repudiate",
+            "Repudiate, Invalidate, Annul, Cancel, Void, Revoke, Quash"
+          ],
+          [
+            "Surge",
+            "A sudden powerful forward or upward movement",
+            "Rush, Gush, Flow, Stream, Outpour, Deluge, Torrent"
+          ],
+          [
+            "Endorse",
+            "Declare one's public approval or support of",
+            "Support, Back, Approve, Champion, Sanction, Ratify, Validate"
+          ],
+          [
+            "Obstruct",
+            "Block an opening, path, or road; prevent progress",
+            "Hinder, Impede, Block, Thwart, Clog, Inhibit, Bar"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "10. Countermand (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Slander"
+      },
+      {
+        "id": "b",
+        "text": "Mar"
+      },
+      {
+        "id": "c",
+        "text": "Enforce"
+      },
+      {
+        "id": "d",
+        "text": "Oppose"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Countermand means revoke an order. Its antonym must denote compelling observance of or compliance with a law or rule; enforce. The antonym is Enforce."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Enforce (Correct Answer)",
+            "Compel observance of or compliance with a law, rule, or obligation",
+            "Countermand, Revoke, Rescind, Repeal, Cancel, Retract, Annul"
+          ],
+          [
+            "Slander",
+            "The action or crime of making a false spoken statement damaging to a person's reputation",
+            "Praise, Commend, Compliment, Honor, Exalt, Acclaim, Flatter"
+          ],
+          [
+            "Mar",
+            "Impair the appearance or quality of; spoil",
+            "Enhance, Beautify, Improve, Mend, Repair, Perfect, Restore"
+          ],
+          [
+            "Oppose",
+            "Disagree with and attempt to prevent",
+            "Support, Uphold, Champion, Back, Promote, Foster, Assist"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Evidence (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Duplicity"
+      },
+      {
+        "id": "b",
+        "text": "Information"
+      },
+      {
+        "id": "c",
+        "text": "Signature"
+      },
+      {
+        "id": "d",
+        "text": "Concealment"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Evidence means the available body of facts or information indicating whether a belief or proposition is true; information. The synonym is Information."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Information (Correct Answer)",
+            "Facts provided or learned about something or someone; evidence",
+            "Evidence, Proof, Data, Facts, Testimony, Documentation, Confirmation"
+          ],
+          [
+            "Duplicity",
+            "Deceitfulness; double-dealing",
+            "Deceit, Deception, Treachery, Dishonesty, Fraud, Trickery, Guile"
+          ],
+          [
+            "Signature",
+            "A person's name written in a distinctive way",
+            "Autograph, Mark, Inscription, Endorsement, Monogram, Initial, Calligraphy"
+          ],
+          [
+            "Concealment",
+            "The action of hiding something or preventing it from being known",
+            "Hiding, Secrecy, Masking, Cloaking, Camouflage, Obscurity, Cover-up"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Relics (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Doltish"
+      },
+      {
+        "id": "b",
+        "text": "Base"
+      },
+      {
+        "id": "c",
+        "text": "Appendage"
+      },
+      {
+        "id": "d",
+        "text": "Remnants"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Relics means an object surviving from an earlier time, especially one of historical or sentimental interest; remnants. The synonym is Remnants."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Remnants (Correct Answer)",
+            "Small remaining quantities of something; relics and vestiges",
+            "Relics, Vestiges, Remains, Ruins, Debris, Detritus, Residue"
+          ],
+          [
+            "Doltish",
+            "Stupid or idiotic",
+            "Foolish, Dense, Dim-witted, Dull, Asinine, Obtuse, Brainless"
+          ],
+          [
+            "Base",
+            "The lowest part or edge of something, especially the part on which it rests",
+            "Foundation, Bottom, Foot, Bed, Core, Pedestal, Groundwork"
+          ],
+          [
+            "Appendage",
+            "A thing that is added or attached to something larger or more important",
+            "Addition, Attachment, Adjunct, Accessory, Extremity, Extension, Appendix"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "V",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Vestige (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Ruins"
+      },
+      {
+        "id": "b",
+        "text": "Image"
+      },
+      {
+        "id": "c",
+        "text": "Honour"
+      },
+      {
+        "id": "d",
+        "text": "Core"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Vestige means a trace of something that is disappearing or no longer exists; ruins or remains. The synonym is Ruins."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Ruins (Correct Answer)",
+            "The physical remains of a building or structure; vestiges",
+            "Vestiges, Remains, Relics, Remnants, Traces, Debris, Detritus"
+          ],
+          [
+            "Image",
+            "A representation of the external form of a person or thing in art",
+            "Picture, Likeness, Portrayal, Depiction, Representation, Figure, Photo"
+          ],
+          [
+            "Honour",
+            "High respect; great esteem",
+            "Prestige, Distinction, Acclaim, Glory, Dignity, Repute, Renown"
+          ],
+          [
+            "Core",
+            "The central or most important part of something",
+            "Center, Heart, Nucleus, Essence, Hub, Kernel, Interior"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Residue (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Detritus"
+      },
+      {
+        "id": "b",
+        "text": "Core"
+      },
+      {
+        "id": "c",
+        "text": "Surplus"
+      },
+      {
+        "id": "d",
+        "text": "Contrite"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Residue means a small amount of something that remains after the main part has gone; detritus or remainder. The synonym is Detritus."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Detritus (Correct Answer)",
+            "Waste or debris of any kind; residue",
+            "Residue, Debris, Remainder, Remnants, Relics, Wreckage, Dregs"
+          ],
+          [
+            "Core",
+            "The dense central region or most important part",
+            "Heart, Center, Nucleus, Hub, Pivot, Gist, Kernel"
+          ],
+          [
+            "Surplus",
+            "An amount of something left over when requirements have been met",
+            "Excess, Overabundance, Surfeit, Glut, Spillover, Extra, Superfluity"
+          ],
+          [
+            "Contrite",
+            "Feeling or expressing remorse or penitence; affected by guilt",
+            "Remorseful, Penitent, Regretful, Apologetic, Sorrowful, Repentant, Ashamed"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "W",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Wreckage(syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Adage"
+      },
+      {
+        "id": "b",
+        "text": "Insane"
+      },
+      {
+        "id": "c",
+        "text": "Remainder"
+      },
+      {
+        "id": "d",
+        "text": "Breakage"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Wreckage means the remains of something that has been badly damaged or destroyed; remainder or debris. The synonym is Remainder."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Remainder (Correct Answer)",
+            "A part, number, or quantity that is left after the greater part has been taken or destroyed",
+            "Wreckage, Ruins, Remains, Debris, Vestiges, Residue, Relics"
+          ],
+          [
+            "Adage",
+            "A proverb or short statement expressing a general truth",
+            "Proverb, Maxim, Saying, Aphorism, Motto, Dictum, Saw"
+          ],
+          [
+            "Insane",
+            "In a state of mind which prevents normal perception, behavior, or social interaction",
+            "Mad, Crazy, Demented, Lunatic, Unhinged, Deranged, Maniacal"
+          ],
+          [
+            "Breakage",
+            "The action of breaking or the state of being broken",
+            "Fracture, Rupture, Crack, Breach, Split, Shatter, Burst"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "D",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. Debris(ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Wreckage"
+      },
+      {
+        "id": "b",
+        "text": "Residue"
+      },
+      {
+        "id": "c",
+        "text": "Whole"
+      },
+      {
+        "id": "d",
+        "text": "Relics"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Debris means scattered pieces of waste or remains. Its antonym must denote an entire, intact entity; whole. The antonym is Whole."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Whole (Correct Answer)",
+            "All of something; a thing that is complete in itself",
+            "Debris, Wreckage, Fragments, Ruins, Residue, Remnants, Relics"
+          ],
+          [
+            "Wreckage",
+            "The remains of something that has been destroyed",
+            "Integrity, Wholeness, Structure, Unity, Intactness, Creation, Completeness"
+          ],
+          [
+            "Residue",
+            "A small amount of something that remains after the main part is gone",
+            "Bulk, Mass, Core, Total, Entity, Mainstay, Whole"
+          ],
+          [
+            "Relics",
+            "Objects surviving from an earlier time",
+            "Modernity, Novelty, Innovation, Contemporary, Futuristic, Newness, Whole"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "G",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. Gradually (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Constantly"
+      },
+      {
+        "id": "b",
+        "text": "Abruptly"
+      },
+      {
+        "id": "c",
+        "text": "Readily"
+      },
+      {
+        "id": "d",
+        "text": "Steadily"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Gradually means in a gradual way; slowly; by degrees. Its antonym must denote suddenly and unexpectedly; abruptly. The antonym is Abruptly."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Abruptly (Correct Answer)",
+            "Suddenly and unexpectedly; without warning",
+            "Gradually, Slowly, Steadily, Progressively, Step-by-step, By degrees, Piecemeal"
+          ],
+          [
+            "Constantly",
+            "Continuously over a period of time; always",
+            "Intermittently, Sporadically, Rarely, Seldom, Occasionally, Infrequently, Periodically"
+          ],
+          [
+            "Readily",
+            "Without hesitation or difficulty; willingly",
+            "Reluctantly, Hesitantly, Unwillingly, Grudgingly, Loathly, Aversely, Dubiously"
+          ],
+          [
+            "Steadily",
+            "In a regular and continuous manner",
+            "Erratically, Sporadically, Fitfully, Spasmodically, Irregularly, Unevenly, Capriciously"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "G",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Gently (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Suddenly"
+      },
+      {
+        "id": "b",
+        "text": "Abruptly"
+      },
+      {
+        "id": "c",
+        "text": "Accidently"
+      },
+      {
+        "id": "d",
+        "text": "Successively"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Gently in this context of gradation denotes moving in mild, successive, or progressive stages rather than suddenly; successively. The synonym is Successively."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Successively (Correct Answer)",
+            "In a progressive, gradual, or step-by-step manner",
+            "Gently, Gradually, Progressively, Steadily, Sequentially, Incrementally, Stepwise"
+          ],
+          [
+            "Suddenly",
+            "Quickly and unexpectedly",
+            "Abruptly, Impetuously, Hastily, Instantly, Swiftly, Unawares, Precipitous"
+          ],
+          [
+            "Abruptly",
+            "Suddenly and unexpectedly",
+            "Suddenly, Brusquely, Sharply, Hastily, Hurriedly, Unexpectedly, Headlong"
+          ],
+          [
+            "Accidently",
+            "By chance; inadvertently or without intention",
+            "Inadvertently, Unintentionally, Unwittingly, Fortuitously, Coincidentally, Unplanned, Casually"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "A",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Abruptly (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Constantly"
+      },
+      {
+        "id": "b",
+        "text": "Angrily"
+      },
+      {
+        "id": "c",
+        "text": "Ruefully"
+      },
+      {
+        "id": "d",
+        "text": "Suddenly"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Abruptly means suddenly and unexpectedly. The synonym is Suddenly."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Suddenly (Correct Answer)",
+            "Quickly and unexpectedly; abruptly",
+            "Abruptly, Unexpectedly, Brusquely, Instantly, Precipitous, Swiftly, Unawares"
+          ],
+          [
+            "Constantly",
+            "Continuously over a period of time; always",
+            "Incessantly, Ceaselessly, Perpetually, Continuously, Always, Regularly, Nonstop"
+          ],
+          [
+            "Angrily",
+            "In a manner resulting from or showing anger",
+            "Furiously, Irately, Fiercely, Indignantly, Wrathfully, Crossly, Bitterly"
+          ],
+          [
+            "Ruefully",
+            "In a way that expresses sorrow or regret, especially in a wry or humorous manner",
+            "Regretfully, Sorrowfully, Mournfully, Woefully, Sadly, Dolefully, Plaintively"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "G",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Gingerly (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Impetuously"
+      },
+      {
+        "id": "b",
+        "text": "Abruptly"
+      },
+      {
+        "id": "c",
+        "text": "Aggressively"
+      },
+      {
+        "id": "d",
+        "text": "Progressively"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Gingerly means in a careful, steady, cautious, or progressive manner. The synonym is Progressively."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Progressively (Correct Answer)",
+            "Steadily, gradually, or by degrees with cautious care",
+            "Gingerly, Cautiously, Carefully, Warily, Deliberately, Steadily, Gradually"
+          ],
+          [
+            "Impetuously",
+            "Acting or done quickly and without thought or care",
+            "Rashly, Recklessly, Hastily, Headlong, Impulsively, Wildly, Foolhardily"
+          ],
+          [
+            "Abruptly",
+            "Suddenly and unexpectedly",
+            "Suddenly, Sharply, Brusquely, Instantly, Hastily, Roughly, Unexpectedly"
+          ],
+          [
+            "Aggressively",
+            "In a determined, forceful, or confrontational way",
+            "Forcefully, Fiercely, Combatively, Militantly, Hostilely, Boldly, Vigorously"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "R",
+    "question_type": "standard",
+    "content_json": {
+      "text": "1. This course will provide you with a (rudimentary) knowledge of Sanskrit. (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Exhaustive"
+      },
+      {
+        "id": "b",
+        "text": "Extensive"
+      },
+      {
+        "id": "c",
+        "text": "Intricate"
+      },
+      {
+        "id": "d",
+        "text": "Elementary"
+      }
+    ],
+    "correct_answer": "d",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Rudimentary means involving or limited to basic principles; elementary. The synonym is Elementary."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Elementary (Correct Answer)",
+            "Relating to the basic elements of a subject; basic and rudimentary",
+            "Rudimentary, Basic, Primary, Fundamental, Introductory, Simple, Initial"
+          ],
+          [
+            "Exhaustive",
+            "Including or considering all elements or aspects; fully comprehensive",
+            "Comprehensive, Thorough, Complete, Full, In-depth, Extensive, Detailed"
+          ],
+          [
+            "Extensive",
+            "Covering or affecting a large area; large in amount or scale",
+            "Broad, Widespread, Wide, Substantial, Vast, Expansive, Capacious"
+          ],
+          [
+            "Intricate",
+            "Very complicated or detailed",
+            "Complex, Complicated, Convoluted, Tangled, Elaborate, Knotty, Byzantine"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "P",
+    "question_type": "standard",
+    "content_json": {
+      "text": "2. Primary (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Secondary"
+      },
+      {
+        "id": "b",
+        "text": "Effective"
+      },
+      {
+        "id": "c",
+        "text": "Active"
+      },
+      {
+        "id": "d",
+        "text": "Applicable"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Primary means of chief importance; principal, or earliest in time or order. Its antonym is Secondary. The antonym is Secondary."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Secondary (Correct Answer)",
+            "Coming after, less important than, or resulting from someone or something else that is primary",
+            "Primary, Principal, Chief, Main, Prime, Fundamental, Paramount"
+          ],
+          [
+            "Effective",
+            "Successful in producing a desired or intended result",
+            "Ineffective, Useless, Ineffectual, Futile, Inoperative, Powerless, Idle"
+          ],
+          [
+            "Active",
+            "Engaging or ready to engage in physically energetic pursuits",
+            "Passive, Inactive, Dormant, Idle, Sluggish, Latent, Torpid"
+          ],
+          [
+            "Applicable",
+            "Relevant or appropriate to a particular matter",
+            "Inapplicable, Irrelevant, Inappropriate, Unrelated, Immaterial, Extraneous, Inapposite"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "E",
+    "question_type": "standard",
+    "content_json": {
+      "text": "3. Embryonic (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Complicated"
+      },
+      {
+        "id": "b",
+        "text": "Fruitful"
+      },
+      {
+        "id": "c",
+        "text": "Mean"
+      },
+      {
+        "id": "d",
+        "text": "Undeveloped"
+      }
+    ],
+    "correct_answer": "a",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Embryonic means in a rudimentary or undeveloped stage. Its antonym must denote fully developed, intricate, or complicated. The antonym is Complicated."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Complicated (Correct Answer)",
+            "Consisting of many interconnecting parts or elements; mature and intricate",
+            "Embryonic, Rudimentary, Undeveloped, Incipient, Basic, Elementary, Primitive"
+          ],
+          [
+            "Fruitful",
+            "Producing good or helpful results; productive",
+            "Barren, Fruitless, Unproductive, Futile, Sterile, Vain, Unprofitable"
+          ],
+          [
+            "Mean",
+            "Unkind, spiteful, or unfair; or average",
+            "Kind, Generous, Benevolent, Noble, Magnanimous, Considerate, Pleasant"
+          ],
+          [
+            "Undeveloped",
+            "Not having been developed or grown",
+            "Developed, Mature, Advanced, Grown, Cultivated, Refined, Complex"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Antonym",
+    "sub_topic": "S",
+    "question_type": "standard",
+    "content_json": {
+      "text": "4. Instead of unambiguous statements, the union contents itself with (simple) analyses. (ant)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Clear"
+      },
+      {
+        "id": "b",
+        "text": "Auspicious"
+      },
+      {
+        "id": "c",
+        "text": "Complex"
+      },
+      {
+        "id": "d",
+        "text": "Antiquated"
+      }
+    ],
+    "correct_answer": "c",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Simple means easily understood or done; basic and uncomplicated. Its antonym must denote consisting of many interconnected parts; complex. The antonym is Complex."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Antonyms"
+        ],
+        "rows": [
+          [
+            "Complex (Correct Answer)",
+            "Consisting of many different and connected parts; not simple",
+            "Simple, Elementary, Basic, Plain, Uncomplicated, Direct, Straightforward"
+          ],
+          [
+            "Clear",
+            "Easy to perceive, understand, or interpret",
+            "Vague, Ambiguous, Obscure, Murky, Cloudy, Incoherent, Unclear"
+          ],
+          [
+            "Auspicious",
+            "Conducive to success; favorable",
+            "Inauspicious, Unfavorable, Ominous, Portentous, Ill-omened, Threatening, Sinister"
+          ],
+          [
+            "Antiquated",
+            "Old-fashioned or outdated",
+            "Modern, Contemporary, Current, Trendy, State-of-the-art, Advanced, New"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "I",
+    "question_type": "standard",
+    "content_json": {
+      "text": "5. Intricate (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Basic"
+      },
+      {
+        "id": "b",
+        "text": "Complicated"
+      },
+      {
+        "id": "c",
+        "text": "Painted"
+      },
+      {
+        "id": "d",
+        "text": "Developed"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Intricate means very complicated or detailed. The synonym is Complicated."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Complicated (Correct Answer)",
+            "Consisting of many interconnecting parts; intricate",
+            "Intricate, Complex, Convoluted, Tangled, Byzantine, Elaborate, Knotty"
+          ],
+          [
+            "Basic",
+            "Forming an essential foundation or starting point; elementary",
+            "Fundamental, Primary, Elementary, Rudimentary, Essential, Underlying, Core"
+          ],
+          [
+            "Painted",
+            "Covered or decorated with paint",
+            "Colored, Coated, Tinted, Varnished, Dyed, Stained, Decorated"
+          ],
+          [
+            "Developed",
+            "Advanced or elaborated to a specified degree",
+            "Advanced, Mature, Evolved, Formed, Established, Seasoned, Cultivated"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "6. The physics of laser driven fusion is very (complex). (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Simplified"
+      },
+      {
+        "id": "b",
+        "text": "Convoluted"
+      },
+      {
+        "id": "c",
+        "text": "Modest"
+      },
+      {
+        "id": "d",
+        "text": "Streamline"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Complex means consisting of many different and connected parts; complicated or convoluted. The synonym is Convoluted."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Convoluted (Correct Answer)",
+            "Extremely complex and difficult to follow; intricate",
+            "Complex, Complicated, Intricate, Byzantine, Tangled, Knotty, Involved"
+          ],
+          [
+            "Simplified",
+            "Made easier to do or understand",
+            "Easy, Basic, Elementary, Streamlined, Uncomplicated, Clear, Plain"
+          ],
+          [
+            "Modest",
+            "Unassuming or moderate in the estimation of one's abilities",
+            "Humble, Unpretentious, Reserved, Demure, Moderate, Simple, Meek"
+          ],
+          [
+            "Streamline",
+            "Design or provide with form that presents very little resistance; simplify",
+            "Simplify, Rationalize, Efficient, Modernize, Polish, Smooth, Systematize"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "7. Complicated (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Painful"
+      },
+      {
+        "id": "b",
+        "text": "Complex"
+      },
+      {
+        "id": "c",
+        "text": "Simplified"
+      },
+      {
+        "id": "d",
+        "text": "Plain"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Complicated means consisting of many interconnecting parts or elements; complex. The synonym is Complex."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Complex (Correct Answer)",
+            "Consisting of many different and connected parts; complicated",
+            "Complicated, Intricate, Convoluted, Involved, Byzantine, Tangled, Knotty"
+          ],
+          [
+            "Painful",
+            "Affected with or causing pain; unpleasant",
+            "Aching, Sore, Hurtful, Agonizing, Excruciating, Distressing, Grievous"
+          ],
+          [
+            "Simplified",
+            "Made less complex or complicated",
+            "Basic, Clear, Uncomplicated, Plain, Elementary, Easy, Direct"
+          ],
+          [
+            "Plain",
+            "Simple or ordinary in character; not elaborate",
+            "Simple, Unadorned, Modest, Basic, Clear, Honest, Frank"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  },
+  {
+    "subject": "English",
+    "sub_subject": "Vocabulary",
+    "topic": "Synonym",
+    "sub_topic": "C",
+    "question_type": "standard",
+    "content_json": {
+      "text": "8. He hesitated, studying her face with a (confused) expression. (syn)"
+    },
+    "options_json": [
+      {
+        "id": "a",
+        "text": "Explicated"
+      },
+      {
+        "id": "b",
+        "text": "Puzzled"
+      },
+      {
+        "id": "c",
+        "text": "Calm"
+      },
+      {
+        "id": "d",
+        "text": "Assisted"
+      }
+    ],
+    "correct_answer": "b",
+    "explanation_json": [
+      {
+        "type": "text",
+        "content": "Confused means unable to think clearly; bewildered or puzzled. The synonym is Puzzled."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Word",
+          "Meaning",
+          "7 Synonyms"
+        ],
+        "rows": [
+          [
+            "Puzzled (Correct Answer)",
+            "Unable to understand; perplexed or bewildered; confused",
+            "Confused, Bewildered, Perplexed, Baffled, Mystified, Disoriented, Nonplussed"
+          ],
+          [
+            "Explicated",
+            "Analyzed and developed an idea or principle in detail",
+            "Explained, Clarified, Interpreted, Elucidated, Detailed, Unfolded, Expounded"
+          ],
+          [
+            "Calm",
+            "Not showing or feeling nervousness, anger, or other strong emotions",
+            "Serene, Placid, Tranquil, Peaceful, Cool, Composed, Unruffled"
+          ],
+          [
+            "Assisted",
+            "Helped someone, typically by doing a share of the work",
+            "Helped, Aided, Supported, Backed, Boosted, Facilitated, Succored"
+          ]
+        ]
+      }
+    ],
+    "source": "(Class Pdfs With Practice Sets) 1-100 Compiled Samundramanth - Rani Ma'am"
+  }
+]

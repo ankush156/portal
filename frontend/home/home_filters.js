@@ -65,7 +65,7 @@ window.getAdvancedFilters = function() {
   return {
     difficulty: getVal('filter-difficulty'),
     rating: getVal('filter-rating'),
-    asked_in: getVal('filter-asked-in'),
+    askedIn: getVal('filter-asked-in'),
     source: getVal('filter-source'),
     history: getVal('filter-history'),
     popularity: getVal('filter-popularity'),
