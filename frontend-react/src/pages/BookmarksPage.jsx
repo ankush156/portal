@@ -10,22 +10,34 @@ export function BookmarksPage() {
   const [search, setSearch] = useState('');
   const [shuffleSeed, setShuffleSeed] = useState(0);
 
+  const { data: hierarchy } = useQuery({
+    queryKey: ['hierarchy'],
+    queryFn: () => apiFetch('/api/hierarchy'),
+    staleTime: 300_000,
+  });
+
   const { data, isLoading } = useQuery({
     queryKey: ['bookmarked-questions'],
     queryFn: () => apiFetch('/api/user/bookmarked-questions'),
     staleTime: 60_000,
   });
 
-  const questions = data?.questions || data?.bookmarks || [];
+  const subjectMap = {};
+  (hierarchy?.subjects || []).forEach((s) => {
+    subjectMap[s.subjectId] = s.name;
+  });
+
+  const questions = Array.isArray(data) ? data : data?.questions || data?.bookmarks || [];
   const subjCounts = {};
   questions.forEach((q) => {
-    const s = q.subjectName || 'Other';
+    const s = q.subjectName || subjectMap[q.subjectId] || 'Other';
     subjCounts[s] = (subjCounts[s] || 0) + 1;
   });
 
   let filtered = questions.filter((q) => {
-    if (selectedSubject !== 'All' && (q.subjectName || 'Other') !== selectedSubject) return false;
-    const text = (q.questionText || q.question || '').toLowerCase();
+    const s = q.subjectName || subjectMap[q.subjectId] || 'Other';
+    if (selectedSubject !== 'All' && s !== selectedSubject) return false;
+    const text = (q.question || q.questionText || '').toLowerCase();
     if (search && !text.includes(search.toLowerCase())) return false;
     return true;
   });
@@ -59,11 +71,7 @@ export function BookmarksPage() {
                 onChange={(e) => setSearch(e.target.value)}
               />
             </div>
-            <button
-              type="button"
-              className="btn"
-              onClick={() => setShuffleSeed((s) => s + 1)}
-            >
+            <button type="button" className="btn" onClick={() => setShuffleSeed((s) => s + 1)}>
               <Shuffle size={14} />
               <span>Shuffle</span>
             </button>
@@ -98,27 +106,28 @@ export function BookmarksPage() {
           ) : filtered.length === 0 ? (
             <div className="empty-state">No bookmarked questions found.</div>
           ) : (
-            filtered.slice(0, 50).map((q) => (
-              <article key={q.questionId} className="side-card">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-                  <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--accent-dark)' }}>
-                    {q.subjectName || 'Question'}
-                  </span>
-                  <button
-                    type="button"
-                    className="btn"
-                    style={{ padding: '4px 9px', fontSize: 12 }}
-                    onClick={() => removeBookmark(q.questionId)}
-                  >
-                    <BookmarkX size={13} />
-                    <span>Remove</span>
-                  </button>
-                </div>
-                <div style={{ fontSize: 14.5, lineHeight: 1.55, color: 'var(--ink)' }}>
-                  <MathText text={q.questionText || q.question || ''} />
-                </div>
-              </article>
-            ))
+            filtered.slice(0, 50).map((q) => {
+              const subjName = q.subjectName || subjectMap[q.subjectId] || 'Question';
+              return (
+                <article key={q.questionId} className="side-card">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+                    <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--accent-dark)' }}>{subjName}</span>
+                    <button
+                      type="button"
+                      className="btn"
+                      style={{ padding: '4px 9px', fontSize: 12 }}
+                      onClick={() => removeBookmark(q.questionId)}
+                    >
+                      <BookmarkX size={13} />
+                      <span>Remove</span>
+                    </button>
+                  </div>
+                  <div style={{ fontSize: 14.5, lineHeight: 1.55, color: 'var(--ink)' }}>
+                    <MathText text={q.question || q.questionText || ''} />
+                  </div>
+                </article>
+              );
+            })
           )}
         </div>
 

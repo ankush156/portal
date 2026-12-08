@@ -44,11 +44,14 @@ export function PreviousYearPage() {
   const toggleVal = (setter, val) =>
     setter((prev) => (prev.includes(val) ? prev.filter((x) => x !== val) : [...prev, val]));
 
+  const formatTier = (tierVal) => (Number(tierVal) === 2 ? 'Tier II' : 'Tier I');
+
   const filtered = allTests.filter((t) => {
-    const title = (t.title || t.paper_name || t.test_id || '').toLowerCase();
+    const title = (t.name || t.title || t.test_id || '').toLowerCase();
     if (search && !title.includes(search.toLowerCase())) return false;
-    if (tiers.length && !tiers.includes(String(t.tier || 'Tier I'))) return false;
-    const isAttempted = Boolean(t.attempted || (t.attempt_count || 0) > 0);
+    const tierLabel = formatTier(t.tier);
+    if (tiers.length && !tiers.includes(tierLabel)) return false;
+    const isAttempted = t.status === 'attempted' || Boolean(t.attempted);
     if (statuses.length) {
       const st = isAttempted ? 'attempted' : 'pending';
       if (!statuses.includes(st)) return false;
@@ -65,16 +68,14 @@ export function PreviousYearPage() {
             <h1>Previous Year Papers</h1>
             <p>Solve real SSC CGL, CHSL &amp; CPO papers in full or sectional mode</p>
           </div>
-          <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
-            <div className="search-box">
-              <Search size={14} className="search-icon" />
-              <input
-                type="text"
-                placeholder="Search papers..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-              />
-            </div>
+          <div className="search-box">
+            <Search size={14} className="search-icon" />
+            <input
+              type="text"
+              placeholder="Search papers..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
           </div>
         </div>
 
@@ -138,7 +139,7 @@ export function PreviousYearPage() {
             <div className="empty-state">No previous year papers match your filters.</div>
           ) : (
             filtered.slice(0, 60).map((t) => {
-              const attempted = Boolean(t.attempted || (t.attempt_count || 0) > 0);
+              const attempted = t.status === 'attempted' || Boolean(t.attempted);
               return (
                 <article
                   key={t.test_id}
@@ -153,10 +154,10 @@ export function PreviousYearPage() {
                 >
                   <div>
                     <div style={{ fontWeight: 700, fontSize: 15 }}>
-                      {t.title || t.paper_name || t.test_id}
+                      {t.name || t.title || t.test_id}
                     </div>
                     <div style={{ fontSize: 12.5, color: 'var(--ink-3)', marginTop: 4 }}>
-                      {t.tier || 'Tier I'} • {t.year || ''} • {t.total_questions || 100} Qs
+                      {formatTier(t.tier)} • {t.year || ''} • {t.total_questions || 100} Qs • {t.duration_minutes || 60} mins
                     </div>
                   </div>
                   <div style={{ display: 'flex', gap: 8 }}>
