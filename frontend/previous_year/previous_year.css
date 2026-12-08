@@ -53,8 +53,10 @@ body {
 }
 
 .pyq-container {
+  max-width: 1120px;
   width: 100%;
-  padding: 20px 24px 44px;
+  margin: 0 auto;
+  padding: 20px 24px 48px;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -63,36 +65,9 @@ body {
 .pyq-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 18px 22px;
-  box-shadow: var(--shadow);
-}
-
-/* Top 3 Stats */
-.pyq-stats-row {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-@media (max-width: 760px) {
-  .pyq-stats-row { grid-template-columns: 1fr; }
-}
-.pyq-stat-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 16px 20px;
-}
-.pyq-stat-lbl { font-size: 12px; color: var(--muted); font-weight: 500; }
-.pyq-stat-num { font-size: 26px; font-weight: 700; color: var(--text); margin-top: 4px; }
-.pyq-stat-icon {
-  width: 42px;
-  height: 42px;
   border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 18px;
+  padding: 16px 20px;
+  box-shadow: var(--shadow);
 }
 
 .pyq-header-row {
@@ -101,7 +76,7 @@ body {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 .pyq-header-row h1 {
   font-size: 20px;
@@ -135,7 +110,13 @@ body {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
-  margin-bottom: 14px;
+}
+
+.pyq-top-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 .pyq-exam-tabs {
@@ -197,39 +178,6 @@ body {
   border-color: #2cbb5d;
 }
 
-.pyq-filter-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding: 12px 0;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 14px;
-}
-
-.pyq-filters-left {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.pyq-select {
-  height: 34px;
-  padding: 0 10px;
-  border-radius: 7px;
-  border: 1px solid var(--border);
-  background: var(--surface-2);
-  color: var(--text);
-  font-size: 12px;
-  font-weight: 600;
-  outline: none;
-  cursor: pointer;
-}
-.pyq-select:focus { border-color: #2cbb5d; }
-
 .pyq-search {
   height: 34px;
   padding: 0 12px;
@@ -238,16 +186,32 @@ body {
   background: var(--surface-2);
   color: var(--text);
   font-size: 12px;
-  width: 220px;
+  width: 210px;
   outline: none;
 }
 .pyq-search:focus { border-color: #2cbb5d; }
 .pyq-search::placeholder { color: var(--muted); }
 
+/* 2-Column Body Grid (814px Left + 290px Right) */
+.pyq-body-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 814px) 290px;
+  justify-content: center;
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .pyq-body-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .pyq-list {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  width: 100%;
 }
 
 .pyq-row {
@@ -256,9 +220,11 @@ body {
   justify-content: space-between;
   padding: 12px 16px;
   border-radius: 8px;
-  background: var(--surface-2);
+  background: var(--surface);
+  border: 1px solid var(--border);
   gap: 12px;
   flex-wrap: wrap;
+  box-shadow: var(--shadow);
 }
 .pyq-row:hover { background: var(--surface-hover); }
 
@@ -279,7 +245,7 @@ body {
   font-size: 11px;
   padding: 2px 8px;
   border-radius: 10px;
-  background: var(--surface);
+  background: var(--surface-2);
   color: var(--muted);
   border: 1px solid var(--border);
 }
@@ -301,7 +267,7 @@ body {
   padding: 6px 12px;
   border-radius: 7px;
   border: 1px solid var(--border);
-  background: var(--surface);
+  background: var(--surface-2);
   color: var(--text);
   font-size: 12px;
   font-weight: 600;
@@ -320,3 +286,59 @@ body {
   text-decoration: none;
 }
 .btn-primary:hover { background: #25a250; }
+
+/* Right Checkbox Filter Sidebar */
+.pyq-filter-sidebar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pyq-divider {
+  height: 1px;
+  background: var(--border);
+  width: 100%;
+}
+
+.pyq-fg-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.pyq-fg-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pyq-check-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 3px 4px;
+  border-radius: 5px;
+}
+.pyq-check-label:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.pyq-check-label input[type="checkbox"] {
+  accent-color: #2cbb5d;
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}

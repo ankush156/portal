@@ -1,18 +1,9 @@
-/**
- * Redesigned Previous Year Papers Frontend Logic
- * Single-screen explorer with Exam tabs, Full/Sectional mode, Year/Tier/Status/Search filters,
- * Light/Dark mode sync, and real user summary stats.
- */
-
 const pyqState = {
   meta: {},
   currentOrg: "SSC",
   currentExam: "CGL",
   currentMode: "full", // "full" | "sectional"
   currentSection: null,
-  selectedYear: "All",
-  selectedTier: "All",
-  selectedStatus: "All",
   searchQuery: "",
   sectionsList: [],
   tests: [],
@@ -43,25 +34,11 @@ if (pyqThemeToggle) {
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
-  await Promise.all([loadSummary(), loadMetadata()]);
+  await loadMetadata();
   renderExamTabs();
-  populateYearSelect();
+  populateYearCheckboxes();
   await fetchTests();
 });
-
-async function loadSummary() {
-  try {
-    const res = await fetch("/api/pyq/summary");
-    if (!res.ok) return;
-    const data = await res.json();
-    document.getElementById("pyq-stat-total").textContent = data.total_papers ?? 0;
-    document.getElementById("pyq-stat-attempted").textContent = data.papers_attempted ?? 0;
-    document.getElementById("pyq-stat-avg").textContent =
-      data.papers_attempted > 0 ? data.avg_score : "-";
-  } catch (err) {
-    console.error("Failed to load PYQ summary", err);
-  }
-}
 
 async function loadMetadata() {
   try {
@@ -92,11 +69,8 @@ function renderExamTabs() {
     btn.innerHTML = `${pyqState.currentOrg} ${exam} <span class="pyq-count-chip">${info.total_tests}</span>`;
     btn.addEventListener("click", async () => {
       pyqState.currentExam = exam;
-      pyqState.selectedYear = "All";
-      pyqState.selectedTier = "All";
-      document.getElementById("pyq-tier-select").value = "All";
       renderExamTabs();
-      populateYearSelect();
+      populateYearCheckboxes();
       if (pyqState.currentMode === "sectional") {
         await loadSections();
       }
@@ -106,31 +80,25 @@ function renderExamTabs() {
   });
 }
 
-function populateYearSelect() {
-  const yearSel = document.getElementById("pyq-year-select");
+function populateYearCheckboxes() {
+  const yearContainer = document.getElementById("pyq-year-checks");
   const orgData = pyqState.meta[pyqState.currentOrg] || {};
   const examInfo = orgData[pyqState.currentExam] || { years: [] };
-
-  yearSel.innerHTML = "";
   const years = examInfo.years || [];
-  if (years.length > 0 && pyqState.selectedYear === "All") {
-    // Default to latest year for fast loading
-    pyqState.selectedYear = String(years[0]);
-  }
 
-  years.forEach((yr) => {
-    const opt = document.createElement("option");
-    opt.value = String(yr);
-    opt.textContent = `Year: ${yr}`;
-    if (String(yr) === pyqState.selectedYear) opt.selected = true;
-    yearSel.appendChild(opt);
+  yearContainer.innerHTML = years
+    .map(
+      (yr) => `
+      <label class="pyq-check-label">
+        <input type="checkbox" value="${yr}" /> ${yr}
+      </label>
+    `
+    )
+    .join("");
+
+  yearContainer.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+    cb.addEventListener("change", renderList);
   });
-
-  const allOpt = document.createElement("option");
-  allOpt.value = "All";
-  allOpt.textContent = "All Years";
-  if (pyqState.selectedYear === "All") allOpt.selected = true;
-  yearSel.appendChild(allOpt);
 }
 
 async function loadSections() {
@@ -175,14 +143,12 @@ async function loadSections() {
 
 async function fetchTests() {
   const listEl = document.getElementById("pyq-list");
-  listEl.innerHTML = "<div style='font-size:13px;color:var(--muted);padding:14px 0;'>Loading papers...</div>";
+  listEl.innerHTML = "<div class='pyq-row' style='color:var(--muted);'>Loading papers...</div>";
 
   const params = new URLSearchParams({
     org: pyqState.currentOrg,
     exam: pyqState.currentExam,
   });
-  if (pyqState.selectedYear !== "All") params.set("year", pyqState.selectedYear);
-  if (pyqState.selectedTier !== "All") params.set("tier", pyqState.selectedTier);
   if (pyqState.currentMode === "sectional" && pyqState.currentSection) {
     params.set("section", pyqState.currentSection);
   }
@@ -195,24 +161,32 @@ async function fetchTests() {
     renderList();
   } catch (err) {
     console.error(err);
-    listEl.innerHTML = "<div style='font-size:13px;color:#ff375f;padding:14px 0;'>Failed to load papers.</div>";
+    listEl.innerHTML = "<div class='pyq-row' style='color:#ff375f;'>Failed to load papers.</div>";
   }
 }
 
 function renderList() {
   const listEl = document.getElementById("pyq-list");
+  const checkedTiers = Array.from(document.querySelectorAll("#pyq-tier-checks input:checked")).map((i) => Number(i.value));
+  const checkedStatus = Array.from(document.querySelectorAll("#pyq-status-checks input:checked")).map((i) => i.value);
+  const checkedYears = Array.from(document.querySelectorAll("#pyq-year-checks input:checked")).map((i) => Number(i.value));
   const q = pyqState.searchQuery.trim().toLowerCase();
 
   const filtered = pyqState.tests.filter((t) => {
-    if (pyqState.selectedStatus === "Attempted" && t.status !== "completed") return false;
-    if (pyqState.selectedStatus === "Unattempted" && t.status === "completed") return false;
+    if (checkedTiers.length && !checkedTiers.includes(Number(t.tier))) return false;
+    if (checkedYears.length && !checkedYears.includes(Number(t.year))) return false;
+    if (checkedStatus.length === 1) {
+      const isAttempted = t.status === "completed";
+      if (checkedStatus[0] === "Attempted" && !isAttempted) return false;
+      if (checkedStatus[0] === "Unattempted" && isAttempted) return false;
+    }
     if (q && !t.name.toLowerCase().includes(q)) return false;
     return true;
   });
 
   if (filtered.length === 0) {
     listEl.innerHTML =
-      "<div style='font-size:13px;color:var(--muted);padding:16px 0;'>No papers match the selected filters.</div>";
+      "<div class='pyq-row' style='color:var(--muted);'>No papers match the selected filters.</div>";
     return;
   }
 
@@ -277,19 +251,8 @@ document.querySelectorAll("#pyq-mode-pills .seg-pill").forEach((btn) => {
   });
 });
 
-document.getElementById("pyq-year-select").addEventListener("change", (e) => {
-  pyqState.selectedYear = e.target.value;
-  fetchTests();
-});
-
-document.getElementById("pyq-tier-select").addEventListener("change", (e) => {
-  pyqState.selectedTier = e.target.value;
-  fetchTests();
-});
-
-document.getElementById("pyq-status-select").addEventListener("change", (e) => {
-  pyqState.selectedStatus = e.target.value;
-  renderList();
+document.querySelectorAll("#pyq-tier-checks input, #pyq-status-checks input").forEach((cb) => {
+  cb.addEventListener("change", renderList);
 });
 
 document.getElementById("pyq-search-input").addEventListener("input", (e) => {
