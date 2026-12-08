@@ -11,9 +11,10 @@ GET /api/tests/{test_id} — returns the question set for an existing
     reading from sessionStorage.
 """
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from typing import Optional
 
+from auth import get_current_user
 from database.database import get_db_connection
 from database.question_bank import get_random_questions
 from database.tests import (
@@ -32,7 +33,7 @@ router = APIRouter(prefix="/api", tags=["tests"])
 
 
 @router.post("/generate-test", response_model=GenerateTestResponse)
-def generate_test(payload: GenerateTestRequest):
+def generate_test(payload: GenerateTestRequest, current_user: dict = Depends(get_current_user)):
     """
     Generates a test from the most specific hierarchy level provided,
     capped at question_count (or fewer if the pool is smaller).
@@ -56,6 +57,7 @@ def generate_test(payload: GenerateTestRequest):
             source=payload.source,
             history=payload.history,
             popularity=payload.popularity,
+            user_id=current_user["user_id"],
         )
 
         test_id = create_test(
@@ -83,7 +85,7 @@ def generate_test(payload: GenerateTestRequest):
 
 
 @router.get("/tests/{test_id}", response_model=GetTestResponse)
-def get_test(test_id: str, section: Optional[str] = None):
+def get_test(test_id: str, section: Optional[str] = None, current_user: dict = Depends(get_current_user)):
     """
     Returns the question set for an existing test plus next_attempt_no.
 
@@ -93,7 +95,7 @@ def get_test(test_id: str, section: Optional[str] = None):
     """
 
     with get_db_connection() as conn:
-        questions = get_test_questions(conn, test_id)
+        questions = get_test_questions(conn, test_id, user_id=current_user["user_id"])
 
         if not questions:
             # Check if this is a Previous Year Paper (PYQ test)
@@ -163,7 +165,7 @@ def get_test(test_id: str, section: Optional[str] = None):
                 detail=f"Test '{test_id}' not found.",
             )
 
-        attempt_count = get_attempt_count(conn, test_id, user_id=1)
+        attempt_count = get_attempt_count(conn, test_id, user_id=current_user["user_id"])
         
         cursor = conn.cursor(dictionary=True)
         cursor.execute(
@@ -209,7 +211,7 @@ def get_test(test_id: str, section: Optional[str] = None):
 
 
 @router.get("/tests/{test_id}/attempts", response_model=GetAttemptHistoryResponse)
-def get_test_attempt_history(test_id: str):
+def get_test_attempt_history(test_id: str, current_user: dict = Depends(get_current_user)):
     """
     Returns the full attempt history for a test (newest first).
     Used by the analysis page to populate the history dropdown.
@@ -218,7 +220,7 @@ def get_test_attempt_history(test_id: str):
     """
 
     with get_db_connection() as conn:
-        rows = get_test_attempts_history(conn, test_id, user_id=1)
+        rows = get_test_attempts_history(conn, test_id, user_id=current_user["user_id"])
 
     if not rows:
         # A test with zero attempts is valid (just started); return empty list

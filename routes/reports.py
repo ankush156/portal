@@ -1,4 +1,5 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
+from auth import get_current_user
 from database.database import get_db_connection
 from database.reports import insert_report, get_all_reports, mark_report_solved
 from schemas.reports import SubmitReportRequest, ReportResponse
@@ -7,16 +8,15 @@ from typing import List, Optional
 router = APIRouter(prefix="/api", tags=["reports"])
 
 @router.post("/reports")
-def submit_report(payload: SubmitReportRequest):
+def submit_report(payload: SubmitReportRequest, current_user: dict = Depends(get_current_user)):
     """
     Submit a new question report.
     """
     with get_db_connection() as conn:
-        # hardcoded user_id=1 for now as everywhere else
         report_id = insert_report(
             conn, 
             question_id=payload.question_id, 
-            user_id=1, 
+            user_id=current_user["user_id"], 
             reason=payload.reason, 
             comments=payload.comments
         )

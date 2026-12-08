@@ -2,6 +2,8 @@
 Read access for pulling questions for the Revision feature.
 """
 
+from database.database import is_postgres
+
 _FILTER_COLUMNS_BY_SPECIFICITY = [
     "sub_topic_id",
     "topic_id",
@@ -69,6 +71,12 @@ def get_revision_questions(
             
         params.append(limit)
 
+        min_expr = (
+            "MIN(taa.is_correct::int)"
+            if is_postgres(conn)
+            else "MIN(CAST(taa.is_correct AS UNSIGNED))"
+        )
+
         query = f"""
             SELECT
                 q.question_id,
@@ -90,7 +98,7 @@ def get_revision_questions(
                 q.source,
                 q.asked_in,
                 q.score,
-                MIN(CAST(taa.is_correct AS UNSIGNED)) as min_correct
+                {min_expr} as min_correct
             FROM test_attempts ta
             JOIN test_attempt_answers taa ON ta.attempt_id = taa.attempt_id
             JOIN questions q ON q.question_id = taa.question_id

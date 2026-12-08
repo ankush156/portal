@@ -24,7 +24,7 @@ def create_practice_session(
     finally:
         cursor.close()
 
-def get_more_practice_questions(conn, session_id, limit=25):
+def get_more_practice_questions(conn, session_id, limit=25, user_id=1):
     """
     Fetches random questions matching the session's hierarchy that 
     have NOT been added to this session yet.
@@ -32,8 +32,8 @@ def get_more_practice_questions(conn, session_id, limit=25):
     cursor = conn.cursor(dictionary=True)
     try:
         cursor.execute(
-            "SELECT subject_id, sub_subject_id, topic_id, sub_topic_id FROM practice_sessions WHERE session_id = %s",
-            (session_id,)
+            "SELECT user_id, subject_id, sub_subject_id, topic_id, sub_topic_id FROM practice_sessions WHERE session_id = %s AND user_id = %s",
+            (session_id, user_id)
         )
         session = cursor.fetchone()
         if not session:
@@ -77,7 +77,7 @@ def get_more_practice_questions(conn, session_id, limit=25):
                 q.asked_in,
                 (rq.report_id IS NOT NULL) AS is_reported
             FROM questions q
-            LEFT JOIN reported_questions rq ON q.question_id = rq.question_id AND rq.user_id = 1 AND rq.status = 'pending'
+            LEFT JOIN reported_questions rq ON q.question_id = rq.question_id AND rq.user_id = %s AND rq.status = 'pending'
             WHERE q.{filter_column} = %s
             AND q.is_active = TRUE
             AND q.question_id NOT IN (
@@ -86,7 +86,7 @@ def get_more_practice_questions(conn, session_id, limit=25):
             ORDER BY {rand_fn}
             LIMIT %s
         """
-        cursor.execute(query, (filter_value, session_id, limit))
+        cursor.execute(query, (user_id, filter_value, session_id, limit))
         questions = cursor.fetchall()
 
         if questions:
@@ -171,7 +171,7 @@ def get_practice_sessions_history(conn, user_id):
     finally:
         cursor.close()
 
-def get_practice_session_details(conn, session_id):
+def get_practice_session_details(conn, session_id, user_id=1):
     """
     Returns the questions and user answers for a completed practice session.
     Returns None if the session_id doesn't exist (so the route can raise 404).
@@ -179,10 +179,10 @@ def get_practice_session_details(conn, session_id):
     """
     cursor = conn.cursor(dictionary=True)
     try:
-        # Check session existence first so we can distinguish 404 from empty
+        # Check session existence and ownership
         cursor.execute(
-            "SELECT 1 FROM practice_sessions WHERE session_id = %s",
-            (session_id,)
+            "SELECT 1 FROM practice_sessions WHERE session_id = %s AND user_id = %s",
+            (session_id, user_id)
         )
         if cursor.fetchone() is None:
             return None
@@ -219,11 +219,11 @@ def get_practice_session_details(conn, session_id):
             FROM practice_session_questions psq
             JOIN questions q ON psq.question_id = q.question_id
             LEFT JOIN practice_answers pa ON psq.session_id = pa.session_id AND q.question_id = pa.question_id
-            LEFT JOIN reported_questions rq ON q.question_id = rq.question_id AND rq.user_id = 1 AND rq.status = 'pending'
+            LEFT JOIN reported_questions rq ON q.question_id = rq.question_id AND rq.user_id = %s AND rq.status = 'pending'
             WHERE psq.session_id = %s
             ORDER BY psq.added_at ASC
         """
-        cursor.execute(query, (session_id,))
+        cursor.execute(query, (user_id, session_id))
         questions = cursor.fetchall()
         for q in questions:
             if not q.get("is_active", True):

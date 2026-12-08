@@ -38,6 +38,7 @@ def get_random_questions(
     source=None,
     history=None,
     popularity=None,
+    user_id=1,
 ):
     """
     Returns up to `limit` random questions matching the most
@@ -94,16 +95,19 @@ def get_random_questions(
 
     if history == "unattempted":
         where_clauses.append(
-            "question_id NOT IN (SELECT question_id FROM test_attempt_answers)"
+            "question_id NOT IN (SELECT taa.question_id FROM test_attempt_answers taa JOIN test_attempts ta ON taa.attempt_id = ta.attempt_id WHERE ta.user_id = %s)"
         )
+        params.append(user_id)
     elif history == "mistakes":
         where_clauses.append(
-            "question_id IN (SELECT question_id FROM test_attempt_answers WHERE is_correct IS FALSE)"
+            "question_id IN (SELECT taa.question_id FROM test_attempt_answers taa JOIN test_attempts ta ON taa.attempt_id = ta.attempt_id WHERE ta.user_id = %s AND taa.is_correct IS FALSE)"
         )
+        params.append(user_id)
     elif history == "watch_out":
         where_clauses.append(
-            "question_id IN (SELECT question_id FROM test_attempt_answers WHERE is_watch_out IS TRUE)"
+            "question_id IN (SELECT taa.question_id FROM test_attempt_answers taa JOIN test_attempts ta ON taa.attempt_id = ta.attempt_id WHERE ta.user_id = %s AND taa.is_watch_out IS TRUE)"
         )
+        params.append(user_id)
 
     rand_fn = "RANDOM()" if is_postgres(conn) else "RAND()"
     order_clause = rand_fn

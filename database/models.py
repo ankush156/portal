@@ -428,6 +428,10 @@ def create_tables():
 
         # Safely add custom_mock_test_id column to the tests table
         _safe_add_column_to_table(cursor, conn, "tests", "custom_mock_test_id", "CHAR(36) NULL")
+        _safe_add_column_to_table(cursor, conn, "users", "email", "VARCHAR(255) NULL")
+        _safe_add_column_to_table(cursor, conn, "users", "supabase_uid", "VARCHAR(64) NULL")
+        _safe_add_column_to_table(cursor, conn, "users", "avatar_url", "TEXT NULL")
+        _safe_add_column_to_table(cursor, conn, "mock_tests", "user_id", "INT NOT NULL DEFAULT 1")
 
         cursor.close()
         conn.commit()
@@ -568,13 +572,20 @@ def _create_tables_postgres(cursor):
             user_id SERIAL PRIMARY KEY,
             username VARCHAR(100) NOT NULL UNIQUE,
             name VARCHAR(255) NOT NULL,
+            email VARCHAR(255) UNIQUE NULL,
+            supabase_uid VARCHAR(64) UNIQUE NULL,
+            avatar_url TEXT NULL,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
     """)
+    cursor.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS email VARCHAR(255) UNIQUE NULL")
+    cursor.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS supabase_uid VARCHAR(64) UNIQUE NULL")
+    cursor.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar_url TEXT NULL")
 
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS mock_tests (
             mock_test_id CHAR(36) PRIMARY KEY,
+            user_id INT NOT NULL DEFAULT 1 REFERENCES users(user_id),
             mock_name VARCHAR(500) NOT NULL,
             category VARCHAR(255) NOT NULL,
             subject_id INT NOT NULL REFERENCES subjects(subject_id),
@@ -583,6 +594,7 @@ def _create_tables_postgres(cursor):
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
     """)
+    cursor.execute("ALTER TABLE mock_tests ADD COLUMN IF NOT EXISTS user_id INT NOT NULL DEFAULT 1 REFERENCES users(user_id)")
 
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS mock_test_questions (

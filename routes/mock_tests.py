@@ -6,11 +6,12 @@ POST /api/mock-tests          — ingest a JSON payload to create a new mock tes
 POST /api/mock-tests/{id}/start — create a test session from a mock test, return test_id
 """
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 from typing import Any
 import json
 
+from auth import get_current_user
 from database.database import get_db_connection
 from database.mock_tests import (
     get_all_mock_tests,
@@ -36,12 +37,12 @@ router = APIRouter(prefix="/api", tags=["mock-tests"])
 
 
 @router.get("/mock-tests")
-def list_mock_tests():
+def list_mock_tests(current_user: dict = Depends(get_current_user)):
     """
-    Returns all mock tests with subject name and attempt count.
+    Returns all mock tests owned by the current user with subject name and attempt count.
     """
     with get_db_connection() as conn:
-        tests = get_all_mock_tests(conn)
+        tests = get_all_mock_tests(conn, user_id=current_user["user_id"])
 
     # Filter out None before sorting to prevent TypeError in Python 3
     categories = sorted(set(t["category"] for t in tests if t["category"]))
@@ -70,7 +71,7 @@ class IngestMockTestRequest(BaseModel):
 
 
 @router.post("/mock-tests")
-def ingest_mock_test(payload: IngestMockTestRequest):
+def ingest_mock_test(payload: IngestMockTestRequest, current_user: dict = Depends(get_current_user)):
     """
     Ingests a mock test from a JSON payload (pasted from textarea).
     1. Parses subject/category/name from the JSON.
@@ -172,6 +173,7 @@ def ingest_mock_test(payload: IngestMockTestRequest):
             category=data["category"],
             subject_id=subject_id,
             total_questions=len(question_ids),
+            user_id=current_user["user_id"],
         )
 
         # 4. Link questions in order
@@ -187,28 +189,28 @@ def ingest_mock_test(payload: IngestMockTestRequest):
 
 
 @router.delete("/mock-tests/{mock_test_id}")
-def delete_mock_test_route(mock_test_id: str):
+def delete_mock_test_route(mock_test_id: str, current_user: dict = Depends(get_current_user)):
     """
-    Smart delete a mock test.
-    - No attempts → hard delete (removes mock, links, and test sessions).
-    - Has attempts → soft delete (sets is_active=FALSE to preserve history).
-    Questions in the questions table are always preserved.
+    Smart delete a mock test owned by the current user.
     """
     with get_db_connection() as conn:
-        was_soft = delete_mock_test(conn, mock_test_id)
+        was_soft = delete_mock_test(conn, mock_test_id, user_id=current_user["user_id"])
+        if was_soft is None:
+            raise HTTPException(status_code=404, detail="Mock test not found.")
         conn.commit()
 
     return {"success": True, "soft_deleted": was_soft}
 
 
 @router.post("/mock-tests/{mock_test_id}/start")
-def start_mock_test(mock_test_id: str):
+def start_mock_test(mock_test_id: str, current_user: dict = Depends(get_current_user)):
     """
     Creates a standard test session from a mock test.
     Returns test_id so the frontend can redirect to /tests/{test_id}.
     """
+    uid = current_user["user_id"]
     with get_db_connection() as conn:
-        question_ids = get_mock_test_question_ids(conn, mock_test_id)
+        question_ids = get_mock_test_question_ids(conn, mock_test_id, user_id=uid)
 
         if not question_ids:
             raise HTTPException(status_code=404, detail="Mock test not found.")
@@ -238,7 +240,7 @@ def start_mock_test(mock_test_id: str):
 
         # Count how many times this mock test has been attempted so far
         # so the frontend can show the correct attempt number (not always 1).
-        prior_attempts = get_test_attempts_history(conn, test_id, user_id=1)
+        prior_attempts = get_test_attempts_history(conn, test_id, user_id=uid)
         next_attempt_no = len(prior_attempts) + 1
 
         conn.commit()

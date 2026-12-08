@@ -2,8 +2,9 @@
 Backend routes for Previous Year Question (PYQ) tests and questions.
 """
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 from typing import Optional, List, Dict, Any
+from auth import get_current_user
 from database.database import get_db_connection
 
 router = APIRouter(prefix="/api/pyq", tags=["pyq"])
@@ -137,11 +138,12 @@ def get_pyq_tests(
     tier: Optional[int] = None,
     year: Optional[int] = None,
     section: Optional[str] = None,
-    user_id: int = 1
+    current_user: dict = Depends(get_current_user),
 ):
     """
     Returns filtered tests along with user attempt status.
     """
+    user_id = current_user["user_id"]
     conditions = ["1=1"]
     params: List[Any] = []
 

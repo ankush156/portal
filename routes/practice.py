@@ -1,4 +1,5 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
+from auth import get_current_user
 from database.database import get_db_connection
 from database.practice import (
     create_practice_session, 
@@ -21,17 +22,18 @@ from schemas.practice import (
 router = APIRouter(prefix="/api/practice", tags=["practice"])
 
 @router.post("/generate", response_model=GeneratePracticeResponse)
-def generate_practice(payload: GeneratePracticeRequest):
+def generate_practice(payload: GeneratePracticeRequest, current_user: dict = Depends(get_current_user)):
+    uid = current_user["user_id"]
     with get_db_connection() as conn:
         session_id = create_practice_session(
             conn,
-            user_id=1,
+            user_id=uid,
             subject_id=payload.subject_id,
             sub_subject_id=payload.sub_subject_id,
             topic_id=payload.topic_id,
             sub_topic_id=payload.sub_topic_id,
         )
-        questions = get_more_practice_questions(conn, session_id, limit=25)
+        questions = get_more_practice_questions(conn, session_id, limit=25, user_id=uid)
 
         conn.commit()
 
@@ -41,9 +43,9 @@ def generate_practice(payload: GeneratePracticeRequest):
     )
 
 @router.post("/generate-more", response_model=GenerateMorePracticeResponse)
-def generate_more_practice(payload: GenerateMorePracticeRequest):
+def generate_more_practice(payload: GenerateMorePracticeRequest, current_user: dict = Depends(get_current_user)):
     with get_db_connection() as conn:
-        questions = get_more_practice_questions(conn, payload.session_id, limit=25)
+        questions = get_more_practice_questions(conn, payload.session_id, limit=25, user_id=current_user["user_id"])
         conn.commit()
 
     return GenerateMorePracticeResponse(
@@ -52,7 +54,7 @@ def generate_more_practice(payload: GenerateMorePracticeRequest):
     )
 
 @router.post("/submit", response_model=SubmitPracticeResponse)
-def submit_practice(payload: SubmitPracticeRequest):
+def submit_practice(payload: SubmitPracticeRequest, current_user: dict = Depends(get_current_user)):
     with get_db_connection() as conn:
         save_practice_answers(conn, payload.session_id, payload.answers)
 
@@ -61,9 +63,9 @@ def submit_practice(payload: SubmitPracticeRequest):
     return SubmitPracticeResponse(success=True)
 
 @router.get("/sessions", response_model=PracticeHistoryResponse)
-def get_practice_sessions():
+def get_practice_sessions(current_user: dict = Depends(get_current_user)):
     with get_db_connection() as conn:
-        sessions = get_practice_sessions_history(conn, user_id=1)
+        sessions = get_practice_sessions_history(conn, user_id=current_user["user_id"])
         
         # Convert datetime to string
         formatted_sessions = []
@@ -75,9 +77,9 @@ def get_practice_sessions():
     return PracticeHistoryResponse(sessions=formatted_sessions)
 
 @router.get("/session/{session_id}", response_model=PracticeSessionDetailsResponse)
-def get_practice_session(session_id: str):
+def get_practice_session(session_id: str, current_user: dict = Depends(get_current_user)):
     with get_db_connection() as conn:
-        questions = get_practice_session_details(conn, session_id)
+        questions = get_practice_session_details(conn, session_id, user_id=current_user["user_id"])
 
     if questions is None:
         raise HTTPException(status_code=404, detail=f"Practice session '{session_id}' not found.")

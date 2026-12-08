@@ -10,8 +10,9 @@ GET /api/bookmarks — returns all bookmarks for a user. Called on test
     question in the current test.
 """
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
 
+from auth import get_current_user
 from database.database import get_db_connection
 from database.bookmarks import toggle_bookmark, get_bookmarks, get_bookmarked_questions
 from schemas.bookmarks import (
@@ -28,7 +29,7 @@ router = APIRouter(prefix="/api", tags=["bookmarks"])
 
 
 @router.post("/bookmarks/toggle", response_model=BookmarkToggleResponse)
-def toggle(payload: BookmarkToggleRequest):
+def toggle(payload: BookmarkToggleRequest, current_user: dict = Depends(get_current_user)):
     """
     Idempotent toggle — calling it twice returns the question to its
     original state. The frontend uses the returned `bookmarked` flag
@@ -36,7 +37,7 @@ def toggle(payload: BookmarkToggleRequest):
     """
 
     with get_db_connection() as conn:
-        bookmarked = toggle_bookmark(conn, payload.user_id, payload.question_id, payload.test_id)
+        bookmarked = toggle_bookmark(conn, current_user["user_id"], payload.question_id, payload.test_id)
         conn.commit()
 
     return BookmarkToggleResponse(
@@ -46,15 +47,13 @@ def toggle(payload: BookmarkToggleRequest):
 
 
 @router.get("/bookmarks", response_model=BookmarksListResponse)
-def list_bookmarks(user_id: int = 1):
+def list_bookmarks(current_user: dict = Depends(get_current_user)):
     """
-    Returns all bookmarks for the given user (defaults to user 1).
-    The test page calls this on load to know which questions are
-    already bookmarked before the user interacts with any button.
+    Returns all bookmarks for the currently logged-in user.
     """
 
     with get_db_connection() as conn:
-        rows = get_bookmarks(conn, user_id)
+        rows = get_bookmarks(conn, current_user["user_id"])
 
     return BookmarksListResponse(
         bookmarks=[
@@ -68,13 +67,13 @@ def list_bookmarks(user_id: int = 1):
 
 
 @router.get("/user/bookmarked-questions", response_model=List[QuestionOut])
-def list_bookmarked_questions(user_id: int = 1):
+def list_bookmarked_questions(current_user: dict = Depends(get_current_user)):
     """
-    Returns full question details for all bookmarked questions for a user.
+    Returns full question details for all bookmarked questions for the current user.
     """
 
     with get_db_connection() as conn:
-        rows = get_bookmarked_questions(conn, user_id)
+        rows = get_bookmarked_questions(conn, current_user["user_id"])
 
     return [QuestionOut(**row) for row in rows]
 

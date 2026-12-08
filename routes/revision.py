@@ -1,4 +1,5 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
+from auth import get_current_user
 from database.database import get_db_connection
 from database.revision import get_revision_questions
 from database.tests import create_test, insert_test_questions
@@ -8,11 +9,11 @@ from schemas.tests import GenerateTestResponse
 router = APIRouter(prefix="/api", tags=["revision"])
 
 @router.post("/generate-revision-test", response_model=GenerateTestResponse)
-def generate_revision_test(payload: GenerateRevisionRequest):
+def generate_revision_test(payload: GenerateRevisionRequest, current_user: dict = Depends(get_current_user)):
     with get_db_connection() as conn:
         questions = get_revision_questions(
             conn,
-            user_id=1,
+            user_id=current_user["user_id"],
             start_date=payload.start_date,
             end_date=payload.end_date,
             subject_id=payload.subject_id,
@@ -54,11 +55,11 @@ def generate_revision_test(payload: GenerateRevisionRequest):
     )
 
 @router.post("/generate-revision-questions", response_model=GenerateRevisionQuestionsResponse)
-def generate_revision_questions_endpoint(payload: GenerateRevisionRequest):
+def generate_revision_questions_endpoint(payload: GenerateRevisionRequest, current_user: dict = Depends(get_current_user)):
     with get_db_connection() as conn:
         questions = get_revision_questions(
             conn,
-            user_id=1,
+            user_id=current_user["user_id"],
             start_date=payload.start_date,
             end_date=payload.end_date,
             subject_id=payload.subject_id,

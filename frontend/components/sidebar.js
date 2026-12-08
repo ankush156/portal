@@ -44,12 +44,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
     <div class="sidebar-spacer"></div>
 
+    <div id="sidebar-user-card" style="padding: 10px 14px; margin: 0 10px 8px; border-radius: 10px; background: rgba(46, 189, 102, 0.08); display: none;">
+      <div id="sidebar-user-name" style="font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"></div>
+      <div id="sidebar-user-email" style="font-size: 11px; opacity: 0.72; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"></div>
+    </div>
+
     <nav class="sidebar-nav bottom-nav">
       <a href="#" class="nav-item">
         <span class="nav-icon">&#9881;</span> Settings
       </a>
       <a href="#" class="nav-item">
         <span class="nav-icon">&#63;</span> Support
+      </a>
+      <a href="#" id="sidebar-logout-btn" class="nav-item" style="color: #e11d48;">
+        <span class="nav-icon">&#8618;</span> Logout
       </a>
     </nav>
   `;
@@ -59,11 +67,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // Set active class based on current path
   const currentPath = window.location.pathname;
   const navItems = sidebarContainer.querySelectorAll('.nav-item');
-  
+
   navItems.forEach(item => {
-    // Remove any pre-existing active class
     item.classList.remove('active');
-    
     const itemPath = item.getAttribute('data-path');
     if (itemPath) {
       if (itemPath === '/' && currentPath === '/') {
@@ -73,4 +79,46 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
   });
+
+  // Load current user info
+  fetch('/api/auth/me')
+    .then(res => {
+      if (res.status === 401) {
+        window.location.href = '/login';
+        return null;
+      }
+      return res.ok ? res.json() : null;
+    })
+    .then(data => {
+      if (!data?.user) return;
+      const card = document.getElementById('sidebar-user-card');
+      const nameEl = document.getElementById('sidebar-user-name');
+      const emailEl = document.getElementById('sidebar-user-email');
+      if (card && nameEl && emailEl) {
+        nameEl.textContent = data.user.name || 'User';
+        emailEl.textContent = data.user.email || '';
+        card.style.display = 'block';
+      }
+    })
+    .catch(() => {});
+
+  // Logout handler
+  const logoutBtn = document.getElementById('sidebar-logout-btn');
+  if (logoutBtn) {
+    logoutBtn.addEventListener('click', async (e) => {
+      e.preventDefault();
+      try {
+        await fetch('/api/auth/logout', { method: 'POST' });
+      } catch (_) {}
+      // Clear any Supabase client tokens in localStorage so /login doesn't auto-bounce
+      try {
+        Object.keys(localStorage).forEach((k) => {
+          if (k.startsWith('sb-') && k.endsWith('-auth-token')) {
+            localStorage.removeItem(k);
+          }
+        });
+      } catch (_) {}
+      window.location.href = '/login';
+    });
+  }
 });

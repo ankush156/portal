@@ -4,10 +4,10 @@ Database functions for the mock_tests feature.
 import uuid
 
 
-def get_all_mock_tests(conn):
+def get_all_mock_tests(conn, user_id=1):
     """
-    Returns a summary list of all active mock tests, including the subject name,
-    attempt count, and the latest attempt_id (for Analysis button).
+    Returns a summary list of all active mock tests owned by `user_id`,
+    including the subject name, attempt count, and latest attempt_id.
     """
     cursor = conn.cursor(dictionary=True)
     try:
@@ -24,7 +24,7 @@ def get_all_mock_tests(conn):
                     SELECT ta2.attempt_id
                     FROM test_attempts ta2
                     JOIN tests t2 ON t2.test_id = ta2.test_id
-                    WHERE t2.mock_test_id = mt.mock_test_id AND ta2.user_id = 1
+                    WHERE t2.mock_test_id = mt.mock_test_id AND ta2.user_id = %s
                     ORDER BY ta2.started_at DESC
                     LIMIT 1
                 ) AS latest_attempt_id,
@@ -32,52 +32,62 @@ def get_all_mock_tests(conn):
                     SELECT t2.test_id
                     FROM tests t2
                     JOIN test_attempts ta2 ON t2.test_id = ta2.test_id
-                    WHERE t2.mock_test_id = mt.mock_test_id AND ta2.user_id = 1
+                    WHERE t2.mock_test_id = mt.mock_test_id AND ta2.user_id = %s
                     ORDER BY ta2.started_at DESC
                     LIMIT 1
                 ) AS latest_test_id
             FROM mock_tests mt
             JOIN subjects s ON mt.subject_id = s.subject_id
             LEFT JOIN tests t ON t.mock_test_id = mt.mock_test_id
-            LEFT JOIN test_attempts ta ON ta.test_id = t.test_id AND ta.user_id = 1
-            WHERE mt.is_active = TRUE
+            LEFT JOIN test_attempts ta ON ta.test_id = t.test_id AND ta.user_id = %s
+            WHERE mt.is_active = TRUE AND mt.user_id = %s
             GROUP BY mt.mock_test_id, mt.mock_name, mt.category,
                      mt.total_questions, mt.created_at, s.name
             ORDER BY mt.created_at DESC
-        """)
+        """, (user_id, user_id, user_id, user_id))
         return cursor.fetchall()
     finally:
         cursor.close()
 
 
-def get_mock_test_question_ids(conn, mock_test_id):
+def get_mock_test_question_ids(conn, mock_test_id, user_id=None):
     """
     Returns ordered list of question_ids for a given mock test.
+    When user_id is provided, verifies ownership.
     """
     cursor = conn.cursor()
     try:
-        cursor.execute("""
-            SELECT question_id
-            FROM mock_test_questions
-            WHERE mock_test_id = %s
-            ORDER BY sequence
-        """, (mock_test_id,))
+        if user_id is not None:
+            cursor.execute("""
+                SELECT mtq.question_id
+                FROM mock_test_questions mtq
+                JOIN mock_tests mt ON mtq.mock_test_id = mt.mock_test_id
+                WHERE mtq.mock_test_id = %s AND mt.user_id = %s
+                ORDER BY mtq.sequence
+            """, (mock_test_id, user_id))
+        else:
+            cursor.execute("""
+                SELECT question_id
+                FROM mock_test_questions
+                WHERE mock_test_id = %s
+                ORDER BY sequence
+            """, (mock_test_id,))
         return [row[0] for row in cursor.fetchall()]
     finally:
         cursor.close()
 
 
-def insert_mock_test(conn, mock_name, category, subject_id, total_questions):
+def insert_mock_test(conn, mock_name, category, subject_id, total_questions, user_id=1):
     """
-    Inserts a mock test record and returns its mock_test_id.
+    Inserts a mock test record owned by `user_id` and returns its mock_test_id.
     """
     mock_test_id = str(uuid.uuid4())
     cursor = conn.cursor()
     try:
         cursor.execute("""
-            INSERT INTO mock_tests (mock_test_id, mock_name, category, subject_id, total_questions)
-            VALUES (%s, %s, %s, %s, %s)
-        """, (mock_test_id, mock_name, category, subject_id, total_questions))
+            INSERT INTO mock_tests (mock_test_id, user_id, mock_name, category, subject_id, total_questions)
+            VALUES (%s, %s, %s, %s, %s, %s)
+        """, (mock_test_id, user_id, mock_name, category, subject_id, total_questions))
         return mock_test_id
     finally:
         cursor.close()
@@ -98,15 +108,23 @@ def link_mock_test_questions(conn, mock_test_id, question_ids):
         cursor.close()
 
 
-def delete_mock_test(conn, mock_test_id):
+def delete_mock_test(conn, mock_test_id, user_id=None):
     """
     Smart delete:
-    - If the mock test has no attempts → hard delete (remove all linked data).
-    - If it has attempts → soft delete (set is_active = FALSE to preserve history).
+    - If the mock test has no attempts -> hard delete (remove all linked data).
+    - If it has attempts -> soft delete (set is_active = FALSE to preserve history).
     Questions in the `questions` table are always preserved.
     """
     cursor = conn.cursor()
     try:
+        if user_id is not None:
+            cursor.execute(
+                "SELECT 1 FROM mock_tests WHERE mock_test_id = %s AND user_id = %s",
+                (mock_test_id, user_id),
+            )
+            if not cursor.fetchone():
+                return None
+
         # Check if any attempts exist for this mock test
         cursor.execute("""
             SELECT COUNT(ta.attempt_id)
@@ -128,18 +146,16 @@ def delete_mock_test(conn, mock_test_id):
                 "DELETE FROM mock_test_questions WHERE mock_test_id = %s",
                 (mock_test_id,)
             )
-            # Delete test_questions rows for linked test sessions
             cursor.execute("""
-                DELETE tq FROM test_questions tq
-                JOIN tests t ON tq.test_id = t.test_id
-                WHERE t.mock_test_id = %s
+                DELETE FROM test_questions
+                WHERE test_id IN (
+                    SELECT test_id FROM tests WHERE mock_test_id = %s
+                )
             """, (mock_test_id,))
-            # Delete the test sessions
             cursor.execute(
                 "DELETE FROM tests WHERE mock_test_id = %s",
                 (mock_test_id,)
             )
-            # Delete the mock test itself
             cursor.execute(
                 "DELETE FROM mock_tests WHERE mock_test_id = %s",
                 (mock_test_id,)

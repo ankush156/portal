@@ -77,7 +77,7 @@ def insert_test_questions(conn, test_id, question_ids):
         cursor.close()
 
 
-def get_test_questions(conn, test_id):
+def get_test_questions(conn, test_id, user_id=1):
     """
     Returns the full question rows for a test, joined from the
     test_questions snapshot and the questions table, ordered by
@@ -118,11 +118,11 @@ def get_test_questions(conn, test_id):
                 (rq.report_id IS NOT NULL) AS is_reported
             FROM test_questions tq
             JOIN questions q ON tq.question_id = q.question_id
-            LEFT JOIN reported_questions rq ON q.question_id = rq.question_id AND rq.user_id = 1 AND rq.status = 'pending'
+            LEFT JOIN reported_questions rq ON q.question_id = rq.question_id AND rq.user_id = %s AND rq.status = 'pending'
             WHERE tq.test_id = %s
             ORDER BY tq.sequence
             """,
-            (test_id,),
+            (user_id, test_id),
         )
 
         questions = cursor.fetchall()

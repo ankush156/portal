@@ -15,8 +15,9 @@ PATCH /api/attempts/{attempt_id}/answers/{question_id}/watch-out
       during the post-submit review/analysis screen.
 """
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 
+from auth import get_current_user
 from database.database import get_db_connection
 from database.attempts import (
     insert_attempt,
@@ -41,11 +42,12 @@ router = APIRouter(prefix="/api", tags=["attempts"])
 
 
 @router.post("/attempts", response_model=SubmitAttemptResponse)
-def submit_attempt(payload: SubmitAttemptRequest):
+def submit_attempt(payload: SubmitAttemptRequest, current_user: dict = Depends(get_current_user)):
     """
     Persists a test attempt and all per-question answers.
     Automatically detects PYQ tests and grades against pyq_solutions.
     """
+    uid = current_user["user_id"]
 
     answers = [a.model_dump() for a in payload.answers]
 
@@ -120,7 +122,7 @@ def submit_attempt(payload: SubmitAttemptRequest):
                 ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
             """
             cursor.execute(insert_att_sql, (
-                attempt_id, payload.test_id, 1, sec_filter, payload.time_taken, score,
+                attempt_id, payload.test_id, uid, sec_filter, payload.time_taken, score,
                 correct_count, incorrect_count, unanswered_count,
                 total_q, accuracy, completion_rate
             ))
@@ -137,8 +139,8 @@ def submit_attempt(payload: SubmitAttemptRequest):
                     attempt_id,
                     a["question_id"],
                     a.get("selected_answer"),
-                    1 if a.get("is_correct") else 0,
-                    1 if a.get("was_marked_review") else 0,
+                    bool(a.get("is_correct")),
+                    bool(a.get("was_marked_review")),
                     a.get("time_spent_seconds", 0)
                 ))
 
@@ -170,7 +172,7 @@ def submit_attempt(payload: SubmitAttemptRequest):
         ) = insert_attempt(
             conn,
             test_id=payload.test_id,
-            user_id=1,  # enforced server-side, not taken from client
+            user_id=uid,
             started_at=payload.started_at,
             time_taken=payload.time_taken,
             answers=answers,
@@ -306,14 +308,14 @@ def patch_watch_out(attempt_id: str, question_id: str, payload: WatchOutUpdate):
 
 
 @router.get("/user/attempts", response_model=GetUserAttemptsResponse)
-def get_user_attempts(limit: int = 15, offset: int = 0):
+def get_user_attempts(limit: int = 15, offset: int = 0, current_user: dict = Depends(get_current_user)):
     """
-    Returns attempts across all tests for the current user (hardcoded to user 1 for now).
+    Returns attempts across all tests for the currently logged-in user.
     Supports pagination via limit and offset.
     """
 
     with get_db_connection() as conn:
-        rows = get_all_user_attempts(conn, user_id=1, limit=limit, offset=offset)
+        rows = get_all_user_attempts(conn, user_id=current_user["user_id"], limit=limit, offset=offset)
 
     attempts = [
         UserAttemptItemOut(**row)

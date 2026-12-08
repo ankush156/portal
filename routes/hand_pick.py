@@ -12,10 +12,11 @@ POST   /api/hand-pick/{id}/start-test               — create a graded test ses
 POST   /api/hand-pick/{id}/start-practice           — create a practice session (random order)
 """
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 from typing import Optional
 
+from auth import get_current_user
 from database.database import get_db_connection
 from database.hand_pick import (
     create_custom_mock_test,
@@ -32,8 +33,6 @@ from database.models import get_or_create_subject
 from database.tests import create_test, insert_test_questions
 
 router = APIRouter(prefix="/api/hand-pick", tags=["hand-pick"])
-
-USER_ID = 1  # single-user app (guest)
 
 
 # ── Pydantic models ────────────────────────────────────────────
@@ -58,10 +57,10 @@ class MoveQuestionRequest(BaseModel):
 
 
 @router.get("")
-def list_custom_tests():
+def list_custom_tests(current_user: dict = Depends(get_current_user)):
     """Returns all custom mock tests for the current user."""
     with get_db_connection() as conn:
-        tests = get_all_custom_mock_tests(conn, user_id=USER_ID)
+        tests = get_all_custom_mock_tests(conn, user_id=current_user["user_id"])
 
     result = []
     for t in tests:
@@ -83,7 +82,7 @@ def list_custom_tests():
 
 
 @router.post("")
-def create_custom_test(payload: CreateCustomTestRequest):
+def create_custom_test(payload: CreateCustomTestRequest, current_user: dict = Depends(get_current_user)):
     """Creates a new empty custom mock test."""
     if not payload.name.strip():
         raise HTTPException(status_code=400, detail="Test name cannot be empty.")
@@ -96,7 +95,7 @@ def create_custom_test(payload: CreateCustomTestRequest):
         subject_id = get_or_create_subject(conn, payload.subject.strip())
         custom_mock_test_id = create_custom_mock_test(
             conn,
-            user_id=USER_ID,
+            user_id=current_user["user_id"],
             name=payload.name.strip(),
             category=payload.category.strip(),
             subject_id=subject_id,
@@ -107,10 +106,10 @@ def create_custom_test(payload: CreateCustomTestRequest):
 
 
 @router.get("/{custom_mock_test_id}")
-def get_custom_test(custom_mock_test_id: str):
+def get_custom_test(custom_mock_test_id: str, current_user: dict = Depends(get_current_user)):
     """Returns details and the question list for a specific custom mock test."""
     with get_db_connection() as conn:
-        meta = get_custom_mock_test_by_id(conn, custom_mock_test_id, user_id=USER_ID)
+        meta = get_custom_mock_test_by_id(conn, custom_mock_test_id, user_id=current_user["user_id"])
         if not meta:
             raise HTTPException(status_code=404, detail="Custom test not found.")
 
@@ -127,10 +126,10 @@ def get_custom_test(custom_mock_test_id: str):
 
 
 @router.delete("/{custom_mock_test_id}")
-def delete_custom_test(custom_mock_test_id: str):
+def delete_custom_test(custom_mock_test_id: str, current_user: dict = Depends(get_current_user)):
     """Deletes a custom mock test and all its question links."""
     with get_db_connection() as conn:
-        deleted = delete_custom_mock_test(conn, custom_mock_test_id, user_id=USER_ID)
+        deleted = delete_custom_mock_test(conn, custom_mock_test_id, user_id=current_user["user_id"])
         if not deleted:
             raise HTTPException(status_code=404, detail="Custom test not found.")
         conn.commit()
@@ -138,11 +137,11 @@ def delete_custom_test(custom_mock_test_id: str):
 
 
 @router.post("/{custom_mock_test_id}/add-question")
-def add_question(custom_mock_test_id: str, payload: AddQuestionRequest):
+def add_question(custom_mock_test_id: str, payload: AddQuestionRequest, current_user: dict = Depends(get_current_user)):
     """Adds a question to a custom mock test."""
     with get_db_connection() as conn:
         # Verify test exists and is owned by user
-        meta = get_custom_mock_test_by_id(conn, custom_mock_test_id, user_id=USER_ID)
+        meta = get_custom_mock_test_by_id(conn, custom_mock_test_id, user_id=current_user["user_id"])
         if not meta:
             raise HTTPException(status_code=404, detail="Custom test not found.")
 
@@ -155,10 +154,10 @@ def add_question(custom_mock_test_id: str, payload: AddQuestionRequest):
 
 
 @router.delete("/{custom_mock_test_id}/questions/{question_id}")
-def remove_question(custom_mock_test_id: str, question_id: str):
+def remove_question(custom_mock_test_id: str, question_id: str, current_user: dict = Depends(get_current_user)):
     """Removes a question from a custom mock test."""
     with get_db_connection() as conn:
-        meta = get_custom_mock_test_by_id(conn, custom_mock_test_id, user_id=USER_ID)
+        meta = get_custom_mock_test_by_id(conn, custom_mock_test_id, user_id=current_user["user_id"])
         if not meta:
             raise HTTPException(status_code=404, detail="Custom test not found.")
 
@@ -171,15 +170,16 @@ def remove_question(custom_mock_test_id: str, question_id: str):
 
 
 @router.post("/{custom_mock_test_id}/move-question")
-def move_question(custom_mock_test_id: str, payload: MoveQuestionRequest):
+def move_question(custom_mock_test_id: str, payload: MoveQuestionRequest, current_user: dict = Depends(get_current_user)):
     """Moves a question from this test to another custom test."""
     if custom_mock_test_id == payload.to_custom_mock_test_id:
         raise HTTPException(status_code=400, detail="Source and destination tests are the same.")
 
+    uid = current_user["user_id"]
     with get_db_connection() as conn:
         # Verify both tests exist and are owned by the user
-        from_meta = get_custom_mock_test_by_id(conn, custom_mock_test_id, user_id=USER_ID)
-        to_meta   = get_custom_mock_test_by_id(conn, payload.to_custom_mock_test_id, user_id=USER_ID)
+        from_meta = get_custom_mock_test_by_id(conn, custom_mock_test_id, user_id=uid)
+        to_meta   = get_custom_mock_test_by_id(conn, payload.to_custom_mock_test_id, user_id=uid)
         if not from_meta:
             raise HTTPException(status_code=404, detail="Source custom test not found.")
         if not to_meta:
@@ -199,13 +199,13 @@ def move_question(custom_mock_test_id: str, payload: MoveQuestionRequest):
 
 
 @router.post("/{custom_mock_test_id}/start-test")
-def start_custom_test(custom_mock_test_id: str):
+def start_custom_test(custom_mock_test_id: str, current_user: dict = Depends(get_current_user)):
     """
     Creates a graded test session from a custom mock test (random question order).
     Returns test_id so the frontend can redirect to /tests/{test_id}.
     """
     with get_db_connection() as conn:
-        meta = get_custom_mock_test_by_id(conn, custom_mock_test_id, user_id=USER_ID)
+        meta = get_custom_mock_test_by_id(conn, custom_mock_test_id, user_id=current_user["user_id"])
         if not meta:
             raise HTTPException(status_code=404, detail="Custom test not found.")
         if meta["total_questions"] == 0:
@@ -238,14 +238,14 @@ def start_custom_test(custom_mock_test_id: str):
 
 
 @router.get("/{custom_mock_test_id}/practice-questions")
-def get_practice_questions(custom_mock_test_id: str):
+def get_practice_questions(custom_mock_test_id: str, current_user: dict = Depends(get_current_user)):
     """
     Returns the questions for a custom mock test in a random order.
     Nothing is written to the database — the frontend runs the practice
     session entirely in memory.
     """
     with get_db_connection() as conn:
-        meta = get_custom_mock_test_by_id(conn, custom_mock_test_id, user_id=USER_ID)
+        meta = get_custom_mock_test_by_id(conn, custom_mock_test_id, user_id=current_user["user_id"])
         if not meta:
             raise HTTPException(status_code=404, detail="Custom test not found.")
         if meta["total_questions"] == 0:
