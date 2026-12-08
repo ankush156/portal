@@ -7,7 +7,8 @@ Authentication routes:
 """
 
 import re
-from fastapi import APIRouter, Depends, Query, Response
+from typing import Optional
+from fastapi import APIRouter, Depends, HTTPException, Query, Response
 from pydantic import BaseModel
 
 from auth import (
@@ -26,6 +27,12 @@ router = APIRouter(prefix="/api/auth", tags=["auth"])
 
 class SessionExchangeRequest(BaseModel):
     access_token: str
+
+
+class UpdateProfileRequest(BaseModel):
+    full_name: str
+    username: str
+    phone: Optional[str] = None
 
 
 @router.get("/config")
@@ -82,7 +89,74 @@ def create_session(payload: SessionExchangeRequest, response: Response):
 
 @router.get("/me")
 def get_me(current_user: dict = Depends(get_current_user)):
+    with get_db_connection() as conn:
+        cur = conn.cursor(dictionary=True)
+        cur.execute(
+            "SELECT user_id, username, name, email, phone, avatar_url FROM users WHERE user_id = %s",
+            (current_user["user_id"],),
+        )
+        row = cur.fetchone()
+        cur.close()
+    if row:
+        return {"user": row}
     return {"user": current_user}
+
+
+@router.put("/profile")
+def update_profile(
+    payload: UpdateProfileRequest,
+    response: Response,
+    current_user: dict = Depends(get_current_user),
+):
+    uid = current_user["user_id"]
+    full_name = payload.full_name.strip()[:255]
+    username = payload.username.strip().lower()
+    phone = (payload.phone or "").strip()[:30] or None
+
+    if not full_name:
+        raise HTTPException(status_code=400, detail="Full name cannot be empty.")
+    if not re.fullmatch(r"[a-z0-9_.-]{3,30}", username):
+        raise HTTPException(
+            status_code=400,
+            detail="Username must be 3-30 characters (letters, numbers, _, ., -).",
+        )
+
+    with get_db_connection() as conn:
+        cur = conn.cursor(dictionary=True)
+        cur.execute(
+            "SELECT 1 FROM users WHERE LOWER(username) = %s AND user_id != %s",
+            (username, uid),
+        )
+        if cur.fetchone():
+            cur.close()
+            raise HTTPException(status_code=409, detail="This username is already taken.")
+
+        cur.execute(
+            """
+            UPDATE users
+            SET name = %s, username = %s, phone = %s
+            WHERE user_id = %s
+            """,
+            (full_name, username, phone, uid),
+        )
+        cur.execute(
+            "SELECT user_id, username, name, email, phone, avatar_url FROM users WHERE user_id = %s",
+            (uid,),
+        )
+        updated = cur.fetchone()
+        cur.close()
+        conn.commit()
+
+    session_token = create_session_token(updated)
+    response.set_cookie(
+        key=COOKIE_NAME,
+        value=session_token,
+        max_age=SESSION_MAX_AGE_SECONDS,
+        httponly=True,
+        samesite="lax",
+        path="/",
+    )
+    return {"user": updated}
 
 
 @router.post("/logout")

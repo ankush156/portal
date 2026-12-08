@@ -431,6 +431,7 @@ def create_tables():
         _safe_add_column_to_table(cursor, conn, "users", "email", "VARCHAR(255) NULL")
         _safe_add_column_to_table(cursor, conn, "users", "supabase_uid", "VARCHAR(64) NULL")
         _safe_add_column_to_table(cursor, conn, "users", "avatar_url", "TEXT NULL")
+        _safe_add_column_to_table(cursor, conn, "users", "phone", "VARCHAR(30) NULL")
         _safe_add_column_to_table(cursor, conn, "mock_tests", "user_id", "INT NOT NULL DEFAULT 1")
 
         cursor.close()
@@ -575,12 +576,14 @@ def _create_tables_postgres(cursor):
             email VARCHAR(255) UNIQUE NULL,
             supabase_uid VARCHAR(64) UNIQUE NULL,
             avatar_url TEXT NULL,
+            phone VARCHAR(30) NULL,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
     """)
     cursor.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS email VARCHAR(255) UNIQUE NULL")
     cursor.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS supabase_uid VARCHAR(64) UNIQUE NULL")
     cursor.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar_url TEXT NULL")
+    cursor.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS phone VARCHAR(30) NULL")
 
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS mock_tests (
