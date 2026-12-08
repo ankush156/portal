@@ -1,62 +1,60 @@
 import { NavLink } from 'react-router-dom';
-import {
-  Home,
-  Bookmark,
-  RotateCcw,
-  CheckCircle2,
-  Calendar,
-  BookOpen,
-  FileText,
-  PenTool,
-  GraduationCap,
-} from 'lucide-react';
-
-const LEARN_LINKS = [
-  { to: '/', label: 'Home', icon: Home, end: true },
-  { to: '/bookmarks', label: 'Bookmarks', icon: Bookmark },
-];
-
-const TEST_LINKS = [
-  { to: '/revision', label: 'Revision', icon: RotateCcw },
-  { to: '/attempted', label: 'Attempted tests', icon: CheckCircle2 },
-  { to: '/previous-year', label: 'Previous year', icon: Calendar },
-  { to: '/practice', label: 'Practice', icon: BookOpen },
-  { to: '/mock-tests', label: 'Mock Tests', icon: FileText },
-  { to: '/hand-pick', label: 'Hand Pick', icon: PenTool },
-];
 
 export function Sidebar() {
   return (
-    <aside className="app-sidebar">
-      <NavLink to="/" className="sidebar-brand">
-        <GraduationCap size={20} />
-        <span>Test Portal</span>
+    <aside id="sidebar-container" className="sidebar">
+      <NavLink to="/" className="sidebar-logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" style={{ marginRight: 8 }}>
+          <path
+            d="M12 3L1 9L12 15L21 10.09V17H23V9L12 3ZM12 12.8L3.4 8.1L12 3.4L20.6 8.1L12 12.8Z"
+            fill="#2EBD66"
+          />
+        </svg>
+        Test Portal
       </NavLink>
 
-      <div className="sidebar-section">Learn</div>
-      {LEARN_LINKS.map(({ to, label, icon: Icon, end }) => (
-        <NavLink
-          key={to}
-          to={to}
-          end={end}
-          className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}
-        >
-          <Icon size={16} />
-          <span>{label}</span>
+      <div className="sidebar-section-title">LEARN</div>
+      <nav className="sidebar-nav">
+        <NavLink to="/" end className={({ isActive }) => `nav-item${isActive ? ' active' : ''}`}>
+          <span className="nav-icon">&#8962;</span> Home
         </NavLink>
-      ))}
+        <NavLink to="/bookmarks" className={({ isActive }) => `nav-item${isActive ? ' active' : ''}`}>
+          <span className="nav-icon">&#128278;</span> Bookmarks
+        </NavLink>
+      </nav>
 
-      <div className="sidebar-section">Tests</div>
-      {TEST_LINKS.map(({ to, label, icon: Icon }) => (
-        <NavLink
-          key={to}
-          to={to}
-          className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}
-        >
-          <Icon size={16} />
-          <span>{label}</span>
+      <div className="sidebar-section-title">TESTS</div>
+      <nav className="sidebar-nav">
+        <NavLink to="/revision" className={({ isActive }) => `nav-item${isActive ? ' active' : ''}`}>
+          <span className="nav-icon">&#8635;</span> Revision
         </NavLink>
-      ))}
+        <NavLink to="/attempted" className={({ isActive }) => `nav-item${isActive ? ' active' : ''}`}>
+          <span className="nav-icon">&#10003;</span> Attempted tests
+        </NavLink>
+        <NavLink to="/previous-year" className={({ isActive }) => `nav-item${isActive ? ' active' : ''}`}>
+          <span className="nav-icon">&#128197;</span> Previous year
+        </NavLink>
+        <NavLink to="/practice" className={({ isActive }) => `nav-item${isActive ? ' active' : ''}`}>
+          <span className="nav-icon">&#128214;</span> Practice
+        </NavLink>
+        <NavLink to="/mock-tests" className={({ isActive }) => `nav-item${isActive ? ' active' : ''}`}>
+          <span className="nav-icon">&#128221;</span> Mock Tests
+        </NavLink>
+        <NavLink to="/hand-pick" className={({ isActive }) => `nav-item${isActive ? ' active' : ''}`}>
+          <span className="nav-icon">&#9997;</span> Hand Pick
+        </NavLink>
+      </nav>
+
+      <div className="sidebar-spacer" />
+
+      <nav className="sidebar-nav bottom-nav">
+        <a href="#settings" className="nav-item" onClick={(e) => e.preventDefault()}>
+          <span className="nav-icon">&#9881;</span> Settings
+        </a>
+        <a href="#support" className="nav-item" onClick={(e) => e.preventDefault()}>
+          <span className="nav-icon">&#63;</span> Support
+        </a>
+      </nav>
     </aside>
   );
 }

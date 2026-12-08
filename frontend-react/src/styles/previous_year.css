@@ -1,0 +1,346 @@
+.page-pyq {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --surface-2: #f2f3f5;
+  --surface-hover: #e8eaed;
+  --border: #e2e8f0;
+  --text: #1a202c;
+  --text-secondary: #4a5568;
+  --muted: #718096;
+  --score-bg: rgba(44, 187, 93, 0.14);
+  --score-text: #15803d;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+html.dark .page-pyq {
+  --bg: #1a1a1a;
+  --surface: #282828;
+  --surface-2: #333333;
+  --surface-hover: #3d3d3d;
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #eff1f6;
+  --text-secondary: rgba(239, 241, 246, 0.8);
+  --muted: rgba(239, 241, 246, 0.55);
+  --score-bg: rgba(44, 187, 93, 0.16);
+  --score-text: #2cbb5d;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+.page-pyq, .page-pyq * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.page-pyq {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.2s, color 0.2s;
+}
+
+.page-pyq .layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.page-pyq .main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+.page-pyq .pyq-container {
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px 24px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.page-pyq .pyq-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 20px;
+  box-shadow: var(--shadow);
+}
+
+.page-pyq .pyq-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.page-pyq .pyq-header-row h1 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+}
+.page-pyq .pyq-header-row p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.page-pyq .theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.page-pyq .theme-toggle-btn:hover { background: var(--surface-hover); }
+
+.page-pyq .pyq-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.page-pyq .pyq-top-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.page-pyq .pyq-exam-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.page-pyq .pyq-exam-tab {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s;
+}
+.page-pyq .pyq-exam-tab:hover { background: var(--surface-hover); color: var(--text); }
+.page-pyq .pyq-exam-tab.active {
+  background: var(--score-bg);
+  color: var(--score-text);
+  border-color: #2cbb5d;
+}
+
+.page-pyq .pyq-count-chip {
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.page-pyq .pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.page-pyq .seg-pill {
+  padding: 7px 13px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.page-pyq .seg-pill:hover { background: var(--surface-hover); color: var(--text); }
+.page-pyq .seg-pill.active {
+  background: var(--score-bg);
+  color: var(--score-text);
+  border-color: #2cbb5d;
+}
+
+.page-pyq .pyq-search {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 12px;
+  width: 210px;
+  outline: none;
+}
+.page-pyq .pyq-search:focus { border-color: #2cbb5d; }
+.page-pyq .pyq-search::placeholder { color: var(--muted); }
+
+
+.page-pyq .pyq-body-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 814px) 290px;
+  justify-content: center;
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+
+  .page-pyq .pyq-body-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+.page-pyq .pyq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.page-pyq .pyq-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  gap: 12px;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow);
+}
+.page-pyq .pyq-row:hover { background: var(--surface-hover); }
+
+.page-pyq .pyq-row-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.page-pyq .pyq-row-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 5px;
+}
+
+.page-pyq .pyq-badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+.page-pyq .pyq-badge.done {
+  background: var(--score-bg);
+  color: var(--score-text);
+  border-color: transparent;
+  font-weight: 600;
+}
+
+.page-pyq .pyq-row-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.page-pyq .btn-secondary {
+  padding: 6px 12px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.page-pyq .btn-secondary:hover { background: var(--surface-hover); }
+
+.page-pyq .btn-primary {
+  padding: 6px 14px;
+  border-radius: 7px;
+  border: none;
+  background: #2cbb5d;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.page-pyq .btn-primary:hover { background: #25a250; }
+
+
+.page-pyq .pyq-filter-sidebar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.page-pyq .pyq-divider {
+  height: 1px;
+  background: var(--border);
+  width: 100%;
+}
+
+.page-pyq .pyq-fg-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.page-pyq .pyq-fg-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.page-pyq .pyq-check-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 3px 4px;
+  border-radius: 5px;
+}
+.page-pyq .pyq-check-label:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.page-pyq .pyq-check-label input[type="checkbox"] {
+  accent-color: #2cbb5d;
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}

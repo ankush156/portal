@@ -3,9 +3,9 @@ import { Sidebar } from './Sidebar';
 
 export function Layout() {
   return (
-    <div className="app-layout">
+    <div className="layout">
       <Sidebar />
-      <main className="app-main">
+      <main className="main">
         <Outlet />
       </main>
     </div>

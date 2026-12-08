@@ -1,72 +1,121 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { apiFetch } from '../lib/api';
+import '../styles/revision.css';
 
-const FOCUS_MODES = [
-  { key: 'mistakes', label: 'Mistakes Pending', field: 'mistakes_pending', color: 'var(--rose)' },
-  { key: 'watch_out', label: 'Watch-Out Flagged', field: 'watch_out_count', color: 'var(--amber)' },
-  { key: 'all', label: 'All Ready Questions', field: 'ready_count', color: 'var(--accent)' },
-];
+function todayIso() {
+  return new Date().toISOString().split('T')[0];
+}
 
 export function RevisionPage() {
-  const [selectedSubject, setSelectedSubject] = useState(null);
-  const [selectedSubSubject, setSelectedSubSubject] = useState(null);
-  const [focusMode, setFocusMode] = useState('mistakes');
-  const [questionCount, setQuestionCount] = useState(15);
+  const [subjectId, setSubjectId] = useState('');
+  const [subSubjectId, setSubSubjectId] = useState('');
+  const [topicId, setTopicId] = useState('');
+  const [subTopicId, setSubTopicId] = useState('');
+
+  const [currentRange, setCurrentRange] = useState('day');
+  const [singleDate, setSingleDate] = useState(todayIso);
+  const [startDate, setStartDate] = useState(() => {
+    const d = new Date();
+    d.setDate(d.getDate() - 7);
+    return d.toISOString().split('T')[0];
+  });
+  const [endDate, setEndDate] = useState(todayIso);
+
+  const [currentFocus, setCurrentFocus] = useState('mistakes_first');
+  const [questionCount, setQuestionCount] = useState(10);
   const [generating, setGenerating] = useState(false);
 
-  const endDate = new Date().toISOString().slice(0, 10);
-  const startDate = '2024-01-01';
-
-  const { data: hierarchy } = useQuery({
+  const { data: hierarchyData } = useQuery({
     queryKey: ['hierarchy'],
     queryFn: () => apiFetch('/api/hierarchy'),
     staleTime: 300_000,
   });
 
-  const params = new URLSearchParams({ start_date: startDate, end_date: endDate });
-  if (selectedSubject) params.set('subject_id', selectedSubject);
-  if (selectedSubSubject) params.set('sub_subject_id', selectedSubSubject);
+  function getDateRange() {
+    const today = new Date();
+    let sStr, eStr;
+    if (currentRange === 'day') {
+      if (!singleDate) return { sDate: null, eDate: null };
+      sStr = singleDate;
+      eStr = singleDate;
+    } else if (currentRange === 'week') {
+      const weekAgo = new Date();
+      weekAgo.setDate(today.getDate() - 7);
+      sStr = weekAgo.toISOString().split('T')[0];
+      eStr = today.toISOString().split('T')[0];
+    } else if (currentRange === 'month') {
+      const monthAgo = new Date();
+      monthAgo.setMonth(today.getMonth() - 1);
+      sStr = monthAgo.toISOString().split('T')[0];
+      eStr = today.toISOString().split('T')[0];
+    } else {
+      if (!startDate || !endDate) return { sDate: null, eDate: null };
+      sStr = startDate;
+      eStr = endDate;
+    }
+    return { sDate: `${sStr} 00:00:00`, eDate: `${eStr} 23:59:59` };
+  }
 
-  const { data: summary, isLoading } = useQuery({
-    queryKey: ['revision-summary', selectedSubject, selectedSubSubject],
+  const { sDate, eDate } = getDateRange();
+  const params = new URLSearchParams();
+  if (sDate && eDate) {
+    params.set('start_date', sDate);
+    params.set('end_date', eDate);
+    params.set('focus_mode', currentFocus);
+  }
+  if (subjectId) params.set('subject_id', subjectId);
+  if (subSubjectId) params.set('sub_subject_id', subSubjectId);
+  if (topicId) params.set('topic_id', topicId);
+  if (subTopicId) params.set('sub_topic_id', subTopicId);
+
+  const { data: summary } = useQuery({
+    queryKey: ['revision-summary', sDate, eDate, currentFocus, subjectId, subSubjectId, topicId, subTopicId],
     queryFn: () => apiFetch(`/api/revision/summary?${params.toString()}`),
+    enabled: Boolean(sDate && eDate),
     staleTime: 60_000,
   });
 
-  const subjects = hierarchy?.subjects || [];
-  const subSubjects = (hierarchy?.subSubjects || []).filter(
-    (s) => !selectedSubject || s.subjectId === selectedSubject
-  );
+  const subjects = hierarchyData?.subjects || [];
+  const subSubjects = (hierarchyData?.subSubjects || []).filter((s) => s.subjectId === Number(subjectId));
+  const topics = (hierarchyData?.topics || []).filter((t) => t.subSubjectId === Number(subSubjectId));
+  const subTopics = (hierarchyData?.subTopics || []).filter((st) => st.topicId === Number(topicId));
+  const ready = summary?.ready_count ?? 0;
   const topTopics = summary?.top_mistake_topics || [];
 
-  async function handleGenerate(isPractice) {
+  async function generateRevision(isPractice) {
+    if (!sDate || !eDate) {
+      alert('Please ensure dates are selected.');
+      return;
+    }
     setGenerating(true);
     const payload = {
-      subjectId: selectedSubject,
-      subSubjectId: selectedSubSubject,
-      topicId: null,
-      subTopicId: null,
-      startDate,
-      endDate,
-      questionCount: Number(questionCount) || 15,
-      focusMode,
+      subjectId: subjectId ? Number(subjectId) : null,
+      subSubjectId: subSubjectId ? Number(subSubjectId) : null,
+      topicId: topicId ? Number(topicId) : null,
+      subTopicId: subTopicId ? Number(subTopicId) : null,
+      startDate: sDate,
+      endDate: eDate,
+      questionCount: Number(questionCount) || 10,
+      focusMode: currentFocus,
     };
     try {
-      const res = await apiFetch('/api/generate-revision-test', {
+      const data = await apiFetch('/api/generate-revision-test', {
         method: 'POST',
         body: JSON.stringify(payload),
       });
-      if (!res.questions?.length) {
-        alert('No attempted questions found for the selected criteria.');
+      if (!data.questions?.length) {
+        alert('No attempted questions found in this time frame for the selected criteria.');
         return;
       }
+      let url = `/tests/${data.testId}`;
       if (isPractice) {
         sessionStorage.setItem('revisionPracticePayload', JSON.stringify(payload));
-        window.location.href = `/tests/${res.testId}?practice=true`;
+        url += '?practice=true';
       } else {
-        window.location.href = `/tests/${res.testId}?attemptNo=1`;
+        url += '?attemptNo=1';
       }
+      window.location.href = url;
     } catch (err) {
       alert(err.message);
     } finally {
@@ -75,165 +124,263 @@ export function RevisionPage() {
   }
 
   return (
-    <div className="page-shell">
-      <section className="top-card">
-        <div className="header-row">
-          <div className="header-title">
-            <h1>Revision Mode</h1>
-            <p>Target pending mistakes and watch-out questions filtered by subject</p>
+    <div className="page-revision">
+      <div className="rev-container">
+        <div className="rev-stats-row">
+          <div className="rev-card rev-stat-card">
+            <div>
+              <div className="rev-stat-lbl">Mistakes Pending</div>
+              <div className="rev-stat-num">{summary?.mistakes_pending ?? 0}</div>
+            </div>
+            <div className="rev-stat-icon" style={{ background: 'rgba(255,55,95,0.14)', color: '#ff375f' }}>
+              &#10007;
+            </div>
           </div>
-          <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-            <select
-              value={questionCount}
-              onChange={(e) => setQuestionCount(Number(e.target.value))}
-              style={{
-                padding: '8px 11px',
-                borderRadius: 8,
-                border: '1px solid var(--border)',
-                background: 'var(--surface-soft)',
-                color: 'var(--ink)',
-                fontSize: 13,
-                fontWeight: 600,
-              }}
-            >
-              <option value={10}>10 Qs</option>
-              <option value={15}>15 Qs</option>
-              <option value={25}>25 Qs</option>
-              <option value={50}>50 Qs</option>
-            </select>
-            <button className="btn" type="button" disabled={generating} onClick={() => handleGenerate(true)}>
-              Practice Mode
-            </button>
-            <button className="btn btn-primary" type="button" disabled={generating} onClick={() => handleGenerate(false)}>
-              {generating ? 'Generating...' : 'Start Revision Test →'}
-            </button>
+
+          <div className="rev-card rev-stat-card">
+            <div>
+              <div className="rev-stat-lbl">Watch-Out Flagged</div>
+              <div className="rev-stat-num">{summary?.watch_out_count ?? 0}</div>
+            </div>
+            <div className="rev-stat-icon" style={{ background: 'rgba(255,192,30,0.16)', color: '#ffc01e' }}>
+              &#9888;
+            </div>
+          </div>
+
+          <div className="rev-card rev-stat-card">
+            <div>
+              <div className="rev-stat-lbl">Ready in Filter</div>
+              <div className="rev-stat-num">{ready}</div>
+            </div>
+            <div className="rev-stat-icon" style={{ background: 'var(--score-bg)', color: 'var(--score-text)' }}>
+              &#8635;
+            </div>
           </div>
         </div>
 
-        <div className="pill-strip">
-          <button
-            type="button"
-            className={`pill-btn ${selectedSubject === null ? 'active' : ''}`}
-            onClick={() => {
-              setSelectedSubject(null);
-              setSelectedSubSubject(null);
-            }}
-          >
-            All Subjects
-          </button>
-          {subjects.map((s) => (
-            <button
-              key={s.subjectId}
-              type="button"
-              className={`pill-btn ${selectedSubject === s.subjectId ? 'active' : ''}`}
-              onClick={() => {
-                setSelectedSubject(s.subjectId);
-                setSelectedSubSubject(null);
-              }}
-            >
-              {s.name}
-            </button>
-          ))}
-        </div>
-      </section>
-
-      <div className="body-grid">
-        <div className="list-col">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 12 }}>
-            {FOCUS_MODES.map((m) => {
-              const count = summary?.[m.field] ?? 0;
-              const active = focusMode === m.key;
-              return (
-                <button
-                  key={m.key}
-                  type="button"
-                  onClick={() => setFocusMode(m.key)}
-                  className="side-card"
-                  style={{
-                    textAlign: 'left',
-                    cursor: 'pointer',
-                    borderColor: active ? m.color : 'var(--border)',
-                    borderWidth: active ? 2 : 1,
-                  }}
-                >
-                  <div style={{ fontSize: 12, fontWeight: 700, color: m.color }}>{m.label}</div>
-                  <div
-                    style={{
-                      fontFamily: "'JetBrains Mono', monospace",
-                      fontSize: 22,
-                      fontWeight: 700,
-                      marginTop: 6,
-                      color: 'var(--ink)',
-                    }}
-                  >
-                    {isLoading ? '...' : count}
-                  </div>
-                </button>
-              );
-            })}
+        <section className="rev-card">
+          <div className="rev-header">
+            <div>
+              <h1>Revision Builder</h1>
+              <p>Re-take questions from your past tests, prioritizing mistakes &amp; watch-out items.</p>
+            </div>
           </div>
 
-          {topTopics.length > 0 && (
-            <div className="side-card">
-              <div className="side-title">Top Mistake Topics</div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                {topTopics.slice(0, 6).map((t) => (
-                  <div
-                    key={t.topic_id}
-                    style={{
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      alignItems: 'center',
-                      padding: '8px 12px',
-                      borderRadius: 9,
-                      background: 'var(--surface-soft)',
-                    }}
+          <div className="rev-grid-4">
+            <div className="rev-field">
+              <label htmlFor="rev-subject">Subject</label>
+              <select
+                id="rev-subject"
+                className="rev-select"
+                value={subjectId}
+                onChange={(e) => {
+                  setSubjectId(e.target.value);
+                  setSubSubjectId('');
+                  setTopicId('');
+                  setSubTopicId('');
+                }}
+              >
+                <option value="">All Subjects</option>
+                {subjects.map((s) => (
+                  <option key={s.subjectId} value={s.subjectId}>
+                    {s.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="rev-field">
+              <label htmlFor="rev-sub-subject">Sub subject</label>
+              <select
+                id="rev-sub-subject"
+                className="rev-select"
+                value={subSubjectId}
+                disabled={!subSubjects.length}
+                onChange={(e) => {
+                  setSubSubjectId(e.target.value);
+                  setTopicId('');
+                  setSubTopicId('');
+                }}
+              >
+                <option value="">All Sub subjects</option>
+                {subSubjects.map((s) => (
+                  <option key={s.subSubjectId} value={s.subSubjectId}>
+                    {s.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="rev-field">
+              <label htmlFor="rev-topic">Topic</label>
+              <select
+                id="rev-topic"
+                className="rev-select"
+                value={topicId}
+                disabled={!topics.length}
+                onChange={(e) => {
+                  setTopicId(e.target.value);
+                  setSubTopicId('');
+                }}
+              >
+                <option value="">All Topics</option>
+                {topics.map((t) => (
+                  <option key={t.topicId} value={t.topicId}>
+                    {t.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="rev-field">
+              <label htmlFor="rev-sub-topic">Sub topic</label>
+              <select
+                id="rev-sub-topic"
+                className="rev-select"
+                value={subTopicId}
+                disabled={!subTopics.length}
+                onChange={(e) => setSubTopicId(e.target.value)}
+              >
+                <option value="">All Sub topics</option>
+                {subTopics.map((st) => (
+                  <option key={st.subTopicId} value={st.subTopicId}>
+                    {st.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div className="rev-controls-grid">
+            <div>
+              <label className="ctrl-label">Timeframe</label>
+              <div className="pill-group">
+                {[
+                  { key: 'day', label: 'Revise a Day' },
+                  { key: 'week', label: 'This Week' },
+                  { key: 'month', label: 'This Month' },
+                  { key: 'custom', label: 'Custom Range' },
+                ].map((tf) => (
+                  <button
+                    key={tf.key}
+                    className={`seg-pill tf-btn ${currentRange === tf.key ? 'active' : ''}`}
+                    type="button"
+                    onClick={() => setCurrentRange(tf.key)}
                   >
-                    <div>
-                      <div style={{ fontWeight: 600, fontSize: 13.5 }}>{t.topic_name}</div>
-                      <div style={{ fontSize: 11.5, color: 'var(--ink-3)' }}>{t.subject_name}</div>
-                    </div>
-                    <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, fontWeight: 700, color: 'var(--rose)' }}>
-                      {t.mistake_count} mistakes • {t.accuracy}% acc
-                    </div>
-                  </div>
+                    {tf.label}
+                  </button>
                 ))}
               </div>
+              <div className="rev-date-row">
+                {currentRange === 'day' && (
+                  <input type="date" value={singleDate} onChange={(e) => setSingleDate(e.target.value)} />
+                )}
+                {currentRange === 'custom' && (
+                  <>
+                    <input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} />
+                    <span style={{ fontSize: 12, color: 'var(--muted)' }}>to</span>
+                    <input type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} />
+                  </>
+                )}
+              </div>
             </div>
-          )}
-        </div>
 
-        <aside className="right-col">
-          <div className="side-card">
-            <div className="side-title">Sub-Subjects</div>
-            <div className="check-list">
-              <label className="check-item">
-                <span>
-                  <input
-                    type="radio"
-                    name="rev-sub"
-                    checked={selectedSubSubject === null}
-                    onChange={() => setSelectedSubSubject(null)}
-                  />
-                  All Sub-Subjects
-                </span>
-              </label>
-              {subSubjects.map((ss) => (
-                <label key={ss.subSubjectId} className="check-item">
-                  <span>
-                    <input
-                      type="radio"
-                      name="rev-sub"
-                      checked={selectedSubSubject === ss.subSubjectId}
-                      onChange={() => setSelectedSubSubject(ss.subSubjectId)}
-                    />
-                    {ss.name}
-                  </span>
-                </label>
-              ))}
+            <div>
+              <label className="ctrl-label">Focus Mode &amp; Question Count</label>
+              <div className="pill-group">
+                {[
+                  { key: 'mistakes_first', label: 'Prioritize Mistakes' },
+                  { key: 'only_wrong', label: 'Only Wrong' },
+                  { key: 'watch_out', label: 'Watch-Out' },
+                ].map((f) => (
+                  <button
+                    key={f.key}
+                    className={`seg-pill focus-btn ${currentFocus === f.key ? 'active' : ''}`}
+                    type="button"
+                    onClick={() => setCurrentFocus(f.key)}
+                  >
+                    {f.label}
+                  </button>
+                ))}
+              </div>
+              <div className="rev-count-row">
+                {[10, 20, 30, 50].map((cnt) => (
+                  <button
+                    key={cnt}
+                    className={`seg-pill count-preset ${Number(questionCount) === cnt ? 'active' : ''}`}
+                    type="button"
+                    onClick={() => setQuestionCount(cnt)}
+                  >
+                    {cnt}
+                  </button>
+                ))}
+                <input
+                  type="number"
+                  id="question-count"
+                  min={1}
+                  max={100}
+                  value={questionCount}
+                  onChange={(e) => setQuestionCount(e.target.value)}
+                />
+              </div>
             </div>
           </div>
-        </aside>
+
+          <div className="rev-footer">
+            <div className="rev-match-pill">
+              {ready} question{ready === 1 ? '' : 's'} matched in selected range
+            </div>
+            <div className="rev-actions">
+              <button className="btn-secondary" type="button" disabled={generating} onClick={() => generateRevision(true)}>
+                &#128214; Practice Mode
+              </button>
+              <button className="btn-primary" type="button" disabled={generating} onClick={() => generateRevision(false)}>
+                {generating ? 'Generating...' : '▶ Start Revision Test'}
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section className="rev-card">
+          <div className="rev-header" style={{ marginBottom: 12 }}>
+            <div>
+              <h2 style={{ fontSize: 16 }}>Quick Revise by Mistake Topic</h2>
+              <p style={{ fontSize: 12 }}>Jump straight into topics where you made the most mistakes</p>
+            </div>
+          </div>
+          <div className="mistake-queue-list">
+            {!topTopics.length ? (
+              <div style={{ fontSize: 12, color: 'var(--muted)' }}>No past mistakes recorded yet.</div>
+            ) : (
+              topTopics.map((t) => (
+                <div key={t.topic_id} className="mq-item">
+                  <div>
+                    <div className="mq-title">
+                      {t.topic_name} &bull; {t.subject_name}
+                    </div>
+                    <div className="mq-sub">
+                      {t.mistake_count} mistake{t.mistake_count === 1 ? '' : 's'} &bull; {t.accuracy}% accuracy
+                    </div>
+                  </div>
+                  <button
+                    className="revise-mini-btn"
+                    type="button"
+                    onClick={() => {
+                      setSubjectId(String(t.subject_id));
+                      setSubSubjectId(String(t.sub_subject_id));
+                      setTopicId(String(t.topic_id));
+                      setSubTopicId('');
+                      setCurrentRange('month');
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                  >
+                    Revise
+                  </button>
+                </div>
+              ))
+            )}
+          </div>
+        </section>
       </div>
     </div>
   );

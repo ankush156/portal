@@ -7,6 +7,7 @@ export function ThemeProvider({ children }) {
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', isDark);
+    document.body.classList.toggle('dark', isDark);
     localStorage.setItem('portal_theme', isDark ? 'dark' : 'light');
   }, [isDark]);
 
