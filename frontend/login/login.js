@@ -4,6 +4,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   const form = document.getElementById('email-auth-form');
   const tabSignin = document.getElementById('tab-signin');
   const tabSignup = document.getElementById('tab-signup');
+  const nameGroup = document.getElementById('name-group');
+  const fullNameInput = document.getElementById('full-name');
   const usernameGroup = document.getElementById('username-group');
   const usernameInput = document.getElementById('username');
   const usernameHint = document.getElementById('username-hint');
@@ -118,6 +120,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     mode = 'signin';
     tabSignin.classList.add('active');
     tabSignup.classList.remove('active');
+    nameGroup.classList.add('hidden');
+    fullNameInput.required = false;
     usernameGroup.classList.add('hidden');
     usernameInput.required = false;
     passwordInput.autocomplete = 'current-password';
@@ -129,6 +133,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     mode = 'signup';
     tabSignup.classList.add('active');
     tabSignin.classList.remove('active');
+    nameGroup.classList.remove('hidden');
+    fullNameInput.required = true;
     usernameGroup.classList.remove('hidden');
     usernameInput.required = true;
     passwordInput.autocomplete = 'new-password';
@@ -160,10 +166,14 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const email = emailInput.value.trim();
     const password = passwordInput.value;
+    const fullName = fullNameInput.value.trim();
     const username = usernameInput.value.trim().toLowerCase();
 
     try {
       if (mode === 'signup') {
+        if (!fullName) {
+          throw new Error('Full Name is required.');
+        }
         const check = await checkUsernameAvailability(username);
         if (!check.available) {
           throw new Error(check.reason || 'Please choose a valid, unique username.');
@@ -173,7 +183,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           email,
           password,
           options: {
-            data: { username, full_name: username },
+            data: { username, full_name: fullName },
           },
         });
         if (error) throw error;
