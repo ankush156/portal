@@ -5,6 +5,8 @@ Run locally with:
 py -m uvicorn main:app --reload
 """
 
+import os
+
 from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
@@ -53,6 +55,13 @@ def _protected_page(request: Request, file_path: str):
     return FileResponse(file_path)
 
 
+def _spa_or_legacy(request: Request, legacy_path: str):
+    spa_index = "frontend-react/dist/index.html"
+    if os.path.exists(spa_index):
+        return _protected_page(request, spa_index)
+    return _protected_page(request, legacy_path)
+
+
 @app.get("/login")
 def serve_login(request: Request):
     if get_optional_user(request):
@@ -62,7 +71,7 @@ def serve_login(request: Request):
 
 @app.get("/")
 def serve_home(request: Request):
-    return _protected_page(request, "frontend/home/home.html")
+    return _spa_or_legacy(request, "frontend/home/home.html")
 
 
 @app.get("/tests/{test_id}")
@@ -77,22 +86,22 @@ def serve_analysis(attempt_id: str, request: Request):
 
 @app.get("/attempted")
 def serve_attempted(request: Request):
-    return _protected_page(request, "frontend/attempted/attempted.html")
+    return _spa_or_legacy(request, "frontend/attempted/attempted.html")
 
 
 @app.get("/bookmarks")
 def serve_bookmarks(request: Request):
-    return _protected_page(request, "frontend/bookmarks/bookmarks.html")
+    return _spa_or_legacy(request, "frontend/bookmarks/bookmarks.html")
 
 
 @app.get("/revision")
 def serve_revision(request: Request):
-    return _protected_page(request, "frontend/revision/revision.html")
+    return _spa_or_legacy(request, "frontend/revision/revision.html")
 
 
 @app.get("/practice")
 def serve_practice(request: Request):
-    return _protected_page(request, "frontend/practice/practice.html")
+    return _spa_or_legacy(request, "frontend/practice/practice.html")
 
 
 @app.get("/practice/session/{session_id}")
@@ -102,7 +111,7 @@ def serve_practice_session(session_id: str, request: Request):
 
 @app.get("/mock-tests")
 def serve_mock_tests(request: Request):
-    return _protected_page(request, "frontend/mock_tests/mock_tests.html")
+    return _spa_or_legacy(request, "frontend/mock_tests/mock_tests.html")
 
 
 @app.get("/reports")
@@ -112,7 +121,7 @@ def serve_reports(request: Request):
 
 @app.get("/hand-pick")
 def serve_hand_pick(request: Request):
-    return _protected_page(request, "frontend/hand_pick/hand_pick.html")
+    return _spa_or_legacy(request, "frontend/hand_pick/hand_pick.html")
 
 
 @app.get("/hand-pick/{custom_mock_test_id}")
@@ -122,7 +131,15 @@ def serve_custom_test_view(custom_mock_test_id: str, request: Request):
 
 @app.get("/previous-year")
 def serve_previous_year(request: Request):
-    return _protected_page(request, "frontend/previous_year/previous_year.html")
+    return _spa_or_legacy(request, "frontend/previous_year/previous_year.html")
+
+
+if os.path.isdir("frontend-react/dist/assets"):
+    app.mount(
+        "/assets",
+        StaticFiles(directory="frontend-react/dist/assets"),
+        name="react-assets",
+    )
 
 
 app.mount(
