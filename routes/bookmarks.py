@@ -10,18 +10,24 @@ GET /api/bookmarks — returns all bookmarks for a user. Called on test
     question in the current test.
 """
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 
 from auth import get_current_user
 from database.database import get_db_connection
-from database.bookmarks import toggle_bookmark, get_bookmarks, get_bookmarked_questions
+from database.bookmarks import (
+    toggle_bookmark,
+    get_bookmarks,
+    get_bookmarked_questions,
+    update_bookmark_meta,
+)
 from schemas.bookmarks import (
     BookmarkToggleRequest,
     BookmarkToggleResponse,
     BookmarkOut,
     BookmarksListResponse,
+    BookmarkedQuestionOut,
+    BookmarkMetaUpdateRequest,
 )
-from schemas import QuestionOut
 from typing import List
 
 
@@ -66,14 +72,34 @@ def list_bookmarks(current_user: dict = Depends(get_current_user)):
     )
 
 
-@router.get("/user/bookmarked-questions", response_model=List[QuestionOut])
+@router.get("/user/bookmarked-questions", response_model=List[BookmarkedQuestionOut])
 def list_bookmarked_questions(current_user: dict = Depends(get_current_user)):
     """
-    Returns full question details for all bookmarked questions for the current user.
+    Returns full question details (plus personal note & mastery_status) for all bookmarked questions.
     """
 
     with get_db_connection() as conn:
         rows = get_bookmarked_questions(conn, current_user["user_id"])
 
-    return [QuestionOut(**row) for row in rows]
+    return [BookmarkedQuestionOut(**row) for row in rows]
+
+
+@router.patch("/bookmarks/{question_id}")
+def patch_bookmark_meta(
+    question_id: str,
+    payload: BookmarkMetaUpdateRequest,
+    current_user: dict = Depends(get_current_user),
+):
+    with get_db_connection() as conn:
+        ok = update_bookmark_meta(
+            conn,
+            user_id=current_user["user_id"],
+            question_id=question_id,
+            note=payload.note,
+            mastery_status=payload.mastery_status,
+        )
+        if not ok:
+            raise HTTPException(status_code=404, detail="Bookmark not found.")
+        conn.commit()
+    return {"success": True}
 

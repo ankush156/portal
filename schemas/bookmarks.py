@@ -6,7 +6,8 @@ question_bookmarks, not on test_attempt_answers. Toggling a bookmark
 fires an immediate API call rather than being batched with submission.
 """
 
-from schemas import CamelModel
+from typing import Literal, Optional
+from schemas import CamelModel, QuestionOut
 
 
 class BookmarkToggleRequest(CamelModel):
@@ -38,3 +39,13 @@ class BookmarkOut(CamelModel):
 
 class BookmarksListResponse(CamelModel):
     bookmarks: list[BookmarkOut]
+
+
+class BookmarkedQuestionOut(QuestionOut):
+    note: Optional[str] = None
+    mastery_status: str = "review"
+
+
+class BookmarkMetaUpdateRequest(CamelModel):
+    note: Optional[str] = None
+    mastery_status: Optional[Literal["review", "mastered"]] = None

@@ -94,6 +94,40 @@ def get_bookmarks(conn, user_id):
         cursor.close()
 
 
+def update_bookmark_meta(conn, user_id, question_id, note=None, mastery_status=None):
+    """
+    Updates personal note and/or mastery_status ('review' | 'mastered') on a bookmark.
+    Returns True if a row was updated, False if the bookmark does not exist.
+    """
+    updates = []
+    params = []
+
+    if note is not None:
+        updates.append("note = %s")
+        params.append(note.strip() or None)
+    if mastery_status is not None:
+        updates.append("mastery_status = %s")
+        params.append(mastery_status)
+
+    if not updates:
+        return True
+
+    params.extend([user_id, question_id])
+    cursor = conn.cursor()
+    try:
+        cursor.execute(
+            f"""
+            UPDATE question_bookmarks
+            SET {', '.join(updates)}
+            WHERE user_id = %s AND question_id = %s
+            """,
+            params,
+        )
+        return cursor.rowcount > 0
+    finally:
+        cursor.close()
+
+
 def get_bookmarked_questions(conn, user_id):
     """
     Returns full question details for all of a user's bookmarked questions.
@@ -124,6 +158,8 @@ def get_bookmarked_questions(conn, user_id):
                 q.source,
                 q.asked_in,
                 qb.test_id,
+                qb.note,
+                COALESCE(qb.mastery_status, 'review') AS mastery_status,
                 (
                     SELECT ta.attempt_id 
                     FROM test_attempts ta 
@@ -141,6 +177,40 @@ def get_bookmarked_questions(conn, user_id):
 
         return cursor.fetchall()
 
+    finally:
+        cursor.close()
+
+
+def update_bookmark_meta(conn, user_id, question_id, note=None, mastery_status=None):
+    """
+    Updates personal note and/or mastery_status ('review' | 'mastered') on a bookmark.
+    Returns True if a row was updated, False if the bookmark does not exist.
+    """
+    updates = []
+    params = []
+
+    if note is not None:
+        updates.append("note = %s")
+        params.append(note.strip() or None)
+    if mastery_status is not None:
+        updates.append("mastery_status = %s")
+        params.append(mastery_status)
+
+    if not updates:
+        return True
+
+    params.extend([user_id, question_id])
+    cursor = conn.cursor()
+    try:
+        cursor.execute(
+            f"""
+            UPDATE question_bookmarks
+            SET {', '.join(updates)}
+            WHERE user_id = %s AND question_id = %s
+            """,
+            params,
+        )
+        return cursor.rowcount > 0
     finally:
         cursor.close()
 

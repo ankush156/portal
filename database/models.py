@@ -433,6 +433,8 @@ def create_tables():
         _safe_add_column_to_table(cursor, conn, "users", "avatar_url", "TEXT NULL")
         _safe_add_column_to_table(cursor, conn, "users", "phone", "VARCHAR(30) NULL")
         _safe_add_column_to_table(cursor, conn, "mock_tests", "user_id", "INT NOT NULL DEFAULT 1")
+        _safe_add_column_to_table(cursor, conn, "question_bookmarks", "note", "TEXT NULL")
+        _safe_add_column_to_table(cursor, conn, "question_bookmarks", "mastery_status", "VARCHAR(20) NOT NULL DEFAULT 'review'")
 
         cursor.close()
         conn.commit()
@@ -667,10 +669,14 @@ def _create_tables_postgres(cursor):
             user_id INT NOT NULL REFERENCES users(user_id),
             question_id CHAR(36) NOT NULL REFERENCES questions(question_id),
             test_id CHAR(36) NULL REFERENCES tests(test_id),
+            note TEXT NULL,
+            mastery_status VARCHAR(20) NOT NULL DEFAULT 'review',
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
             PRIMARY KEY (user_id, question_id)
         )
     """)
+    cursor.execute("ALTER TABLE question_bookmarks ADD COLUMN IF NOT EXISTS note TEXT NULL")
+    cursor.execute("ALTER TABLE question_bookmarks ADD COLUMN IF NOT EXISTS mastery_status VARCHAR(20) NOT NULL DEFAULT 'review'")
 
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS practice_sessions (

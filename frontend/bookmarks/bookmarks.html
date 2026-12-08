@@ -3,11 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Test Portal - Bookmarks</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/static/home/home.css" />
-  <link rel="stylesheet" href="/static/bookmarks/bookmarks.css" />
+  <title>Bookmarks - Test Portal</title>
   <link rel="stylesheet" href="/static/components/sidebar.css" />
+  <link rel="stylesheet" href="/static/bookmarks/bookmarks.css" />
 
   <!-- KaTeX for Math Rendering -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
@@ -18,47 +16,76 @@
 
 <body>
   <div class="layout">
-    <!-- Sidebar -->
     <aside id="sidebar-container" class="sidebar"></aside>
 
-    <!-- Main content -->
     <main class="main">
-      <!-- Content Box -->
-      <div class="content-box">
-        <div class="page-header">
-          <h1>Bookmarks</h1>
-        </div>
-
-        <section class="generator-card">
-          <div class="generator-grid" style="grid-template-columns: repeat(4, 1fr);">
-            <div class="field">
-              <label for="subject">Subject</label>
-              <select id="subject"></select>
+      <div class="bm-container">
+        <!-- Top Header & Subject Pills -->
+        <section class="bm-card bm-header-card">
+          <div class="bm-header-top">
+            <div class="bm-title-group">
+              <h1>Bookmarks</h1>
+              <span id="bm-stat-showing" class="bm-count-chip">0</span>
             </div>
 
-            <div class="field">
-              <label for="sub-subject">Sub subject</label>
-              <select id="sub-subject"></select>
-            </div>
-
-            <div class="field">
-              <label for="topic">Topic</label>
-              <select id="topic"></select>
-            </div>
-
-            <div class="field">
-              <label for="sub-topic">Sub topic</label>
-              <select id="sub-topic"></select>
+            <div class="bm-controls">
+              <input id="bm-search" class="bm-search" type="text" placeholder="Search bookmarks..." />
+              <select id="bm-status-filter" class="bm-select">
+                <option value="All">All Status</option>
+                <option value="review">Needs Review</option>
+                <option value="mastered">Mastered</option>
+              </select>
+              <button id="bm-shuffle-btn" class="btn-secondary" type="button">&#128256; Shuffle</button>
+              <button id="bm-flashcard-btn" class="btn-primary" type="button">&#9889; Flashcards</button>
+              <button id="bm-theme-toggle" class="theme-toggle-btn" type="button">
+                <span id="bm-theme-icon">&#127769;</span>
+                <span id="bm-theme-label">Dark Mode</span>
+              </button>
             </div>
           </div>
+
+          <div id="bm-subj-strip" class="bm-subj-strip"></div>
         </section>
 
-        <!-- Bookmarks list container -->
-        <div class="bookmarks-container" id="bookmarks-container">
-          <div class="loading-state">Loading bookmarks...</div>
+        <!-- Consistent 2-Column Body: 814px Questions + 290px Right Hierarchy -->
+        <div id="bm-body-grid" class="bm-body-grid">
+          <div id="bookmarks-container" class="bm-list">
+            <div class="bm-card bm-empty">Loading bookmarks...</div>
+          </div>
+
+          <aside id="bm-hierarchy-panel" class="bm-hierarchy-panel">
+            <div class="bm-hier-header">
+              <span id="bm-hier-title" class="bm-hier-title">Hierarchy</span>
+              <button id="bm-hier-close" class="bm-remove-btn" type="button" title="Close">&times;</button>
+            </div>
+            <div id="bm-hier-tree"></div>
+          </aside>
         </div>
       </div>
     </main>
+  </div>
+
+  <!-- Flashcard Study Modal -->
+  <div id="fc-backdrop" class="fc-backdrop">
+    <div class="fc-modal">
+      <div class="fc-top">
+        <span id="fc-counter">Card 1 of 1</span>
+        <button id="fc-close" class="btn-secondary" style="padding:4px 10px;font-size:12px;" type="button">&times; Close</button>
+      </div>
+      <div id="fc-tags" style="margin-bottom:12px;"></div>
+      <div id="fc-question" class="fc-question"></div>
+      <div id="fc-answer" class="fc-answer"></div>
+      <div class="fc-footer">
+        <div style="display:flex;gap:8px;">
+          <button id="fc-prev" class="btn-secondary" type="button">&larr; Prev</button>
+          <button id="fc-next" class="btn-secondary" type="button">Next &rarr;</button>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button id="fc-flip" class="btn-primary" type="button">Show Answer</button>
+          <button id="fc-master" class="btn-secondary" type="button">Mark Mastered</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script src="/static/bookmarks/bookmarks.js"></script>
