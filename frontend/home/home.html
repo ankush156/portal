@@ -173,8 +173,81 @@
 
       <!-- LeetCode-Proportioned Dashboard -->
       <div class="lc-layout">
-        <!-- Empty Left Card (300px, reserved for future profile/stats) -->
-        <aside class="lc-card lc-left-empty"></aside>
+        <!-- Exam Performance & Insights Left Card (300px) -->
+        <aside class="lc-card lc-left-panel">
+          <div id="lp-filter-chip" class="lp-filter-chip">
+            <span id="lp-filter-label">Showing: Overall</span>
+            <button id="lp-filter-reset" type="button" title="Reset to Overall">&times;</button>
+          </div>
+
+          <div class="lp-section">
+            <div class="lp-title">
+              <span>Daily Goal</span>
+              <span id="lp-goal-text" class="lp-sub">0 / 50 Qs</span>
+            </div>
+            <div class="goal-bar-track">
+              <div id="lp-goal-fill" class="goal-bar-fill" style="width: 0%;"></div>
+            </div>
+            <div class="lp-stats-grid">
+              <div class="lp-stat-box">
+                <div class="lp-stat-val">
+                  <span id="lp-acc-val">0%</span>
+                  <span id="lp-acc-trend" class="lp-trend-up"></span>
+                </div>
+                <div id="lp-acc-lbl" class="lp-stat-lbl">Overall Accuracy</div>
+              </div>
+              <div class="lp-stat-box">
+                <div class="lp-stat-val"><span id="lp-speed-val">0s</span> <span class="lp-sub">/ Q</span></div>
+                <div class="lp-stat-lbl">Avg. Speed</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lp-divider"></div>
+
+          <div class="lp-section">
+            <div class="lp-title">
+              <span>Accuracy Trend</span>
+              <span class="lp-sub">Last 10 tests</span>
+            </div>
+            <div class="spark-wrap">
+              <svg id="lp-spark-svg" width="100%" height="68" viewBox="0 0 240 68" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="sparkGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#2cbb5d" stop-opacity="0.32"/>
+                    <stop offset="100%" stop-color="#2cbb5d" stop-opacity="0.0"/>
+                  </linearGradient>
+                </defs>
+                <path id="lp-spark-area" fill="url(#sparkGrad)"/>
+                <polyline id="lp-spark-line" fill="none" stroke="#2cbb5d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle id="lp-spark-dot" r="3.5" fill="#2cbb5d"/>
+              </svg>
+              <div class="spark-footer">
+                <span id="lp-spark-min">-</span>
+                <span id="lp-spark-latest">-</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lp-divider"></div>
+
+          <div class="lp-section">
+            <div class="lp-title"><span id="lp-bars-title">Subject Accuracy</span></div>
+            <div id="lp-bars-list" class="subj-acc-list"></div>
+          </div>
+
+          <div class="lp-divider"></div>
+
+          <div class="lp-section">
+            <div class="lp-title"><span>Needs Focus</span><span class="lp-sub">Lowest accuracy</span></div>
+            <div id="lp-weak-list" class="weak-list"></div>
+          </div>
+
+          <div class="lp-quick-row">
+            <a href="/revision" class="lp-quick-pill"><span>Mistakes</span><strong id="lp-mistakes-cnt">0</strong></a>
+            <a href="/bookmarks" class="lp-quick-pill"><span>Bookmarks</span><strong id="lp-bookmarks-cnt">0</strong></a>
+          </div>
+        </aside>
 
         <!-- Right Column -->
         <div class="lc-right-col">

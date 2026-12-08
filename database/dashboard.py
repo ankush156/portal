@@ -334,3 +334,236 @@ def get_recent_exams(
         return {"items": items, "has_more": has_more}
     finally:
         cursor.close()
+
+
+def _resolve_subject_filter(subject_param: Optional[str]) -> Optional[str]:
+    if not subject_param or subject_param.strip().lower() == "overall":
+        return None
+    low = subject_param.strip().lower()
+    if low == "quant":
+        return "Quantitative Aptitude"
+    if low == "reasoning":
+        return "General Intelligence & Reasoning"
+    return subject_param.strip()
+
+
+def get_dashboard_insights(conn, user_id: int, subject: Optional[str] = None) -> dict:
+    """
+    Returns subject-filterable performance insights for the Home left panel:
+    daily goal, overall accuracy + trend, avg speed, last-10 accuracy sparkline,
+    subject/chapter accuracy bars, weakest topics, and mistakes/bookmarks counts.
+    """
+    target_subj = _resolve_subject_filter(subject)
+    cursor = conn.cursor(dictionary=True)
+
+    try:
+        # 1. Fetch all answered questions from test_attempt_answers + practice_answers
+        cursor.execute(
+            """
+            SELECT
+                s.name AS subject_name,
+                ss.name AS sub_subject_name,
+                t.topic_id AS topic_id,
+                t.name AS topic_name,
+                taa.is_correct AS is_correct,
+                taa.time_spent_seconds AS time_spent,
+                ta.started_at AS attempt_dt
+            FROM test_attempt_answers taa
+            JOIN test_attempts ta ON taa.attempt_id = ta.attempt_id
+            JOIN questions q ON taa.question_id = q.question_id
+            JOIN subjects s ON q.subject_id = s.subject_id
+            LEFT JOIN sub_subjects ss ON q.sub_subject_id = ss.sub_subject_id
+            LEFT JOIN topics t ON q.topic_id = t.topic_id
+            WHERE ta.user_id = %s AND taa.selected_answer IS NOT NULL
+            """,
+            (user_id,),
+        )
+        rows = cursor.fetchall()
+
+        cursor.execute(
+            """
+            SELECT
+                s.name AS subject_name,
+                ss.name AS sub_subject_name,
+                t.topic_id AS topic_id,
+                t.name AS topic_name,
+                pa.is_correct AS is_correct,
+                pa.time_spent_seconds AS time_spent,
+                ps.started_at AS attempt_dt
+            FROM practice_answers pa
+            JOIN practice_sessions ps ON pa.session_id = ps.session_id
+            JOIN questions q ON pa.question_id = q.question_id
+            JOIN subjects s ON q.subject_id = s.subject_id
+            LEFT JOIN sub_subjects ss ON q.sub_subject_id = ss.sub_subject_id
+            LEFT JOIN topics t ON q.topic_id = t.topic_id
+            WHERE ps.user_id = %s AND pa.selected_answer IS NOT NULL
+            """,
+            (user_id,),
+        )
+        rows.extend(cursor.fetchall())
+
+        # Determine top 3 subjects if filtering by "Others"
+        subj_totals: dict[str, int] = {}
+        for r in rows:
+            sn = _normalize_subject(r["subject_name"])
+            subj_totals[sn] = subj_totals.get(sn, 0) + 1
+        top3_names = {
+            name for name, _ in sorted(subj_totals.items(), key=lambda x: x[1], reverse=True)[:3]
+        }
+
+        def _matches_subject(raw_subj: str) -> bool:
+            if not target_subj:
+                return True
+            norm = _normalize_subject(raw_subj)
+            if target_subj.lower() == "others":
+                return norm not in top3_names
+            return norm.lower() == target_subj.lower()
+
+        filtered = [r for r in rows if _matches_subject(r["subject_name"])]
+
+        # Daily Goal (today)
+        today_str = date.today().isoformat()
+        solved_today = sum(
+            1
+            for r in filtered
+            if r.get("attempt_dt") and str(r["attempt_dt"])[:10] == today_str
+        )
+        goal_target = 50 if not target_subj else 20
+
+        # Overall Accuracy & Avg Speed
+        total_ans = len(filtered)
+        total_correct = sum(1 for r in filtered if r.get("is_correct"))
+        overall_acc = round((total_correct / total_ans) * 100, 1) if total_ans > 0 else 0.0
+
+        times = [int(r["time_spent"]) for r in filtered if r.get("time_spent") and int(r["time_spent"]) > 0]
+        avg_speed = round(sum(times) / len(times)) if times else 0
+
+        # Accuracy Trend (last 10 attempts for this subject/overall)
+        cursor.execute(
+            """
+            SELECT
+                ta.attempt_id,
+                ta.started_at,
+                s.name AS subject_name,
+                SUM(CASE WHEN taa.is_correct IS TRUE THEN 1 ELSE 0 END) AS corr,
+                COUNT(taa.question_id) AS tot
+            FROM test_attempts ta
+            JOIN test_attempt_answers taa ON ta.attempt_id = taa.attempt_id
+            JOIN questions q ON taa.question_id = q.question_id
+            JOIN subjects s ON q.subject_id = s.subject_id
+            WHERE ta.user_id = %s AND taa.selected_answer IS NOT NULL
+            GROUP BY ta.attempt_id, ta.started_at, s.name
+            ORDER BY ta.started_at DESC
+            LIMIT 40
+            """,
+            (user_id,),
+        )
+        att_rows = cursor.fetchall()
+        att_by_id: dict[str, dict] = {}
+        for r in att_rows:
+            if not _matches_subject(r["subject_name"]):
+                continue
+            aid = r["attempt_id"]
+            if aid not in att_by_id:
+                att_by_id[aid] = {"dt": r["started_at"], "corr": 0, "tot": 0}
+            att_by_id[aid]["corr"] += int(r["corr"] or 0)
+            att_by_id[aid]["tot"] += int(r["tot"] or 0)
+
+        ordered_atts = sorted(att_by_id.values(), key=lambda x: x["dt"], reverse=True)[:10]
+        ordered_atts.reverse()
+        spark = [
+            round((a["corr"] / a["tot"]) * 100, 1) if a["tot"] > 0 else 0.0
+            for a in ordered_atts
+        ]
+        if len(spark) >= 4:
+            mid = len(spark) // 2
+            prev_avg = sum(spark[:mid]) / mid
+            recent_avg = sum(spark[mid:]) / (len(spark) - mid)
+            trend_delta = round(recent_avg - prev_avg, 1)
+        else:
+            trend_delta = 0.0
+
+        # Bars: Subjects (Overall) or Chapters (Single Subject)
+        group_stats: dict[str, dict[str, int]] = {}
+        for r in filtered:
+            key = (
+                (r.get("sub_subject_name") or "General")
+                if target_subj
+                else _normalize_subject(r["subject_name"])
+            )
+            if key not in group_stats:
+                group_stats[key] = {"corr": 0, "tot": 0}
+            group_stats[key]["tot"] += 1
+            if r.get("is_correct"):
+                group_stats[key]["corr"] += 1
+
+        bars = []
+        for name, st in sorted(group_stats.items(), key=lambda x: x[1]["tot"], reverse=True)[:4]:
+            pct = round((st["corr"] / st["tot"]) * 100) if st["tot"] > 0 else 0
+            bars.append({"name": name, "pct": pct})
+
+        # Weakest Topics
+        topic_stats: dict[str, dict] = {}
+        for r in filtered:
+            t_name = r.get("topic_name")
+            if not t_name:
+                continue
+            if t_name not in topic_stats:
+                topic_stats[t_name] = {"topic_id": r.get("topic_id"), "corr": 0, "tot": 0}
+            topic_stats[t_name]["tot"] += 1
+            if r.get("is_correct"):
+                topic_stats[t_name]["corr"] += 1
+
+        qualified_topics = [
+            {
+                "name": name,
+                "topic_id": st["topic_id"],
+                "accuracy": round((st["corr"] / st["tot"]) * 100),
+                "total": st["tot"],
+            }
+            for name, st in topic_stats.items()
+            if st["tot"] >= 2
+        ]
+        if not qualified_topics:
+            qualified_topics = [
+                {
+                    "name": name,
+                    "topic_id": st["topic_id"],
+                    "accuracy": round((st["corr"] / st["tot"]) * 100),
+                    "total": st["tot"],
+                }
+                for name, st in topic_stats.items()
+            ]
+        weak_topics = sorted(qualified_topics, key=lambda x: (x["accuracy"], -x["total"]))[:3]
+
+        # Mistakes & Bookmarks Counts
+        mistakes_count = sum(1 for r in filtered if not r.get("is_correct"))
+
+        cursor.execute(
+            """
+            SELECT s.name AS subject_name
+            FROM question_bookmarks qb
+            JOIN questions q ON qb.question_id = q.question_id
+            JOIN subjects s ON q.subject_id = s.subject_id
+            WHERE qb.user_id = %s
+            """,
+            (user_id,),
+        )
+        bm_rows = cursor.fetchall()
+        bookmarks_count = sum(1 for r in bm_rows if _matches_subject(r["subject_name"]))
+
+        return {
+            "subject": target_subj or "Overall",
+            "daily_goal": {"solved_today": solved_today, "target": goal_target},
+            "overall_accuracy": overall_acc,
+            "trend_delta": trend_delta,
+            "avg_speed_sec": avg_speed,
+            "accuracy_trend": spark,
+            "bars_title": f"{target_subj} Chapters" if target_subj else "Subject Accuracy",
+            "bars": bars,
+            "weak_topics": weak_topics,
+            "mistakes_count": mistakes_count,
+            "bookmarks_count": bookmarks_count,
+        }
+    finally:
+        cursor.close()

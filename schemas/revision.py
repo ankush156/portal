@@ -11,6 +11,7 @@ class GenerateRevisionRequest(CamelModel):
     end_date: str
     
     question_count: int = Field(10, gt=0, le=100)
+    focus_mode: str = "mistakes_first"
     exclude_question_ids: list[str] | None = None
 
 class GenerateRevisionQuestionsResponse(CamelModel):

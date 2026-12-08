@@ -30,6 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ------------------------------------------------------------
   let selectedYear = new Date().getFullYear();
   let selectedDate = null;
+  let activeSubject = 'Overall';
   let examsOffset = 0;
   let examsHasMore = false;
   let examsLoading = false;
@@ -79,13 +80,19 @@ document.addEventListener('DOMContentLoaded', () => {
     subjects.forEach((subj, idx) => {
       const color = SUBJECT_COLORS[idx % SUBJECT_COLORS.length];
 
-      // Pill (solved count only, no /total)
+      // Clickable Pill (solved count only, no /total)
       const pill = document.createElement('div');
       pill.className = 'subj-pill';
+      pill.dataset.subject = subj.name;
+      if (activeSubject === subj.name) pill.classList.add('active');
       pill.innerHTML = `
         <span class="subj-name" style="color:${color};" title="${subj.name}">${subj.name}</span>
         <span class="subj-count">${subj.solved}</span>
       `;
+      pill.addEventListener('click', () => {
+        const nextSubj = activeSubject === subj.name ? 'Overall' : subj.name;
+        loadInsights(nextSubj);
+      });
       subjectPillsEl.appendChild(pill);
 
       // Ring segment
@@ -327,6 +334,121 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  async function loadInsights(subjectKey = 'Overall') {
+    activeSubject = subjectKey;
+    document.querySelectorAll('.subj-pill').forEach((p) => {
+      p.classList.toggle('active', p.dataset.subject === subjectKey);
+    });
+
+    const chip = document.getElementById('lp-filter-chip');
+    const chipLbl = document.getElementById('lp-filter-label');
+    if (chip && chipLbl) {
+      if (subjectKey === 'Overall') {
+        chip.classList.remove('visible');
+      } else {
+        chipLbl.textContent = `Showing: ${subjectKey}`;
+        chip.classList.add('visible');
+      }
+    }
+
+    try {
+      const res = await fetch(`/api/dashboard/insights?subject=${encodeURIComponent(subjectKey)}`);
+      if (!res.ok) return;
+      const d = await res.json();
+
+      const solvedToday = d.daily_goal?.solved_today ?? 0;
+      const target = d.daily_goal?.target ?? 50;
+      const pctGoal = Math.min(100, Math.round((solvedToday / target) * 100));
+      document.getElementById('lp-goal-text').textContent = `${solvedToday} / ${target} Qs`;
+      document.getElementById('lp-goal-fill').style.width = `${pctGoal}%`;
+
+      document.getElementById('lp-acc-val').textContent = `${d.overall_accuracy ?? 0}%`;
+      const trendEl = document.getElementById('lp-acc-trend');
+      if (d.trend_delta && d.trend_delta !== 0) {
+        trendEl.textContent = `${d.trend_delta > 0 ? '+' : ''}${d.trend_delta}%`;
+        trendEl.className = d.trend_delta > 0 ? 'lp-trend-up' : 'lp-trend-down';
+      } else {
+        trendEl.textContent = '';
+      }
+      document.getElementById('lp-acc-lbl').textContent =
+        subjectKey === 'Overall' ? 'Overall Accuracy' : `${subjectKey} Accuracy`;
+      document.getElementById('lp-speed-val').textContent = `${d.avg_speed_sec ?? 0}s`;
+
+      // Sparkline
+      const spark = d.accuracy_trend || [];
+      const lineEl = document.getElementById('lp-spark-line');
+      const areaEl = document.getElementById('lp-spark-area');
+      const dotEl = document.getElementById('lp-spark-dot');
+      const minEl = document.getElementById('lp-spark-min');
+      const latestEl = document.getElementById('lp-spark-latest');
+      if (spark.length >= 2) {
+        const minV = Math.min(...spark) - 5;
+        const maxV = Math.max(...spark) + 5;
+        const span = Math.max(1, maxV - minV);
+        const pts = spark.map((v, i) => {
+          const x = 4 + i * (232 / (spark.length - 1));
+          const y = 60 - ((v - minV) / span) * 50;
+          return [Math.round(x), Math.round(y)];
+        });
+        const polyStr = pts.map((p) => p.join(',')).join(' ');
+        const areaStr = `M${pts[0][0]},${pts[0][1]} ` + pts.slice(1).map((p) => `L${p[0]},${p[1]}`).join(' ') + ` L${pts[pts.length - 1][0]},64 L${pts[0][0]},64 Z`;
+        lineEl.setAttribute('points', polyStr);
+        areaEl.setAttribute('d', areaStr);
+        dotEl.setAttribute('cx', pts[pts.length - 1][0]);
+        dotEl.setAttribute('cy', pts[pts.length - 1][1]);
+        dotEl.style.display = 'block';
+        minEl.textContent = `Min: ${Math.min(...spark)}%`;
+        latestEl.textContent = `Latest: ${spark[spark.length - 1]}%`;
+      } else {
+        lineEl.setAttribute('points', '');
+        areaEl.setAttribute('d', '');
+        dotEl.style.display = 'none';
+        minEl.textContent = spark.length === 1 ? `Latest: ${spark[0]}%` : 'Not enough tests yet';
+        latestEl.textContent = '';
+      }
+
+      // Accuracy Bars
+      document.getElementById('lp-bars-title').textContent = d.bars_title || 'Subject Accuracy';
+      const bars = d.bars || [];
+      const barsList = document.getElementById('lp-bars-list');
+      barsList.innerHTML = bars.length
+        ? bars.map((b) => {
+            const barColor = b.pct >= 75 ? '#2cbb5d' : b.pct >= 60 ? '#ffc01e' : '#ff375f';
+            return `
+              <div class="subj-acc-item">
+                <div class="subj-acc-row"><span>${b.name}</span><strong>${b.pct}%</strong></div>
+                <div class="subj-acc-track"><div class="subj-acc-fill" style="width:${b.pct}%;background:${barColor};"></div></div>
+              </div>
+            `;
+          }).join('')
+        : '<div class="lp-sub">No subject attempts yet</div>';
+
+      // Weak Topics
+      const weak = d.weak_topics || [];
+      const weakList = document.getElementById('lp-weak-list');
+      weakList.innerHTML = weak.length
+        ? weak.map((w) => `
+            <div class="weak-item">
+              <div style="min-width:0;">
+                <div class="weak-name" title="${w.name}">${w.name}</div>
+                <div class="weak-meta">${w.accuracy}% accuracy (${w.total} Qs)</div>
+              </div>
+              <a class="revise-mini-btn" href="/revision">Revise</a>
+            </div>
+          `).join('')
+        : '<div class="lp-sub">No weak topics detected yet</div>';
+
+      document.getElementById('lp-mistakes-cnt').textContent = d.mistakes_count ?? 0;
+      document.getElementById('lp-bookmarks-cnt').textContent = d.bookmarks_count ?? 0;
+    } catch (_) {}
+  }
+
+  const lpResetBtn = document.getElementById('lp-filter-reset');
+  if (lpResetBtn) {
+    lpResetBtn.addEventListener('click', () => loadInsights('Overall'));
+  }
+
   loadDashboardStats();
+  loadInsights('Overall');
   loadRecentExams(true);
 });

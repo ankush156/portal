@@ -6,7 +6,7 @@ from typing import Optional
 from fastapi import APIRouter, Depends, Query
 
 from auth import get_current_user
-from database.dashboard import get_dashboard_stats, get_recent_exams
+from database.dashboard import get_dashboard_insights, get_dashboard_stats, get_recent_exams
 from database.database import get_db_connection
 
 router = APIRouter(prefix="/api/dashboard", tags=["dashboard"])
@@ -19,6 +19,15 @@ def dashboard_stats(
 ):
     with get_db_connection() as conn:
         return get_dashboard_stats(conn, user_id=current_user["user_id"], year=year)
+
+
+@router.get("/insights")
+def dashboard_insights(
+    subject: Optional[str] = Query(default=None),
+    current_user: dict = Depends(get_current_user),
+):
+    with get_db_connection() as conn:
+        return get_dashboard_insights(conn, user_id=current_user["user_id"], subject=subject)
 
 
 @router.get("/recent-exams")
