@@ -4,33 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Test Portal - Practice</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/static/home/home.css" />
-  <style>
-    .practice-btn-wrapper {
-      margin-top: 24px;
-      display: flex;
-      justify-content: flex-end;
-    }
-    .start-practice-btn {
-      background-color: #2ebd66;
-      color: white;
-      border: none;
-      border-radius: 6px;
-      padding: 12px 24px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: opacity 0.2s;
-    }
-    .start-practice-btn:hover {
-      opacity: 0.9;
-    }
-    .start-practice-btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/practice/practice.css" />
   <link rel="stylesheet" href="/static/components/sidebar.css" />
 
   <!-- KaTeX for Math Rendering -->
@@ -47,14 +22,18 @@
 
     <!-- Main content -->
     <main class="main">
-      <div class="content-box">
-        <div class="page-header">
-          <h1>Practice Mode</h1>
-          <p style="color:#718096; margin-top: 8px;">Continuous practice sessions. Results are tracked separately from tests.</p>
-        </div>
+      <div class="practice-shell">
+        <!-- Top Generator Card -->
+        <section class="top-card">
+          <div class="header-row">
+            <div class="header-title">
+              <h1>Practice Mode</h1>
+              <p>Continuous untimed practice sessions — results tracked separately from tests</p>
+            </div>
+            <button class="btn" id="themeToggle" type="button">🌙 Dark Mode</button>
+          </div>
 
-        <section class="generator-card">
-          <div class="generator-grid" style="grid-template-columns: repeat(4, 1fr);">
+          <div class="selector-grid">
             <div class="field">
               <label for="subject">Subject</label>
               <select id="subject"></select>
@@ -72,36 +51,91 @@
               <select id="sub-topic"></select>
             </div>
           </div>
-          
-          <div class="practice-btn-wrapper">
-            <button id="start-practice-btn" class="start-practice-btn">Start Practice (25 Qs)</button>
+
+          <div class="launch-bar">
+            <span class="batch-hint">25 questions per continuous batch</span>
+            <button id="start-practice-btn" class="start-practice-btn" type="button">Start Practice (25 Qs) →</button>
           </div>
         </section>
 
-        <!-- RECENT PRACTICE SESSIONS -->
-        <section class="recent-sessions-card" style="margin-top: 24px;">
-          <h2 style="margin-bottom: 16px; font-size: 1.1rem; font-weight: 600;">Recent Practice Sessions</h2>
-          <div style="background-color: white; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;">
-            <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 14px;">
-              <thead>
-                <tr style="background-color: #f7fafc; border-bottom: 1px solid #e2e8f0;">
-                  <th style="padding: 12px 16px; font-weight: 600; color: #4a5568;">Date</th>
-                  <th style="padding: 12px 16px; font-weight: 600; color: #4a5568;">Subject</th>
-                  <th style="padding: 12px 16px; font-weight: 600; color: #4a5568;">Questions</th>
-                  <th style="padding: 12px 16px; font-weight: 600; color: #4a5568;">Correct</th>
-                  <th style="padding: 12px 16px; font-weight: 600; color: #4a5568;">Time</th>
-                  <th style="padding: 12px 16px; font-weight: 600; color: #4a5568;">Accuracy</th>
-                  <th style="padding: 12px 16px; font-weight: 600; color: #4a5568;">Action</th>
-                </tr>
-              </thead>
-              <tbody id="recent-sessions-body">
-                <tr>
-                  <td colspan="5" style="padding: 16px; text-align: center; color: #718096;">Loading past sessions...</td>
-                </tr>
-              </tbody>
-            </table>
+        <!-- 2-Column Body -->
+        <div class="body-grid">
+          <!-- Left: Recent Practice Sessions -->
+          <div class="list-col">
+            <div class="list-head">
+              <h2>Recent Practice Sessions</h2>
+              <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="Filter by subject..." />
+              </div>
+            </div>
+            <div class="cards-stack" id="sessions-stack">
+              <div class="empty-state">Loading past sessions...</div>
+            </div>
           </div>
-        </section>
+
+          <!-- Right: Snapshot + Filters -->
+          <aside class="right-col">
+            <div class="side-card">
+              <div class="side-title">
+                <span>Practice Snapshot</span>
+                <select class="snapshot-select" id="snapshotPeriod">
+                  <option value="day">Today</option>
+                  <option value="week">This Week</option>
+                  <option value="month" selected>This Month</option>
+                </select>
+              </div>
+              <div class="kpi-grid">
+                <div class="kpi-box">
+                  <div class="kpi-val" id="snapSessions">0</div>
+                  <div class="kpi-lbl">Sessions</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-val" id="snapQuestions">0</div>
+                  <div class="kpi-lbl">Questions</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-val" id="snapAcc" style="color: var(--accent-dark);">--</div>
+                  <div class="kpi-lbl">Avg Accuracy</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-val" id="snapTime">0m</div>
+                  <div class="kpi-lbl">Time Spent</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="side-card">
+              <div class="side-title">
+                <span>Filters</span>
+                <button class="reset-link" id="resetBtn" type="button">Reset</button>
+              </div>
+
+              <div class="filter-group">
+                <div class="filter-group-lbl">Subject</div>
+                <div class="check-list" id="subjectChecks"></div>
+              </div>
+
+              <div class="filter-group">
+                <div class="filter-group-lbl">Accuracy</div>
+                <div class="check-list">
+                  <label class="check-item">
+                    <span><input type="checkbox" class="acc-check" value="high"> Strong (≥ 70%)</span>
+                    <span class="check-count" id="cnt-high">0</span>
+                  </label>
+                  <label class="check-item">
+                    <span><input type="checkbox" class="acc-check" value="mid"> Moderate (40–69%)</span>
+                    <span class="check-count" id="cnt-mid">0</span>
+                  </label>
+                  <label class="check-item">
+                    <span><input type="checkbox" class="acc-check" value="low"> Needs Work (&lt; 40%)</span>
+                    <span class="check-count" id="cnt-low">0</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
       </div>
     </main>
   </div>
