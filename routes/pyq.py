@@ -10,6 +10,49 @@ from database.database import get_db_connection
 router = APIRouter(prefix="/api/pyq", tags=["pyq"])
 
 
+@router.get("/summary")
+def get_pyq_summary(current_user: dict = Depends(get_current_user)):
+    """
+    Returns top-level PYQ summary stats for the currently logged-in user.
+    """
+    uid = current_user["user_id"]
+    with get_db_connection() as conn:
+        cur = conn.cursor(dictionary=True)
+        cur.execute("SELECT COUNT(*) AS total_papers FROM pyq_tests")
+        total_papers = int((cur.fetchone() or {}).get("total_papers") or 0)
+
+        cur.execute(
+            """
+            SELECT
+                COUNT(DISTINCT test_id) AS papers_attempted,
+                ROUND(AVG(score), 1) AS avg_score
+            FROM pyq_test_attempts
+            WHERE user_id = %s AND submitted_at IS NOT NULL
+            """,
+            (uid,),
+        )
+        row = cur.fetchone() or {}
+        if not row.get("papers_attempted"):
+            cur.execute(
+                """
+                SELECT
+                    COUNT(DISTINCT test_id) AS papers_attempted,
+                    ROUND(AVG(score), 1) AS avg_score
+                FROM pyq_test_attempts
+                WHERE user_id = %s
+                """,
+                (uid,),
+            )
+            row = cur.fetchone() or {}
+        cur.close()
+
+    return {
+        "total_papers": total_papers,
+        "papers_attempted": int(row.get("papers_attempted") or 0),
+        "avg_score": float(row["avg_score"]) if row.get("avg_score") is not None else 0.0,
+    }
+
+
 @router.get("/meta")
 def get_pyq_metadata():
     """

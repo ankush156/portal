@@ -1,294 +1,298 @@
 /**
- * Previous Year Papers Frontend Logic
- * Implements multi-step flow: Org/Exam -> Mode -> Subject (if sectional) -> Tests List + Live Filters
+ * Redesigned Previous Year Papers Frontend Logic
+ * Single-screen explorer with Exam tabs, Full/Sectional mode, Year/Tier/Status/Search filters,
+ * Light/Dark mode sync, and real user summary stats.
  */
 
-let state = {
+const pyqState = {
   meta: {},
   currentOrg: "SSC",
   currentExam: "CGL",
   currentMode: "full", // "full" | "sectional"
-  currentSection: null, // e.g. "English Language & Comprehension"
-  selectedTiers: [],
-  selectedYears: [],
+  currentSection: null,
+  selectedYear: "All",
+  selectedTier: "All",
+  selectedStatus: "All",
+  searchQuery: "",
   sectionsList: [],
-  tests: []
+  tests: [],
 };
 
+// Theme sync
+const pyqThemeToggle = document.getElementById("pyq-theme-toggle");
+const pyqThemeIcon = document.getElementById("pyq-theme-icon");
+const pyqThemeLabel = document.getElementById("pyq-theme-label");
+
+function syncThemeUI() {
+  const isDark = document.body.classList.contains("dark");
+  if (pyqThemeIcon) pyqThemeIcon.innerHTML = isDark ? "&#9728;&#65039;" : "&#127769;";
+  if (pyqThemeLabel) pyqThemeLabel.textContent = isDark ? "Light Mode" : "Dark Mode";
+}
+
+if (localStorage.getItem("portal_theme") === "dark") {
+  document.body.classList.add("dark");
+}
+syncThemeUI();
+
+if (pyqThemeToggle) {
+  pyqThemeToggle.addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+    localStorage.setItem("portal_theme", document.body.classList.contains("dark") ? "dark" : "light");
+    syncThemeUI();
+  });
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
-  await loadMetadata();
-  renderExamSelection();
+  await Promise.all([loadSummary(), loadMetadata()]);
+  renderExamTabs();
+  populateYearSelect();
+  await fetchTests();
 });
 
-// ── Step 1: Load Meta & Render Exams ──────────────────────────────────
+async function loadSummary() {
+  try {
+    const res = await fetch("/api/pyq/summary");
+    if (!res.ok) return;
+    const data = await res.json();
+    document.getElementById("pyq-stat-total").textContent = data.total_papers ?? 0;
+    document.getElementById("pyq-stat-attempted").textContent = data.papers_attempted ?? 0;
+    document.getElementById("pyq-stat-avg").textContent =
+      data.papers_attempted > 0 ? data.avg_score : "-";
+  } catch (err) {
+    console.error("Failed to load PYQ summary", err);
+  }
+}
+
 async function loadMetadata() {
   try {
     const res = await fetch("/api/pyq/meta");
+    if (!res.ok) return;
     const data = await res.json();
-    state.meta = data.metadata || {};
+    pyqState.meta = data.metadata || {};
+    const orgData = pyqState.meta[pyqState.currentOrg] || {};
+    const exams = Object.keys(orgData);
+    if (exams.length > 0 && !orgData[pyqState.currentExam]) {
+      pyqState.currentExam = exams[0];
+    }
   } catch (err) {
     console.error("Failed to load PYQ metadata", err);
   }
 }
 
-function renderExamSelection() {
-  const container = document.getElementById("exam-grid");
+function renderExamTabs() {
+  const container = document.getElementById("pyq-exam-tabs");
   container.innerHTML = "";
+  const orgData = pyqState.meta[pyqState.currentOrg] || {};
 
-  const orgData = state.meta[state.currentOrg] || {};
-  Object.keys(orgData).forEach(exam => {
+  Object.keys(orgData).forEach((exam) => {
     const info = orgData[exam];
-    const card = document.createElement("div");
-    card.className = "exam-card";
-    card.onclick = () => selectExam(exam);
-    card.innerHTML = `
-      <div class="exam-card-title">${state.currentOrg} ${exam}</div>
-      <div class="exam-card-meta">
-        <div>📊 Total Papers: <strong>${info.total_tests}</strong></div>
-        <div>📅 Available Years: ${info.years.join(", ")}</div>
-      </div>
-    `;
-    container.appendChild(card);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pyq-exam-tab" + (exam === pyqState.currentExam ? " active" : "");
+    btn.innerHTML = `${pyqState.currentOrg} ${exam} <span class="pyq-count-chip">${info.total_tests}</span>`;
+    btn.addEventListener("click", async () => {
+      pyqState.currentExam = exam;
+      pyqState.selectedYear = "All";
+      pyqState.selectedTier = "All";
+      document.getElementById("pyq-tier-select").value = "All";
+      renderExamTabs();
+      populateYearSelect();
+      if (pyqState.currentMode === "sectional") {
+        await loadSections();
+      }
+      await fetchTests();
+    });
+    container.appendChild(btn);
+  });
+}
+
+function populateYearSelect() {
+  const yearSel = document.getElementById("pyq-year-select");
+  const orgData = pyqState.meta[pyqState.currentOrg] || {};
+  const examInfo = orgData[pyqState.currentExam] || { years: [] };
+
+  yearSel.innerHTML = "";
+  const years = examInfo.years || [];
+  if (years.length > 0 && pyqState.selectedYear === "All") {
+    // Default to latest year for fast loading
+    pyqState.selectedYear = String(years[0]);
+  }
+
+  years.forEach((yr) => {
+    const opt = document.createElement("option");
+    opt.value = String(yr);
+    opt.textContent = `Year: ${yr}`;
+    if (String(yr) === pyqState.selectedYear) opt.selected = true;
+    yearSel.appendChild(opt);
   });
 
-  updateBreadcrumb();
+  const allOpt = document.createElement("option");
+  allOpt.value = "All";
+  allOpt.textContent = "All Years";
+  if (pyqState.selectedYear === "All") allOpt.selected = true;
+  yearSel.appendChild(allOpt);
 }
 
-function selectExam(exam) {
-  state.currentExam = exam;
-  showStep("step-mode-select");
-  updateBreadcrumb();
-}
-
-// ── Step 2: Mode Selection (Full vs Sectional) ────────────────────────
-async function selectTestMode(mode) {
-  state.currentMode = mode;
-  if (mode === "full") {
-    state.currentSection = null;
-    await setupTestsListing();
-    showStep("step-tests-view");
-  } else {
-    await loadSections();
-    showStep("step-subject-select");
-  }
-  updateBreadcrumb();
-}
-
-// ── Step 2B: Sectional Subject Selection (Image 2) ───────────────────
 async function loadSections() {
+  const bar = document.getElementById("pyq-section-bar");
+  bar.innerHTML = "<span style='font-size:12px;color:var(--muted);'>Loading sections...</span>";
   try {
-    const res = await fetch(`/api/pyq/sections?exam_name=${state.currentExam}`);
+    const res = await fetch(`/api/pyq/sections?exam_name=${encodeURIComponent(pyqState.currentExam)}`);
     const data = await res.json();
-    state.sectionsList = data.sections || [];
+    pyqState.sectionsList = data.sections || [];
+    bar.innerHTML = "";
 
-    const container = document.getElementById("subject-cards-container");
-    container.innerHTML = "";
+    if (pyqState.sectionsList.length === 0) {
+      pyqState.currentSection = null;
+      bar.innerHTML = "<span style='font-size:12px;color:var(--muted);'>No sectional papers found.</span>";
+      return;
+    }
 
-    state.sectionsList.forEach(sec => {
-      const card = document.createElement("div");
-      card.className = "subject-card";
-      card.onclick = () => selectSection(sec.section_name);
-      card.innerHTML = `
-        <div class="subject-icon">${sec.icon}</div>
-        <div class="subject-title">${sec.display_title}</div>
-        <div class="subject-count">${sec.test_count} tests</div>
-      `;
-      container.appendChild(card);
+    if (
+      !pyqState.currentSection ||
+      !pyqState.sectionsList.some((s) => s.section_name === pyqState.currentSection)
+    ) {
+      pyqState.currentSection = pyqState.sectionsList[0].section_name;
+    }
+
+    pyqState.sectionsList.forEach((sec) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "seg-pill" + (sec.section_name === pyqState.currentSection ? " active" : "");
+      btn.textContent = `${sec.display_title} (25 Qs)`;
+      btn.addEventListener("click", async () => {
+        pyqState.currentSection = sec.section_name;
+        bar.querySelectorAll(".seg-pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        await fetchTests();
+      });
+      bar.appendChild(btn);
     });
   } catch (err) {
     console.error("Failed to load sections", err);
   }
 }
 
-async function selectSection(sectionName) {
-  state.currentSection = sectionName;
-  await setupTestsListing();
-  showStep("step-tests-view");
-  updateBreadcrumb();
-}
+async function fetchTests() {
+  const listEl = document.getElementById("pyq-list");
+  listEl.innerHTML = "<div style='font-size:13px;color:var(--muted);padding:14px 0;'>Loading papers...</div>";
 
-// ── Step 3: Tests Listing & Live Filters (Image 1) ────────────────────
-async function setupTestsListing() {
-  // Populate Year Filter checkboxes based on exam metadata
-  const yearContainer = document.getElementById("year-filters");
-  yearContainer.innerHTML = "";
-
-  const orgData = state.meta[state.currentOrg] || {};
-  const examInfo = orgData[state.currentExam] || { years: [], tiers: [] };
-
-  // Set default selected year to latest available year
-  if (examInfo.years.length > 0 && state.selectedYears.length === 0) {
-    state.selectedYears = [examInfo.years[0]];
-  }
-
-  examInfo.years.forEach(yr => {
-    const isChecked = state.selectedYears.includes(yr) ? "checked" : "";
-    const label = document.createElement("label");
-    label.className = "filter-label";
-    label.innerHTML = `
-      <input type="checkbox" name="year" value="${yr}" ${isChecked} onchange="applyFilters()">
-      <span>${yr}</span>
-    `;
-    yearContainer.appendChild(label);
-  });
-
-  // Populate Tier filters
-  const tierInputs = document.querySelectorAll('#tier-filters input[name="tier"]');
-  tierInputs.forEach(input => {
-    input.checked = state.selectedTiers.includes(parseInt(input.value));
-  });
-
-  await fetchAndRenderTests();
-}
-
-async function fetchAndRenderTests() {
   const params = new URLSearchParams({
-    org: state.currentOrg,
-    exam: state.currentExam
+    org: pyqState.currentOrg,
+    exam: pyqState.currentExam,
   });
-
-  if (state.selectedTiers.length === 1) {
-    params.append("tier", state.selectedTiers[0]);
+  if (pyqState.selectedYear !== "All") params.set("year", pyqState.selectedYear);
+  if (pyqState.selectedTier !== "All") params.set("tier", pyqState.selectedTier);
+  if (pyqState.currentMode === "sectional" && pyqState.currentSection) {
+    params.set("section", pyqState.currentSection);
   }
-  if (state.selectedYears.length === 1) {
-    params.append("year", state.selectedYears[0]);
-  }
-  if (state.currentSection) {
-    params.append("section", state.currentSection);
-  }
-
-  const listContainer = document.getElementById("tests-list");
-  listContainer.innerHTML = "<div style='color:#94a3b8; padding:20px 0;'>Loading papers...</div>";
 
   try {
     const res = await fetch(`/api/pyq/tests?${params.toString()}`);
+    if (!res.ok) throw new Error("Failed to fetch tests");
     const data = await res.json();
-    state.tests = data.tests || [];
-
-    // Header Title
-    const yearText = state.selectedYears.length === 1 ? ` ${state.selectedYears[0]}` : "";
-    const sectionText = state.currentSection ? ` [${state.currentSection}]` : "";
-    document.getElementById("tests-title").textContent = 
-      `${state.currentOrg} ${state.currentExam}${yearText}${sectionText} Question Paper (Total Tests: ${data.total})`;
-
-    renderTestCards();
+    pyqState.tests = data.tests || [];
+    renderList();
   } catch (err) {
-    console.error("Failed to fetch tests", err);
-    listContainer.innerHTML = "<div style='color:#ef4444;'>Failed to load tests.</div>";
+    console.error(err);
+    listEl.innerHTML = "<div style='font-size:13px;color:#ff375f;padding:14px 0;'>Failed to load papers.</div>";
   }
 }
 
-function renderTestCards() {
-  const container = document.getElementById("tests-list");
-  container.innerHTML = "";
+function renderList() {
+  const listEl = document.getElementById("pyq-list");
+  const q = pyqState.searchQuery.trim().toLowerCase();
 
-  if (state.tests.length === 0) {
-    container.innerHTML = "<div style='color:#94a3b8; padding:20px 0;'>No test papers found for the selected criteria.</div>";
+  const filtered = pyqState.tests.filter((t) => {
+    if (pyqState.selectedStatus === "Attempted" && t.status !== "completed") return false;
+    if (pyqState.selectedStatus === "Unattempted" && t.status === "completed") return false;
+    if (q && !t.name.toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    listEl.innerHTML =
+      "<div style='font-size:13px;color:var(--muted);padding:16px 0;'>No papers match the selected filters.</div>";
     return;
   }
 
-  state.tests.forEach(test => {
-    const card = document.createElement("div");
-    card.className = "test-card";
+  listEl.innerHTML = filtered
+    .map((test) => {
+      const testUrl =
+        pyqState.currentMode === "sectional" && pyqState.currentSection
+          ? `/tests/${test.test_id}?type=pyq&section=${encodeURIComponent(pyqState.currentSection)}`
+          : `/tests/${test.test_id}?type=pyq`;
 
-    let actionBtnHTML = "";
-    let bottomStatusHTML = "";
+      const tierLabel = test.tier ? `Tier ${test.tier === 1 ? "I" : test.tier === 2 ? "II" : test.tier}` : "";
+      const isDone = test.status === "completed";
+      const isProg = test.status === "in_progress";
 
-    const testUrl = state.currentSection
-      ? `/tests/${test.test_id}?type=pyq&section=${encodeURIComponent(state.currentSection)}`
-      : `/tests/${test.test_id}?type=pyq`;
+      const statusBadge = isDone
+        ? `<span class="pyq-badge done">Attempted &bull; ${test.user_score !== null ? test.user_score : "-"} / ${test.total_marks}</span>`
+        : isProg
+        ? `<span class="pyq-badge" style="color:#ffc01e;">In Progress</span>`
+        : "";
 
-    if (test.status === "completed") {
-      actionBtnHTML = `
-        <a href="/analysis/${test.attempt_id}" class="btn-analysis">Analysis</a>
-        <a href="${testUrl}" class="btn-start" style="background:#0284c7;">Reattempt</a>
-      `;
-      bottomStatusHTML = `
-        <span class="status-badge status-completed">
-          Score: ${test.user_score !== null ? test.user_score : "-"} / ${test.total_marks} Marks
-        </span>
-      `;
-    } else if (test.status === "in_progress") {
-      actionBtnHTML = `
-        <a href="${testUrl}" class="btn-resume">Resume Now</a>
-      `;
-      bottomStatusHTML = `
-        <span class="status-badge" style="color:var(--amber);">In Progress</span>
-      `;
-    } else {
-      actionBtnHTML = `
-        <a href="${testUrl}" class="btn-start">Start Now</a>
-      `;
-      bottomStatusHTML = `
-        <span class="lang-tag">🌐 English, Hindi</span>
-      `;
-    }
+      const actionsHtml = isDone
+        ? `<a href="/analysis/${test.attempt_id}" class="btn-secondary">Analysis</a>
+           <a href="${testUrl}" class="btn-primary">Retake</a>`
+        : `<a href="${testUrl}" class="btn-primary">${isProg ? "Resume" : "Start Test"}</a>`;
 
-    card.innerHTML = `
-      <div class="test-card-top">
-        <div class="test-card-title-group">
-          <div class="test-card-title">${test.name}</div>
-          <div class="test-card-meta">
-            <span class="test-card-meta-item">⏱️ ${test.duration_minutes} Mins</span>
-            <span class="test-card-meta-item">📝 ${test.total_questions} Questions</span>
-            <span class="test-card-meta-item">🎯 ${test.total_marks} Marks</span>
-            ${test.shift ? `<span class="test-card-meta-item" style="color:#0284c7; font-weight:600;">Shift ${test.shift}</span>` : ""}
+      return `
+        <div class="pyq-row">
+          <div>
+            <div class="pyq-row-title">${test.name}</div>
+            <div class="pyq-row-badges">
+              ${tierLabel ? `<span class="pyq-badge">${tierLabel}</span>` : ""}
+              ${test.year ? `<span class="pyq-badge">${test.year}</span>` : ""}
+              <span class="pyq-badge">${test.total_questions} Qs &bull; ${test.duration_minutes} Mins &bull; ${test.total_marks} Marks</span>
+              ${statusBadge}
+            </div>
+          </div>
+          <div class="pyq-row-actions">
+            ${actionsHtml}
           </div>
         </div>
-        <div class="test-card-actions">
-          ${actionBtnHTML}
-        </div>
-      </div>
-      <div class="test-card-bottom">
-        ${bottomStatusHTML}
-      </div>
-    `;
+      `;
+    })
+    .join("");
+}
 
-    container.appendChild(card);
+// Mode toggle (Full vs Sectional)
+document.querySelectorAll("#pyq-mode-pills .seg-pill").forEach((btn) => {
+  btn.addEventListener("click", async () => {
+    document.querySelectorAll("#pyq-mode-pills .seg-pill").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    pyqState.currentMode = btn.dataset.mode;
+
+    const secBar = document.getElementById("pyq-section-bar");
+    if (pyqState.currentMode === "sectional") {
+      secBar.style.display = "flex";
+      await loadSections();
+    } else {
+      secBar.style.display = "none";
+      pyqState.currentSection = null;
+    }
+    await fetchTests();
   });
-}
+});
 
-function applyFilters() {
-  const tierCheckboxes = document.querySelectorAll('#tier-filters input[name="tier"]:checked');
-  state.selectedTiers = Array.from(tierCheckboxes).map(cb => parseInt(cb.value));
+document.getElementById("pyq-year-select").addEventListener("change", (e) => {
+  pyqState.selectedYear = e.target.value;
+  fetchTests();
+});
 
-  const yearCheckboxes = document.querySelectorAll('#year-filters input[name="year"]:checked');
-  state.selectedYears = Array.from(yearCheckboxes).map(cb => parseInt(cb.value));
+document.getElementById("pyq-tier-select").addEventListener("change", (e) => {
+  pyqState.selectedTier = e.target.value;
+  fetchTests();
+});
 
-  fetchAndRenderTests();
-}
+document.getElementById("pyq-status-select").addEventListener("change", (e) => {
+  pyqState.selectedStatus = e.target.value;
+  renderList();
+});
 
-// ── Navigation & Stepper Helpers ─────────────────────────────────────
-function showStep(stepId) {
-  document.querySelectorAll(".step-view").forEach(el => el.style.display = "none");
-  const target = document.getElementById(stepId);
-  if (target) target.style.display = "block";
-}
-
-function updateBreadcrumb() {
-  const bc = document.getElementById("breadcrumb");
-  let html = `<span class="bc-item bc-link" onclick="resetToHome()">Previous Year</span>`;
-
-  if (document.getElementById("step-exam-select").style.display !== "block") {
-    html += ` <span class="bc-sep">›</span> <span class="bc-item bc-link" onclick="selectExam('${state.currentExam}')">${state.currentOrg} ${state.currentExam}</span>`;
-  }
-
-  if (document.getElementById("step-tests-view").style.display === "block") {
-    const modeLabel = state.currentMode === "full" ? "Full Tests" : `Sectional: ${state.currentSection || ""}`;
-    html += ` <span class="bc-sep">›</span> <span class="bc-active">${modeLabel}</span>`;
-  } else if (document.getElementById("step-subject-select").style.display === "block") {
-    html += ` <span class="bc-sep">›</span> <span class="bc-active">Select Subject</span>`;
-  }
-
-  bc.innerHTML = html;
-}
-
-function resetToHome() {
-  state.currentExam = "CGL";
-  state.currentMode = "full";
-  state.currentSection = null;
-  state.selectedTiers = [];
-  state.selectedYears = [];
-  showStep("step-exam-select");
-  updateBreadcrumb();
-}
+document.getElementById("pyq-search-input").addEventListener("input", (e) => {
+  pyqState.searchQuery = e.target.value;
+  renderList();
+});

@@ -3,111 +3,95 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Test Portal - Previous Year Papers</title>
-  <link rel="stylesheet" href="/static/previous_year/previous_year.css" />
+  <title>Previous Year Papers - Test Portal</title>
   <link rel="stylesheet" href="/static/components/sidebar.css" />
+  <link rel="stylesheet" href="/static/previous_year/previous_year.css" />
 </head>
-
 <body>
 
-  <!-- Sidebar -->
-  <aside id="sidebar-container" class="sidebar"></aside>
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside id="sidebar-container" class="sidebar"></aside>
 
-  <!-- Main Content -->
-  <div class="main">
-    <!-- Top bar -->
-    <div class="topbar">
-      <div class="topbar-title">📅 Previous Year Papers</div>
-    </div>
-
-    <!-- Container -->
-    <div class="content">
-
-      <!-- Breadcrumbs -->
-      <div class="breadcrumb" id="breadcrumb">
-        <span class="bc-item bc-link" id="bc-home" onclick="resetToHome()">Previous Year</span>
-      </div>
-
-      <!-- STEP 1: Exam Selection (Organisation & Exam Cards) -->
-      <div id="step-exam-select" class="step-view">
-        <div class="section-heading">Select Examination</div>
-        <div class="exam-grid" id="exam-grid">
-          <!-- Populated dynamically via JS -->
-        </div>
-      </div>
-
-      <!-- STEP 2: Mode Selection (Full Test vs Sectional Test) -->
-      <div id="step-mode-select" class="step-view" style="display: none;">
-        <div class="section-heading">Select Test Type</div>
-        <div class="mode-grid">
-          <div class="mode-card" onclick="selectTestMode('full')">
-            <div class="mode-icon">📚</div>
-            <div class="mode-title">Full Test</div>
-            <div class="mode-desc">Complete original question paper with all sections (100 Questions, 60 Mins, 200 Marks)</div>
-            <button class="mode-btn">Choose Full Tests →</button>
-          </div>
-          <div class="mode-card" onclick="selectTestMode('sectional')">
-            <div class="mode-icon">📑</div>
-            <div class="mode-title">Sectional Test</div>
-            <div class="mode-desc">Target specific subjects individually: Reasoning, English, Maths, or General Awareness</div>
-            <button class="mode-btn">Choose Sectional Tests →</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- STEP 2B: Subject / Section Selection (Only for Sectional Mode - Image 2) -->
-      <div id="step-subject-select" class="step-view" style="display: none;">
-        <div class="section-heading">Select Subject / Section</div>
-        <div class="subject-strip" id="subject-cards-container">
-          <!-- Populated dynamically via JS (Image 2 style) -->
-        </div>
-      </div>
-
-      <!-- STEP 3: Tests Listing with Right Sidebar Filters (Image 1) -->
-      <div id="step-tests-view" class="step-view" style="display: none;">
-        <div class="tests-layout">
-          
-          <!-- Left Main List -->
-          <div class="tests-main">
-            <div class="tests-header">
-              <h2 class="tests-title" id="tests-title">SSC CGL 2025 Question Paper (Total Tests: 0)</h2>
+    <!-- Main Content -->
+    <main class="main">
+      <div class="pyq-container">
+        <!-- Top 3 Summary Cards -->
+        <div class="pyq-stats-row">
+          <div class="pyq-card pyq-stat-card">
+            <div>
+              <div class="pyq-stat-lbl">Total Papers Available</div>
+              <div id="pyq-stat-total" class="pyq-stat-num">-</div>
             </div>
-            
-            <div class="tests-list" id="tests-list">
-              <!-- Populated dynamically via JS -->
+            <div class="pyq-stat-icon" style="background:rgba(59,130,246,0.14);color:#3b82f6;">&#128218;</div>
+          </div>
+
+          <div class="pyq-card pyq-stat-card">
+            <div>
+              <div class="pyq-stat-lbl">Papers Attempted</div>
+              <div id="pyq-stat-attempted" class="pyq-stat-num">0</div>
+            </div>
+            <div class="pyq-stat-icon" style="background:var(--score-bg);color:var(--score-text);">&#10003;</div>
+          </div>
+
+          <div class="pyq-card pyq-stat-card">
+            <div>
+              <div class="pyq-stat-lbl">Average PYQ Score</div>
+              <div id="pyq-stat-avg" class="pyq-stat-num">-</div>
+            </div>
+            <div class="pyq-stat-icon" style="background:rgba(255,192,30,0.16);color:#ffc01e;">&#127942;</div>
+          </div>
+        </div>
+
+        <!-- Single-Screen Paper Explorer -->
+        <section class="pyq-card">
+          <div class="pyq-header-row">
+            <div>
+              <h1>Previous Year Papers</h1>
+              <p>Practice official previous year question papers &amp; sectional shifts</p>
+            </div>
+            <button id="pyq-theme-toggle" class="theme-toggle-btn" type="button">
+              <span id="pyq-theme-icon">&#127769;</span>
+              <span id="pyq-theme-label">Dark Mode</span>
+            </button>
+          </div>
+
+          <div class="pyq-top-bar">
+            <div id="pyq-exam-tabs" class="pyq-exam-tabs">
+              <!-- Populated dynamically from /api/pyq/meta -->
+            </div>
+
+            <div class="pill-group" id="pyq-mode-pills">
+              <button class="seg-pill active" data-mode="full" type="button">Full Papers</button>
+              <button class="seg-pill" data-mode="sectional" type="button">Sectional Tests</button>
             </div>
           </div>
 
-          <!-- Right Sidebar Filters -->
-          <aside class="filters-sidebar">
-            <!-- Stage / Tier Filter -->
-            <div class="filter-group">
-              <div class="filter-title">Select Stage</div>
-              <div class="filter-options" id="tier-filters">
-                <label class="filter-label">
-                  <input type="checkbox" name="tier" value="1" onchange="applyFilters()">
-                  <span>Tier I</span>
-                </label>
-                <label class="filter-label">
-                  <input type="checkbox" name="tier" value="2" onchange="applyFilters()">
-                  <span>Tier II</span>
-                </label>
-              </div>
-            </div>
+          <!-- Sectional Subject Strip (shown only in Sectional mode) -->
+          <div id="pyq-section-bar" class="pill-group" style="display:none;margin-bottom:12px;"></div>
 
-            <!-- Year Filter -->
-            <div class="filter-group">
-              <div class="filter-title">Select Year</div>
-              <div class="filter-options" id="year-filters">
-                <!-- Dynamically populated checkboxes -->
-              </div>
+          <!-- Year + Tier + Status + Search -->
+          <div class="pyq-filter-bar">
+            <div class="pyq-filters-left">
+              <select id="pyq-year-select" class="pyq-select"></select>
+              <select id="pyq-tier-select" class="pyq-select">
+                <option value="All">All Tiers</option>
+                <option value="1">Tier I</option>
+                <option value="2">Tier II</option>
+              </select>
+              <select id="pyq-status-select" class="pyq-select">
+                <option value="All">All Status</option>
+                <option value="Attempted">Attempted</option>
+                <option value="Unattempted">Unattempted</option>
+              </select>
             </div>
-          </aside>
+            <input id="pyq-search-input" class="pyq-search" type="text" placeholder="Search shift or date..." />
+          </div>
 
-        </div>
+          <div id="pyq-list" class="pyq-list"></div>
+        </section>
       </div>
-
-    </div>
+    </main>
   </div>
 
   <script src="/static/components/sidebar.js"></script>
