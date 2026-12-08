@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Test Portal - Mock Tests</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/mock_tests/mock_tests.css" />
   <link rel="stylesheet" href="/static/components/sidebar.css" />
 
@@ -15,48 +16,123 @@
 </head>
 
 <body>
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside id="sidebar-container" class="sidebar"></aside>
 
-  <!-- Sidebar -->
-  <aside id="sidebar-container" class="sidebar"></aside>
+    <!-- Main -->
+    <main class="main">
+      <div class="mock-shell">
+        <!-- Top Header Card -->
+        <section class="top-card">
+          <div class="header-row">
+            <div class="header-title">
+              <h1>Mock Tests</h1>
+              <p>Browse subject-wise custom mocks or upload your own JSON test set</p>
+            </div>
+            <div class="header-actions">
+              <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="Search mock tests..." />
+              </div>
+              <button class="btn" id="themeToggle" type="button">🌙 Dark Mode</button>
+              <button class="add-btn" id="add-btn" type="button">+ Add Mock Test</button>
+            </div>
+          </div>
 
-  <!-- Main -->
-  <div class="main">
-    <!-- Top bar -->
-    <div class="topbar">
-      <div class="topbar-title">&#128221; Mock Tests</div>
-      <button class="add-btn" id="add-btn">
-        &#43; Add Mock Test
-      </button>
-    </div>
+          <!-- Subject Pill Strip -->
+          <div class="subject-strip" id="subject-grid"></div>
+        </section>
 
-    <!-- Content -->
-    <div class="content">
+        <!-- 2-Column Body -->
+        <div class="body-grid">
+          <!-- Left: Scrollable Category Pills + Mock Cards -->
+          <div class="list-col">
+            <div class="subbar">
+              <div class="cat-tabs" id="tabs-wrap"></div>
+              <select class="sort-select" id="sortSelect">
+                <option value="default">Default Order</option>
+                <option value="unattempted">Unattempted First</option>
+                <option value="qs_desc">Most Questions</option>
+                <option value="qs_asc">Fewest Questions</option>
+              </select>
+            </div>
 
-      <!-- Persistent Subject Strip (always visible) -->
-      <div class="subject-strip" id="subject-grid">
-        <!-- populated by JS -->
+            <div class="cards-stack" id="cards-list"></div>
+
+            <div class="empty-state" id="empty-state" style="display: none;">
+              <div class="empty-icon">📋</div>
+              <div class="empty-title">No mock tests yet</div>
+              <div class="empty-sub">Click "+ Add Mock Test" to upload your first JSON mock test.</div>
+            </div>
+          </div>
+
+          <!-- Right: Progress Snapshot + Filters -->
+          <aside class="right-col">
+            <div class="side-card">
+              <div class="side-title">Mock Progress</div>
+              <div class="kpi-grid">
+                <div class="kpi-box">
+                  <div class="kpi-val" id="kpiTotal">0</div>
+                  <div class="kpi-lbl">Total Mocks</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-val" id="kpiDone" style="color: var(--accent-dark);">0</div>
+                  <div class="kpi-lbl">Attempted</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-val" id="kpiPending">0</div>
+                  <div class="kpi-lbl">Pending</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-val" id="kpiPct">0%</div>
+                  <div class="kpi-lbl">Completion</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="side-card">
+              <div class="side-title">
+                <span>Filters</span>
+                <button class="reset-link" id="resetBtn" type="button">Reset</button>
+              </div>
+
+              <div class="filter-group">
+                <div class="filter-group-lbl">Attempt Status</div>
+                <div class="check-list">
+                  <label class="check-item">
+                    <span><input type="checkbox" class="status-check" value="attempted"> Attempted</span>
+                    <span class="check-count" id="cnt-attempted">0</span>
+                  </label>
+                  <label class="check-item">
+                    <span><input type="checkbox" class="status-check" value="pending"> Not Attempted</span>
+                    <span class="check-count" id="cnt-pending">0</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="filter-group">
+                <div class="filter-group-lbl">Test Length</div>
+                <div class="check-list">
+                  <label class="check-item">
+                    <span><input type="checkbox" class="len-check" value="short"> Short (≤ 25 Qs)</span>
+                    <span class="check-count" id="cnt-short">0</span>
+                  </label>
+                  <label class="check-item">
+                    <span><input type="checkbox" class="len-check" value="medium"> Medium (26–50 Qs)</span>
+                    <span class="check-count" id="cnt-medium">0</span>
+                  </label>
+                  <label class="check-item">
+                    <span><input type="checkbox" class="len-check" value="long"> Long (&gt; 50 Qs)</span>
+                    <span class="check-count" id="cnt-long">0</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
       </div>
-
-      <!-- Breadcrumb (shown when a subject is selected) -->
-      <div class="breadcrumb" id="breadcrumb" style="display:none;">
-        <a href="/mock-tests" class="bc-link">Mock Tests</a>
-        <span class="bc-sep">›</span>
-        <span class="bc-active" id="bc-subject"></span>
-      </div>
-
-      <!-- Category Tabs + Cards (shown after subject is selected) -->
-      <div id="test-section" style="display: none;">
-        <div class="tabs-wrap" id="tabs-wrap"></div>
-        <div class="cards-list" id="cards-list"></div>
-      </div>
-
-      <!-- Empty state -->
-      <div class="empty-state" id="empty-state" style="display:none;">
-        <div class="empty-icon">&#128203;</div>
-        <div class="empty-title">No mock tests yet</div>
-        <div class="empty-sub">Click "+ Add Mock Test" to upload your first JSON mock test.</div>
-      </div>
-    </div>
+    </main>
   </div>
 
   <!-- Upload Panel Overlay -->
@@ -65,23 +141,21 @@
   <!-- Upload Panel -->
   <div class="upload-panel" id="upload-panel">
     <div class="panel-header">
-      <span class="panel-title">&#128203; Add Mock Test</span>
-      <button class="panel-close" id="panel-close">&#x2715;</button>
+      <span class="panel-title">📋 Add Mock Test</span>
+      <button class="panel-close" id="panel-close" type="button">✕</button>
     </div>
     <div class="panel-body">
-      <div>
-        <div class="panel-label">Paste JSON content</div>
-        <textarea
-          class="panel-textarea"
-          id="json-textarea"
-          placeholder='Paste your mock.json content here...&#10;&#10;Expected format:&#10;{&#10;  "subject": "english",&#10;  "mock_name": "Sentence Improvement - 1",&#10;  "category": "Sentence Improvement",&#10;  "questions": [...]&#10;}'
-        ></textarea>
-      </div>
+      <div class="panel-label">Paste JSON content</div>
+      <textarea
+        class="panel-textarea"
+        id="json-textarea"
+        placeholder='Paste your mock.json content here...&#10;&#10;Expected format:&#10;{&#10;  "subject": "english",&#10;  "mock_name": "Sentence Improvement - 1",&#10;  "category": "Sentence Improvement",&#10;  "questions": [...]&#10;}'
+      ></textarea>
       <div class="panel-error" id="panel-error"></div>
     </div>
     <div class="panel-footer">
-      <button class="btn-cancel" id="panel-cancel">Cancel</button>
-      <button class="btn-save" id="panel-save">&#10003; Save Mock Test</button>
+      <button class="btn" id="panel-cancel" type="button">Cancel</button>
+      <button class="add-btn" id="panel-save" type="button">✓ Save Mock Test</button>
     </div>
   </div>
 
@@ -91,8 +165,8 @@
       <div class="confirm-title">Delete Mock Test?</div>
       <div class="confirm-sub" id="confirm-sub">This action cannot be undone.</div>
       <div class="confirm-actions">
-        <button class="btn-confirm-cancel" id="confirm-cancel">Cancel</button>
-        <button class="btn-confirm-delete" id="confirm-delete">Delete</button>
+        <button class="btn" id="confirm-cancel" type="button">Cancel</button>
+        <button class="btn btn-danger" id="confirm-delete" type="button">Delete</button>
       </div>
     </div>
   </div>

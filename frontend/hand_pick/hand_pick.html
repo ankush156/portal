@@ -4,57 +4,125 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Test Portal - Hand Pick</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/hand_pick/hand_pick.css" />
   <link rel="stylesheet" href="/static/components/sidebar.css" />
 </head>
 <body>
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside id="sidebar-container" class="sidebar"></aside>
 
-  <!-- Sidebar -->
-  <aside id="sidebar-container" class="sidebar"></aside>
+    <!-- Main -->
+    <main class="main">
+      <div class="pick-shell">
+        <!-- Top Header Card -->
+        <section class="top-card">
+          <div class="header-row">
+            <div class="header-title">
+              <h1>Hand Pick</h1>
+              <p>Curate your own custom question sets from bookmarks, wrong answers, or weak topics</p>
+            </div>
+            <div class="header-actions">
+              <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="Search custom tests..." />
+              </div>
+              <button class="btn" id="themeToggle" type="button">🌙 Dark Mode</button>
+              <button class="add-btn" id="add-btn" type="button">+ Create Test</button>
+            </div>
+          </div>
 
-  <!-- Main -->
-  <div class="main">
-    <!-- Top bar -->
-    <div class="topbar">
-      <div class="topbar-title">&#9997; Hand Pick</div>
-      <button class="add-btn" id="add-btn">&#43; Create Test</button>
-    </div>
+          <!-- Subject Pill Strip -->
+          <div class="subject-strip" id="subject-grid"></div>
+        </section>
 
-    <!-- Content -->
-    <div class="content">
+        <!-- 2-Column Body -->
+        <div class="body-grid">
+          <!-- Left: Scrollable Category Pills + Hand Pick Cards -->
+          <div class="list-col">
+            <div class="subbar">
+              <div class="cat-tabs" id="tabs-wrap"></div>
+              <select class="sort-select" id="sortSelect">
+                <option value="default">Default Order</option>
+                <option value="qs_desc">Most Questions</option>
+                <option value="qs_asc">Fewest Questions</option>
+              </select>
+            </div>
 
-      <!-- Subject Strip -->
-      <div class="subject-strip" id="subject-grid"></div>
+            <div class="cards-stack" id="cards-list"></div>
 
-      <!-- Breadcrumb -->
-      <div class="breadcrumb" id="breadcrumb" style="display:none;">
-        <a href="/hand-pick" class="bc-link">Hand Pick</a>
-        <span class="bc-sep">›</span>
-        <span class="bc-active" id="bc-subject"></span>
+            <div class="empty-state" id="empty-state" style="display: none;">
+              <div class="empty-icon">✍️</div>
+              <div class="empty-title">No hand-picked tests yet</div>
+              <div class="empty-sub">Click "+ Create Test" to build your first custom test.</div>
+            </div>
+          </div>
+
+          <!-- Right: Summary + Filters -->
+          <aside class="right-col">
+            <div class="side-card">
+              <div class="side-title">Hand Pick Summary</div>
+              <div class="kpi-grid">
+                <div class="kpi-box">
+                  <div class="kpi-val" id="kpiTests">0</div>
+                  <div class="kpi-lbl">Custom Tests</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-val" id="kpiQuestions">0</div>
+                  <div class="kpi-lbl">Total Questions</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-val" id="kpiReady" style="color: var(--accent-dark);">0</div>
+                  <div class="kpi-lbl">With Questions</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-val" id="kpiEmpty">0</div>
+                  <div class="kpi-lbl">Empty Drafts</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="side-card">
+              <div class="side-title">
+                <span>Filters</span>
+                <button class="reset-link" id="resetBtn" type="button">Reset</button>
+              </div>
+
+              <div class="filter-group">
+                <div class="filter-group-lbl">Set Size</div>
+                <div class="check-list">
+                  <label class="check-item">
+                    <span><input type="checkbox" class="size-check" value="empty"> Empty (0 Qs)</span>
+                    <span class="check-count" id="cnt-empty">0</span>
+                  </label>
+                  <label class="check-item">
+                    <span><input type="checkbox" class="size-check" value="small"> Compact (1–20 Qs)</span>
+                    <span class="check-count" id="cnt-small">0</span>
+                  </label>
+                  <label class="check-item">
+                    <span><input type="checkbox" class="size-check" value="medium"> Standard (21–40 Qs)</span>
+                    <span class="check-count" id="cnt-medium">0</span>
+                  </label>
+                  <label class="check-item">
+                    <span><input type="checkbox" class="size-check" value="large"> Marathon (&gt; 40 Qs)</span>
+                    <span class="check-count" id="cnt-large">0</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
       </div>
-
-      <!-- Category Tabs + Cards -->
-      <div id="test-section" style="display:none;">
-        <div class="tabs-wrap" id="tabs-wrap"></div>
-        <div class="cards-list" id="cards-list"></div>
-      </div>
-
-      <!-- Empty state -->
-      <div class="empty-state" id="empty-state" style="display:none;">
-        <div class="empty-icon">&#9997;</div>
-        <div class="empty-title">No hand-picked tests yet</div>
-        <div class="empty-sub">Click "+ Create Test" to build your first custom test.</div>
-      </div>
-
-    </div>
+    </main>
   </div>
 
   <!-- Create Test Modal -->
   <div class="modal-overlay" id="modal-overlay"></div>
   <div class="modal" id="create-modal">
     <div class="modal-header">
-      <span class="modal-title">&#9997; Create Hand Pick Test</span>
-      <button class="modal-close" id="modal-close">&times;</button>
+      <span class="modal-title">✍️ Create Hand Pick Test</span>
+      <button class="modal-close" id="modal-close" type="button">✕</button>
     </div>
     <div class="modal-body">
       <div class="field">
@@ -74,8 +142,8 @@
       <div class="modal-error" id="modal-error"></div>
     </div>
     <div class="modal-footer">
-      <button class="btn-cancel" id="modal-cancel">Cancel</button>
-      <button class="btn-save" id="modal-save">&#10003; Create</button>
+      <button class="btn" id="modal-cancel" type="button">Cancel</button>
+      <button class="add-btn" id="modal-save" type="button">✓ Create</button>
     </div>
   </div>
 
@@ -85,8 +153,8 @@
       <div class="confirm-title">Delete Custom Test?</div>
       <div class="confirm-sub" id="confirm-sub">This action cannot be undone.</div>
       <div class="confirm-actions">
-        <button class="btn-confirm-cancel" id="confirm-cancel">Cancel</button>
-        <button class="btn-confirm-delete" id="confirm-delete">Delete</button>
+        <button class="btn" id="confirm-cancel" type="button">Cancel</button>
+        <button class="btn btn-danger" id="confirm-delete" type="button">Delete</button>
       </div>
     </div>
   </div>
