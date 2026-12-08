@@ -172,6 +172,47 @@ body {
   border-color: #2ebd66;
 }
 
+.password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrapper input {
+  padding-right: 40px;
+}
+
+.toggle-password-btn {
+  position: absolute;
+  right: 10px;
+  background: none;
+  border: none;
+  color: #64748b;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+.toggle-password-btn:hover {
+  color: #0f172a;
+}
+
+.field-hint {
+  font-size: 12px;
+  margin-top: 5px;
+  min-height: 16px;
+}
+
+.field-hint.ok {
+  color: #16a34a;
+}
+
+.field-hint.err {
+  color: #dc2626;
+}
+
 .primary-btn {
   width: 100%;
   margin-top: 6px;

@@ -6,7 +6,8 @@ Authentication routes:
   POST /api/auth/logout   -> clears session cookie
 """
 
-from fastapi import APIRouter, Depends, Response
+import re
+from fastapi import APIRouter, Depends, Query, Response
 from pydantic import BaseModel
 
 from auth import (
@@ -32,6 +33,24 @@ def auth_config():
     return get_supabase_config()
 
 
+@router.get("/check-username")
+def check_username(username: str = Query(..., min_length=3, max_length=30)):
+    cleaned = username.strip().lower()
+    if not re.fullmatch(r"[a-z0-9_.-]{3,30}", cleaned):
+        return {
+            "available": False,
+            "reason": "Username must be 3-30 characters (letters, numbers, _, ., -).",
+        }
+    with get_db_connection() as conn:
+        cur = conn.cursor()
+        cur.execute("SELECT 1 FROM users WHERE LOWER(username) = %s", (cleaned,))
+        exists = cur.fetchone() is not None
+        cur.close()
+    if exists:
+        return {"available": False, "reason": "This username is already taken."}
+    return {"available": True}
+
+
 @router.post("/session")
 def create_session(payload: SessionExchangeRequest, response: Response):
     supa_user = verify_supabase_token(payload.access_token)
@@ -53,6 +72,7 @@ def create_session(payload: SessionExchangeRequest, response: Response):
     return {
         "user": {
             "user_id": user["user_id"],
+            "username": user.get("username") or user["name"],
             "name": user["name"],
             "email": user.get("email"),
             "avatar_url": user.get("avatar_url"),

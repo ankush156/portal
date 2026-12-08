@@ -32,8 +32,9 @@ def _get_serializer() -> URLSafeTimedSerializer:
 def create_session_token(user: dict) -> str:
     payload = {
         "user_id": int(user["user_id"]),
+        "username": user.get("username") or user.get("name") or "user",
         "email": user.get("email") or "",
-        "name": user.get("name") or "User",
+        "name": user.get("name") or user.get("username") or "User",
         "avatar_url": user.get("avatar_url") or "",
     }
     return _get_serializer().dumps(payload)
@@ -125,8 +126,10 @@ def get_or_create_user_from_supabase(conn, supa_user: dict) -> dict:
     supa_uid = supa_user["id"]
     email = (supa_user.get("email") or "").strip().lower()
     meta = supa_user.get("user_metadata") or {}
+    requested_username = (meta.get("username") or "").strip().lower()[:100]
     full_name = (
-        meta.get("full_name")
+        requested_username
+        or meta.get("full_name")
         or meta.get("name")
         or (email.split("@")[0] if email else "User")
     ).strip()[:255]
@@ -157,10 +160,20 @@ def get_or_create_user_from_supabase(conn, supa_user: dict) -> dict:
             )
             row = cursor.fetchone()
             if row:
+                new_uname = row["username"]
+                if requested_username and requested_username != row["username"]:
+                    cursor.execute(
+                        "SELECT 1 FROM users WHERE LOWER(username) = %s AND user_id != %s",
+                        (requested_username, row["user_id"]),
+                    )
+                    if not cursor.fetchone():
+                        new_uname = requested_username
                 cursor.execute(
-                    "UPDATE users SET supabase_uid = %s, avatar_url = COALESCE(%s, avatar_url) WHERE user_id = %s",
-                    (supa_uid, avatar_url, row["user_id"]),
+                    "UPDATE users SET supabase_uid = %s, username = %s, name = %s, avatar_url = COALESCE(%s, avatar_url) WHERE user_id = %s",
+                    (supa_uid, new_uname, new_uname, avatar_url, row["user_id"]),
                 )
+                row["username"] = new_uname
+                row["name"] = new_uname
                 row["avatar_url"] = avatar_url or row.get("avatar_url")
                 return row
 
@@ -172,30 +185,31 @@ def get_or_create_user_from_supabase(conn, supa_user: dict) -> dict:
             )
             u1 = cursor.fetchone()
             if u1 and not u1.get("supabase_uid"):
-                new_username = email[:100]
+                new_username = (requested_username or email)[:100]
                 cursor.execute(
                     """
                     UPDATE users
                     SET username = %s, name = %s, email = %s, supabase_uid = %s, avatar_url = %s
                     WHERE user_id = 1
                     """,
-                    (new_username, full_name, email, supa_uid, avatar_url),
+                    (new_username, new_username, email, supa_uid, avatar_url),
                 )
                 return {
                     "user_id": 1,
                     "username": new_username,
-                    "name": full_name,
+                    "name": new_username,
                     "email": email,
                     "avatar_url": avatar_url,
                 }
 
         # 4. Otherwise create a brand new user row (user_id >= 2)
-        base_username = (email or supa_uid)[:90]
+        base_username = (requested_username or (email.split("@")[0] if email else "") or supa_uid)[:90]
         username = base_username
-        # Ensure unique username
-        cursor.execute("SELECT 1 FROM users WHERE username = %s", (username,))
+        cursor.execute("SELECT 1 FROM users WHERE LOWER(username) = LOWER(%s)", (username,))
         if cursor.fetchone():
-            username = f"{base_username[:80]}_{supa_uid[:8]}"
+            username = f"{base_username[:80]}_{supa_uid[:6]}"
+
+        display_name = username[:255]
 
         if is_postgres(conn):
             cursor.execute(
@@ -204,7 +218,7 @@ def get_or_create_user_from_supabase(conn, supa_user: dict) -> dict:
                 VALUES (%s, %s, %s, %s, %s)
                 RETURNING user_id, username, name, email, avatar_url
                 """,
-                (username, full_name, email or None, supa_uid, avatar_url),
+                (username, display_name, email or None, supa_uid, avatar_url),
             )
             return cursor.fetchone()
 
@@ -213,13 +227,13 @@ def get_or_create_user_from_supabase(conn, supa_user: dict) -> dict:
             INSERT INTO users (username, name, email, supabase_uid, avatar_url)
             VALUES (%s, %s, %s, %s, %s)
             """,
-            (username, full_name, email or None, supa_uid, avatar_url),
+            (username, display_name, email or None, supa_uid, avatar_url),
         )
         new_id = cursor.lastrowid
         return {
             "user_id": new_id,
             "username": username,
-            "name": full_name,
+            "name": display_name,
             "email": email or None,
             "avatar_url": avatar_url,
         }

@@ -4,14 +4,19 @@ document.addEventListener('DOMContentLoaded', async () => {
   const form = document.getElementById('email-auth-form');
   const tabSignin = document.getElementById('tab-signin');
   const tabSignup = document.getElementById('tab-signup');
-  const nameGroup = document.getElementById('name-group');
-  const fullNameInput = document.getElementById('full-name');
+  const usernameGroup = document.getElementById('username-group');
+  const usernameInput = document.getElementById('username');
+  const usernameHint = document.getElementById('username-hint');
   const emailInput = document.getElementById('email');
   const passwordInput = document.getElementById('password');
+  const togglePasswordBtn = document.getElementById('toggle-password');
+  const eyeOpenIcon = document.getElementById('eye-open-icon');
+  const eyeClosedIcon = document.getElementById('eye-closed-icon');
   const submitBtn = document.getElementById('submit-btn');
 
   let mode = 'signin';
   let supa = null;
+  let usernameTimer = null;
 
   function showMessage(text, type = 'error') {
     msgBox.textContent = text;
@@ -28,6 +33,50 @@ document.addEventListener('DOMContentLoaded', async () => {
     submitBtn.disabled = busy;
   }
 
+  async function checkUsernameAvailability(raw) {
+    const val = raw.trim().toLowerCase();
+    if (!val) {
+      usernameHint.textContent = '';
+      usernameHint.className = 'field-hint';
+      return { available: false, reason: 'Username is required.' };
+    }
+    if (val.length < 3) {
+      usernameHint.textContent = 'Minimum 3 characters.';
+      usernameHint.className = 'field-hint err';
+      return { available: false, reason: 'Minimum 3 characters.' };
+    }
+    try {
+      const res = await fetch(`/api/auth/check-username?username=${encodeURIComponent(val)}`);
+      const data = await res.json();
+      if (data.available) {
+        usernameHint.textContent = `@${val} is available`;
+        usernameHint.className = 'field-hint ok';
+      } else {
+        usernameHint.textContent = data.reason || 'Username not available.';
+        usernameHint.className = 'field-hint err';
+      }
+      return data;
+    } catch {
+      return { available: false, reason: 'Could not verify username.' };
+    }
+  }
+
+  usernameInput.addEventListener('input', () => {
+    clearTimeout(usernameTimer);
+    usernameTimer = setTimeout(() => {
+      checkUsernameAvailability(usernameInput.value);
+    }, 300);
+  });
+
+  togglePasswordBtn.addEventListener('click', () => {
+    const isHidden = passwordInput.type === 'password';
+    passwordInput.type = isHidden ? 'text' : 'password';
+    eyeOpenIcon.classList.toggle('hidden', isHidden);
+    eyeClosedIcon.classList.toggle('hidden', !isHidden);
+    togglePasswordBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+    togglePasswordBtn.setAttribute('title', isHidden ? 'Hide password' : 'Show password');
+  });
+
   async function exchangeSession(accessToken) {
     const res = await fetch('/api/auth/session', {
       method: 'POST',
@@ -41,7 +90,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     window.location.href = '/';
   }
 
-  // Load Supabase config from backend
   try {
     const cfgRes = await fetch('/api/auth/config');
     const cfg = await cfgRes.json();
@@ -52,7 +100,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
     supa = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
 
-    // Handle Google OAuth redirect back to /login
     const { data: sessionData, error: sessionErr } = await supa.auth.getSession();
     if (sessionErr) {
       showMessage(sessionErr.message);
@@ -71,7 +118,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     mode = 'signin';
     tabSignin.classList.add('active');
     tabSignup.classList.remove('active');
-    nameGroup.classList.add('hidden');
+    usernameGroup.classList.add('hidden');
+    usernameInput.required = false;
+    passwordInput.autocomplete = 'current-password';
     submitBtn.textContent = 'Sign In';
     clearMessage();
   });
@@ -80,7 +129,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     mode = 'signup';
     tabSignup.classList.add('active');
     tabSignin.classList.remove('active');
-    nameGroup.classList.remove('hidden');
+    usernameGroup.classList.remove('hidden');
+    usernameInput.required = true;
+    passwordInput.autocomplete = 'new-password';
     submitBtn.textContent = 'Create Account';
     clearMessage();
   });
@@ -109,15 +160,20 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const email = emailInput.value.trim();
     const password = passwordInput.value;
-    const fullName = fullNameInput.value.trim();
+    const username = usernameInput.value.trim().toLowerCase();
 
     try {
       if (mode === 'signup') {
+        const check = await checkUsernameAvailability(username);
+        if (!check.available) {
+          throw new Error(check.reason || 'Please choose a valid, unique username.');
+        }
+
         const { data, error } = await supa.auth.signUp({
           email,
           password,
           options: {
-            data: { full_name: fullName || email.split('@')[0] },
+            data: { username, full_name: username },
           },
         });
         if (error) throw error;
@@ -126,7 +182,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           await exchangeSession(data.session.access_token);
         } else {
           showMessage(
-            'Account created! Please check your email to confirm your address, then sign in.',
+            'Account created! Please confirm your email if required, then sign in.',
             'success'
           );
           setBusy(false);

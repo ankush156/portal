@@ -95,7 +95,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const nameEl = document.getElementById('sidebar-user-name');
       const emailEl = document.getElementById('sidebar-user-email');
       if (card && nameEl && emailEl) {
-        nameEl.textContent = data.user.name || 'User';
+        const uname = data.user.username || data.user.name || 'user';
+        nameEl.textContent = `@${uname}`;
         emailEl.textContent = data.user.email || '';
         card.style.display = 'block';
       }
