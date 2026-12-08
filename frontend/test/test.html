@@ -49,6 +49,25 @@
     </div>
   </header>
 
+  <!-- Section Bar (Image 1 style: SECTIONS | tabs ... View in [English v]) -->
+  <div class="test-section-bar" id="test-section-bar" style="display: none;">
+    <div class="section-bar-left">
+      <span class="sections-label">SECTIONS |</span>
+      <div class="section-tabs" id="section-tabs">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+    <div class="section-bar-right">
+      <div class="lang-selector-wrap">
+        <label for="lang-select">View in</label>
+        <select id="lang-select" class="lang-select">
+          <option value="en" selected>English</option>
+          <option value="hi">Hindi</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
   <div class="app-container" id="main-portal">
     <div id="pause-overlay" class="pause-overlay" style="display: none;">
       <div class="pause-content">

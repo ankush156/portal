@@ -246,6 +246,7 @@ If the explanation itself contains a table (for example, comparing differences o
     }
   ]
 ```
+
 ---
 
 ## 8. Polymorphic Rule for Statements

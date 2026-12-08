@@ -86,26 +86,30 @@ class GenerateTestRequest(CamelModel):
 
 class QuestionOut(CamelModel):
     question_id: str
-    subject_id: int
+    subject_id: int | None = None
     # These three are nullable in the DB — questions may not have a full
     # hierarchy chain, so None is a valid value and must not crash Pydantic.
     sub_subject_id: int | None = None
     topic_id: int | None = None
     sub_topic_id: int | None = None
 
-    # Legacy flat fields (kept for backward compat)
-    question: str
-    option_a: str
-    option_b: str
-    option_c: str
-    option_d: str
+    # Legacy flat fields (optional for structured JSON questions)
+    question: str | None = None
+    option_a: str | None = None
+    option_b: str | None = None
+    option_c: str | None = None
+    option_d: str | None = None
     correct_answer: str
 
     # Structured JSON fields
     question_type: str | None = "standard"
+    section_name: str | None = None
     content_json: Json[dict | list] | dict | list | None = None
+    content_json_hi: Json[dict | list] | dict | list | None = None
     options_json: Json[list] | list | None = None
+    options_json_hi: Json[list] | list | None = None
     explanation_json: Json[list] | list | None = None
+    explanation_json_hi: Json[list] | list | None = None
 
     explanation: str | None = None
     user_added_explanation: str | None = None

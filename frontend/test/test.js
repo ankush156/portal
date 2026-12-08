@@ -38,6 +38,9 @@ let visitedStatus     = [];
 let questionTimeSpent = [];
 
 let currentIdx        = 0;
+let currentLang       = "en";
+let activeSectionName = null;
+let sectionMap        = {};
 let mode              = "test"; // 'quiz' | 'test'
 let activeMode        = "normal"; // 'normal' | 'analysis'
 let submitted         = false;
@@ -147,7 +150,9 @@ async function init() {
 
   let testData;
   try {
-    const res = await fetch(`/api/tests/${testId}`);
+    const sectionParam = urlParams.get("section");
+    const fetchUrl = `/api/tests/${testId}` + (sectionParam ? `?section=${encodeURIComponent(sectionParam)}` : "");
+    const res = await fetch(fetchUrl);
     if (!res.ok) throw new Error("Failed to fetch test data");
     testData = await res.json();
     
@@ -192,6 +197,7 @@ async function initNormalMode(fetchedData) {
   setAttemptNoInUrl(currentAttemptNo);
 
   initStateArrays();
+  setupSections();
   startedAt = new Date().toISOString();
 
   const testTitle = fetchedData.testName ? fetchedData.testName : "Practice Test";
@@ -232,11 +238,28 @@ async function initAnalysisMode(attemptParamId, questionsData) {
     return;
   }
 
-  // Build question_id → index map for fast lookup
-  const qIdxMap = {};
-  questions.forEach((q, i) => { qIdxMap[q.questionId] = i; });
+  // If this attempt was for a specific section, filter questions to only that section!
+  if (attemptData.sectionName) {
+    const secQs = questions.filter(q => q.sectionName === attemptData.sectionName);
+    if (secQs.length > 0) {
+      questions = secQs;
+    }
+  } else if (attemptData.answers && attemptData.answers.length > 0 && attemptData.answers.length < questions.length) {
+    const ansQIds = new Set(attemptData.answers.map(a => a.questionId));
+    const matchingQs = questions.filter(q => ansQIds.has(q.questionId));
+    if (matchingQs.length === attemptData.answers.length) {
+      questions = matchingQs;
+    }
+  }
 
   initStateArrays();
+  setupSections();
+
+  // Build question_id → index map for fast lookup
+  const qIdxMap = {};
+  questions.forEach((q, i) => {
+    qIdxMap[q.questionId] = i;
+  });
 
   // Populate state from saved attempt
   attemptData.answers.forEach((ans) => {
@@ -250,7 +273,11 @@ async function initAnalysisMode(attemptParamId, questionsData) {
 
   submitted = true;
 
-  const testTitle = questionsData.testName ? questionsData.testName : "Practice Test";
+  let testTitle = questionsData.testName ? questionsData.testName : "Practice Test";
+  const secName = attemptData.sectionName || (questions.length > 0 && questions[0].sectionName && questions.every(q => q.sectionName === questions[0].sectionName) ? questions[0].sectionName : null);
+  if (secName && !testTitle.includes(secName)) {
+    testTitle += ` [${secName}]`;
+  }
   document.getElementById("test-title").textContent = testTitle;
 
   qModeTag.textContent = "Analysis Mode";
@@ -325,7 +352,12 @@ async function fetchExistingBookmarks() {
     if (!res.ok) return;
     const data = await res.json();
     const ids  = new Set(data.bookmarks.map((b) => b.questionId));
-    questions.forEach((q, i) => { bookmarkStatus[i] = ids.has(q.questionId); });
+    const indices = activeSectionName && sectionMap[activeSectionName] 
+    ? sectionMap[activeSectionName] 
+    : questions.map((_, idx) => idx);
+
+  indices.forEach((i, pos) => {
+    const q = questions[i]; bookmarkStatus[i] = ids.has(q.questionId); });
   } catch (err) {
     console.warn("Could not fetch bookmarks:", err);
   }
@@ -597,7 +629,7 @@ function setMode(newMode) {
  */
 function renderQuestionContent(el, q) {
   el.innerHTML = "";
-  const c = q.contentJson;
+  const c = (currentLang === "hi" && q.contentJsonHi) ? q.contentJsonHi : q.contentJson;
 
   if (!c) {
     // Legacy fallback
@@ -605,18 +637,54 @@ function renderQuestionContent(el, q) {
     return;
   }
 
+  // Universal block-based format: [{ type: "html", content: "..." }, ...]
+  if (Array.isArray(c)) {
+    c.forEach(block => {
+      if (block.type === "html") {
+        const div = document.createElement("div");
+        div.className = "q-html-block";
+        div.innerHTML = DOMPurify.sanitize(block.content || "");
+        el.appendChild(div);
+      } else if (block.type === "image") {
+        const img = document.createElement("img");
+        img.src = block.url;
+        img.className = "q-img-block";
+        el.appendChild(img);
+      } else {
+        const p = document.createElement("p");
+        p.textContent = block.content || block.text || "";
+        el.appendChild(p);
+      }
+    });
+    return;
+  }
+
   const type = q.questionType || "standard";
 
   if (type === "standard") {
+    if (c.html) {
+      const div = document.createElement("div");
+      div.className = "q-html-block";
+      div.innerHTML = DOMPurify.sanitize(c.html);
+      el.appendChild(div);
+      return;
+    }
     const raw = c.text || q.question || "";
-    raw.split("\n\n").forEach(para => {
-      const p = document.createElement("p");
-      para.split("\n").forEach((line, i) => {
-        if (i > 0) p.appendChild(document.createElement("br"));
-        p.appendChild(document.createTextNode(line));
+    if (/<[a-z][\s\S]*>/i.test(raw)) {
+      const div = document.createElement("div");
+      div.className = "q-html-block";
+      div.innerHTML = DOMPurify.sanitize(raw);
+      el.appendChild(div);
+    } else {
+      raw.split("\n\n").forEach(para => {
+        const p = document.createElement("p");
+        para.split("\n").forEach((line, i) => {
+          if (i > 0) p.appendChild(document.createElement("br"));
+          p.appendChild(document.createTextNode(line));
+        });
+        el.appendChild(p);
       });
-      el.appendChild(p);
-    });
+    }
 
   } else if (type === "statement_evaluation") {
     if (c.preamble) {
@@ -741,28 +809,56 @@ function renderQuestionContent(el, q) {
 function renderOptions(q, effectiveAnswer, showFeedback) {
   optionsContainer.innerHTML = "";
 
-  // Build a unified list: [{id, text}]
+  // Build a unified list: [{id, text, html, image}]
   let opts = [];
-  if (Array.isArray(q.optionsJson) && q.optionsJson.length) {
-    opts = q.optionsJson.map(o => ({ id: o.id, text: o.text }));
+  const rawOpts = (currentLang === "hi" && Array.isArray(q.optionsJsonHi) && q.optionsJsonHi.length)
+    ? q.optionsJsonHi
+    : q.optionsJson;
+  if (Array.isArray(rawOpts) && rawOpts.length) {
+    opts = rawOpts.map(o => ({
+      id: o.id,
+      text: o.text || "",
+      html: o.html || "",
+      image: o.image || ""
+    }));
   } else {
     OPTION_KEYS.forEach(key => {
       const t = q[`option${key.toUpperCase()}`];
-      if (t) opts.push({ id: key, text: t });
+      if (t) opts.push({ id: key, text: t, html: "", image: "" });
     });
   }
 
-  opts.forEach(({ id, text }) => {
+  opts.forEach(opt => {
     const btn = document.createElement("button");
     btn.className   = "option-btn";
-    btn.textContent = `${id}) ${text}`;
 
-    if (effectiveAnswer === id) btn.classList.add("selected");
+    const labelSpan = document.createElement("span");
+    labelSpan.className = "opt-label";
+    labelSpan.textContent = `${opt.id}) `;
+    btn.appendChild(labelSpan);
+
+    if (opt.image) {
+      const img = document.createElement("img");
+      img.src = opt.image;
+      img.className = "opt-img";
+      btn.appendChild(img);
+    } else {
+      const textSpan = document.createElement("span");
+      textSpan.className = "opt-text";
+      if (opt.html && /<[a-z][\s\S]*>/i.test(opt.html)) {
+        textSpan.innerHTML = DOMPurify.sanitize(opt.html);
+      } else {
+        textSpan.textContent = opt.html || opt.text || "";
+      }
+      btn.appendChild(textSpan);
+    }
+
+    if (effectiveAnswer === opt.id) btn.classList.add("selected");
 
     if (showFeedback) {
       btn.disabled = true;
-      if (id === q.correctAnswer)                             btn.classList.add("correct-show");
-      if (effectiveAnswer === id && id !== q.correctAnswer)  btn.classList.add("incorrect-show");
+      if (opt.id === q.correctAnswer)                            btn.classList.add("correct-show");
+      if (effectiveAnswer === opt.id && opt.id !== q.correctAnswer) btn.classList.add("incorrect-show");
     }
 
     if (activeMode === "analysis" && isReattemptActive && reattemptAnswers[currentIdx] === null) {
@@ -770,7 +866,7 @@ function renderOptions(q, effectiveAnswer, showFeedback) {
     }
     if (q.isActive === false) btn.disabled = true;
 
-    btn.addEventListener("click", () => selectAnswer(id));
+    btn.addEventListener("click", () => selectAnswer(opt.id));
     optionsContainer.appendChild(btn);
   });
 }
@@ -786,7 +882,13 @@ function renderExplanation(q) {
   const blocks = q.explanationJson;
   if (Array.isArray(blocks) && blocks.length) {
     blocks.forEach(block => {
-      if (block.type === "text") {
+      if (block.type === "html") {
+        const div = document.createElement("div");
+        div.className = "exp-html-block";
+        div.innerHTML = DOMPurify.sanitize(block.content);
+        expContent.appendChild(div);
+
+      } else if (block.type === "text") {
         const div = document.createElement("div");
         div.className = "exp-text-block markdown-body";
         div.innerHTML = DOMPurify.sanitize(marked.parse(block.content));
@@ -820,6 +922,13 @@ function renderExplanation(q) {
           table.appendChild(tbody);
         }
         expContent.appendChild(table);
+      } else if (block.type === "image" && block.url) {
+        const img = document.createElement("img");
+        img.src = block.url;
+        img.className = "exp-image";
+        img.style.maxWidth = "100%";
+        img.style.margin = "8px 0";
+        expContent.appendChild(img);
       }
     });
   } else if (q.explanation) {
@@ -1067,6 +1176,14 @@ function navigateQuestion(step) {
 }
 
 function jumpToQuestion(idx) {
+  const targetSec = questions[idx] && questions[idx].sectionName;
+  if (targetSec && targetSec !== activeSectionName) {
+    activeSectionName = targetSec;
+    const buttons = document.querySelectorAll(".section-tab-btn");
+    buttons.forEach(btn => {
+      btn.classList.toggle("active", btn.textContent === targetSec);
+    });
+  }
   currentIdx = idx;
   loadQuestion();
 }
@@ -1109,10 +1226,15 @@ function renderPalette() {
   let reviewCnt      = 0;
   let unattemptedCnt = 0;
 
-  questions.forEach((q, i) => {
+  const indices = activeSectionName && sectionMap[activeSectionName] 
+    ? sectionMap[activeSectionName] 
+    : questions.map((_, idx) => idx);
+
+  indices.forEach((i, pos) => {
+    const q = questions[i];
     const node = document.createElement("div");
     node.className   = "palette-node";
-    node.textContent = i + 1;
+    node.textContent = (activeSectionName && sectionMap[activeSectionName]) ? (pos + 1) : (i + 1);
 
     if (i === currentIdx) node.classList.add("active");
 
@@ -1251,11 +1373,14 @@ async function submitAttempt() {
     };
   });
 
+  const currentSec = getUrlParam("section") || (sectionMap && Object.keys(sectionMap).length === 1 ? Object.keys(sectionMap)[0] : null);
+
   const payload = {
     testId,
     userId:    1,
     startedAt,
     timeTaken: totalTimerSeconds,
+    section:   currentSec,
     answers,
   };
 
@@ -1385,3 +1510,63 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
+
+
+// ============================================================
+// Section Bar & Language Selector (Image 1 style)
+// ============================================================
+
+function setupSections() {
+  const bar = document.getElementById("test-section-bar");
+  const tabsContainer = document.getElementById("section-tabs");
+  const langSelect = document.getElementById("lang-select");
+
+  sectionMap = {};
+  questions.forEach((q, idx) => {
+    const sec = q.sectionName || "Default Section";
+    if (!sectionMap[sec]) sectionMap[sec] = [];
+    sectionMap[sec].push(idx);
+  });
+
+  const sectionNames = Object.keys(sectionMap);
+  if (sectionNames.length > 1) {
+    bar.style.display = "flex";
+    tabsContainer.innerHTML = "";
+
+    sectionNames.forEach((secName, i) => {
+      const btn = document.createElement("button");
+      btn.className = "section-tab-btn" + (i === 0 ? " active" : "");
+      btn.textContent = secName;
+      btn.onclick = () => switchSection(secName);
+      tabsContainer.appendChild(btn);
+    });
+
+    activeSectionName = sectionNames[0];
+  } else {
+    bar.style.display = "none";
+    activeSectionName = null;
+  }
+
+  if (langSelect) {
+    langSelect.value = currentLang;
+    langSelect.onchange = (e) => {
+      currentLang = e.target.value;
+      loadQuestion();
+    };
+  }
+}
+
+function switchSection(secName) {
+  activeSectionName = secName;
+  const buttons = document.querySelectorAll(".section-tab-btn");
+  buttons.forEach(btn => {
+    btn.classList.toggle("active", btn.textContent === secName);
+  });
+
+  // Jump to first question of this section
+  if (sectionMap[secName] && sectionMap[secName].length > 0) {
+    jumpToQuestion(sectionMap[secName][0]);
+  } else {
+    renderPalette();
+  }
+}

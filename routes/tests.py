@@ -12,6 +12,7 @@ GET /api/tests/{test_id} — returns the question set for an existing
 """
 
 from fastapi import APIRouter, HTTPException
+from typing import Optional
 
 from database.database import get_db_connection
 from database.question_bank import get_random_questions
@@ -82,7 +83,7 @@ def generate_test(payload: GenerateTestRequest):
 
 
 @router.get("/tests/{test_id}", response_model=GetTestResponse)
-def get_test(test_id: str):
+def get_test(test_id: str, section: Optional[str] = None):
     """
     Returns the question set for an existing test plus next_attempt_no.
 
@@ -95,6 +96,68 @@ def get_test(test_id: str):
         questions = get_test_questions(conn, test_id)
 
         if not questions:
+            # Check if this is a Previous Year Paper (PYQ test)
+            cursor = conn.cursor(dictionary=True)
+            cursor.execute("SELECT * FROM pyq_tests WHERE test_id = %s", (test_id,))
+            pyq = cursor.fetchone()
+            if pyq:
+                if section:
+                    cursor.execute("""
+                        SELECT 
+                            q.question_id,
+                            q.test_id,
+                            q.section_name,
+                            q.topic_name,
+                            q.content_json,
+                            q.content_json_hi,
+                            q.options_json,
+                            q.options_json_hi,
+                            COALESCE(s.correct_answer, '') as correct_answer,
+                            s.explanation_json,
+                            s.explanation_json_hi,
+                            q.marks,
+                            q.is_active
+                        FROM pyq_questions q
+                        LEFT JOIN pyq_solutions s ON q.question_id = s.question_id
+                        WHERE q.test_id = %s AND q.section_name = %s
+                        ORDER BY q.question_id
+                    """, (test_id, section))
+                else:
+                    cursor.execute("""
+                        SELECT 
+                            q.question_id,
+                            q.test_id,
+                            q.section_name,
+                            q.topic_name,
+                            q.content_json,
+                            q.content_json_hi,
+                            q.options_json,
+                            q.options_json_hi,
+                            COALESCE(s.correct_answer, '') as correct_answer,
+                            s.explanation_json,
+                            s.explanation_json_hi,
+                            q.marks,
+                            q.is_active
+                        FROM pyq_questions q
+                        LEFT JOIN pyq_solutions s ON q.question_id = s.question_id
+                        WHERE q.test_id = %s
+                        ORDER BY q.section_name, q.question_id
+                    """, (test_id,))
+
+                pyq_qs = cursor.fetchall()
+                cursor.close()
+
+                displayName = f"{pyq['name']} [{section}]" if section else pyq["name"]
+
+                return GetTestResponse(
+                    test_id=test_id,
+                    test_name=displayName,
+                    next_attempt_no=1,
+                    is_mock_test=True,
+                    questions=pyq_qs,
+                )
+            cursor.close()
+
             raise HTTPException(
                 status_code=404,
                 detail=f"Test '{test_id}' not found.",

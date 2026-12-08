@@ -83,6 +83,7 @@ function renderPage(data) {
     attemptId, testId, startedAt, timeTaken,
     score, correctCount, incorrectCount, unansweredCount,
     totalQuestions, accuracy, completionRate, answers,
+    sectionName,
   } = data;
 
   // ── Page subtitle ──
@@ -164,12 +165,20 @@ function renderPage(data) {
 
   // ── Action buttons ──
   document.getElementById("btn-solutions").addEventListener("click", () => {
-    window.location.href = `/tests/${testId}?attemptId=${attemptId}&mode=analysis`;
+    let url = `/tests/${testId}?attemptId=${attemptId}&mode=analysis`;
+    if (sectionName) {
+      url += `&section=${encodeURIComponent(sectionName)}`;
+    }
+    window.location.href = url;
   });
 
   document.getElementById("btn-reattempt").addEventListener("click", () => {
     if (!confirm("Are you sure you want to start a new reattempt for this test?")) return;
-    window.location.href = `/tests/${testId}`;
+    let url = `/tests/${testId}`;
+    if (sectionName) {
+      url += `?section=${encodeURIComponent(sectionName)}`;
+    }
+    window.location.href = url;
   });
 
   document.getElementById("btn-home").addEventListener("click", () => {

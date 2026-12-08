@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <a href="/attempted" class="nav-item" data-path="/attempted">
         <span class="nav-icon">&#10003;</span> Attempted tests
       </a>
-      <a href="#" class="nav-item">
+      <a href="/previous-year" class="nav-item" data-path="/previous-year">
         <span class="nav-icon">&#128197;</span> Previous year
       </a>
       <a href="/practice" class="nav-item" data-path="/practice">

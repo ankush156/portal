@@ -37,6 +37,7 @@ class SubmitAttemptRequest(CamelModel):
     # set server-side so no user can spoof another user's submissions.
     started_at: str
     time_taken: int
+    section: str | None = None
     answers: list[AttemptAnswerIn]
 
 
@@ -93,6 +94,7 @@ class GetAttemptResponse(CamelModel):
     total_questions: int
     accuracy: float
     completion_rate: float
+    section_name: str | None = None
     answers: list[AttemptAnswerOut]
 
 

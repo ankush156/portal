@@ -179,3 +179,7 @@ ehthumbs.db
 Thumbs.db
 
 index1.html
+
+# Local personal files & secrets
+Telegram Desktop/
+.env

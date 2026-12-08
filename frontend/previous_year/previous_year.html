@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Portal - Previous Year Papers</title>
+  <link rel="stylesheet" href="/static/previous_year/previous_year.css" />
+  <link rel="stylesheet" href="/static/components/sidebar.css" />
+</head>
+
+<body>
+
+  <!-- Sidebar -->
+  <aside id="sidebar-container" class="sidebar"></aside>
+
+  <!-- Main Content -->
+  <div class="main">
+    <!-- Top bar -->
+    <div class="topbar">
+      <div class="topbar-title">📅 Previous Year Papers</div>
+    </div>
+
+    <!-- Container -->
+    <div class="content">
+
+      <!-- Breadcrumbs -->
+      <div class="breadcrumb" id="breadcrumb">
+        <span class="bc-item bc-link" id="bc-home" onclick="resetToHome()">Previous Year</span>
+      </div>
+
+      <!-- STEP 1: Exam Selection (Organisation & Exam Cards) -->
+      <div id="step-exam-select" class="step-view">
+        <div class="section-heading">Select Examination</div>
+        <div class="exam-grid" id="exam-grid">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- STEP 2: Mode Selection (Full Test vs Sectional Test) -->
+      <div id="step-mode-select" class="step-view" style="display: none;">
+        <div class="section-heading">Select Test Type</div>
+        <div class="mode-grid">
+          <div class="mode-card" onclick="selectTestMode('full')">
+            <div class="mode-icon">📚</div>
+            <div class="mode-title">Full Test</div>
+            <div class="mode-desc">Complete original question paper with all sections (100 Questions, 60 Mins, 200 Marks)</div>
+            <button class="mode-btn">Choose Full Tests →</button>
+          </div>
+          <div class="mode-card" onclick="selectTestMode('sectional')">
+            <div class="mode-icon">📑</div>
+            <div class="mode-title">Sectional Test</div>
+            <div class="mode-desc">Target specific subjects individually: Reasoning, English, Maths, or General Awareness</div>
+            <button class="mode-btn">Choose Sectional Tests →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2B: Subject / Section Selection (Only for Sectional Mode - Image 2) -->
+      <div id="step-subject-select" class="step-view" style="display: none;">
+        <div class="section-heading">Select Subject / Section</div>
+        <div class="subject-strip" id="subject-cards-container">
+          <!-- Populated dynamically via JS (Image 2 style) -->
+        </div>
+      </div>
+
+      <!-- STEP 3: Tests Listing with Right Sidebar Filters (Image 1) -->
+      <div id="step-tests-view" class="step-view" style="display: none;">
+        <div class="tests-layout">
+          
+          <!-- Left Main List -->
+          <div class="tests-main">
+            <div class="tests-header">
+              <h2 class="tests-title" id="tests-title">SSC CGL 2025 Question Paper (Total Tests: 0)</h2>
+            </div>
+            
+            <div class="tests-list" id="tests-list">
+              <!-- Populated dynamically via JS -->
+            </div>
+          </div>
+
+          <!-- Right Sidebar Filters -->
+          <aside class="filters-sidebar">
+            <!-- Stage / Tier Filter -->
+            <div class="filter-group">
+              <div class="filter-title">Select Stage</div>
+              <div class="filter-options" id="tier-filters">
+                <label class="filter-label">
+                  <input type="checkbox" name="tier" value="1" onchange="applyFilters()">
+                  <span>Tier I</span>
+                </label>
+                <label class="filter-label">
+                  <input type="checkbox" name="tier" value="2" onchange="applyFilters()">
+                  <span>Tier II</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Year Filter -->
+            <div class="filter-group">
+              <div class="filter-title">Select Year</div>
+              <div class="filter-options" id="year-filters">
+                <!-- Dynamically populated checkboxes -->
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="/static/components/sidebar.js"></script>
+  <script src="/static/previous_year/previous_year.js"></script>
+</body>
+</html>

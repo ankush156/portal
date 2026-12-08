@@ -44,12 +44,121 @@ router = APIRouter(prefix="/api", tags=["attempts"])
 def submit_attempt(payload: SubmitAttemptRequest):
     """
     Persists a test attempt and all per-question answers.
-    Stats are computed in database/attempts.py.
+    Automatically detects PYQ tests and grades against pyq_solutions.
     """
 
     answers = [a.model_dump() for a in payload.answers]
 
     with get_db_connection() as conn:
+        cursor = conn.cursor(dictionary=True)
+        cursor.execute("SELECT test_id FROM pyq_tests WHERE test_id = %s", (payload.test_id,))
+        is_pyq = cursor.fetchone() is not None
+
+        if is_pyq:
+            # Detect section filter if not provided directly
+            sec_filter = payload.section
+            q_ids = [a["question_id"] for a in answers]
+            if not sec_filter and q_ids:
+                fmt_str = ','.join(['%s'] * len(q_ids))
+                cursor.execute(f"SELECT DISTINCT section_name FROM pyq_questions WHERE question_id IN ({fmt_str})", tuple(q_ids))
+                sec_rows = cursor.fetchall()
+                if len(sec_rows) == 1 and len(answers) < 100:
+                    sec_filter = sec_rows[0]["section_name"]
+
+            # Fetch official answers and marking scheme from pyq_solutions
+            solutions_map = {}
+            if q_ids:
+                format_strings = ','.join(['%s'] * len(q_ids))
+                cursor.execute(f"""
+                    SELECT question_id, correct_answer, pos_marks, neg_marks 
+                    FROM pyq_solutions 
+                    WHERE question_id IN ({format_strings})
+                """, tuple(q_ids))
+                for row in cursor.fetchall():
+                    solutions_map[row["question_id"]] = row
+
+            correct_count = 0
+            incorrect_count = 0
+            unanswered_count = 0
+            total_score = 0.0
+
+            for a in answers:
+                qid = a["question_id"]
+                selected = a.get("selected_answer")
+                sol = solutions_map.get(qid)
+
+                pos_mark = float(sol["pos_marks"]) if sol and sol.get("pos_marks") else 2.0
+                neg_mark = float(sol["neg_marks"]) if sol and sol.get("neg_marks") else 0.5
+
+                if selected is None or selected == "":
+                    a["is_correct"] = False
+                    unanswered_count += 1
+                elif sol and selected.lower() == str(sol["correct_answer"]).lower():
+                    a["is_correct"] = True
+                    correct_count += 1
+                    total_score += pos_mark
+                else:
+                    a["is_correct"] = False
+                    incorrect_count += 1
+                    total_score -= neg_mark
+
+            score = round(total_score, 2)
+            total_q = len(answers)
+            attempted = correct_count + incorrect_count
+            accuracy = round((correct_count / attempted) * 100, 2) if attempted > 0 else 0.0
+            completion_rate = round((attempted / total_q) * 100, 2) if total_q > 0 else 0.0
+
+            import uuid
+            attempt_id = str(uuid.uuid4())
+
+            # Insert into pyq_test_attempts
+            insert_att_sql = """
+                INSERT INTO pyq_test_attempts (
+                    attempt_id, test_id, user_id, section_filter, time_taken, score,
+                    correct_count, incorrect_count, unanswered_count,
+                    total_questions, accuracy, completion_rate
+                ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+            """
+            cursor.execute(insert_att_sql, (
+                attempt_id, payload.test_id, 1, sec_filter, payload.time_taken, score,
+                correct_count, incorrect_count, unanswered_count,
+                total_q, accuracy, completion_rate
+            ))
+
+            # Insert answers into pyq_test_attempt_answers
+            insert_ans_sql = """
+                INSERT INTO pyq_test_attempt_answers (
+                    attempt_id, question_id, selected_answer, is_correct,
+                    was_marked_review, time_spent_seconds
+                ) VALUES (%s, %s, %s, %s, %s, %s)
+            """
+            for a in answers:
+                cursor.execute(insert_ans_sql, (
+                    attempt_id,
+                    a["question_id"],
+                    a.get("selected_answer"),
+                    1 if a.get("is_correct") else 0,
+                    1 if a.get("was_marked_review") else 0,
+                    a.get("time_spent_seconds", 0)
+                ))
+
+            conn.commit()
+            cursor.close()
+
+            return SubmitAttemptResponse(
+                attempt_id=attempt_id,
+                score=score,
+                correct_count=correct_count,
+                incorrect_count=incorrect_count,
+                unanswered_count=unanswered_count,
+                total_questions=total_q,
+                accuracy=accuracy,
+                completion_rate=completion_rate,
+                time_taken=payload.time_taken,
+            )
+
+        cursor.close()
+
         (
             attempt_id,
             score,
@@ -93,11 +202,57 @@ def submit_attempt(payload: SubmitAttemptRequest):
 def get_attempt_detail(attempt_id: str):
     """
     Returns full attempt detail for the analysis page and the test
-    page (when entering Analysis Mode). Returns 404 if not found.
+    page (when entering Analysis Mode). Supports both standard and PYQ attempts.
     """
 
     with get_db_connection() as conn:
         attempt = get_attempt(conn, attempt_id)
+
+        if not attempt:
+            # Check pyq_test_attempts
+            cursor = conn.cursor(dictionary=True)
+            cursor.execute("""
+                SELECT 
+                    attempt_id, test_id, user_id, section_filter, started_at, time_taken, score,
+                    correct_count, incorrect_count, unanswered_count, total_questions,
+                    accuracy, completion_rate
+                FROM pyq_test_attempts 
+                WHERE attempt_id = %s
+            """, (attempt_id,))
+            pyq_att = cursor.fetchone()
+            if pyq_att:
+                if pyq_att["started_at"]:
+                    pyq_att["started_at"] = pyq_att["started_at"].isoformat()
+
+                cursor.execute("""
+                    SELECT 
+                        question_id, selected_answer, is_correct,
+                        was_marked_review, 0 as is_watch_out, time_spent_seconds
+                    FROM pyq_test_attempt_answers 
+                    WHERE attempt_id = %s
+                """, (attempt_id,))
+                pyq_att["answers"] = cursor.fetchall()
+                cursor.close()
+
+                return GetAttemptResponse(
+                    attempt_id=pyq_att["attempt_id"],
+                    test_id=pyq_att["test_id"],
+                    user_id=pyq_att["user_id"],
+                    started_at=pyq_att["started_at"],
+                    time_taken=pyq_att["time_taken"],
+                    score=pyq_att["score"],
+                    correct_count=pyq_att["correct_count"],
+                    incorrect_count=pyq_att["incorrect_count"],
+                    unanswered_count=pyq_att["unanswered_count"],
+                    total_questions=pyq_att["total_questions"],
+                    accuracy=pyq_att["accuracy"],
+                    completion_rate=pyq_att["completion_rate"],
+                    section_name=pyq_att.get("section_filter"),
+                    answers=[
+                        AttemptAnswerOut(**ans) for ans in pyq_att["answers"]
+                    ],
+                )
+            cursor.close()
 
     if not attempt:
         raise HTTPException(
