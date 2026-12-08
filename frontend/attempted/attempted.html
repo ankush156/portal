@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Test Portal - Attempted Tests</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/attempted/attempted.css" />
   <link rel="stylesheet" href="/static/components/sidebar.css" />
 
@@ -22,31 +22,126 @@
 
     <!-- Main content -->
     <main class="main">
-      <!-- Attempted Content Box -->
-      <div class="content-box">
-        <div class="page-header">
-          <h1>Your Attempted Tests & Quizzes</h1>
-        </div>
+      <div class="attempted-shell">
+        <!-- Top Header Card -->
+        <section class="top-card">
+          <div class="header-row">
+            <div class="header-title">
+              <h1>Your Attempted Tests &amp; Quizzes</h1>
+              <p>Review solutions, inspect accuracy trends, and reattempt weak topics</p>
+            </div>
+            <div class="right-controls">
+              <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="Search attempted tests..." />
+              </div>
+              <select class="sort-select" id="sortSelect">
+                <option value="recent">Most Recent</option>
+                <option value="oldest">Oldest First</option>
+                <option value="low">Lowest Accuracy</option>
+                <option value="high">Highest Score %</option>
+              </select>
+            </div>
+          </div>
+        </section>
 
-        <div class="tabs-container">
-          <div class="tabs">
-            <button class="tab-btn active">Test</button>
-            <button class="tab-btn">Quiz</button>
+        <!-- 2-Column Body -->
+        <div class="body-grid">
+          <!-- Left: Active Filter Chips + Attempt Cards -->
+          <div class="list-col">
+            <div class="active-chips-bar" id="activeChipsBar" style="display: none;"></div>
+            <div class="list-col" id="attempts-container">
+              <div class="empty-state">Loading attempts...</div>
+            </div>
+            <div id="infinite-scroll-trigger" style="height: 20px; width: 100%;"></div>
+            <div id="loading-more-state" class="empty-state" style="display: none; padding: 16px;">Loading more...</div>
           </div>
-          <div class="filter-dropdown">
-            <select class="date-filter">
-              <option></option>
-            </select>
-          </div>
-        </div>
 
-        <div class="timeline-section">
-          <h2 class="timeline-header" id="timeline-header">Recent</h2>
-          <div class="cards-container" id="attempts-container">
-            <div class="loading-state">Loading attempts...</div>
-          </div>
-          <div id="infinite-scroll-trigger" style="height: 20px; width: 100%;"></div>
-          <div id="loading-more-state" class="loading-state" style="display: none; padding: 20px;">Loading more...</div>
+          <!-- Right: Performance Snapshot + Filters -->
+          <aside class="right-col">
+            <div class="side-card">
+              <div class="side-title">
+                <span>Performance Snapshot</span>
+                <select class="snapshot-select" id="snapshotPeriod">
+                  <option value="day">Today</option>
+                  <option value="week" selected>This Week</option>
+                  <option value="month">This Month</option>
+                </select>
+              </div>
+              <div class="kpi-grid">
+                <div class="kpi-box">
+                  <div class="kpi-val" id="snapAttempted">0</div>
+                  <div class="kpi-lbl">Attempted</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-val" id="snapAvgAcc" style="color: var(--accent-dark);">--</div>
+                  <div class="kpi-lbl">Avg Accuracy</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-val" id="snapBestScore">--</div>
+                  <div class="kpi-lbl">Best Score</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-val" id="snapAvgScorePct">--</div>
+                  <div class="kpi-lbl">Avg Score %</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="side-card">
+              <div class="side-title">
+                <span>Filters</span>
+                <button class="reset-link" id="resetBtn" type="button">Reset</button>
+              </div>
+
+              <div class="filter-group">
+                <div class="filter-group-lbl">Date Range</div>
+                <div class="date-pills" id="datePills">
+                  <button class="date-pill active" type="button" data-range="all">All Time</button>
+                  <button class="date-pill" type="button" data-range="today">Today</button>
+                  <button class="date-pill" type="button" data-range="7d">Last 7 Days</button>
+                  <button class="date-pill" type="button" data-range="30d">Last 30 Days</button>
+                </div>
+              </div>
+
+              <div class="filter-group">
+                <div class="filter-group-lbl">Test Type</div>
+                <div class="check-list">
+                  <label class="check-item">
+                    <span><input type="checkbox" class="type-check" value="mock_pyq"> Mock / Full Tests</span>
+                    <span class="check-count" id="cnt-mock_pyq">0</span>
+                  </label>
+                  <label class="check-item">
+                    <span><input type="checkbox" class="type-check" value="topic_practice"> Topic / Practice</span>
+                    <span class="check-count" id="cnt-topic_practice">0</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="filter-group">
+                <div class="filter-group-lbl">Performance</div>
+                <div class="check-list">
+                  <label class="check-item">
+                    <span><input type="checkbox" class="perf-check" value="high"> Strong (≥ 70%)</span>
+                    <span class="check-count" id="cnt-perf-high">0</span>
+                  </label>
+                  <label class="check-item">
+                    <span><input type="checkbox" class="perf-check" value="mid"> Moderate (50–69%)</span>
+                    <span class="check-count" id="cnt-perf-mid">0</span>
+                  </label>
+                  <label class="check-item">
+                    <span><input type="checkbox" class="perf-check" value="low"> Needs Work (&lt; 50%)</span>
+                    <span class="check-count" id="cnt-perf-low">0</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="filter-group">
+                <div class="filter-group-lbl">Subject</div>
+                <div class="check-list" id="subjectChecks"></div>
+              </div>
+            </div>
+          </aside>
         </div>
       </div>
     </main>
