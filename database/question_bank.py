@@ -11,6 +11,8 @@ the import pipeline's write path.
 """
 
 
+from database.database import is_postgres
+
 # The only four columns a test can be filtered by, in order of
 # specificity. Used as a whitelist below - never build this from
 # user input directly, only ever pick one of these four fixed
@@ -96,18 +98,19 @@ def get_random_questions(
         )
     elif history == "mistakes":
         where_clauses.append(
-            "question_id IN (SELECT question_id FROM test_attempt_answers WHERE is_correct = 0)"
+            "question_id IN (SELECT question_id FROM test_attempt_answers WHERE is_correct IS FALSE)"
         )
     elif history == "watch_out":
         where_clauses.append(
-            "question_id IN (SELECT question_id FROM test_attempt_answers WHERE is_watch_out = 1)"
+            "question_id IN (SELECT question_id FROM test_attempt_answers WHERE is_watch_out IS TRUE)"
         )
 
-    order_clause = "RAND()"
+    rand_fn = "RANDOM()" if is_postgres(conn) else "RAND()"
+    order_clause = rand_fn
     if popularity == "most_attempted":
-        order_clause = "attempt_count DESC, RAND()"
+        order_clause = f"attempt_count DESC, {rand_fn}"
     elif popularity == "least_attempted":
-        order_clause = "attempt_count ASC, RAND()"
+        order_clause = f"attempt_count ASC, {rand_fn}"
 
     where_sql = " AND ".join(where_clauses)
     params.append(limit)

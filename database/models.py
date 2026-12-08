@@ -2,7 +2,7 @@ import uuid
 import re
 import hashlib
 
-from database.database import get_db_connection
+from database.database import get_db_connection, is_postgres
 
 
 # ============================================================
@@ -43,6 +43,13 @@ def create_tables():
     with get_db_connection() as conn:
 
         cursor = conn.cursor()
+
+        if is_postgres(conn):
+            _create_tables_postgres(cursor)
+            cursor.close()
+            conn.commit()
+            print("All PostgreSQL tables created (or already exist.)")
+            return
 
         cursor.execute("""
             CREATE TABLE IF NOT EXISTS subjects (
@@ -486,10 +493,338 @@ def _safe_add_columns(cursor, conn):
 
 
 
+def _create_tables_postgres(cursor):
+    """Creates all application and PYQ tables in PostgreSQL (Supabase)."""
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS subjects (
+            subject_id SERIAL PRIMARY KEY,
+            name VARCHAR(255) NOT NULL UNIQUE
+        )
+    """)
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS sub_subjects (
+            sub_subject_id SERIAL PRIMARY KEY,
+            subject_id INT NOT NULL REFERENCES subjects(subject_id),
+            name VARCHAR(255) NOT NULL,
+            UNIQUE (subject_id, name)
+        )
+    """)
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS topics (
+            topic_id SERIAL PRIMARY KEY,
+            sub_subject_id INT NOT NULL REFERENCES sub_subjects(sub_subject_id),
+            name VARCHAR(255) NOT NULL,
+            UNIQUE (sub_subject_id, name)
+        )
+    """)
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS sub_topics (
+            sub_topic_id SERIAL PRIMARY KEY,
+            topic_id INT NOT NULL REFERENCES topics(topic_id),
+            name VARCHAR(255) NOT NULL,
+            UNIQUE (topic_id, name)
+        )
+    """)
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS questions (
+            question_id CHAR(36) PRIMARY KEY,
+            subject_id INT NOT NULL REFERENCES subjects(subject_id),
+            sub_subject_id INT NOT NULL REFERENCES sub_subjects(sub_subject_id),
+            topic_id INT NOT NULL REFERENCES topics(topic_id),
+            sub_topic_id INT NOT NULL REFERENCES sub_topics(sub_topic_id),
+            question TEXT NOT NULL,
+            question_hash CHAR(64) NOT NULL,
+            option_a TEXT NOT NULL,
+            option_b TEXT NOT NULL,
+            option_c TEXT NOT NULL,
+            option_d TEXT NOT NULL,
+            correct_answer VARCHAR(4) NOT NULL CHECK (correct_answer IN ('a', 'b', 'c', 'd')),
+            explanation TEXT,
+            question_type VARCHAR(50) DEFAULT 'standard',
+            content_json JSONB,
+            options_json JSONB,
+            explanation_json JSONB,
+            user_added_explanation TEXT,
+            user_added_explanation_updated_at TIMESTAMP NULL,
+            user_given_rating INT DEFAULT 15,
+            user_given_rating_updated_at TIMESTAMP NULL,
+            score NUMERIC(5,2) DEFAULT 60.00,
+            attempt_count INT DEFAULT 0,
+            source VARCHAR(255),
+            asked_in VARCHAR(255),
+            is_active BOOLEAN DEFAULT TRUE,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            UNIQUE (sub_topic_id, question_hash)
+        )
+    """)
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS users (
+            user_id SERIAL PRIMARY KEY,
+            username VARCHAR(100) NOT NULL UNIQUE,
+            name VARCHAR(255) NOT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+    """)
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS mock_tests (
+            mock_test_id CHAR(36) PRIMARY KEY,
+            mock_name VARCHAR(500) NOT NULL,
+            category VARCHAR(255) NOT NULL,
+            subject_id INT NOT NULL REFERENCES subjects(subject_id),
+            total_questions INT NOT NULL,
+            is_active BOOLEAN DEFAULT TRUE,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+    """)
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS mock_test_questions (
+            mock_test_id CHAR(36) NOT NULL REFERENCES mock_tests(mock_test_id),
+            question_id CHAR(36) NOT NULL REFERENCES questions(question_id),
+            sequence INT NOT NULL,
+            PRIMARY KEY (mock_test_id, question_id)
+        )
+    """)
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS tests (
+            test_id CHAR(36) PRIMARY KEY,
+            subject_id INT NULL REFERENCES subjects(subject_id),
+            sub_subject_id INT REFERENCES sub_subjects(sub_subject_id),
+            topic_id INT REFERENCES topics(topic_id),
+            sub_topic_id INT REFERENCES sub_topics(sub_topic_id),
+            question_count INT NOT NULL,
+            mock_test_id CHAR(36) NULL,
+            custom_mock_test_id CHAR(36) NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+    """)
+    cursor.execute("ALTER TABLE tests ALTER COLUMN subject_id DROP NOT NULL")
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS test_questions (
+            test_id CHAR(36) NOT NULL REFERENCES tests(test_id),
+            question_id CHAR(36) NOT NULL REFERENCES questions(question_id),
+            sequence INT NOT NULL,
+            PRIMARY KEY (test_id, question_id)
+        )
+    """)
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS test_attempts (
+            attempt_id CHAR(36) PRIMARY KEY,
+            test_id CHAR(36) NOT NULL REFERENCES tests(test_id),
+            user_id INT NOT NULL REFERENCES users(user_id),
+            started_at TIMESTAMP,
+            time_taken INT NOT NULL DEFAULT 0,
+            score NUMERIC(8, 2) NOT NULL,
+            correct_count INT NOT NULL,
+            incorrect_count INT NOT NULL,
+            unanswered_count INT NOT NULL,
+            total_questions INT NOT NULL,
+            accuracy NUMERIC(5, 2) NOT NULL,
+            completion_rate NUMERIC(5, 2) NOT NULL
+        )
+    """)
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS test_attempt_answers (
+            attempt_id CHAR(36) NOT NULL REFERENCES test_attempts(attempt_id),
+            question_id CHAR(36) NOT NULL REFERENCES questions(question_id),
+            selected_answer VARCHAR(4) CHECK (selected_answer IN ('a','b','c','d')),
+            is_correct BOOLEAN NOT NULL DEFAULT FALSE,
+            was_marked_review BOOLEAN NOT NULL DEFAULT FALSE,
+            is_watch_out BOOLEAN NOT NULL DEFAULT FALSE,
+            time_spent_seconds INT NOT NULL DEFAULT 0,
+            PRIMARY KEY (attempt_id, question_id)
+        )
+    """)
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS question_bookmarks (
+            user_id INT NOT NULL REFERENCES users(user_id),
+            question_id CHAR(36) NOT NULL REFERENCES questions(question_id),
+            test_id CHAR(36) NULL REFERENCES tests(test_id),
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY (user_id, question_id)
+        )
+    """)
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS practice_sessions (
+            session_id CHAR(36) PRIMARY KEY,
+            user_id INT NOT NULL REFERENCES users(user_id),
+            subject_id INT NULL,
+            sub_subject_id INT NULL,
+            topic_id INT NULL,
+            sub_topic_id INT NULL,
+            started_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            ended_at TIMESTAMP NULL
+        )
+    """)
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS practice_session_questions (
+            session_id CHAR(36) NOT NULL REFERENCES practice_sessions(session_id),
+            question_id CHAR(36) NOT NULL REFERENCES questions(question_id),
+            added_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY (session_id, question_id)
+        )
+    """)
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS practice_answers (
+            session_id CHAR(36) NOT NULL REFERENCES practice_sessions(session_id),
+            question_id CHAR(36) NOT NULL REFERENCES questions(question_id),
+            selected_answer CHAR(1) NULL,
+            is_correct BOOLEAN NULL,
+            time_spent_seconds INT DEFAULT 0,
+            PRIMARY KEY (session_id, question_id)
+        )
+    """)
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS reported_questions (
+            report_id CHAR(36) PRIMARY KEY,
+            question_id CHAR(36) NOT NULL REFERENCES questions(question_id),
+            user_id INT NOT NULL REFERENCES users(user_id),
+            reason VARCHAR(255) NOT NULL,
+            comments TEXT,
+            status VARCHAR(20) DEFAULT 'pending' CHECK (status IN ('pending', 'solved')),
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            solved_at TIMESTAMP NULL
+        )
+    """)
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS custom_mock_tests (
+            custom_mock_test_id CHAR(36) PRIMARY KEY,
+            user_id INT NOT NULL REFERENCES users(user_id),
+            name VARCHAR(500) NOT NULL,
+            category VARCHAR(255) NOT NULL,
+            subject_id INT NOT NULL REFERENCES subjects(subject_id),
+            total_questions INT NOT NULL DEFAULT 0,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+    """)
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS custom_mock_test_questions (
+            custom_mock_test_id CHAR(36) NOT NULL REFERENCES custom_mock_tests(custom_mock_test_id),
+            question_id CHAR(36) NOT NULL REFERENCES questions(question_id),
+            added_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY (custom_mock_test_id, question_id)
+        )
+    """)
+
+    # PYQ Tables
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS pyq_tests (
+            test_id VARCHAR(64) PRIMARY KEY,
+            name VARCHAR(500) NOT NULL,
+            organisation VARCHAR(50) NULL,
+            exam_name VARCHAR(50) NULL,
+            tier SMALLINT NULL,
+            year SMALLINT NULL,
+            held_on DATE NULL,
+            shift SMALLINT NULL,
+            duration_minutes INT DEFAULT 60,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+    """)
+    cursor.execute("CREATE INDEX IF NOT EXISTS idx_pyq_org_exam ON pyq_tests (organisation, exam_name)")
+    cursor.execute("CREATE INDEX IF NOT EXISTS idx_pyq_year_tier ON pyq_tests (year, tier)")
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS pyq_questions (
+            question_id VARCHAR(64) PRIMARY KEY,
+            test_id VARCHAR(64) NULL REFERENCES pyq_tests(test_id) ON DELETE CASCADE,
+            sec_id VARCHAR(64) NULL,
+            section_name VARCHAR(255) NULL,
+            topic_id VARCHAR(64) NULL,
+            topic_name VARCHAR(255) NULL,
+            content_json JSONB NULL,
+            comprehensive_en TEXT NULL,
+            options_json JSONB NULL,
+            content_json_hi JSONB NULL,
+            comprehensive_hi TEXT NULL,
+            options_json_hi JSONB NULL,
+            marks NUMERIC(4,2) DEFAULT 2.00,
+            avg_time NUMERIC(8,2) NULL,
+            answer_type VARCHAR(64) DEFAULT 'optional',
+            is_active BOOLEAN DEFAULT TRUE,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+    """)
+    cursor.execute("CREATE INDEX IF NOT EXISTS idx_pyq_test_id ON pyq_questions (test_id)")
+    cursor.execute("CREATE INDEX IF NOT EXISTS idx_pyq_section ON pyq_questions (section_name)")
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS pyq_solutions (
+            question_id VARCHAR(64) PRIMARY KEY REFERENCES pyq_questions(question_id) ON DELETE CASCADE,
+            test_id VARCHAR(64) NOT NULL,
+            correct_answer VARCHAR(4) NOT NULL CHECK (correct_answer IN ('a','b','c','d')),
+            explanation_json JSONB NULL,
+            explanation_json_hi JSONB NULL,
+            stats_json JSONB NULL,
+            tags_json JSONB NULL,
+            global_concept JSONB NULL,
+            pos_marks NUMERIC(4,2) DEFAULT 2.00,
+            neg_marks NUMERIC(4,2) DEFAULT 0.50,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+    """)
+    cursor.execute("CREATE INDEX IF NOT EXISTS idx_sol_test_id ON pyq_solutions (test_id)")
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS pyq_test_attempts (
+            attempt_id CHAR(36) PRIMARY KEY,
+            test_id VARCHAR(64) NOT NULL REFERENCES pyq_tests(test_id) ON DELETE CASCADE,
+            user_id INT NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+            section_filter VARCHAR(100) NULL,
+            started_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            submitted_at TIMESTAMP NULL,
+            time_taken INT DEFAULT 0,
+            score NUMERIC(8,2) DEFAULT 0.00,
+            correct_count INT DEFAULT 0,
+            incorrect_count INT DEFAULT 0,
+            unanswered_count INT DEFAULT 0,
+            total_questions INT DEFAULT 0,
+            accuracy NUMERIC(5,2) DEFAULT 0.00,
+            completion_rate NUMERIC(5,2) DEFAULT 0.00
+        )
+    """)
+    cursor.execute("CREATE INDEX IF NOT EXISTS idx_pyq_att_user_test ON pyq_test_attempts (user_id, test_id)")
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS pyq_test_attempt_answers (
+            attempt_id CHAR(36) NOT NULL REFERENCES pyq_test_attempts(attempt_id) ON DELETE CASCADE,
+            question_id VARCHAR(64) NOT NULL REFERENCES pyq_questions(question_id) ON DELETE CASCADE,
+            selected_answer VARCHAR(4) CHECK (selected_answer IN ('a','b','c','d')),
+            is_correct BOOLEAN DEFAULT FALSE,
+            was_marked_review BOOLEAN DEFAULT FALSE,
+            time_spent_seconds INT DEFAULT 0,
+            PRIMARY KEY (attempt_id, question_id)
+        )
+    """)
+
+
 def seed_guest_user():
     with get_db_connection() as conn:
         cursor = conn.cursor()
-        cursor.execute("INSERT IGNORE INTO users (username, name) VALUES ('guest', 'Guest User')")
+        if is_postgres(conn):
+            cursor.execute(
+                "INSERT INTO users (username, name) VALUES ('guest', 'Guest User') ON CONFLICT (username) DO NOTHING"
+            )
+        else:
+            cursor.execute("INSERT IGNORE INTO users (username, name) VALUES ('guest', 'Guest User')")
         cursor.close()
         conn.commit()
 
@@ -517,11 +852,17 @@ def get_or_create_subject(conn, name):
         if row:
             return row[0]
 
+        if is_postgres(conn):
+            cursor.execute(
+                "INSERT INTO subjects (name) VALUES (%s) RETURNING subject_id",
+                (name,)
+            )
+            return cursor.fetchone()[0]
+
         cursor.execute(
             "INSERT INTO subjects (name) VALUES (%s)",
             (name,)
         )
-
 
         return cursor.lastrowid
 
@@ -557,6 +898,17 @@ def get_or_create_sub_subject(conn, subject_id, name):
         if row:
             return row[0]
 
+        if is_postgres(conn):
+            cursor.execute(
+                """
+                INSERT INTO sub_subjects (subject_id, name)
+                VALUES (%s, %s)
+                RETURNING sub_subject_id
+                """,
+                (subject_id, name)
+            )
+            return cursor.fetchone()[0]
+
         cursor.execute(
             """
             INSERT INTO sub_subjects (subject_id, name)
@@ -564,7 +916,6 @@ def get_or_create_sub_subject(conn, subject_id, name):
             """,
             (subject_id, name)
         )
-
 
         return cursor.lastrowid
 
@@ -600,6 +951,17 @@ def get_or_create_topic(conn, sub_subject_id, name):
         if row:
             return row[0]
 
+        if is_postgres(conn):
+            cursor.execute(
+                """
+                INSERT INTO topics (sub_subject_id, name)
+                VALUES (%s, %s)
+                RETURNING topic_id
+                """,
+                (sub_subject_id, name)
+            )
+            return cursor.fetchone()[0]
+
         cursor.execute(
             """
             INSERT INTO topics (sub_subject_id, name)
@@ -607,7 +969,6 @@ def get_or_create_topic(conn, sub_subject_id, name):
             """,
             (sub_subject_id, name)
         )
-
 
         return cursor.lastrowid
 
@@ -643,6 +1004,17 @@ def get_or_create_sub_topic(conn, topic_id, name):
         if row:
             return row[0]
 
+        if is_postgres(conn):
+            cursor.execute(
+                """
+                INSERT INTO sub_topics (topic_id, name)
+                VALUES (%s, %s)
+                RETURNING sub_topic_id
+                """,
+                (topic_id, name)
+            )
+            return cursor.fetchone()[0]
+
         cursor.execute(
             """
             INSERT INTO sub_topics (topic_id, name)
@@ -650,7 +1022,6 @@ def get_or_create_sub_topic(conn, topic_id, name):
             """,
             (topic_id, name)
         )
-
 
         return cursor.lastrowid
 

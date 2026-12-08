@@ -1,4 +1,5 @@
 import uuid
+from database.database import is_postgres
 
 def create_practice_session(
     conn,
@@ -50,6 +51,7 @@ def get_more_practice_questions(conn, session_id, limit=25):
             from fastapi import HTTPException
             raise HTTPException(status_code=400, detail="Practice session has no hierarchy filters — cannot fetch questions.")
 
+        rand_fn = "RANDOM()" if is_postgres(conn) else "RAND()"
         query = f"""
             SELECT
                 q.question_id,
@@ -73,7 +75,7 @@ def get_more_practice_questions(conn, session_id, limit=25):
                 q.user_given_rating_updated_at,
                 q.source,
                 q.asked_in,
-                IF(rq.report_id IS NOT NULL, TRUE, FALSE) AS is_reported
+                (rq.report_id IS NOT NULL) AS is_reported
             FROM questions q
             LEFT JOIN reported_questions rq ON q.question_id = rq.question_id AND rq.user_id = 1 AND rq.status = 'pending'
             WHERE q.{filter_column} = %s
@@ -81,7 +83,7 @@ def get_more_practice_questions(conn, session_id, limit=25):
             AND q.question_id NOT IN (
                 SELECT question_id FROM practice_session_questions WHERE session_id = %s
             )
-            ORDER BY RAND()
+            ORDER BY {rand_fn}
             LIMIT %s
         """
         cursor.execute(query, (filter_value, session_id, limit))
@@ -102,15 +104,26 @@ def get_more_practice_questions(conn, session_id, limit=25):
 def save_practice_answers(conn, session_id, answers):
     cursor = conn.cursor()
     try:
-        query = """
-            INSERT INTO practice_answers 
-            (session_id, question_id, selected_answer, is_correct, time_spent_seconds)
-            VALUES (%s, %s, %s, %s, %s)
-            ON DUPLICATE KEY UPDATE 
-            selected_answer = VALUES(selected_answer),
-            is_correct = VALUES(is_correct),
-            time_spent_seconds = VALUES(time_spent_seconds)
-        """
+        if is_postgres(conn):
+            query = """
+                INSERT INTO practice_answers
+                (session_id, question_id, selected_answer, is_correct, time_spent_seconds)
+                VALUES (%s, %s, %s, %s, %s)
+                ON CONFLICT (session_id, question_id) DO UPDATE SET
+                selected_answer = EXCLUDED.selected_answer,
+                is_correct = EXCLUDED.is_correct,
+                time_spent_seconds = EXCLUDED.time_spent_seconds
+            """
+        else:
+            query = """
+                INSERT INTO practice_answers 
+                (session_id, question_id, selected_answer, is_correct, time_spent_seconds)
+                VALUES (%s, %s, %s, %s, %s)
+                ON DUPLICATE KEY UPDATE 
+                selected_answer = VALUES(selected_answer),
+                is_correct = VALUES(is_correct),
+                time_spent_seconds = VALUES(time_spent_seconds)
+            """
         cursor.executemany(
             query,
             [
@@ -142,7 +155,7 @@ def get_practice_sessions_history(conn, user_id):
                 ps.ended_at,
                 s.name AS subject_name,
                 COUNT(psq.question_id) AS total_questions,
-                SUM(CASE WHEN pa.is_correct = 1     THEN 1 ELSE 0 END) AS correct_count,
+                SUM(CASE WHEN pa.is_correct IS TRUE  THEN 1 ELSE 0 END) AS correct_count,
                 SUM(CASE WHEN pa.is_correct IS FALSE THEN 1 ELSE 0 END) AS incorrect_count,
                 SUM(pa.time_spent_seconds) AS total_time_seconds
             FROM practice_sessions ps
@@ -202,7 +215,7 @@ def get_practice_session_details(conn, session_id):
                 pa.is_correct,
                 pa.time_spent_seconds,
                 q.is_active,
-                IF(rq.report_id IS NOT NULL, TRUE, FALSE) AS is_reported
+                (rq.report_id IS NOT NULL) AS is_reported
             FROM practice_session_questions psq
             JOIN questions q ON psq.question_id = q.question_id
             LEFT JOIN practice_answers pa ON psq.session_id = pa.session_id AND q.question_id = pa.question_id

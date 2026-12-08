@@ -10,17 +10,16 @@ get_bookmarks — returns all bookmark rows for a user, newest first.
 """
 
 
+from database.database import is_postgres
+
+
 def toggle_bookmark(conn, user_id, question_id, test_id=None):
     """
     Atomically toggles the bookmark for (user_id, question_id).
 
-    Uses INSERT ... ON DUPLICATE KEY UPDATE to avoid the SELECT-then-INSERT
-    TOCTOU race condition: two concurrent requests can no longer both read
-    'not bookmarked' and both attempt to INSERT.
-
     Strategy:
-      - Attempt INSERT. If the row didn't exist → bookmarked (return True).
-      - If ON DUPLICATE KEY fires → row existed → DELETE it (return False).
+      - Attempt INSERT. If the row didn't exist -> bookmarked (return True).
+      - If duplicate conflict fires -> row existed -> DELETE it (return False).
 
     Returns True  — question is now bookmarked.
     Returns False — bookmark was removed.
@@ -29,16 +28,24 @@ def toggle_bookmark(conn, user_id, question_id, test_id=None):
     cursor = conn.cursor()
 
     try:
-        # Try to insert; if the PK (user_id, question_id) already exists
-        # the ON DUPLICATE KEY clause fires and we mark it for deletion.
-        cursor.execute(
-            """
-            INSERT INTO question_bookmarks (user_id, question_id, test_id)
-            VALUES (%s, %s, %s)
-            ON DUPLICATE KEY UPDATE user_id = user_id
-            """,
-            (user_id, question_id, test_id),
-        )
+        if is_postgres(conn):
+            cursor.execute(
+                """
+                INSERT INTO question_bookmarks (user_id, question_id, test_id)
+                VALUES (%s, %s, %s)
+                ON CONFLICT (user_id, question_id) DO NOTHING
+                """,
+                (user_id, question_id, test_id),
+            )
+        else:
+            cursor.execute(
+                """
+                INSERT INTO question_bookmarks (user_id, question_id, test_id)
+                VALUES (%s, %s, %s)
+                ON DUPLICATE KEY UPDATE user_id = user_id
+                """,
+                (user_id, question_id, test_id),
+            )
 
         # rowcount == 1 → new row inserted (bookmarked)
         # rowcount == 0 → duplicate key fired, nothing changed yet

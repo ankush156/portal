@@ -115,7 +115,7 @@ def get_test_questions(conn, test_id):
                 q.source,
                 q.asked_in,
                 q.is_active,
-                IF(rq.report_id IS NOT NULL, TRUE, FALSE) AS is_reported
+                (rq.report_id IS NOT NULL) AS is_reported
             FROM test_questions tq
             JOIN questions q ON tq.question_id = q.question_id
             LEFT JOIN reported_questions rq ON q.question_id = rq.question_id AND rq.user_id = 1 AND rq.status = 'pending'
