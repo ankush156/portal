@@ -1,22 +1,21 @@
 document.addEventListener('DOMContentLoaded', async () => {
   const msgBox = document.getElementById('auth-message');
   const googleBtn = document.getElementById('google-btn');
-  const form = document.getElementById('email-auth-form');
   const tabSignin = document.getElementById('tab-signin');
   const tabSignup = document.getElementById('tab-signup');
-  const nameGroup = document.getElementById('name-group');
+  const signinForm = document.getElementById('signin-form');
+  const signupForm = document.getElementById('signup-form');
+  const signinBtn = document.getElementById('signin-submit-btn');
+  const signupBtn = document.getElementById('signup-submit-btn');
+
+  const signinEmail = document.getElementById('signin-email');
+  const signinPassword = document.getElementById('signin-password');
   const fullNameInput = document.getElementById('full-name');
-  const usernameGroup = document.getElementById('username-group');
   const usernameInput = document.getElementById('username');
   const usernameHint = document.getElementById('username-hint');
-  const emailInput = document.getElementById('email');
-  const passwordInput = document.getElementById('password');
-  const togglePasswordBtn = document.getElementById('toggle-password');
-  const eyeOpenIcon = document.getElementById('eye-open-icon');
-  const eyeClosedIcon = document.getElementById('eye-closed-icon');
-  const submitBtn = document.getElementById('submit-btn');
+  const signupEmail = document.getElementById('signup-email');
+  const signupPassword = document.getElementById('signup-password');
 
-  let mode = 'signin';
   let supa = null;
   let usernameTimer = null;
 
@@ -32,8 +31,23 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   function setBusy(busy) {
     googleBtn.disabled = busy;
-    submitBtn.disabled = busy;
+    signinBtn.disabled = busy;
+    signupBtn.disabled = busy;
   }
+
+  // Eye toggles for both password fields
+  document.querySelectorAll('.toggle-password-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const input = document.getElementById(btn.dataset.target);
+      if (!input) return;
+      const isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      btn.querySelector('.eye-open').classList.toggle('hidden', isHidden);
+      btn.querySelector('.eye-closed').classList.toggle('hidden', !isHidden);
+      btn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+      btn.setAttribute('title', isHidden ? 'Hide password' : 'Show password');
+    });
+  });
 
   async function checkUsernameAvailability(raw) {
     const val = raw.trim().toLowerCase();
@@ -70,14 +84,20 @@ document.addEventListener('DOMContentLoaded', async () => {
     }, 300);
   });
 
-  togglePasswordBtn.addEventListener('click', () => {
-    const isHidden = passwordInput.type === 'password';
-    passwordInput.type = isHidden ? 'text' : 'password';
-    eyeOpenIcon.classList.toggle('hidden', isHidden);
-    eyeClosedIcon.classList.toggle('hidden', !isHidden);
-    togglePasswordBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
-    togglePasswordBtn.setAttribute('title', isHidden ? 'Hide password' : 'Show password');
-  });
+  async function saveBrowserCredential(email, password, name) {
+    try {
+      if (window.PasswordCredential && navigator.credentials?.store) {
+        const cred = new window.PasswordCredential({
+          id: email,
+          password,
+          name: name || email,
+        });
+        await navigator.credentials.store(cred);
+      }
+    } catch (_) {
+      // Ignore if browser restricts Credential Management API
+    }
+  }
 
   async function exchangeSession(accessToken) {
     const res = await fetch('/api/auth/session', {
@@ -117,28 +137,18 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   tabSignin.addEventListener('click', () => {
-    mode = 'signin';
     tabSignin.classList.add('active');
     tabSignup.classList.remove('active');
-    nameGroup.classList.add('hidden');
-    fullNameInput.required = false;
-    usernameGroup.classList.add('hidden');
-    usernameInput.required = false;
-    passwordInput.autocomplete = 'current-password';
-    submitBtn.textContent = 'Sign In';
+    signinForm.classList.remove('hidden');
+    signupForm.classList.add('hidden');
     clearMessage();
   });
 
   tabSignup.addEventListener('click', () => {
-    mode = 'signup';
     tabSignup.classList.add('active');
     tabSignin.classList.remove('active');
-    nameGroup.classList.remove('hidden');
-    fullNameInput.required = true;
-    usernameGroup.classList.remove('hidden');
-    usernameInput.required = true;
-    passwordInput.autocomplete = 'new-password';
-    submitBtn.textContent = 'Create Account';
+    signupForm.classList.remove('hidden');
+    signinForm.classList.add('hidden');
     clearMessage();
   });
 
@@ -158,59 +168,69 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   });
 
-  form.addEventListener('submit', async (e) => {
+  signinForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!supa) return;
     clearMessage();
     setBusy(true);
 
-    const email = emailInput.value.trim();
-    const password = passwordInput.value;
-    const fullName = fullNameInput.value.trim();
-    const username = usernameInput.value.trim().toLowerCase();
+    const email = signinEmail.value.trim();
+    const password = signinPassword.value;
 
     try {
-      if (mode === 'signup') {
-        if (!fullName) {
-          throw new Error('Full Name is required.');
-        }
-        const check = await checkUsernameAvailability(username);
-        if (!check.available) {
-          throw new Error(check.reason || 'Please choose a valid, unique username.');
-        }
-
-        const { data, error } = await supa.auth.signUp({
-          email,
-          password,
-          options: {
-            data: { username, full_name: fullName },
-          },
-        });
-        if (error) throw error;
-
-        if (data?.session?.access_token) {
-          await exchangeSession(data.session.access_token);
-        } else {
-          showMessage(
-            'Account created! Please confirm your email if required, then sign in.',
-            'success'
-          );
-          setBusy(false);
-        }
+      const { data, error } = await supa.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      if (data?.session?.access_token) {
+        await saveBrowserCredential(email, password);
+        await exchangeSession(data.session.access_token);
       } else {
-        const { data, error } = await supa.auth.signInWithPassword({
-          email,
-          password,
-        });
-        if (error) throw error;
-        if (data?.session?.access_token) {
-          await exchangeSession(data.session.access_token);
-        } else {
-          throw new Error('No session returned from Supabase.');
-        }
+        throw new Error('No session returned from Supabase.');
       }
     } catch (err) {
-      showMessage(err.message || 'Authentication failed.');
+      showMessage(err.message || 'Sign in failed.');
+      setBusy(false);
+    }
+  });
+
+  signupForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!supa) return;
+    clearMessage();
+    setBusy(true);
+
+    const fullName = fullNameInput.value.trim();
+    const username = usernameInput.value.trim().toLowerCase();
+    const email = signupEmail.value.trim();
+    const password = signupPassword.value;
+
+    try {
+      if (!fullName) throw new Error('Full Name is required.');
+      const check = await checkUsernameAvailability(username);
+      if (!check.available) {
+        throw new Error(check.reason || 'Please choose a valid, unique username.');
+      }
+
+      const { data, error } = await supa.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { username, full_name: fullName },
+        },
+      });
+      if (error) throw error;
+
+      await saveBrowserCredential(email, password, fullName);
+      if (data?.session?.access_token) {
+        await exchangeSession(data.session.access_token);
+      } else {
+        showMessage(
+          'Account created! Please confirm your email if required, then sign in.',
+          'success'
+        );
+        setBusy(false);
+      }
+    } catch (err) {
+      showMessage(err.message || 'Account creation failed.');
       setBusy(false);
     }
   });

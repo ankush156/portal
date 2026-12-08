@@ -41,6 +41,10 @@
         </div>
         
         <div class="topbar-actions">
+          <button id="theme-toggle" class="theme-toggle-btn" type="button">
+            <span id="theme-icon">&#127769;</span>
+            <span id="theme-label">Dark Mode</span>
+          </button>
           <span class="topbar-icon">&#128276;</span>
           <div class="avatar">
             <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
@@ -50,6 +54,7 @@
         </div>
       </div>
 
+      <div class="home-container">
       <!-- Content Box -->
       <div class="content-box">
         <div class="page-header">
@@ -165,11 +170,97 @@
           <button id="generate-btn" class="generate-btn">Generate test</button>
         </section>
       </div>
+
+      <!-- LeetCode-Proportioned Dashboard -->
+      <div class="lc-layout">
+        <!-- Empty Left Card (300px, reserved for future profile/stats) -->
+        <aside class="lc-card lc-left-empty"></aside>
+
+        <!-- Right Column -->
+        <div class="lc-right-col">
+          <!-- Row 1: Solved Ring + Badges -->
+          <div class="lc-top-row">
+            <section class="lc-card solved-card">
+              <div class="ring-wrap">
+                <svg id="solved-ring-svg" width="132" height="132" viewBox="0 0 132 132">
+                  <circle class="ring-track" cx="66" cy="66" r="54" fill="none" stroke-width="6"
+                    stroke-dasharray="254 340" stroke-linecap="round" transform="rotate(135 66 66)" />
+                </svg>
+                <div class="ring-center">
+                  <div id="total-solved-num" class="ring-number">0</div>
+                  <div class="ring-label">Solved</div>
+                </div>
+              </div>
+
+              <div id="subject-pills" class="subject-pills">
+                <!-- populated by home_dashboard.js -->
+              </div>
+            </section>
+
+            <section class="lc-card badges-card">
+              <div class="badges-top">
+                <div>
+                  <div class="badges-label">Badges</div>
+                  <div id="badges-count" class="badges-count">0</div>
+                </div>
+                <div class="badge-emblem">
+                  <svg width="52" height="52" viewBox="0 0 64 64" fill="none">
+                    <polygon points="32,4 58,18 58,46 32,60 6,46 6,18" stroke="rgba(148,163,184,0.35)" stroke-width="3" fill="rgba(44,187,93,0.12)"/>
+                    <text id="badge-emblem-num" x="32" y="38" text-anchor="middle" fill="#2cbb5d" font-size="16" font-weight="700">0</text>
+                  </svg>
+                </div>
+              </div>
+              <div>
+                <div id="locked-label" class="locked-label">Next Milestone</div>
+                <div id="locked-title" class="locked-title">Complete your first quiz</div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Row 2: 1-Year Activity Heatmap -->
+          <section class="lc-card heatmap-card">
+            <div class="heatmap-header">
+              <div id="heatmap-summary" class="heatmap-title"><span>0</span>submissions in 2026</div>
+              <div class="heatmap-right-controls">
+                <div class="heatmap-stats">
+                  <span>Total active days: <strong id="active-days-num">0</strong></span>
+                  <span>All-time max streak: <strong id="max-streak-num">0</strong></span>
+                </div>
+                <select id="heatmap-year-select" class="heatmap-year-select"></select>
+              </div>
+            </div>
+
+            <div class="heatmap-months-wrap">
+              <div id="heatmap-months" class="heatmap-months"></div>
+            </div>
+          </section>
+
+          <!-- Row 3: Recent Exams (Top 5 + Scroll to load more) -->
+          <section class="lc-card recent-card">
+            <div class="recent-header">
+              <div class="recent-header-left">
+                <div class="recent-tab">&#128221; Recent Exams</div>
+                <span id="date-filter-chip" class="date-filter-chip" style="display:none;">
+                  <span id="date-filter-label"></span>
+                  <button id="clear-date-filter" type="button" title="Clear date filter">&times;</button>
+                </span>
+              </div>
+              <a href="/attempted" class="view-all-link">View all attempts &rsaquo;</a>
+            </div>
+            <div id="recent-list" class="recent-list"></div>
+            <div id="recent-status" class="scroll-hint"></div>
+          </section>
+        </div>
+      </div>
+      </div>
     </main>
   </div>
 
+  <div id="heatmap-tooltip" class="heatmap-tooltip"></div>
+
   <script src="/static/home/home_filters.js"></script>
   <script src="/static/home/home.js"></script>
+  <script src="/static/home/home_dashboard.js"></script>
   <script src="/static/components/sidebar.js"></script>
 </body>
 </html>

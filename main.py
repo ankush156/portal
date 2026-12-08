@@ -14,6 +14,7 @@ from database.models import create_tables, seed_guest_user
 from routes.attempts import router as attempts_router
 from routes.auth import router as auth_router
 from routes.bookmarks import router as bookmarks_router
+from routes.dashboard import router as dashboard_router
 from routes.hand_pick import router as hand_pick_router
 from routes.mock_tests import router as mock_tests_router
 from routes.practice import router as practice_router
@@ -33,6 +34,7 @@ def startup():
 
 
 app.include_router(auth_router)
+app.include_router(dashboard_router)
 app.include_router(questions_router)
 app.include_router(tests_router)
 app.include_router(attempts_router)
