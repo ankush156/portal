@@ -176,37 +176,42 @@ export function MockTestsPage() {
               </button>
             </div>
           </div>
+        </section>
 
-          <div className="subject-strip">
+        {/* Separate Square Subject Tiles Row */}
+        <div className="subject-tiles-row">
+          <button
+            type="button"
+            className={`subj-tile ${activeSubject === 'All' ? 'active' : ''}`}
+            onClick={() => {
+              setActiveSubject('All');
+              setActiveCategory('All');
+            }}
+          >
+            <span className="tile-icon">📚</span>
+            <span className="tile-name">All Subjects</span>
+            <span className="tile-count">
+              {allTests.length} {allTests.length === 1 ? 'test' : 'tests'}
+            </span>
+          </button>
+          {Object.entries(subjCounts).map(([subj, cnt]) => (
             <button
+              key={subj}
               type="button"
-              className={`subj-pill ${activeSubject === 'All' ? 'active' : ''}`}
+              className={`subj-tile ${activeSubject === subj ? 'active' : ''}`}
               onClick={() => {
-                setActiveSubject('All');
+                setActiveSubject(subj);
                 setActiveCategory('All');
               }}
             >
-              <span>📚 All Subjects</span>
-              <span className="pill-cnt">{allTests.length}</span>
+              <span className="tile-icon">{getEmoji(subj)}</span>
+              <span className="tile-name">{subj}</span>
+              <span className="tile-count">
+                {cnt} {cnt === 1 ? 'test' : 'tests'}
+              </span>
             </button>
-            {Object.entries(subjCounts).map(([subj, cnt]) => (
-              <button
-                key={subj}
-                type="button"
-                className={`subj-pill ${activeSubject === subj ? 'active' : ''}`}
-                onClick={() => {
-                  setActiveSubject(subj);
-                  setActiveCategory('All');
-                }}
-              >
-                <span>
-                  {getEmoji(subj)} {subj}
-                </span>
-                <span className="pill-cnt">{cnt}</span>
-              </button>
-            ))}
-          </div>
-        </section>
+          ))}
+        </div>
 
         <div className="body-grid">
           <div className="list-col">
@@ -252,39 +257,76 @@ export function MockTestsPage() {
               <div className="cards-stack">
                 {filtered.map((t) => {
                   const hasAttempt = (t.attempt_count || 0) > 0;
+                  const maxMarks = Math.max(1, (Number(t.total_questions) || 1) * 2);
+                  const hasLastStats = hasAttempt && t.latest_score !== null && t.latest_score !== undefined;
+                  const lastScore = hasLastStats ? Number(t.latest_score) : 0;
+                  const lastAcc = t.latest_accuracy !== null && t.latest_accuracy !== undefined ? Number(t.latest_accuracy) : 0;
+                  const lastAnswered = t.latest_answered_count ?? 0;
+                  const accCls = lastAcc >= 75 ? '' : lastAcc >= 50 ? 'mid' : 'low';
+                  const scorePct = Math.min(100, Math.max(0, Math.round((lastScore / maxMarks) * 100)));
+                  const lastDateStr = t.latest_started_at
+                    ? new Date(t.latest_started_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
+                    : '';
+
                   return (
                     <article key={t.mock_test_id} className={`mock-card ${hasAttempt ? 'attempted' : ''}`.trim()}>
-                      <div className="mock-info">
-                        <div className="mock-title">{t.mock_name}</div>
-                        <div className="mock-meta">
-                          <span className="cat-badge">{t.category}</span>
-                          <span>📄 {t.total_questions} Questions</span>
-                          <span className={`status-pill ${hasAttempt ? 'done' : ''}`}>
-                            {hasAttempt ? `✓ ${t.attempt_count} attempt${t.attempt_count > 1 ? 's' : ''}` : 'Not attempted'}
-                          </span>
+                      <div className="mock-top">
+                        <div className="mock-info">
+                          <div className="mock-title">{t.mock_name}</div>
+                          <div className="mock-meta">
+                            <span className="cat-badge">{t.category}</span>
+                            <span>📄 {t.total_questions} Questions</span>
+                            <span className={`status-pill ${hasAttempt ? 'done' : ''}`}>
+                              {hasAttempt ? `✓ ${t.attempt_count} attempt${t.attempt_count > 1 ? 's' : ''}` : 'Not attempted'}
+                            </span>
+                          </div>
+                        </div>
+                        <div className="mock-actions">
+                          {hasAttempt ? (
+                            <>
+                              <button type="button" className="btn btn-reattempt" onClick={() => handleStart(t, true)}>
+                                Reattempt →
+                              </button>
+                              {t.latest_attempt_id && (
+                                <a className="btn" href={`/analysis/${t.latest_attempt_id}`}>
+                                  Analysis
+                                </a>
+                              )}
+                            </>
+                          ) : (
+                            <button type="button" className="btn btn-primary" onClick={() => handleStart(t, false)}>
+                              Attempt →
+                            </button>
+                          )}
+                          <button type="button" className="btn btn-del" title="Delete mock test" onClick={() => setPendingDelete(t)}>
+                            🗑
+                          </button>
                         </div>
                       </div>
-                      <div className="mock-actions">
-                        {hasAttempt ? (
-                          <>
-                            <button type="button" className="btn btn-reattempt" onClick={() => handleStart(t, true)}>
-                              Reattempt →
-                            </button>
-                            {t.latest_attempt_id && (
-                              <a className="btn" href={`/analysis/${t.latest_attempt_id}`}>
-                                Analysis
-                              </a>
-                            )}
-                          </>
-                        ) : (
-                          <button type="button" className="btn btn-primary" onClick={() => handleStart(t, false)}>
-                            Attempt →
-                          </button>
-                        )}
-                        <button type="button" className="btn btn-del" title="Delete mock test" onClick={() => setPendingDelete(t)}>
-                          🗑
-                        </button>
-                      </div>
+
+                      {hasLastStats && (
+                        <div className="last-attempt-bar">
+                          <div className="la-metrics">
+                            <span className="la-stat">
+                              <span>Score</span>
+                              <strong>
+                                {lastScore}/{maxMarks}
+                              </strong>
+                              <span className="la-mini-track">
+                                <span className="la-mini-fill" style={{ width: `${scorePct}%` }} />
+                              </span>
+                            </span>
+                            <span className="la-stat">
+                              <span>Attempted</span>{' '}
+                              <strong>
+                                {lastAnswered}/{t.total_questions}
+                              </strong>
+                            </span>
+                            <span className={`la-acc ${accCls}`.trim()}>{lastAcc.toFixed(1)}% Acc</span>
+                          </div>
+                          {lastDateStr && <span className="la-date">🕒 {lastDateStr}</span>}
+                        </div>
+                      )}
                     </article>
                   );
                 })}

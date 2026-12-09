@@ -157,37 +157,42 @@ export function HandPickPage() {
               </button>
             </div>
           </div>
+        </section>
 
-          <div className="subject-strip">
+        {/* Separate Square Subject Tiles Row */}
+        <div className="subject-tiles-row">
+          <button
+            type="button"
+            className={`subj-tile ${activeSubject === 'All' ? 'active' : ''}`}
+            onClick={() => {
+              setActiveSubject('All');
+              setActiveCategory('All');
+            }}
+          >
+            <span className="tile-icon">📚</span>
+            <span className="tile-name">All Subjects</span>
+            <span className="tile-count">
+              {allTests.length} {allTests.length === 1 ? 'test' : 'tests'}
+            </span>
+          </button>
+          {Object.entries(subjCounts).map(([subj, cnt]) => (
             <button
+              key={subj}
               type="button"
-              className={`subj-pill ${activeSubject === 'All' ? 'active' : ''}`}
+              className={`subj-tile ${activeSubject === subj ? 'active' : ''}`}
               onClick={() => {
-                setActiveSubject('All');
+                setActiveSubject(subj);
                 setActiveCategory('All');
               }}
             >
-              <span>📚 All Subjects</span>
-              <span className="pill-cnt">{allTests.length}</span>
+              <span className="tile-icon">{getEmoji(subj)}</span>
+              <span className="tile-name">{subj}</span>
+              <span className="tile-count">
+                {cnt} {cnt === 1 ? 'test' : 'tests'}
+              </span>
             </button>
-            {Object.entries(subjCounts).map(([subj, cnt]) => (
-              <button
-                key={subj}
-                type="button"
-                className={`subj-pill ${activeSubject === subj ? 'active' : ''}`}
-                onClick={() => {
-                  setActiveSubject(subj);
-                  setActiveCategory('All');
-                }}
-              >
-                <span>
-                  {getEmoji(subj)} {subj}
-                </span>
-                <span className="pill-cnt">{cnt}</span>
-              </button>
-            ))}
-          </div>
-        </section>
+          ))}
+        </div>
 
         <div className="body-grid">
           <div className="list-col">

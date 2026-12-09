@@ -20,31 +20,37 @@ def get_all_mock_tests(conn, user_id=1):
                 mt.created_at,
                 s.name AS subject_name,
                 COUNT(ta.attempt_id) AS attempt_count,
-                (
-                    SELECT ta2.attempt_id
-                    FROM test_attempts ta2
-                    JOIN tests t2 ON t2.test_id = ta2.test_id
-                    WHERE t2.mock_test_id = mt.mock_test_id AND ta2.user_id = %s
-                    ORDER BY ta2.started_at DESC
-                    LIMIT 1
-                ) AS latest_attempt_id,
-                (
-                    SELECT t2.test_id
-                    FROM tests t2
-                    JOIN test_attempts ta2 ON t2.test_id = ta2.test_id
-                    WHERE t2.mock_test_id = mt.mock_test_id AND ta2.user_id = %s
-                    ORDER BY ta2.started_at DESC
-                    LIMIT 1
-                ) AS latest_test_id
+                la.latest_attempt_id,
+                la.latest_test_id,
+                la.latest_score,
+                la.latest_accuracy,
+                la.latest_answered_count,
+                la.latest_started_at
             FROM mock_tests mt
             JOIN subjects s ON mt.subject_id = s.subject_id
             LEFT JOIN tests t ON t.mock_test_id = mt.mock_test_id
             LEFT JOIN test_attempts ta ON ta.test_id = t.test_id AND ta.user_id = %s
+            LEFT JOIN LATERAL (
+                SELECT
+                    ta2.attempt_id AS latest_attempt_id,
+                    t2.test_id AS latest_test_id,
+                    ta2.score AS latest_score,
+                    ta2.accuracy AS latest_accuracy,
+                    (COALESCE(ta2.correct_count, 0) + COALESCE(ta2.incorrect_count, 0)) AS latest_answered_count,
+                    ta2.started_at AS latest_started_at
+                FROM test_attempts ta2
+                JOIN tests t2 ON t2.test_id = ta2.test_id
+                WHERE t2.mock_test_id = mt.mock_test_id AND ta2.user_id = %s
+                ORDER BY ta2.started_at DESC
+                LIMIT 1
+            ) la ON TRUE
             WHERE mt.is_active = TRUE AND mt.user_id = %s
             GROUP BY mt.mock_test_id, mt.mock_name, mt.category,
-                     mt.total_questions, mt.created_at, s.name
+                     mt.total_questions, mt.created_at, s.name,
+                     la.latest_attempt_id, la.latest_test_id, la.latest_score,
+                     la.latest_accuracy, la.latest_answered_count, la.latest_started_at
             ORDER BY mt.created_at DESC
-        """, (user_id, user_id, user_id, user_id))
+        """, (user_id, user_id, user_id))
         return cursor.fetchall()
     finally:
         cursor.close()

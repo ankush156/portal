@@ -58,6 +58,10 @@ def list_mock_tests(current_user: dict = Depends(get_current_user)):
                 "attempt_count": t["attempt_count"],
                 "latest_attempt_id": t.get("latest_attempt_id"),
                 "latest_test_id": t.get("latest_test_id"),
+                "latest_score": float(t["latest_score"]) if t.get("latest_score") is not None else None,
+                "latest_accuracy": float(t["latest_accuracy"]) if t.get("latest_accuracy") is not None else None,
+                "latest_answered_count": int(t["latest_answered_count"]) if t.get("latest_answered_count") is not None else None,
+                "latest_started_at": t["latest_started_at"].isoformat() if t.get("latest_started_at") else None,
                 "created_at": t["created_at"].isoformat() if t["created_at"] else None,
             }
             for t in tests
