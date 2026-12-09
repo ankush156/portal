@@ -180,9 +180,11 @@
       <!-- Time Management + Pacing & Topics -->
       <div class="grid-equal">
         <section class="card">
-          <div class="card-title">
-            <span>Time Management &amp; Time Traps</span>
-            <span id="tm-total-time" style="font-size: 11.5px; text-transform: none;"></span>
+          <div class="card-title" style="flex-wrap: nowrap;">
+            <span style="white-space: nowrap;">Time Management &amp; Time Traps</span>
+            <select class="sec-select" id="tm-section-select">
+              <option value="all">All Sections</option>
+            </select>
           </div>
 
           <div class="outcome-grid">
@@ -211,9 +213,11 @@
 
         <section class="card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 16px;">
           <div>
-            <div class="card-title">
-              <span>Question-by-Question Pace</span>
-              <span style="font-size: 11.5px; text-transform: none;">Hover bar for details</span>
+            <div class="card-title" style="flex-wrap: nowrap;">
+              <span style="white-space: nowrap;">Question-by-Question Pace</span>
+              <select class="sec-select" id="pace-section-select">
+                <option value="all">All Sections</option>
+              </select>
             </div>
             <div class="pacing-bars" id="pacing-bars"></div>
           </div>
@@ -228,11 +232,16 @@
       <!-- Interactive Question Map -->
       <section class="card">
         <div class="card-title" style="flex-wrap: wrap;">
-          <span id="qmap-heading">Interactive Question Map</span>
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <span id="qmap-heading">Interactive Question Map</span>
+            <select class="sec-select" id="qmap-section-select">
+              <option value="all">All Sections</option>
+            </select>
+          </div>
           <div class="qmap-filters" id="qmap-filters"></div>
         </div>
 
-        <div class="qmap-grid" id="qmap-grid"></div>
+        <div id="qmap-container"></div>
 
         <div class="qmap-legend">
           <span><span class="dot" style="background: var(--accent);"></span>Fast &amp; Correct (≤ 45s)</span>
@@ -244,6 +253,8 @@
       </section>
     </div>
   </main>
+
+  <div id="pace-tooltip" class="pace-tooltip"></div>
 
   <script src="/static/analysis/analysis.js"></script>
 </body>

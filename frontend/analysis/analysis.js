@@ -230,42 +230,62 @@ function renderPage(data, testData, historyData, hierarchyData) {
   document.getElementById("cutoff-bar-target").textContent = `Cutoff (${Math.round(CUTOFF_PERCENT * 100)}% = ${cutoffScore.toFixed(0)})`;
   document.getElementById("cutoff-bar-max").textContent = `Max (${maxScore})`;
 
-  // Enrich answers
-  const enriched = answers.map((a, idx) => {
-    const meta = qMap[a.questionId] || { qNum: idx + 1, section: sectionName || "General", topic: "General" };
-    const isAnswered = a.selectedAnswer !== null && a.selectedAnswer !== undefined && a.selectedAnswer !== "";
-    let outcome = "skipped";
-    if (isAnswered) outcome = a.isCorrect ? "correct" : "wrong";
-    const sec = Number(a.timeSpentSeconds) || 0;
-    let mapStatus = "skipped";
-    if (outcome === "wrong") mapStatus = "wrong";
-    else if (outcome === "correct") mapStatus = sec > 45 ? "slow-correct" : "fast-correct";
-    return {
-      ...a,
-      qNum: meta.qNum,
-      section: meta.section,
-      topic: meta.topic,
-      outcome,
-      mapStatus,
-      sec,
-      flagged: Boolean(a.wasMarkedReview || a.isWatchOut),
-    };
+  // Enrich answers and sort strictly by question number Q1..QN
+  const enriched = answers
+    .map((a, idx) => {
+      const meta = qMap[a.questionId] || { qNum: idx + 1, section: sectionName || "General", topic: "General" };
+      const isAnswered = a.selectedAnswer !== null && a.selectedAnswer !== undefined && a.selectedAnswer !== "";
+      let outcome = "skipped";
+      if (isAnswered) outcome = a.isCorrect ? "correct" : "wrong";
+      const sec = Number(a.timeSpentSeconds) || 0;
+      let mapStatus = "skipped";
+      if (outcome === "wrong") mapStatus = "wrong";
+      else if (outcome === "correct") mapStatus = sec > 45 ? "slow-correct" : "fast-correct";
+      return {
+        ...a,
+        qNum: meta.qNum,
+        section: meta.section,
+        topic: meta.topic,
+        outcome,
+        mapStatus,
+        sec,
+        flagged: Boolean(a.wasMarkedReview || a.isWatchOut),
+      };
+    })
+    .sort((a, b) => a.qNum - b.qNum);
+
+  const sectionsOrder = [];
+  enriched.forEach((q) => {
+    if (!sectionsOrder.includes(q.section)) sectionsOrder.push(q.section);
   });
 
   const baseSolUrl = `/tests/${encodeURIComponent(testId)}?attemptId=${encodeURIComponent(attemptId)}&mode=analysis${sectionName ? `&section=${encodeURIComponent(sectionName)}` : ""}`;
+
+  // Populate section dropdowns
+  ["tm-section-select", "pace-section-select", "qmap-section-select"].forEach((id) => {
+    const sel = document.getElementById(id);
+    if (!sel) return;
+    sel.innerHTML = `<option value="all">All Sections</option>`;
+    sectionsOrder.forEach((sec, idx) => {
+      const opt = document.createElement("option");
+      opt.value = sec;
+      opt.textContent = `Sec ${idx + 1}: ${sec}`;
+      sel.appendChild(opt);
+    });
+  });
 
   // Section-wise Scorecard
   renderSectionScorecard(enriched);
 
   // Time Management & Slowest Questions
-  renderTimeManagement(enriched, timeTaken, baseSolUrl);
+  renderTimeManagement(enriched, baseSolUrl);
 
   // Pacing & Topics
-  renderPacing(enriched);
+  renderPacing(enriched, baseSolUrl);
   renderTopics(enriched);
 
   // Interactive Question Map
-  renderQuestionMap(enriched, baseSolUrl);
+  renderQuestionMap(enriched, sectionsOrder, baseSolUrl);
 
   // Top Buttons
   document.getElementById("btn-solutions").addEventListener("click", () => {
@@ -327,60 +347,99 @@ function renderSectionScorecard(enriched) {
     .join("");
 }
 
-function renderTimeManagement(enriched, totalTimeTaken, baseSolUrl) {
-  document.getElementById("tm-total-time").textContent = `${fmtHMS(totalTimeTaken)} Total`;
+function renderTimeManagement(enriched, baseSolUrl) {
+  const sel = document.getElementById("tm-section-select");
 
-  const sumOutcome = (out) => {
-    const items = enriched.filter((q) => q.outcome === out);
-    const totalSec = items.reduce((s, q) => s + q.sec, 0);
-    const avg = items.length ? Math.round(totalSec / items.length) : 0;
-    return { count: items.length, totalSec, avg };
-  };
+  function draw() {
+    const secVal = sel ? sel.value : "all";
+    const items = secVal === "all" ? enriched : enriched.filter((q) => q.section === secVal);
 
-  const c = sumOutcome("correct");
-  const w = sumOutcome("wrong");
-  const sk = sumOutcome("skipped");
+    const sumOutcome = (out) => {
+      const arr = items.filter((q) => q.outcome === out);
+      const totalSec = arr.reduce((s, q) => s + q.sec, 0);
+      const avg = arr.length ? Math.round(totalSec / arr.length) : 0;
+      return { count: arr.length, totalSec, avg };
+    };
 
-  document.getElementById("tm-correct-lbl").textContent = `On Correct (${c.count})`;
-  document.getElementById("tm-correct-val").textContent = fmtHMS(c.totalSec);
-  document.getElementById("tm-correct-sub").textContent = `Avg ${c.avg}s / Q`;
+    const c = sumOutcome("correct");
+    const w = sumOutcome("wrong");
+    const sk = sumOutcome("skipped");
 
-  document.getElementById("tm-wrong-lbl").textContent = `On Wrong (${w.count})`;
-  document.getElementById("tm-wrong-val").textContent = fmtHMS(w.totalSec);
-  document.getElementById("tm-wrong-sub").textContent = `Avg ${w.avg}s / Q`;
+    document.getElementById("tm-correct-lbl").textContent = `On Correct (${c.count})`;
+    document.getElementById("tm-correct-val").textContent = fmtHMS(c.totalSec);
+    document.getElementById("tm-correct-sub").textContent = `Avg ${c.avg}s / Q`;
 
-  document.getElementById("tm-skip-lbl").textContent = `On Skipped (${sk.count})`;
-  document.getElementById("tm-skip-val").textContent = fmtHMS(sk.totalSec);
-  document.getElementById("tm-skip-sub").textContent = `Avg ${sk.avg}s / Q`;
+    document.getElementById("tm-wrong-lbl").textContent = `On Wrong (${w.count})`;
+    document.getElementById("tm-wrong-val").textContent = fmtHMS(w.totalSec);
+    document.getElementById("tm-wrong-sub").textContent = `Avg ${w.avg}s / Q`;
 
-  const slowest = [...enriched].sort((a, b) => b.sec - a.sec).slice(0, 3);
-  document.getElementById("slow-list").innerHTML = slowest
-    .map((q) => {
-      const badgeCls = q.outcome === "correct" ? "badge-a" : "badge-r";
-      const label = q.outcome === "correct" ? "Slow Correct" : q.outcome === "wrong" ? "Wrong" : "Skipped";
-      return `
-        <div class="slow-item">
-          <span><strong>Q${q.qNum}</strong> • ${escapeHtml(q.section)}</span>
-          <div style="display: flex; align-items: center; gap: 8px;">
-            <span class="badge ${badgeCls}">${label} • ${fmtHMS(q.sec)}</span>
-            <a class="btn" style="padding: 4px 9px; font-size: 11.5px;" href="${baseSolUrl}&q=${q.qNum}">Solution →</a>
+    document.getElementById("tm-skip-lbl").textContent = `On Skipped (${sk.count})`;
+    document.getElementById("tm-skip-val").textContent = fmtHMS(sk.totalSec);
+    document.getElementById("tm-skip-sub").textContent = `Avg ${sk.avg}s / Q`;
+
+    const slowest = [...items].sort((a, b) => b.sec - a.sec).slice(0, 3);
+    document.getElementById("slow-list").innerHTML = slowest
+      .map((q) => {
+        const badgeCls = q.outcome === "correct" ? "badge-a" : "badge-r";
+        const label = q.outcome === "correct" ? "Slow Correct" : q.outcome === "wrong" ? "Wrong" : "Skipped";
+        return `
+          <div class="slow-item">
+            <span><strong>Q${q.qNum}</strong> • ${escapeHtml(q.section)}</span>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span class="badge ${badgeCls}">${label} • ${fmtHMS(q.sec)}</span>
+              <a class="btn" style="padding: 4px 9px; font-size: 11.5px;" href="${baseSolUrl}&q=${q.qNum}">Solution →</a>
+            </div>
           </div>
-        </div>
-      `;
-    })
-    .join("");
+        `;
+      })
+      .join("");
+  }
+
+  if (sel) sel.addEventListener("change", draw);
+  draw();
 }
 
-function renderPacing(enriched) {
-  const sample = enriched.slice(0, 60);
-  const maxSec = Math.max(20, ...sample.map((q) => q.sec));
-  document.getElementById("pacing-bars").innerHTML = sample
-    .map((q) => {
+function renderPacing(enriched, baseSolUrl) {
+  const sel = document.getElementById("pace-section-select");
+  const container = document.getElementById("pacing-bars");
+  const tip = document.getElementById("pace-tooltip");
+
+  function draw() {
+    const secVal = sel ? sel.value : "all";
+    const items = secVal === "all" ? enriched.slice(0, 60) : enriched.filter((q) => q.section === secVal);
+    const maxSec = Math.max(20, ...items.map((q) => q.sec));
+
+    container.innerHTML = "";
+    items.forEach((q) => {
       const h = Math.min(100, Math.max(8, Math.round((q.sec / maxSec) * 100)));
       const cls = q.outcome === "wrong" ? "wrong" : q.outcome === "skipped" ? "skipped" : "";
-      return `<div class="pace-bar ${cls}" style="height: ${h}%;" title="Q${q.qNum}: ${q.sec}s (${q.outcome})"></div>`;
-    })
-    .join("");
+      const bar = document.createElement("a");
+      bar.className = `pace-bar ${cls}`.trim();
+      bar.style.height = `${h}%`;
+      bar.href = `${baseSolUrl}&q=${q.qNum}`;
+
+      bar.addEventListener("mouseenter", (e) => {
+        if (!tip) return;
+        tip.textContent = `Q${q.qNum} • ${q.section} • ${fmtHMS(q.sec)} (${q.outcome})`;
+        tip.style.display = "block";
+        tip.style.left = `${e.clientX + 12}px`;
+        tip.style.top = `${e.clientY - 34}px`;
+      });
+      bar.addEventListener("mousemove", (e) => {
+        if (!tip) return;
+        tip.style.left = `${e.clientX + 12}px`;
+        tip.style.top = `${e.clientY - 34}px`;
+      });
+      bar.addEventListener("mouseleave", () => {
+        if (tip) tip.style.display = "none";
+      });
+
+      container.appendChild(bar);
+    });
+  }
+
+  if (sel) sel.addEventListener("change", draw);
+  draw();
 }
 
 function renderTopics(enriched) {
@@ -423,7 +482,7 @@ function renderTopics(enriched) {
     .join("");
 }
 
-function renderQuestionMap(enriched, baseSolUrl) {
+function renderQuestionMap(enriched, sectionsOrder, baseSolUrl) {
   const counts = {
     all: enriched.length,
     "fast-correct": enriched.filter((q) => q.mapStatus === "fast-correct").length,
@@ -435,6 +494,9 @@ function renderQuestionMap(enriched, baseSolUrl) {
   document.getElementById("qmap-heading").textContent = `Interactive Question Map (Q1 – Q${enriched.length})`;
 
   const filtersEl = document.getElementById("qmap-filters");
+  const secSel = document.getElementById("qmap-section-select");
+  const containerEl = document.getElementById("qmap-container");
+
   const filterDefs = [
     { key: "all", label: `All (${counts.all})` },
     { key: "fast-correct", label: `Fast & Correct (${counts["fast-correct"]})` },
@@ -444,20 +506,44 @@ function renderQuestionMap(enriched, baseSolUrl) {
   ];
 
   let activeFilter = "all";
-  const gridEl = document.getElementById("qmap-grid");
 
   function drawGrid() {
-    const items = activeFilter === "all" ? enriched : enriched.filter((q) => q.mapStatus === activeFilter);
-    gridEl.innerHTML = items
-      .map(
-        (q) => `
-        <a class="qcell ${q.mapStatus}" href="${baseSolUrl}&q=${q.qNum}" title="Q${q.qNum} • ${q.sec}s • Click to view Solution">
-          ${q.qNum}
-          ${q.flagged ? '<span class="review-dot"></span>' : ""}
-        </a>
-      `
-      )
-      .join("");
+    const secVal = secSel ? secSel.value : "all";
+    const targetSections = secVal === "all" ? sectionsOrder : [secVal];
+    const isSingle = targetSections.length === 1;
+
+    containerEl.innerHTML = `<div class="qmap-sections-row">${targetSections
+      .map((secName) => {
+        const secNum = sectionsOrder.indexOf(secName) + 1;
+        const secItems = enriched.filter((q) => q.section === secName);
+        const items = activeFilter === "all" ? secItems : secItems.filter((q) => q.mapStatus === activeFilter);
+        if (!items.length) return "";
+        const firstQ = secItems[0]?.qNum;
+        const lastQ = secItems[secItems.length - 1]?.qNum;
+        const shortName = secName.length > 22 && !isSingle ? `${secName.slice(0, 20)}…` : secName;
+
+        return `
+          <div class="qmap-sec-block ${isSingle ? "single" : ""}">
+            <div class="qmap-sec-title" title="${escapeHtml(secName)}">
+              <span>Sec ${secNum}: ${escapeHtml(shortName)}</span>
+              <span style="font-family: 'JetBrains Mono', monospace; color: var(--ink-3); font-size: 11px;">Q${firstQ}–${lastQ}</span>
+            </div>
+            <div class="qmap-grid">
+              ${items
+                .map(
+                  (q) => `
+                <a class="qcell ${q.mapStatus}" href="${baseSolUrl}&q=${q.qNum}" title="Q${q.qNum} • ${q.sec}s • Click to view Solution">
+                  ${q.qNum}
+                  ${q.flagged ? '<span class="review-dot"></span>' : ""}
+                </a>
+              `
+                )
+                .join("")}
+            </div>
+          </div>
+        `;
+      })
+      .join("")}</div>`;
   }
 
   filtersEl.innerHTML = filterDefs
@@ -473,6 +559,7 @@ function renderQuestionMap(enriched, baseSolUrl) {
     });
   });
 
+  if (secSel) secSel.addEventListener("change", drawGrid);
   drawGrid();
 }
 
