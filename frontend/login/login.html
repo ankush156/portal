@@ -46,7 +46,10 @@
         </div>
 
         <div class="form-group">
-          <label for="signin-password">Password</label>
+          <div class="label-row">
+            <label for="signin-password">Password</label>
+            <button id="forgot-password-link" class="link-btn" type="button">Forgot password?</button>
+          </div>
           <div class="password-wrapper">
             <input id="signin-password" name="password" type="password" placeholder="••••••••" required minlength="6" autocomplete="current-password" />
             <button class="toggle-password-btn" data-target="signin-password" type="button" aria-label="Show password" title="Show password">
@@ -64,6 +67,10 @@
         </div>
 
         <button id="signin-submit-btn" class="primary-btn" type="submit">Sign In</button>
+        <div id="resend-wrap" class="secondary-link-row hidden">
+          Didn't get the verification email?
+          <button id="resend-confirm-btn" class="link-btn" type="button">Resend confirmation</button>
+        </div>
       </form>
 
       <!-- Dedicated Create Account form -->
@@ -102,7 +109,80 @@
           </div>
         </div>
 
+        <div class="form-group">
+          <label for="signup-confirm-password">Confirm Password</label>
+          <div class="password-wrapper">
+            <input id="signup-confirm-password" name="confirm_password" type="password" placeholder="••••••••" required minlength="6" autocomplete="new-password" />
+            <button class="toggle-password-btn" data-target="signup-confirm-password" type="button" aria-label="Show password" title="Show password">
+              <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <svg class="eye-closed hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
         <button id="signup-submit-btn" class="primary-btn" type="submit">Create Account</button>
+      </form>
+
+      <!-- Forgot Password form -->
+      <form id="forgot-form" class="hidden">
+        <div class="auth-panel-title">Reset your password</div>
+        <p class="auth-panel-desc">Enter your email address and we will send you a link to reset your password.</p>
+        <div class="form-group">
+          <label for="forgot-email">Email Address</label>
+          <input id="forgot-email" name="email" type="email" placeholder="you@example.com" required autocomplete="email" />
+        </div>
+        <button id="forgot-submit-btn" class="primary-btn" type="submit">Send Reset Link</button>
+        <div class="secondary-link-row">
+          <button id="back-to-signin-btn" class="link-btn" type="button">&#8592; Back to Sign In</button>
+        </div>
+      </form>
+
+      <!-- Password Recovery form (after clicking reset link) -->
+      <form id="recovery-form" class="hidden">
+        <div class="auth-panel-title">Set a new password</div>
+        <p class="auth-panel-desc">Choose a strong new password for your account.</p>
+        <div class="form-group">
+          <label for="recovery-password">New Password</label>
+          <div class="password-wrapper">
+            <input id="recovery-password" type="password" placeholder="••••••••" required minlength="6" autocomplete="new-password" />
+            <button class="toggle-password-btn" data-target="recovery-password" type="button" aria-label="Show password" title="Show password">
+              <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <svg class="eye-closed hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="recovery-confirm-password">Confirm New Password</label>
+          <div class="password-wrapper">
+            <input id="recovery-confirm-password" type="password" placeholder="••••••••" required minlength="6" autocomplete="new-password" />
+            <button class="toggle-password-btn" data-target="recovery-confirm-password" type="button" aria-label="Show password" title="Show password">
+              <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <svg class="eye-closed hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <button id="recovery-submit-btn" class="primary-btn" type="submit">Update Password</button>
       </form>
     </div>
   </div>

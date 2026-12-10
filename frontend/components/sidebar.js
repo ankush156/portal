@@ -270,12 +270,12 @@ document.addEventListener('DOMContentLoaded', () => {
       } catch (_) {}
       try {
         Object.keys(localStorage).forEach((k) => {
-          if (k.startsWith('sb-') && k.endsWith('-auth-token')) {
+          if (k.startsWith('sb-') && k.includes('-auth-token')) {
             localStorage.removeItem(k);
           }
         });
       } catch (_) {}
-      window.location.href = '/login';
+      window.location.href = '/login?logged_out=1';
     });
   }
 

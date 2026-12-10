@@ -8,6 +8,7 @@ import { AttemptedTestsPage } from './pages/AttemptedTestsPage';
 import { PracticePage } from './pages/PracticePage';
 import { MockTestsPage } from './pages/MockTestsPage';
 import { HandPickPage } from './pages/HandPickPage';
+import { ProfilePage } from './pages/ProfilePage';
 
 export function App() {
   return (
@@ -22,6 +23,7 @@ export function App() {
           <Route path="/practice" element={<PracticePage />} />
           <Route path="/mock-tests" element={<MockTestsPage />} />
           <Route path="/hand-pick" element={<HandPickPage />} />
+          <Route path="/profile" element={<ProfilePage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>

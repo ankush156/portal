@@ -134,6 +134,11 @@ def serve_previous_year(request: Request):
     return _spa_or_legacy(request, "frontend/previous_year/previous_year.html")
 
 
+@app.get("/profile")
+def serve_profile(request: Request):
+    return _spa_or_legacy(request, "frontend/home/home.html")
+
+
 if os.path.isdir("frontend-react/dist/assets"):
     app.mount(
         "/assets",
