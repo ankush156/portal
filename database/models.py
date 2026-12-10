@@ -426,6 +426,72 @@ def create_tables():
             )
         """)
 
+        # --------------------------------------------------------
+        # COMPANION (Collaborative Study Plans & Split Blocks)
+        # --------------------------------------------------------
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS study_plans (
+                plan_id     CHAR(36) PRIMARY KEY,
+                title       VARCHAR(255) NOT NULL,
+                owner_id    INT NOT NULL,
+                invite_code VARCHAR(32) NOT NULL,
+                invite_role VARCHAR(16) NOT NULL DEFAULT 'viewer',
+                timezone    VARCHAR(64) NOT NULL DEFAULT 'Asia/Kolkata',
+                created_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+                UNIQUE KEY uniq_study_plan_invite (invite_code),
+                FOREIGN KEY (owner_id) REFERENCES users(user_id) ON DELETE CASCADE
+            )
+        """)
+
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS study_plan_members (
+                id        INT AUTO_INCREMENT PRIMARY KEY,
+                plan_id   CHAR(36) NOT NULL,
+                user_id   INT NOT NULL,
+                role      VARCHAR(16) NOT NULL DEFAULT 'viewer',
+                joined_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+                UNIQUE KEY uniq_plan_member (plan_id, user_id),
+                FOREIGN KEY (plan_id) REFERENCES study_plans(plan_id) ON DELETE CASCADE,
+                FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+            )
+        """)
+
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS study_blocks (
+                block_id     CHAR(36) PRIMARY KEY,
+                plan_id      CHAR(36) NOT NULL,
+                created_by   INT NOT NULL,
+                title        VARCHAR(255) NOT NULL,
+                block_date   DATE NOT NULL,
+                start_minute INT NOT NULL,
+                end_minute   INT NOT NULL,
+                color        VARCHAR(20) NOT NULL DEFAULT 'green',
+                updated_at   TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+                INDEX idx_study_blocks_plan_date (plan_id, block_date),
+                FOREIGN KEY (plan_id) REFERENCES study_plans(plan_id) ON DELETE CASCADE,
+                FOREIGN KEY (created_by) REFERENCES users(user_id) ON DELETE CASCADE
+            )
+        """)
+
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS study_block_segments (
+                segment_id   CHAR(36) PRIMARY KEY,
+                block_id     CHAR(36) NOT NULL,
+                position     INT NOT NULL,
+                mode         VARCHAR(16) NOT NULL DEFAULT 'study',
+                title        VARCHAR(255) NOT NULL,
+                start_minute INT NOT NULL,
+                end_minute   INT NOT NULL,
+                mock_test_id CHAR(36) NULL,
+
+                UNIQUE KEY uniq_block_segment_pos (block_id, position),
+                FOREIGN KEY (block_id) REFERENCES study_blocks(block_id) ON DELETE CASCADE
+            )
+        """)
+
         # Safely add custom_mock_test_id column to the tests table
         _safe_add_column_to_table(cursor, conn, "tests", "custom_mock_test_id", "CHAR(36) NULL")
         _safe_add_column_to_table(cursor, conn, "users", "email", "VARCHAR(255) NULL")
@@ -833,6 +899,60 @@ def _create_tables_postgres(cursor):
             was_marked_review BOOLEAN DEFAULT FALSE,
             time_spent_seconds INT DEFAULT 0,
             PRIMARY KEY (attempt_id, question_id)
+        )
+    """)
+
+    # Companion (Collaborative Study Plans & Split Blocks)
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS study_plans (
+            plan_id CHAR(36) PRIMARY KEY,
+            title VARCHAR(255) NOT NULL,
+            owner_id INT NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+            invite_code VARCHAR(32) NOT NULL UNIQUE,
+            invite_role VARCHAR(16) NOT NULL DEFAULT 'viewer' CHECK (invite_role IN ('editor', 'viewer')),
+            timezone VARCHAR(64) NOT NULL DEFAULT 'Asia/Kolkata',
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+    """)
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS study_plan_members (
+            id SERIAL PRIMARY KEY,
+            plan_id CHAR(36) NOT NULL REFERENCES study_plans(plan_id) ON DELETE CASCADE,
+            user_id INT NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+            role VARCHAR(16) NOT NULL DEFAULT 'viewer' CHECK (role IN ('owner', 'editor', 'viewer')),
+            joined_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            UNIQUE (plan_id, user_id)
+        )
+    """)
+    cursor.execute("CREATE INDEX IF NOT EXISTS idx_study_plan_members_user ON study_plan_members (user_id)")
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS study_blocks (
+            block_id CHAR(36) PRIMARY KEY,
+            plan_id CHAR(36) NOT NULL REFERENCES study_plans(plan_id) ON DELETE CASCADE,
+            created_by INT NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+            title VARCHAR(255) NOT NULL,
+            block_date DATE NOT NULL,
+            start_minute INT NOT NULL CHECK (start_minute >= 0 AND start_minute < 1440),
+            end_minute INT NOT NULL CHECK (end_minute > 0 AND end_minute <= 1440),
+            color VARCHAR(20) NOT NULL DEFAULT 'green',
+            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+    """)
+    cursor.execute("CREATE INDEX IF NOT EXISTS idx_study_blocks_plan_date ON study_blocks (plan_id, block_date)")
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS study_block_segments (
+            segment_id CHAR(36) PRIMARY KEY,
+            block_id CHAR(36) NOT NULL REFERENCES study_blocks(block_id) ON DELETE CASCADE,
+            position INT NOT NULL CHECK (position IN (1, 2)),
+            mode VARCHAR(16) NOT NULL DEFAULT 'study' CHECK (mode IN ('study', 'mock')),
+            title VARCHAR(255) NOT NULL,
+            start_minute INT NOT NULL,
+            end_minute INT NOT NULL,
+            mock_test_id CHAR(36) NULL,
+            UNIQUE (block_id, position)
         )
     """)
 

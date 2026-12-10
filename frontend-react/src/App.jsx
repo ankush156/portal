@@ -9,6 +9,7 @@ import { PracticePage } from './pages/PracticePage';
 import { MockTestsPage } from './pages/MockTestsPage';
 import { HandPickPage } from './pages/HandPickPage';
 import { ProfilePage } from './pages/ProfilePage';
+import { CompanionPage } from './pages/CompanionPage';
 
 export function App() {
   return (
@@ -17,6 +18,8 @@ export function App() {
         <Route element={<Layout />}>
           <Route path="/" element={<HomePage />} />
           <Route path="/bookmarks" element={<BookmarksPage />} />
+          <Route path="/companion" element={<CompanionPage />} />
+          <Route path="/companion/join/:inviteCode" element={<CompanionPage />} />
           <Route path="/revision" element={<RevisionPage />} />
           <Route path="/previous-year" element={<PreviousYearPage />} />
           <Route path="/attempted" element={<AttemptedTestsPage />} />

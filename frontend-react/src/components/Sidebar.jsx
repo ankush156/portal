@@ -21,6 +21,9 @@ export function Sidebar() {
         <NavLink to="/bookmarks" className={({ isActive }) => `nav-item${isActive ? ' active' : ''}`}>
           <span className="nav-icon">&#128278;</span> Bookmarks
         </NavLink>
+        <NavLink to="/companion" className={({ isActive }) => `nav-item${isActive ? ' active' : ''}`}>
+          <span className="nav-icon">&#128101;</span> Companion
+        </NavLink>
       </nav>
 
       <div className="sidebar-section-title">TESTS</div>
