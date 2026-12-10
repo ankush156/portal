@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Eye, EyeOff } from 'lucide-react';
+import { Eye, EyeOff, Lock, User } from 'lucide-react';
 import { apiFetch } from '../lib/api';
 import { getSupabaseClient, logoutUser } from '../lib/supabase';
 import { useTheme } from '../context/ThemeContext';
@@ -190,13 +189,9 @@ export function ProfilePage() {
   return (
     <div className="profile-page">
       <div className="profile-topbar">
-        <div className="profile-topbar-left">
-          <Link to="/" className="profile-back-btn">
-            &#8592; Back to Home
-          </Link>
-        </div>
+        <div className="profile-topbar-title">Account &amp; Profile</div>
         <div className="profile-topbar-actions">
-          <button id="theme-toggle" className="theme-toggle-btn" type="button" onClick={toggleTheme}>
+          <button id="theme-toggle" className="profile-theme-btn" type="button" onClick={toggleTheme}>
             <span>{isDark ? '☀️' : '🌙'}</span>
             <span>{isDark ? 'Light Mode' : 'Dark Mode'}</span>
           </button>
@@ -238,7 +233,12 @@ export function ProfilePage() {
         ) : (
           <div className="profile-grid">
             <section className="profile-card">
-              <h2 className="profile-card-title">Edit Profile</h2>
+              <div className="profile-card-header">
+                <div className="profile-card-icon">
+                  <User size={18} />
+                </div>
+                <h2 className="profile-card-title">Edit Profile</h2>
+              </div>
               <p className="profile-card-subtitle">
                 Update your display name, username, and phone number.
               </p>
@@ -295,9 +295,14 @@ export function ProfilePage() {
             </section>
 
             <section className="profile-card">
-              <h2 className="profile-card-title">
-                {hasPasswordProvider ? 'Change Password' : 'Set Password'}
-              </h2>
+              <div className="profile-card-header">
+                <div className="profile-card-icon">
+                  <Lock size={18} />
+                </div>
+                <h2 className="profile-card-title">
+                  {hasPasswordProvider ? 'Change Password' : 'Set Password'}
+                </h2>
+              </div>
               <p className="profile-card-subtitle">
                 {hasPasswordProvider
                   ? 'Enter your current password and choose a new password.'
@@ -359,7 +364,7 @@ export function ProfilePage() {
                     {savingPwd
                       ? 'Updating...'
                       : hasPasswordProvider
-                        ? 'Save Password'
+                        ? 'Update Password'
                         : 'Set Password'}
                   </button>
                 </form>

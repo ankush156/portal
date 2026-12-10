@@ -169,6 +169,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     searchParams.get('error');
   const isRecoveryInUrl =
     hashParams.get('type') === 'recovery' || searchParams.get('type') === 'recovery';
+  const hasPkceCode = searchParams.has('code');
 
   if (wasLoggedOut) {
     clearSupabaseLocalTokens();
@@ -206,6 +207,19 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     if (inRecoveryFlow) {
       showMode('recovery');
+      await supa.auth.getSession();
+    } else if (hasPkceCode && !wasLoggedOut) {
+      const { data: sessionData, error: sessionErr } = await supa.auth.getSession();
+      if (sessionErr) {
+        showMessage(sessionErr.message);
+      } else if (inRecoveryFlow) {
+        showMode('recovery');
+      } else if (sessionData?.session?.access_token) {
+        setBusy(true);
+        showMessage('Signing you in...', 'success');
+        await exchangeSession(sessionData.session.access_token);
+        return;
+      }
     } else if (!wasLoggedOut) {
       const { data: sessionData, error: sessionErr } = await supa.auth.getSession();
       if (sessionErr) {
@@ -360,7 +374,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const email = forgotEmail.value.trim();
     try {
       const { error } = await supa.auth.resetPasswordForEmail(email, {
-        redirectTo: `${window.location.origin}/login`,
+        redirectTo: `${window.location.origin}/login?type=recovery`,
       });
       if (error) throw error;
       showMessage(

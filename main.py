@@ -64,7 +64,8 @@ def _spa_or_legacy(request: Request, legacy_path: str):
 
 @app.get("/login")
 def serve_login(request: Request):
-    if get_optional_user(request):
+    is_recovery = request.query_params.get("type") == "recovery" or "code" in request.query_params
+    if get_optional_user(request) and not is_recovery:
         return RedirectResponse(url="/", status_code=302)
     return FileResponse("frontend/login/login.html")
 
