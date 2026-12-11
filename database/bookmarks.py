@@ -160,15 +160,16 @@ def get_bookmarked_questions(conn, user_id):
                 qb.test_id,
                 qb.note,
                 COALESCE(qb.mastery_status, 'review') AS mastery_status,
-                (
-                    SELECT ta.attempt_id 
-                    FROM test_attempts ta 
-                    WHERE ta.test_id = qb.test_id AND ta.user_id = qb.user_id 
-                    ORDER BY ta.started_at DESC 
-                    LIMIT 1
-                ) as latest_attempt_id
+                latest_att.attempt_id AS latest_attempt_id
             FROM question_bookmarks qb
             JOIN questions q ON q.question_id = qb.question_id
+            LEFT JOIN LATERAL (
+                SELECT ta.attempt_id
+                FROM test_attempts ta
+                WHERE ta.test_id = qb.test_id AND ta.user_id = qb.user_id
+                ORDER BY ta.started_at DESC
+                LIMIT 1
+            ) latest_att ON TRUE
             WHERE qb.user_id = %s
             ORDER BY qb.created_at DESC
             """,
@@ -177,40 +178,6 @@ def get_bookmarked_questions(conn, user_id):
 
         return cursor.fetchall()
 
-    finally:
-        cursor.close()
-
-
-def update_bookmark_meta(conn, user_id, question_id, note=None, mastery_status=None):
-    """
-    Updates personal note and/or mastery_status ('review' | 'mastered') on a bookmark.
-    Returns True if a row was updated, False if the bookmark does not exist.
-    """
-    updates = []
-    params = []
-
-    if note is not None:
-        updates.append("note = %s")
-        params.append(note.strip() or None)
-    if mastery_status is not None:
-        updates.append("mastery_status = %s")
-        params.append(mastery_status)
-
-    if not updates:
-        return True
-
-    params.extend([user_id, question_id])
-    cursor = conn.cursor()
-    try:
-        cursor.execute(
-            f"""
-            UPDATE question_bookmarks
-            SET {', '.join(updates)}
-            WHERE user_id = %s AND question_id = %s
-            """,
-            params,
-        )
-        return cursor.rowcount > 0
     finally:
         cursor.close()
 

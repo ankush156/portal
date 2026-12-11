@@ -154,6 +154,7 @@ export function CompanionCalendarPage() {
   const { data: plansData } = useQuery({
     queryKey: ['companion-plans'],
     queryFn: () => apiFetch('/api/companion/plans'),
+    staleTime: 60_000,
   });
   const plans = plansData?.plans || [];
   const mockTests = plansData?.mock_tests || [];
@@ -172,10 +173,10 @@ export function CompanionCalendarPage() {
 
   const myRole = activePlan?.my_role || 'viewer';
   const editable = myRole === 'owner' || myRole === 'editor';
+  const todayIso = toIsoDate(now);
 
   // Compute date range for Day / Week / Month
   const { visibleDays, monthCells, queryStartDate, queryEndDate, headerTitle } = useMemo(() => {
-    const todayIso = toIsoDate(now);
     if (viewMode === 'day') {
       const iso = toIsoDate(selectedDate);
       return {
@@ -250,8 +251,9 @@ export function CompanionCalendarPage() {
       queryEndDate: weekDays[6].iso,
       headerTitle: title,
     };
-  }, [selectedDate, viewMode, now]);
+  }, [selectedDate, viewMode, todayIso]);
 
+  const isSharedPlan = (activePlan?.member_count || activePlan?.members?.length || 1) > 1;
   const { data: blocksData, isLoading: blocksLoading } = useQuery({
     queryKey: ['companion-blocks', planId, queryStartDate, queryEndDate],
     queryFn: () =>
@@ -259,7 +261,9 @@ export function CompanionCalendarPage() {
         `/api/companion/plans/${planId}/blocks?start_date=${queryStartDate}&end_date=${queryEndDate}`
       ),
     enabled: Boolean(planId),
-    refetchInterval: 5000,
+    staleTime: 15_000,
+    refetchInterval: isSharedPlan ? 15_000 : false,
+    refetchIntervalInBackground: false,
   });
 
   const blocks = blocksData?.blocks || [];
@@ -276,6 +280,7 @@ export function CompanionCalendarPage() {
     queryKey: ['companion-members', planId],
     queryFn: () => apiFetch(`/api/companion/plans/${planId}/members`),
     enabled: Boolean(planId) && activeRailTab === 'friends',
+    staleTime: 60_000,
   });
 
   function scrollToCurrentTime(smooth = false) {
@@ -301,7 +306,6 @@ export function CompanionCalendarPage() {
     const m = miniMonthDate.getMonth();
     const firstDow = new Date(y, m, 1).getDay();
     const startCell = new Date(y, m, 1 - firstDow);
-    const todayIso = toIsoDate(now);
     const selIso = toIsoDate(selectedDate);
     const cells = [];
     for (let i = 0; i < 42; i += 1) {
@@ -317,7 +321,7 @@ export function CompanionCalendarPage() {
       });
     }
     return cells;
-  }, [miniMonthDate, now, selectedDate]);
+  }, [miniMonthDate, todayIso, selectedDate]);
 
   const timeOptionsStart = useMemo(() => {
     const opts = [];
@@ -580,25 +584,18 @@ export function CompanionCalendarPage() {
         : `/api/companion/plans/${planId}/blocks`;
       const method = editingBlockId ? 'PUT' : 'POST';
 
-      const res = await fetch(url, {
-        method,
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body,
-      });
-      if (res.status === 409) {
-        const data = await res.json().catch(() => ({}));
-        setConflictPrompt(data.detail || 'This time overlaps with another study plan.');
-        setSavingBlock(false);
-        return;
-      }
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        throw new Error(data.detail || 'Could not save study block.');
+      try {
+        await apiFetch(url, { method, body });
+      } catch (fetchErr) {
+        if (fetchErr.status === 409) {
+          setConflictPrompt(fetchErr.message || 'This time overlaps with another study plan.');
+          setSavingBlock(false);
+          return;
+        }
+        throw fetchErr;
       }
 
       await queryClient.invalidateQueries({ queryKey: ['companion-blocks', planId] });
-      await queryClient.invalidateQueries({ queryKey: ['companion-plans'] });
       setEventModalOpen(false);
     } catch (err) {
       setBlockErr(err.message || 'Could not save study block.');
@@ -613,7 +610,6 @@ export function CompanionCalendarPage() {
     try {
       await apiFetch(`/api/companion/blocks/${editingBlockId}`, { method: 'DELETE' });
       await queryClient.invalidateQueries({ queryKey: ['companion-blocks', planId] });
-      await queryClient.invalidateQueries({ queryKey: ['companion-plans'] });
       setEventModalOpen(false);
     } catch (err) {
       setBlockErr(err.message || 'Could not delete block.');
@@ -695,6 +691,9 @@ export function CompanionCalendarPage() {
         method: 'PUT',
         body: JSON.stringify({ notes: notesDraft }),
       });
+      queryClient.setQueryData(['companion-blocks', planId, queryStartDate, queryEndDate], (old) =>
+        old ? { ...old, notes: notesDraft } : old
+      );
       setNotesSavedMsg('Saved');
       setTimeout(() => setNotesSavedMsg(''), 1500);
     } catch (err) {
@@ -796,7 +795,25 @@ export function CompanionCalendarPage() {
 
   const myPlans = plans.filter((p) => p.my_role === 'owner');
   const sharedPlans = plans.filter((p) => p.my_role !== 'owner');
-  const visibleOverlayBlocks = busyBlocks.filter((b) => overlayPlanIds.has(b.plan_id));
+
+  const blocksByDate = useMemo(() => {
+    const m = new Map();
+    blocks.forEach((b) => {
+      if (!m.has(b.block_date)) m.set(b.block_date, []);
+      m.get(b.block_date).push(b);
+    });
+    return m;
+  }, [blocks]);
+
+  const overlayByDate = useMemo(() => {
+    const m = new Map();
+    busyBlocks.forEach((b) => {
+      if (!overlayPlanIds.has(b.plan_id)) return;
+      if (!m.has(b.block_date)) m.set(b.block_date, []);
+      m.get(b.block_date).push(b);
+    });
+    return m;
+  }, [busyBlocks, overlayPlanIds]);
 
   return (
     <div className="comp-theme-scope gcal-shell">
@@ -1149,7 +1166,7 @@ export function CompanionCalendarPage() {
                 </div>
                 <div className="gcal-month-grid">
                   {monthCells.map((cell) => {
-                    const cellBlocks = blocks.filter((b) => b.block_date === cell.iso);
+                    const cellBlocks = blocksByDate.get(cell.iso) || [];
                     return (
                       <div
                         key={cell.iso}
@@ -1219,8 +1236,8 @@ export function CompanionCalendarPage() {
                   </div>
 
                   {visibleDays.map((d) => {
-                    const dayBlocks = blocks.filter((b) => b.block_date === d.iso);
-                    const dayOverlay = visibleOverlayBlocks.filter((b) => b.block_date === d.iso);
+                    const dayBlocks = blocksByDate.get(d.iso) || [];
+                    const dayOverlay = overlayByDate.get(d.iso) || [];
                     const showPreview = dragPreview && dragPreview.dayIso === d.iso;
 
                     return (

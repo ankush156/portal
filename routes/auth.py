@@ -36,7 +36,8 @@ class UpdateProfileRequest(BaseModel):
 
 
 @router.get("/config")
-def auth_config():
+def auth_config(response: Response):
+    response.headers["Cache-Control"] = "public, max-age=3600"
     return get_supabase_config()
 
 

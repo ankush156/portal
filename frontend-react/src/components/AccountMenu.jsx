@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { apiFetch } from '../lib/api';
-import { logoutUser } from '../lib/supabase';
 import '../styles/account_menu.css';
 
 export function AccountMenu() {
@@ -40,6 +39,7 @@ export function AccountMenu() {
   async function handleSignOut() {
     if (loggingOut) return;
     setLoggingOut(true);
+    const { logoutUser } = await import('../lib/supabase');
     await logoutUser();
   }
 

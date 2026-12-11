@@ -7,6 +7,8 @@ import secrets
 import uuid
 from typing import Optional
 
+from database.database import bulk_execute_values, is_postgres
+
 
 def _new_invite_code() -> str:
     return secrets.token_urlsafe(8)
@@ -151,6 +153,7 @@ def get_plan_membership(conn, plan_id: str, user_id: int) -> Optional[dict]:
                 sp.invite_code,
                 sp.invite_role,
                 sp.timezone,
+                sp.notes,
                 spm.role
             FROM study_plans sp
             JOIN study_plan_members spm ON spm.plan_id = sp.plan_id
@@ -218,6 +221,19 @@ def upsert_plan_member(conn, plan_id: str, user_id: int, role: str) -> None:
     clean_role = "editor" if role == "editor" else "viewer"
     cursor = conn.cursor(dictionary=True)
     try:
+        if is_postgres(conn):
+            cursor.execute(
+                """
+                INSERT INTO study_plan_members (plan_id, user_id, role)
+                VALUES (%s, %s, %s)
+                ON CONFLICT (plan_id, user_id) DO UPDATE
+                SET role = EXCLUDED.role
+                WHERE study_plan_members.role <> 'owner'
+                """,
+                (plan_id, user_id, clean_role),
+            )
+            return
+
         cursor.execute(
             "SELECT role FROM study_plan_members WHERE plan_id = %s AND user_id = %s",
             (plan_id, user_id),
@@ -509,7 +525,7 @@ def create_study_block(
             """,
             (block_id, plan_id, created_by, title, block_date, start_minute, end_minute, color),
         )
-        _insert_segments(cursor, block_id, segments)
+        _insert_segments(conn, cursor, block_id, segments)
         return block_id
     finally:
         cursor.close()
@@ -541,30 +557,40 @@ def update_study_block(
             (title, block_date, start_minute, end_minute, color, block_id),
         )
         cursor.execute("DELETE FROM study_block_segments WHERE block_id = %s", (block_id,))
-        _insert_segments(cursor, block_id, segments)
+        _insert_segments(conn, cursor, block_id, segments)
     finally:
         cursor.close()
 
 
-def _insert_segments(cursor, block_id: str, segments: list[dict]) -> None:
-    for idx, seg in enumerate(segments[:2], start=1):
-        cursor.execute(
-            """
+def _insert_segments(conn, cursor, block_id: str, segments: list[dict]) -> None:
+    rows = [
+        (
+            str(uuid.uuid4()),
+            block_id,
+            idx,
+            seg["mode"],
+            seg["title"],
+            seg["start_minute"],
+            seg["end_minute"],
+            seg.get("mock_test_id"),
+        )
+        for idx, seg in enumerate(segments[:2], start=1)
+    ]
+    bulk_execute_values(
+        conn,
+        cursor,
+        pg_sql="""
+            INSERT INTO study_block_segments
+                (segment_id, block_id, position, mode, title, start_minute, end_minute, mock_test_id)
+            VALUES %s
+        """,
+        mysql_sql="""
             INSERT INTO study_block_segments
                 (segment_id, block_id, position, mode, title, start_minute, end_minute, mock_test_id)
             VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
-            """,
-            (
-                str(uuid.uuid4()),
-                block_id,
-                idx,
-                seg["mode"],
-                seg["title"],
-                seg["start_minute"],
-                seg["end_minute"],
-                seg.get("mock_test_id"),
-            ),
-        )
+        """,
+        rows=rows,
+    )
 
 
 def get_block_by_id(conn, block_id: str) -> Optional[dict]:

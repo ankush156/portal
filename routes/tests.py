@@ -11,11 +11,12 @@ GET /api/tests/{test_id} — returns the question set for an existing
     reading from sessionStorage.
 """
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Response
 from typing import Optional
 
 from auth import get_current_user
 from database.database import get_db_connection
+from database.ttl_cache import get_or_set
 from database.question_bank import get_random_questions
 from database.tests import (
     create_test,
@@ -245,23 +246,35 @@ def get_test_attempt_history(test_id: str, current_user: dict = Depends(get_curr
 
 
 @router.get("/filters-metadata")
-def get_filters_metadata():
+def get_filters_metadata(response: Response):
     """
     Returns unique non-null values for asked_in and source to populate
-    the advanced filters dropdowns on the frontend.
+    the advanced filters dropdowns on the frontend (cached 5 minutes).
     """
-    with get_db_connection() as conn:
-        cursor = conn.cursor()
-        try:
-            cursor.execute("SELECT DISTINCT asked_in FROM questions WHERE asked_in IS NOT NULL AND asked_in != '' ORDER BY asked_in")
-            asked_in_list = [row[0] for row in cursor.fetchall()]
+    response.headers["Cache-Control"] = "public, max-age=300"
 
-            cursor.execute("SELECT DISTINCT source FROM questions WHERE source IS NOT NULL AND source != '' ORDER BY source")
-            source_list = [row[0] for row in cursor.fetchall()]
-        finally:
-            cursor.close()
+    def _load():
+        with get_db_connection() as conn:
+            cursor = conn.cursor()
+            try:
+                cursor.execute(
+                    """
+                    SELECT 'asked_in' AS kind, asked_in AS val FROM questions WHERE asked_in IS NOT NULL AND asked_in != ''
+                    UNION
+                    SELECT 'source' AS kind, source AS val FROM questions WHERE source IS NOT NULL AND source != ''
+                    """
+                )
+                asked_in_list = []
+                source_list = []
+                for kind, val in cursor.fetchall():
+                    if kind == "asked_in":
+                        asked_in_list.append(val)
+                    else:
+                        source_list.append(val)
+                asked_in_list.sort()
+                source_list.sort()
+            finally:
+                cursor.close()
+        return {"asked_in": asked_in_list, "source": source_list}
 
-    return {
-        "asked_in": asked_in_list,
-        "source": source_list
-    }
+    return get_or_set("filters_metadata:all", 300, _load)

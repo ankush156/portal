@@ -42,6 +42,7 @@ export function PreviousYearPage() {
       }
       return apiFetch(`/api/pyq/tests?${params.toString()}`);
     },
+    enabled: currentMode !== 'sectional' || Boolean(activeSection),
     staleTime: 60_000,
   });
 

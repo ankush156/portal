@@ -2,10 +2,11 @@
 Backend routes for Previous Year Question (PYQ) tests and questions.
 """
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, Response
 from typing import Optional, List, Dict, Any
 from auth import get_current_user
 from database.database import get_db_connection
+from database.ttl_cache import get_or_set
 
 router = APIRouter(prefix="/api/pyq", tags=["pyq"])
 
@@ -54,124 +55,132 @@ def get_pyq_summary(current_user: dict = Depends(get_current_user)):
 
 
 @router.get("/meta")
-def get_pyq_metadata():
+def get_pyq_metadata(response: Response):
     """
-    Returns available organisations, exam types, tiers, and years.
+    Returns available organisations, exam types, tiers, and years (cached 5 minutes).
     """
-    with get_db_connection() as conn:
-        cursor = conn.cursor(dictionary=True)
-        cursor.execute("""
-            SELECT 
-                organisation, 
-                exam_name, 
-                tier, 
-                year, 
-                COUNT(*) as test_count
-            FROM pyq_tests
-            GROUP BY organisation, exam_name, tier, year
-            ORDER BY organisation, exam_name, tier, year DESC
-        """)
-        rows = cursor.fetchall()
-        cursor.close()
+    response.headers["Cache-Control"] = "public, max-age=300"
 
-    # Structure data: { "SSC": { "CGL": { "years": [...], "tiers": [...] } } }
-    meta: Dict[str, Dict[str, Any]] = {}
-    for r in rows:
-        org = r["organisation"] or "SSC"
-        exam = r["exam_name"] or "OTHER"
-        if org not in meta:
-            meta[org] = {}
-        if exam not in meta[org]:
-            meta[org][exam] = {"years": set(), "tiers": set(), "total_tests": 0}
+    def _load():
+        with get_db_connection() as conn:
+            cursor = conn.cursor(dictionary=True)
+            cursor.execute("""
+                SELECT 
+                    organisation, 
+                    exam_name, 
+                    tier, 
+                    year, 
+                    COUNT(*) as test_count
+                FROM pyq_tests
+                GROUP BY organisation, exam_name, tier, year
+                ORDER BY organisation, exam_name, tier, year DESC
+            """)
+            rows = cursor.fetchall()
+            cursor.close()
 
-        if r["year"]:
-            meta[org][exam]["years"].add(r["year"])
-        if r["tier"]:
-            meta[org][exam]["tiers"].add(r["tier"])
-        meta[org][exam]["total_tests"] += r["test_count"]
+        # Structure data: { "SSC": { "CGL": { "years": [...], "tiers": [...] } } }
+        meta: Dict[str, Dict[str, Any]] = {}
+        for r in rows:
+            org = r["organisation"] or "SSC"
+            exam = r["exam_name"] or "OTHER"
+            if org not in meta:
+                meta[org] = {}
+            if exam not in meta[org]:
+                meta[org][exam] = {"years": set(), "tiers": set(), "total_tests": 0}
 
-    # Convert sets to sorted lists
-    for org in meta:
-        for exam in meta[org]:
-            meta[org][exam]["years"] = sorted(list(meta[org][exam]["years"]), reverse=True)
-            meta[org][exam]["tiers"] = sorted(list(meta[org][exam]["tiers"]))
+            if r["year"]:
+                meta[org][exam]["years"].add(r["year"])
+            if r["tier"]:
+                meta[org][exam]["tiers"].add(r["tier"])
+            meta[org][exam]["total_tests"] += r["test_count"]
 
-    return {"metadata": meta}
+        for org in meta:
+            for exam in meta[org]:
+                meta[org][exam]["years"] = sorted(list(meta[org][exam]["years"]), reverse=True)
+                meta[org][exam]["tiers"] = sorted(list(meta[org][exam]["tiers"]))
+
+        return {"metadata": meta}
+
+    return get_or_set("pyq_meta:all", 300, _load)
 
 
 @router.get("/sections")
-def get_pyq_sections(exam_name: Optional[str] = None):
+def get_pyq_sections(response: Response, exam_name: Optional[str] = None):
     """
-    Returns the standard 4 sections with test and question counts.
+    Returns the standard 4 sections with test and question counts (cached 5 minutes).
     """
-    with get_db_connection() as conn:
-        cursor = conn.cursor(dictionary=True)
-        if exam_name:
-            cursor.execute("""
-                SELECT 
-                    q.section_name, 
-                    COUNT(DISTINCT q.test_id) as test_count,
-                    COUNT(q.question_id) as question_count
-                FROM pyq_questions q
-                JOIN pyq_tests t ON q.test_id = t.test_id
-                WHERE t.exam_name = %s
-                GROUP BY q.section_name
-            """, (exam_name,))
-        else:
-            cursor.execute("""
-                SELECT 
-                    section_name, 
-                    COUNT(DISTINCT test_id) as test_count,
-                    COUNT(question_id) as question_count
-                FROM pyq_questions
-                GROUP BY section_name
-            """)
-        rows = cursor.fetchall()
-        cursor.close()
+    response.headers["Cache-Control"] = "public, max-age=300"
+    cache_key = f"pyq_sections:{exam_name or ''}"
 
-    # Standard section keys for frontend icons & mapping
-    display_mapping = {
-        "Quantitative Aptitude": {
-            "title": "Quantitative Aptitude (Maths)",
-            "key": "maths",
-            "icon": "12\n34"
-        },
-        "General Intelligence and Reasoning": {
-            "title": "Reasoning",
-            "key": "reasoning",
-            "icon": "🧠"
-        },
-        "English Language & Comprehension": {
-            "title": "English",
-            "key": "english",
-            "icon": "📝"
-        },
-        "General Awareness": {
-            "title": "General Awareness (GS)",
-            "key": "gs",
-            "icon": "🌍"
+    def _load():
+        with get_db_connection() as conn:
+            cursor = conn.cursor(dictionary=True)
+            if exam_name:
+                cursor.execute("""
+                    SELECT 
+                        q.section_name, 
+                        COUNT(DISTINCT q.test_id) as test_count,
+                        COUNT(q.question_id) as question_count
+                    FROM pyq_questions q
+                    JOIN pyq_tests t ON q.test_id = t.test_id
+                    WHERE t.exam_name = %s
+                    GROUP BY q.section_name
+                """, (exam_name,))
+            else:
+                cursor.execute("""
+                    SELECT 
+                        section_name, 
+                        COUNT(DISTINCT test_id) as test_count,
+                        COUNT(question_id) as question_count
+                    FROM pyq_questions
+                    GROUP BY section_name
+                """)
+            rows = cursor.fetchall()
+            cursor.close()
+
+        display_mapping = {
+            "Quantitative Aptitude": {
+                "title": "Quantitative Aptitude (Maths)",
+                "key": "maths",
+                "icon": "12\n34"
+            },
+            "General Intelligence and Reasoning": {
+                "title": "Reasoning",
+                "key": "reasoning",
+                "icon": "🧠"
+            },
+            "English Language & Comprehension": {
+                "title": "English",
+                "key": "english",
+                "icon": "📝"
+            },
+            "General Awareness": {
+                "title": "General Awareness (GS)",
+                "key": "gs",
+                "icon": "🌍"
+            }
         }
-    }
 
-    sections = []
-    for r in rows:
-        name = r["section_name"]
-        if name in display_mapping:
-            info = display_mapping[name]
-            sections.append({
-                "section_name": name,
-                "display_title": info["title"],
-                "key": info["key"],
-                "icon": info["icon"],
-                "test_count": r["test_count"],
-                "question_count": r["question_count"]
-            })
+        sections = []
+        for r in rows:
+            name = r["section_name"]
+            if name in display_mapping:
+                info = display_mapping[name]
+                sections.append({
+                    "section_name": name,
+                    "display_title": info["title"],
+                    "key": info["key"],
+                    "icon": info["icon"],
+                    "test_count": r["test_count"],
+                    "question_count": r["question_count"]
+                })
 
-    # Sort in standard order: Reasoning, GS, Maths, English
-    sort_order = ["reasoning", "gs", "maths", "english"]
-    sections.sort(key=lambda s: sort_order.index(s["key"]) if s["key"] in sort_order else 99)
+        sort_order = ["reasoning", "gs", "maths", "english"]
+        sections.sort(key=lambda s: sort_order.index(s["key"]) if s["key"] in sort_order else 99)
 
-    return {"sections": sections}
+        return {"sections": sections}
+
+    return get_or_set(cache_key, 300, _load)
 
 
 @router.get("/tests")

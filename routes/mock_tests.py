@@ -13,6 +13,7 @@ import json
 
 from auth import get_current_user
 from database.database import get_db_connection
+from database.ttl_cache import invalidate_prefix
 from database.mock_tests import (
     get_all_mock_tests,
     get_mock_test_question_ids,
@@ -21,13 +22,11 @@ from database.mock_tests import (
     delete_mock_test,
 )
 from database.tests import create_test, insert_test_questions
-from database.attempts import get_test_attempts_history
 from database.models import (
     get_or_create_subject,
     get_or_create_sub_subject,
     get_or_create_topic,
     get_or_create_sub_topic,
-    question_exists,
     insert_question,
     get_existing_question_id,
 )
@@ -100,11 +99,25 @@ def ingest_mock_test(payload: IngestMockTestRequest, current_user: dict = Depend
         subject_id = get_or_create_subject(conn, data["subject"])
         question_ids = []
         seen_ids = set()
+        sub_subject_cache: dict[tuple[int, str], int] = {}
+        topic_cache: dict[tuple[int, str], int] = {}
+        sub_topic_cache: dict[tuple[int, str], int] = {}
 
-        for q in questions:
-            sub_subject_id = get_or_create_sub_subject(conn, subject_id, q.get("sub_subject", "General"))
-            topic_id       = get_or_create_topic(conn, sub_subject_id, q.get("topic", "General"))
-            sub_topic_id   = get_or_create_sub_topic(conn, topic_id, q.get("sub_topic", "General"))
+        for idx, q in enumerate(questions):
+            ss_name = q.get("sub_subject", "General")
+            if (subject_id, ss_name) not in sub_subject_cache:
+                sub_subject_cache[(subject_id, ss_name)] = get_or_create_sub_subject(conn, subject_id, ss_name)
+            sub_subject_id = sub_subject_cache[(subject_id, ss_name)]
+
+            t_name = q.get("topic", "General")
+            if (sub_subject_id, t_name) not in topic_cache:
+                topic_cache[(sub_subject_id, t_name)] = get_or_create_topic(conn, sub_subject_id, t_name)
+            topic_id = topic_cache[(sub_subject_id, t_name)]
+
+            st_name = q.get("sub_topic", "General")
+            if (topic_id, st_name) not in sub_topic_cache:
+                sub_topic_cache[(topic_id, st_name)] = get_or_create_sub_topic(conn, topic_id, st_name)
+            sub_topic_id = sub_topic_cache[(topic_id, st_name)]
 
             # Build content_json if it was provided as flat fields (AI looseness)
             content_json = q.get("content_json", {})
@@ -131,16 +144,14 @@ def ingest_mock_test(payload: IngestMockTestRequest, current_user: dict = Depend
                 # Ultimate fallback if no text field exists, use JSON string to prevent NoneType
                 question_text = json.dumps(content_json) if content_json else json.dumps(q)
 
-            # Skip if exact duplicate exists
-            if question_exists(conn, sub_topic_id, question_text):
-                # fetch existing question_id instead
-                qid = get_existing_question_id(conn, sub_topic_id, question_text)
-            else:
+            # Single query duplicate check
+            qid = get_existing_question_id(conn, sub_topic_id, question_text)
+            if not qid:
                 correct_answer = q.get("correct_answer")
                 if not correct_answer:
                     raise HTTPException(
                         status_code=400,
-                        detail=f"Question #{questions.index(q) + 1} is missing the required 'correct_answer' field."
+                        detail=f"Question #{idx + 1} is missing the required 'correct_answer' field."
                     )
                 qid = insert_question(conn, {
                     "subject_id":    subject_id,
@@ -184,6 +195,8 @@ def ingest_mock_test(payload: IngestMockTestRequest, current_user: dict = Depend
         link_mock_test_questions(conn, mock_test_id, question_ids)
 
         conn.commit()
+        invalidate_prefix("hierarchy:")
+        invalidate_prefix("filters_metadata:")
 
     return {
         "success": True,
@@ -242,11 +255,6 @@ def start_mock_test(mock_test_id: str, current_user: dict = Depends(get_current_
 
         insert_test_questions(conn, test_id=test_id, question_ids=question_ids)
 
-        # Count how many times this mock test has been attempted so far
-        # so the frontend can show the correct attempt number (not always 1).
-        prior_attempts = get_test_attempts_history(conn, test_id, user_id=uid)
-        next_attempt_no = len(prior_attempts) + 1
-
         conn.commit()
 
-    return {"test_id": test_id, "next_attempt_no": next_attempt_no}
+    return {"test_id": test_id, "next_attempt_no": 1}

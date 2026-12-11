@@ -30,6 +30,7 @@ export function CompanionHubPage() {
   const { data: plansData, isLoading } = useQuery({
     queryKey: ['companion-plans'],
     queryFn: () => apiFetch('/api/companion/plans'),
+    staleTime: 60_000,
   });
   const plans = plansData?.plans || [];
 
@@ -64,6 +65,7 @@ export function CompanionHubPage() {
     queryKey: ['companion-members', sharePlan?.plan_id],
     queryFn: () => apiFetch(`/api/companion/plans/${sharePlan.plan_id}/members`),
     enabled: Boolean(sharePlan?.plan_id),
+    staleTime: 60_000,
   });
 
   function openPlan(planId) {

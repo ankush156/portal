@@ -1,7 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import renderMathInElement from 'katex/dist/contrib/auto-render.mjs';
-import 'katex/dist/katex.min.css';
 import { apiFetch } from '../lib/api';
 import '../styles/bookmarks.css';
 
@@ -115,22 +113,41 @@ function getExplanationHtml(q) {
   return q.explanation ? `<p style="margin-top:6px;">${escapeHtml(q.explanation)}</p>` : 'No explanation available.';
 }
 
+const HAS_MATH_RE = /\$\$|\$|\\\(|\\\[/;
+let katexRenderPromise = null;
+
 function RichHtml({ html, className = '' }) {
   const ref = useRef(null);
   useEffect(() => {
-    if (!ref.current) return;
-    renderMathInElement(ref.current, {
-      delimiters: [
-        { left: '$$', right: '$$', display: true },
-        { left: '$', right: '$', display: false },
-        { left: '\\(', right: '\\)', display: false },
-        { left: '\\[', right: '\\]', display: true },
-      ],
-      throwOnError: false,
+    const el = ref.current;
+    if (!el || !html || !HAS_MATH_RE.test(html)) return;
+    let cancelled = false;
+    if (!katexRenderPromise) {
+      katexRenderPromise = Promise.all([
+        import('katex/dist/contrib/auto-render.mjs'),
+        import('katex/dist/katex.min.css'),
+      ]).then(([mod]) => mod.default);
+    }
+    katexRenderPromise.then((renderMathInElement) => {
+      if (cancelled || !ref.current || typeof renderMathInElement !== 'function') return;
+      renderMathInElement(ref.current, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false },
+          { left: '\\(', right: '\\)', display: false },
+          { left: '\\[', right: '\\]', display: true },
+        ],
+        throwOnError: false,
+      });
     });
+    return () => {
+      cancelled = true;
+    };
   }, [html]);
   return <div ref={ref} className={className} dangerouslySetInnerHTML={{ __html: html }} />;
 }
+
+const PAGE_SIZE = 40;
 
 export function BookmarksPage() {
   const queryClient = useQueryClient();
@@ -140,6 +157,7 @@ export function BookmarksPage() {
   const [statusFilter, setStatusFilter] = useState('All');
   const [search, setSearch] = useState('');
   const [shuffleOrder, setShuffleOrder] = useState(null);
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   const [selectedOpts, setSelectedOpts] = useState({});
   const [openSolutions, setOpenSolutions] = useState({});
@@ -149,6 +167,10 @@ export function BookmarksPage() {
   const [fcOpen, setFcOpen] = useState(false);
   const [fcIndex, setFcIndex] = useState(0);
   const [fcFlipped, setFcFlipped] = useState(false);
+
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [activeSubjectId, activeSubSubjectId, activeTopicId, statusFilter, search, shuffleOrder]);
 
   const { data: hierarchyData } = useQuery({
     queryKey: ['hierarchy'],
@@ -164,9 +186,19 @@ export function BookmarksPage() {
 
   const allBookmarks = Array.isArray(bmData) ? bmData : bmData?.questions || [];
 
-  const getSubjectName = (id) => hierarchyData?.subjects?.find((x) => x.subjectId === id)?.name || 'Other';
-  const getSubSubjectName = (id) => hierarchyData?.subSubjects?.find((x) => x.subSubjectId === id)?.name || 'General';
-  const getTopicName = (id) => hierarchyData?.topics?.find((x) => x.topicId === id)?.name || 'General';
+  const { subjMap, subSubjMap, topicMap } = useMemo(() => {
+    const sm = new Map();
+    const ssm = new Map();
+    const tm = new Map();
+    (hierarchyData?.subjects || []).forEach((x) => sm.set(x.subjectId, x.name));
+    (hierarchyData?.subSubjects || []).forEach((x) => ssm.set(x.subSubjectId, x.name));
+    (hierarchyData?.topics || []).forEach((x) => tm.set(x.topicId, x.name));
+    return { subjMap: sm, subSubjMap: ssm, topicMap: tm };
+  }, [hierarchyData]);
+
+  const getSubjectName = (id) => subjMap.get(id) || 'Other';
+  const getSubSubjectName = (id) => subSubjMap.get(id) || 'General';
+  const getTopicName = (id) => topicMap.get(id) || 'General';
 
   // Subject strip counts
   const counts = {};
@@ -326,7 +358,7 @@ export function BookmarksPage() {
             ) : !filteredBookmarks.length ? (
               <div className="bm-card bm-empty">No bookmarked questions found for this filter.</div>
             ) : (
-              filteredBookmarks.map((q) => {
+              filteredBookmarks.slice(0, visibleCount).map((q) => {
                 const subjName = getSubjectName(q.subjectId);
                 const topicName = getTopicName(q.topicId);
                 const mStatus = q.masteryStatus || 'review';
@@ -453,6 +485,17 @@ export function BookmarksPage() {
                   </div>
                 );
               })
+            )}
+            {filteredBookmarks.length > visibleCount && (
+              <div style={{ display: 'flex', justifyContent: 'center', margin: '14px 0' }}>
+                <button
+                  type="button"
+                  className="btn-secondary"
+                  onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+                >
+                  Show more ({filteredBookmarks.length - visibleCount} remaining)
+                </button>
+              </div>
             )}
           </div>
 

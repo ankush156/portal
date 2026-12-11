@@ -987,6 +987,28 @@ def _create_tables_postgres(cursor):
         )
     """)
 
+    # Performance indexes for frequent joins, filters, and dashboard queries
+    cursor.execute("CREATE INDEX IF NOT EXISTS idx_questions_subject ON questions (subject_id)")
+    cursor.execute("CREATE INDEX IF NOT EXISTS idx_questions_sub_subject ON questions (sub_subject_id)")
+    cursor.execute("CREATE INDEX IF NOT EXISTS idx_questions_topic ON questions (topic_id)")
+    cursor.execute("CREATE INDEX IF NOT EXISTS idx_questions_asked_in ON questions (asked_in)")
+    cursor.execute("CREATE INDEX IF NOT EXISTS idx_questions_source ON questions (source)")
+    cursor.execute("CREATE INDEX IF NOT EXISTS idx_tests_mock_id ON tests (mock_test_id)")
+    cursor.execute("CREATE INDEX IF NOT EXISTS idx_tests_custom_mock_id ON tests (custom_mock_test_id)")
+    cursor.execute("CREATE INDEX IF NOT EXISTS idx_test_attempts_user_started ON test_attempts (user_id, started_at DESC)")
+    cursor.execute("CREATE INDEX IF NOT EXISTS idx_test_attempts_test_user_started ON test_attempts (test_id, user_id, started_at DESC)")
+    cursor.execute("CREATE INDEX IF NOT EXISTS idx_practice_sessions_user_ended ON practice_sessions (user_id, ended_at)")
+    cursor.execute("CREATE INDEX IF NOT EXISTS idx_practice_sessions_user_started ON practice_sessions (user_id, started_at DESC)")
+    cursor.execute("CREATE INDEX IF NOT EXISTS idx_reported_q_pending ON reported_questions (question_id, user_id) WHERE status = 'pending'")
+    cursor.execute("CREATE INDEX IF NOT EXISTS idx_reported_status_created ON reported_questions (status, created_at DESC)")
+    cursor.execute("CREATE INDEX IF NOT EXISTS idx_bookmarks_user_created ON question_bookmarks (user_id, created_at DESC)")
+    cursor.execute("CREATE INDEX IF NOT EXISTS idx_mock_tests_user_active ON mock_tests (user_id, is_active, created_at DESC)")
+    cursor.execute("CREATE INDEX IF NOT EXISTS idx_custom_mock_tests_user ON custom_mock_tests (user_id, created_at DESC)")
+    cursor.execute("CREATE INDEX IF NOT EXISTS idx_pyq_questions_section_test ON pyq_questions (section_name, test_id)")
+    cursor.execute("CREATE INDEX IF NOT EXISTS idx_pyq_att_user_started ON pyq_test_attempts (user_id, started_at DESC)")
+    cursor.execute("CREATE INDEX IF NOT EXISTS idx_users_lower_username ON users (LOWER(username))")
+    cursor.execute("CREATE INDEX IF NOT EXISTS idx_users_lower_email ON users (LOWER(email))")
+
 
 def seed_guest_user():
     with get_db_connection() as conn:

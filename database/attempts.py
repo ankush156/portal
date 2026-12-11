@@ -11,6 +11,8 @@ update_watch_out      — patches a single answer's is_watch_out flag,
 import uuid
 from datetime import datetime, timezone
 
+from database.database import bulk_execute_values, is_postgres
+
 
 
 # Scoring constants — kept in sync with the frontend (test.js).
@@ -121,17 +123,28 @@ def insert_attempt_answers(conn, attempt_id, answers):
             for a in answers
         ]
 
-        cursor.executemany(
-            """
-            INSERT INTO test_attempt_answers (
-                attempt_id, question_id,
-                selected_answer, is_correct,
-                was_marked_review, is_watch_out,
-                time_spent_seconds
-            )
-            VALUES (%s, %s, %s, %s, %s, %s, %s)
+        bulk_execute_values(
+            conn,
+            cursor,
+            pg_sql="""
+                INSERT INTO test_attempt_answers (
+                    attempt_id, question_id,
+                    selected_answer, is_correct,
+                    was_marked_review, is_watch_out,
+                    time_spent_seconds
+                )
+                VALUES %s
             """,
-            rows,
+            mysql_sql="""
+                INSERT INTO test_attempt_answers (
+                    attempt_id, question_id,
+                    selected_answer, is_correct,
+                    was_marked_review, is_watch_out,
+                    time_spent_seconds
+                )
+                VALUES (%s, %s, %s, %s, %s, %s, %s)
+            """,
+            rows=rows,
         )
 
 
@@ -441,10 +454,25 @@ def update_question_scores(conn, answers: list[dict]) -> None:
 
         # Bulk update answered questions (score + count)
         if score_updates:
-            cursor.executemany(
-                "UPDATE questions SET score = %s, attempt_count = %s WHERE question_id = %s",
-                score_updates,
-            )
+            if is_postgres(conn):
+                from psycopg2.extras import execute_values
+
+                execute_values(
+                    cursor,
+                    """
+                    UPDATE questions AS q
+                    SET score = v.score, attempt_count = v.cnt
+                    FROM (VALUES %s) AS v(score, cnt, qid)
+                    WHERE q.question_id = v.qid
+                    """,
+                    score_updates,
+                    page_size=200,
+                )
+            else:
+                cursor.executemany(
+                    "UPDATE questions SET score = %s, attempt_count = %s WHERE question_id = %s",
+                    score_updates,
+                )
 
         # Bulk update unanswered questions (count only)
         if count_only_ids:

@@ -18,7 +18,7 @@ PATCH /api/attempts/{attempt_id}/answers/{question_id}/watch-out
 from fastapi import APIRouter, Depends, HTTPException
 
 from auth import get_current_user
-from database.database import get_db_connection
+from database.database import bulk_execute_values, get_db_connection
 from database.attempts import (
     insert_attempt,
     insert_attempt_answers,
@@ -127,22 +127,35 @@ def submit_attempt(payload: SubmitAttemptRequest, current_user: dict = Depends(g
                 total_q, accuracy, completion_rate
             ))
 
-            # Insert answers into pyq_test_attempt_answers
-            insert_ans_sql = """
-                INSERT INTO pyq_test_attempt_answers (
-                    attempt_id, question_id, selected_answer, is_correct,
-                    was_marked_review, time_spent_seconds
-                ) VALUES (%s, %s, %s, %s, %s, %s)
-            """
-            for a in answers:
-                cursor.execute(insert_ans_sql, (
+            # Bulk insert answers into pyq_test_attempt_answers
+            ans_rows = [
+                (
                     attempt_id,
                     a["question_id"],
                     a.get("selected_answer"),
                     bool(a.get("is_correct")),
                     bool(a.get("was_marked_review")),
-                    a.get("time_spent_seconds", 0)
-                ))
+                    a.get("time_spent_seconds", 0),
+                )
+                for a in answers
+            ]
+            bulk_execute_values(
+                conn,
+                cursor,
+                pg_sql="""
+                    INSERT INTO pyq_test_attempt_answers (
+                        attempt_id, question_id, selected_answer, is_correct,
+                        was_marked_review, time_spent_seconds
+                    ) VALUES %s
+                """,
+                mysql_sql="""
+                    INSERT INTO pyq_test_attempt_answers (
+                        attempt_id, question_id, selected_answer, is_correct,
+                        was_marked_review, time_spent_seconds
+                    ) VALUES (%s, %s, %s, %s, %s, %s)
+                """,
+                rows=ans_rows,
+            )
 
             conn.commit()
             cursor.close()

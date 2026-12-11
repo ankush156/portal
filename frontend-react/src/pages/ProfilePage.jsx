@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Eye, EyeOff, Lock, User } from 'lucide-react';
 import { apiFetch } from '../lib/api';
 import { getSupabaseClient, logoutUser } from '../lib/supabase';
@@ -34,9 +35,7 @@ function PasswordInput({ id, value, onChange, placeholder, autoComplete, minLeng
 
 export function ProfilePage() {
   const { isDark, toggleTheme } = useTheme();
-
-  const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const queryClient = useQueryClient();
 
   // Profile fields
   const [fullName, setFullName] = useState('');
@@ -57,22 +56,25 @@ export function ProfilePage() {
   const [pwdMsg, setPwdMsg] = useState({ text: '', type: '' });
   const [savingPwd, setSavingPwd] = useState(false);
 
+  const { data: meData, isLoading: loading } = useQuery({
+    queryKey: ['auth-me'],
+    queryFn: () => apiFetch('/api/auth/me'),
+    staleTime: 60_000,
+  });
+  const user = meData?.user || null;
+
+  useEffect(() => {
+    if (user) {
+      setFullName(user.name || '');
+      setUsername(user.username || '');
+      setPhone(user.phone || '');
+    }
+  }, [user]);
+
   useEffect(() => {
     let active = true;
 
-    async function load() {
-      try {
-        const data = await apiFetch('/api/auth/me');
-        if (active && data.user) {
-          setUser(data.user);
-          setFullName(data.user.name || '');
-          setUsername(data.user.username || '');
-          setPhone(data.user.phone || '');
-        }
-      } catch (_) {
-        // apiFetch handles 401 redirect
-      }
-
+    async function loadSupa() {
       try {
         const supa = await getSupabaseClient();
         const { data: userData } = await supa.auth.getUser();
@@ -90,12 +92,11 @@ export function ProfilePage() {
       } finally {
         if (active) {
           setSupaReady(true);
-          setLoading(false);
         }
       }
     }
 
-    load();
+    loadSupa();
     return () => {
       active = false;
     };
@@ -114,7 +115,7 @@ export function ProfilePage() {
           phone: phone.trim(),
         }),
       });
-      setUser(data.user);
+      queryClient.setQueryData(['auth-me'], { user: data.user });
       setProfileMsg({ text: 'Profile updated successfully!', type: 'ok' });
     } catch (err) {
       setProfileMsg({ text: err.message || 'Could not update profile.', type: 'err' });

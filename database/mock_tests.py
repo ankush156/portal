@@ -3,6 +3,8 @@ Database functions for the mock_tests feature.
 """
 import uuid
 
+from database.database import bulk_execute_values
+
 
 def get_all_mock_tests(conn, user_id=1):
     """
@@ -106,10 +108,19 @@ def link_mock_test_questions(conn, mock_test_id, question_ids):
     cursor = conn.cursor()
     try:
         rows = [(mock_test_id, qid, seq + 1) for seq, qid in enumerate(question_ids)]
-        cursor.executemany("""
-            INSERT INTO mock_test_questions (mock_test_id, question_id, sequence)
-            VALUES (%s, %s, %s)
-        """, rows)
+        bulk_execute_values(
+            conn,
+            cursor,
+            pg_sql="""
+                INSERT INTO mock_test_questions (mock_test_id, question_id, sequence)
+                VALUES %s
+            """,
+            mysql_sql="""
+                INSERT INTO mock_test_questions (mock_test_id, question_id, sequence)
+                VALUES (%s, %s, %s)
+            """,
+            rows=rows,
+        )
     finally:
         cursor.close()
 

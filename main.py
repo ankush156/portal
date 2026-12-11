@@ -8,6 +8,7 @@ py -m uvicorn main:app --reload
 import os
 
 from fastapi import FastAPI, Request
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -28,12 +29,31 @@ from routes.revision import router as revision_router
 from routes.tests import router as tests_router
 
 app = FastAPI(title="Test Portal API")
+app.add_middleware(GZipMiddleware, minimum_size=500)
+
+_SPA_INDEX_PATH = "frontend-react/dist/index.html"
+_HAS_SPA = os.path.exists(_SPA_INDEX_PATH)
+
+
+class CachedStaticFiles(StaticFiles):
+    """StaticFiles subclass that attaches Cache-Control headers."""
+
+    def __init__(self, *args, cache_control: str = "public, max-age=3600", **kwargs):
+        self.cache_control = cache_control
+        super().__init__(*args, **kwargs)
+
+    async def get_response(self, path: str, scope):
+        response = await super().get_response(path, scope)
+        if response.status_code == 200 and self.cache_control:
+            response.headers["Cache-Control"] = self.cache_control
+        return response
 
 
 @app.on_event("startup")
 def startup():
-    create_tables()
-    seed_guest_user()
+    if os.getenv("SKIP_DB_INIT", "").strip() != "1":
+        create_tables()
+        seed_guest_user()
 
 
 app.include_router(auth_router)
@@ -54,13 +74,12 @@ app.include_router(pyq_router)
 def _protected_page(request: Request, file_path: str):
     if not get_optional_user(request):
         return RedirectResponse(url="/login", status_code=302)
-    return FileResponse(file_path)
+    return FileResponse(file_path, headers={"Cache-Control": "no-cache"})
 
 
 def _spa_or_legacy(request: Request, legacy_path: str):
-    spa_index = "frontend-react/dist/index.html"
-    if os.path.exists(spa_index):
-        return _protected_page(request, spa_index)
+    if _HAS_SPA:
+        return _protected_page(request, _SPA_INDEX_PATH)
     return _protected_page(request, legacy_path)
 
 
@@ -152,13 +171,19 @@ def serve_companion(request: Request, plan_id: str = None, invite_code: str = No
 if os.path.isdir("frontend-react/dist/assets"):
     app.mount(
         "/assets",
-        StaticFiles(directory="frontend-react/dist/assets"),
+        CachedStaticFiles(
+            directory="frontend-react/dist/assets",
+            cache_control="public, max-age=31536000, immutable",
+        ),
         name="react-assets",
     )
 
 
 app.mount(
     "/static",
-    StaticFiles(directory="frontend"),
+    CachedStaticFiles(
+        directory="frontend",
+        cache_control="public, max-age=3600",
+    ),
     name="static",
 )

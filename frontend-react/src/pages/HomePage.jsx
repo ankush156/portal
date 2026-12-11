@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { apiFetch } from '../lib/api';
@@ -17,6 +17,99 @@ function formatDatePretty(isoDate) {
     year: 'numeric',
   });
 }
+
+const StudyHeatmapCard = memo(function StudyHeatmapCard({
+  heatmap,
+  selectedYear,
+  selectedDate,
+  onYearChange,
+  onSelectDate,
+}) {
+  const [tooltip, setTooltip] = useState({ visible: false, text: '', x: 0, y: 0 });
+  const dailyStats = heatmap?.daily_stats || {};
+
+  return (
+    <>
+      <section className="lc-card heatmap-card">
+        <div className="heatmap-header">
+          <div className="heatmap-title">
+            <span>{heatmap?.total_submissions_year ?? 0}</span>submissions in {heatmap?.year ?? selectedYear}
+          </div>
+          <div className="heatmap-right-controls">
+            <div className="heatmap-stats">
+              <span>
+                Total active days: <strong>{heatmap?.total_active_days ?? 0}</strong>
+              </span>
+              <span>
+                All-time max streak: <strong>{heatmap?.all_time_max_streak ?? 0}</strong>
+              </span>
+            </div>
+            <select
+              className="heatmap-year-select"
+              value={selectedYear}
+              onChange={(e) => onYearChange(Number(e.target.value))}
+            >
+              {(heatmap?.available_years || [selectedYear]).map((y) => (
+                <option key={y} value={y}>
+                  {y}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        <div className="heatmap-months-wrap">
+          <div className="heatmap-months">
+            {MONTH_NAMES.map((mName, mIdx) => {
+              const y = heatmap?.year ?? selectedYear;
+              const daysInMonth = new Date(y, mIdx + 1, 0).getDate();
+              return (
+                <div key={mName} className="month-block">
+                  <div className="month-grid">
+                    {Array.from({ length: daysInMonth }, (_, i) => {
+                      const d = i + 1;
+                      const iso = `${y}-${String(mIdx + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+                      const stat = dailyStats[iso] || { quizzes: 0, questions_solved: 0 };
+                      const qCount = stat.quizzes || 0;
+                      const lvl = qCount >= 4 ? '4' : qCount === 3 ? '3' : qCount === 2 ? '2' : qCount === 1 ? '1' : undefined;
+                      return (
+                        <div
+                          key={iso}
+                          className={`day-cell ${selectedDate === iso ? 'selected' : ''}`}
+                          data-level={lvl}
+                          onMouseEnter={(e) =>
+                            setTooltip({
+                              visible: true,
+                              text: `${stat.questions_solved} solved • ${qCount} quiz${qCount === 1 ? '' : 'zes'} on ${formatDatePretty(iso)}`,
+                              x: e.clientX + 10,
+                              y: e.clientY - 30,
+                            })
+                          }
+                          onMouseLeave={() => setTooltip((t) => ({ ...t, visible: false }))}
+                          onClick={() => onSelectDate(iso)}
+                        />
+                      );
+                    })}
+                  </div>
+                  <div className="month-label">{mName}</div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {tooltip.visible && (
+        <div
+          className="heatmap-tooltip"
+          style={{ display: 'block', left: tooltip.x, top: tooltip.y }}
+        >
+          {tooltip.text}
+        </div>
+      )}
+    </>
+  );
+});
 
 export function HomePage() {
   const { isDark, toggleTheme } = useTheme();
@@ -39,7 +132,6 @@ export function HomePage() {
   const [selectedYear, setSelectedYear] = useState(new Date().getFullYear());
   const [selectedDate, setSelectedDate] = useState(null);
   const [activeSubject, setActiveSubject] = useState('Overall');
-  const [tooltip, setTooltip] = useState({ visible: false, text: '', x: 0, y: 0 });
 
   const { data: hierarchy } = useQuery({
     queryKey: ['hierarchy'],
@@ -50,6 +142,7 @@ export function HomePage() {
   const { data: filtersMeta } = useQuery({
     queryKey: ['filters-metadata'],
     queryFn: () => apiFetch('/api/filters-metadata'),
+    enabled: showFilters,
     staleTime: 300_000,
   });
 
@@ -157,7 +250,6 @@ export function HomePage() {
   }
 
   const heatmap = statsData?.heatmap;
-  const dailyStats = heatmap?.daily_stats || {};
   const recentItems = recentData?.items || [];
   const todayFormatted = new Date().toLocaleString('en-US', {
     hour: '2-digit',
@@ -633,77 +725,16 @@ export function HomePage() {
               </section>
             </div>
 
-            <section className="lc-card heatmap-card">
-              <div className="heatmap-header">
-                <div className="heatmap-title">
-                  <span>{heatmap?.total_submissions_year ?? 0}</span>submissions in {heatmap?.year ?? selectedYear}
-                </div>
-                <div className="heatmap-right-controls">
-                  <div className="heatmap-stats">
-                    <span>
-                      Total active days: <strong>{heatmap?.total_active_days ?? 0}</strong>
-                    </span>
-                    <span>
-                      All-time max streak: <strong>{heatmap?.all_time_max_streak ?? 0}</strong>
-                    </span>
-                  </div>
-                  <select
-                    className="heatmap-year-select"
-                    value={selectedYear}
-                    onChange={(e) => {
-                      setSelectedYear(Number(e.target.value));
-                      setSelectedDate(null);
-                    }}
-                  >
-                    {(heatmap?.available_years || [selectedYear]).map((y) => (
-                      <option key={y} value={y}>
-                        {y}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              <div className="heatmap-months-wrap">
-                <div className="heatmap-months">
-                  {MONTH_NAMES.map((mName, mIdx) => {
-                    const y = heatmap?.year ?? selectedYear;
-                    const daysInMonth = new Date(y, mIdx + 1, 0).getDate();
-                    return (
-                      <div key={mName} className="month-block">
-                        <div className="month-grid">
-                          {Array.from({ length: daysInMonth }, (_, i) => {
-                            const d = i + 1;
-                            const iso = `${y}-${String(mIdx + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-                            const stat = dailyStats[iso] || { quizzes: 0, questions_solved: 0 };
-                            const qCount = stat.quizzes || 0;
-                            const lvl = qCount >= 4 ? '4' : qCount === 3 ? '3' : qCount === 2 ? '2' : qCount === 1 ? '1' : undefined;
-                            return (
-                              <div
-                                key={iso}
-                                className={`day-cell ${selectedDate === iso ? 'selected' : ''}`}
-                                data-level={lvl}
-                                onMouseEnter={(e) =>
-                                  setTooltip({
-                                    visible: true,
-                                    text: `${stat.questions_solved} solved • ${qCount} quiz${qCount === 1 ? '' : 'zes'} on ${formatDatePretty(iso)}`,
-                                    x: e.clientX + 10,
-                                    y: e.clientY - 30,
-                                  })
-                                }
-                                onMouseLeave={() => setTooltip((t) => ({ ...t, visible: false }))}
-                                onClick={() => setSelectedDate(selectedDate === iso ? null : iso)}
-                              />
-                            );
-                          })}
-                        </div>
-                        <div className="month-label">{mName}</div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </section>
+            <StudyHeatmapCard
+              heatmap={heatmap}
+              selectedYear={selectedYear}
+              selectedDate={selectedDate}
+              onYearChange={(y) => {
+                setSelectedYear(y);
+                setSelectedDate(null);
+              }}
+              onSelectDate={(iso) => setSelectedDate((prev) => (prev === iso ? null : iso))}
+            />
 
             <section className="lc-card recent-card">
               <div className="recent-header">
@@ -757,15 +788,6 @@ export function HomePage() {
           </div>
         </div>
       </div>
-
-      {tooltip.visible && (
-        <div
-          className="heatmap-tooltip"
-          style={{ display: 'block', left: tooltip.x, top: tooltip.y }}
-        >
-          {tooltip.text}
-        </div>
-      )}
     </div>
   );
 }

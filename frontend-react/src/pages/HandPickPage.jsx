@@ -52,6 +52,7 @@ export function HandPickPage() {
   const { data: hierData } = useQuery({
     queryKey: ['hierarchy'],
     queryFn: () => apiFetch('/api/hierarchy'),
+    enabled: modalOpen,
     staleTime: 300_000,
   });
 

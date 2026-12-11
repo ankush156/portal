@@ -9,7 +9,7 @@ database/hierarchy.py, and hands the raw rows to the Pydantic
 schema for serialization.
 """
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Response
 
 from database.database import get_db_connection
 from database.hierarchy import (
@@ -18,6 +18,7 @@ from database.hierarchy import (
     get_all_topics,
     get_all_sub_topics,
 )
+from database.ttl_cache import get_or_set
 from schemas import HierarchyResponse
 
 
@@ -25,21 +26,24 @@ router = APIRouter(prefix="/api", tags=["questions"])
 
 
 @router.get("/hierarchy", response_model=HierarchyResponse)
-def get_hierarchy():
+def get_hierarchy(response: Response):
     """
     Returns the full subject -> sub_subject -> topic -> sub_topic
     hierarchy as four flat, ID-linked arrays in a single response,
-    so the frontend can fetch it once on page load and filter
-    client-side as the user makes selections.
+    cached in memory for 5 minutes.
     """
+    response.headers["Cache-Control"] = "public, max-age=300"
 
-    with get_db_connection() as conn:
-        return HierarchyResponse(
-            subjects=get_all_subjects(conn),
-            sub_subjects=get_all_sub_subjects(conn),
-            topics=get_all_topics(conn),
-            sub_topics=get_all_sub_topics(conn),
-        )
+    def _load():
+        with get_db_connection() as conn:
+            return HierarchyResponse(
+                subjects=get_all_subjects(conn),
+                sub_subjects=get_all_sub_subjects(conn),
+                topics=get_all_topics(conn),
+                sub_topics=get_all_sub_topics(conn),
+            )
+
+    return get_or_set("hierarchy:all", 300, _load)
 
 
 from schemas.questions import UpdateQuestionNoteRequest, UpdateQuestionRatingRequest

@@ -10,7 +10,6 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
 
 from auth import get_current_user
-from database.attempts import get_test_attempts_history
 from database.companion import (
     create_plan_task,
     create_study_block,
@@ -26,7 +25,6 @@ from database.companion import (
     get_plan_blocks,
     get_plan_members,
     get_plan_membership,
-    get_plan_notes,
     get_plan_tasks,
     get_segment_with_plan,
     get_user_plans,
@@ -242,7 +240,7 @@ def list_blocks(
         e_str = end_date.isoformat()
         blocks = get_plan_blocks(conn, plan_id, s_str, e_str)
         busy_blocks = get_other_plans_busy_blocks(conn, uid, plan_id, s_str, e_str)
-        notes = get_plan_notes(conn, plan_id)
+        notes = membership.get("notes") or ""
         tasks = get_plan_tasks(conn, plan_id)
 
     return {
@@ -508,12 +506,9 @@ def start_scheduled_mock(segment_id: str, current_user: dict = Depends(get_curre
             mock_test_id=mock_test_id,
         )
         insert_test_questions(conn, test_id=test_id, question_ids=question_ids)
-
-        prior_attempts = get_test_attempts_history(conn, test_id, user_id=uid)
-        next_attempt_no = len(prior_attempts) + 1
         conn.commit()
 
-    return {"test_id": test_id, "next_attempt_no": next_attempt_no}
+    return {"test_id": test_id, "next_attempt_no": 1}
 
 
 class NotesUpdateRequest(BaseModel):

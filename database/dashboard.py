@@ -44,7 +44,7 @@ def get_dashboard_stats(conn, user_id: int, year: Optional[int] = None) -> dict:
 
     try:
         # ------------------------------------------------------------
-        # 1. Solved Questions Breakdown (Top 3 Subjects + Others)
+        # 1. Solved Questions Breakdown (1 combined UNION ALL query)
         # ------------------------------------------------------------
         subj_counts: dict[str, int] = {}
 
@@ -57,30 +57,18 @@ def get_dashboard_stats(conn, user_id: int, year: Optional[int] = None) -> dict:
             JOIN subjects s ON q.subject_id = s.subject_id
             WHERE ta.user_id = %s AND taa.selected_answer IS NOT NULL
             GROUP BY s.name
-            """,
-            (user_id,),
-        )
-        for row in cursor.fetchall():
-            key = _normalize_subject(row["subj"])
-            subj_counts[key] = subj_counts.get(key, 0) + int(row["cnt"] or 0)
 
-        cursor.execute(
-            """
+            UNION ALL
+
             SELECT COALESCE(pq.section_name, 'General') AS subj, COUNT(paa.question_id) AS cnt
             FROM pyq_test_attempt_answers paa
             JOIN pyq_test_attempts pa ON paa.attempt_id = pa.attempt_id
             JOIN pyq_questions pq ON paa.question_id = pq.question_id
             WHERE pa.user_id = %s AND paa.selected_answer IS NOT NULL
             GROUP BY pq.section_name
-            """,
-            (user_id,),
-        )
-        for row in cursor.fetchall():
-            key = _normalize_subject(row["subj"])
-            subj_counts[key] = subj_counts.get(key, 0) + int(row["cnt"] or 0)
 
-        cursor.execute(
-            """
+            UNION ALL
+
             SELECT s.name AS subj, COUNT(pa.question_id) AS cnt
             FROM practice_answers pa
             JOIN practice_sessions ps ON pa.session_id = ps.session_id
@@ -89,7 +77,7 @@ def get_dashboard_stats(conn, user_id: int, year: Optional[int] = None) -> dict:
             WHERE ps.user_id = %s AND pa.selected_answer IS NOT NULL
             GROUP BY s.name
             """,
-            (user_id,),
+            (user_id, user_id, user_id),
         )
         for row in cursor.fetchall():
             key = _normalize_subject(row["subj"])
@@ -103,7 +91,7 @@ def get_dashboard_stats(conn, user_id: int, year: Optional[int] = None) -> dict:
         breakdown = top3 + [{"name": "Others", "solved": others_cnt}]
 
         # ------------------------------------------------------------
-        # 2. All-Time Daily Activity (Heatmap + Streaks + Year Filter)
+        # 2. All-Time Daily Activity (1 combined UNION ALL query)
         # ------------------------------------------------------------
         all_daily: dict[str, dict[str, int]] = {}
 
@@ -125,14 +113,9 @@ def get_dashboard_stats(conn, user_id: int, year: Optional[int] = None) -> dict:
             FROM test_attempts
             WHERE user_id = %s AND started_at IS NOT NULL
             GROUP BY DATE(started_at)
-            """,
-            (user_id,),
-        )
-        for row in cursor.fetchall():
-            _add_day(row["d"], row["quizzes"], row["solved"])
 
-        cursor.execute(
-            """
+            UNION ALL
+
             SELECT
                 DATE(started_at) AS d,
                 COUNT(*) AS quizzes,
@@ -140,14 +123,9 @@ def get_dashboard_stats(conn, user_id: int, year: Optional[int] = None) -> dict:
             FROM pyq_test_attempts
             WHERE user_id = %s AND started_at IS NOT NULL
             GROUP BY DATE(started_at)
-            """,
-            (user_id,),
-        )
-        for row in cursor.fetchall():
-            _add_day(row["d"], row["quizzes"], row["solved"])
 
-        cursor.execute(
-            """
+            UNION ALL
+
             SELECT
                 DATE(ps.ended_at) AS d,
                 COUNT(DISTINCT ps.session_id) AS quizzes,
@@ -158,7 +136,7 @@ def get_dashboard_stats(conn, user_id: int, year: Optional[int] = None) -> dict:
             WHERE ps.user_id = %s AND ps.ended_at IS NOT NULL
             GROUP BY DATE(ps.ended_at)
             """,
-            (user_id,),
+            (user_id, user_id, user_id),
         )
         for row in cursor.fetchall():
             _add_day(row["d"], row["quizzes"], row["solved"])
@@ -227,20 +205,21 @@ def get_recent_exams(
 ) -> dict:
     cursor = conn.cursor(dictionary=True)
     try:
-        date_filter_ta = "AND DATE(ta.started_at) = %s" if date_str else ""
-        date_filter_pa = "AND DATE(pa.started_at) = %s" if date_str else ""
-        date_filter_ps = "AND DATE(ps.ended_at) = %s" if date_str else ""
+        date_filter_ta = ""
+        date_filter_pa = ""
+        date_filter_ps = ""
+        bounds = []
+        if date_str:
+            day_start = date.fromisoformat(date_str[:10])
+            day_end = day_start + timedelta(days=1)
+            start_iso = f"{day_start.isoformat()} 00:00:00"
+            end_iso = f"{day_end.isoformat()} 00:00:00"
+            date_filter_ta = "AND ta.started_at >= %s AND ta.started_at < %s"
+            date_filter_pa = "AND pa.started_at >= %s AND pa.started_at < %s"
+            date_filter_ps = "AND ps.ended_at >= %s AND ps.ended_at < %s"
+            bounds = [start_iso, end_iso]
 
-        params = [user_id]
-        if date_str:
-            params.append(date_str)
-        params.append(user_id)
-        if date_str:
-            params.append(date_str)
-        params.append(user_id)
-        if date_str:
-            params.append(date_str)
-        params.extend([limit + 1, offset])
+        params = [user_id, *bounds, user_id, *bounds, user_id, *bounds, limit + 1, offset]
 
         query = f"""
             SELECT * FROM (
@@ -357,7 +336,7 @@ def get_dashboard_insights(conn, user_id: int, subject: Optional[str] = None) ->
     cursor = conn.cursor(dictionary=True)
 
     try:
-        # 1. Fetch all answered questions from test_attempt_answers + practice_answers
+        # 1. Fetch answered questions from test_attempt_answers + practice_answers in one UNION ALL round-trip
         cursor.execute(
             """
             SELECT
@@ -375,13 +354,9 @@ def get_dashboard_insights(conn, user_id: int, subject: Optional[str] = None) ->
             LEFT JOIN sub_subjects ss ON q.sub_subject_id = ss.sub_subject_id
             LEFT JOIN topics t ON q.topic_id = t.topic_id
             WHERE ta.user_id = %s AND taa.selected_answer IS NOT NULL
-            """,
-            (user_id,),
-        )
-        rows = cursor.fetchall()
 
-        cursor.execute(
-            """
+            UNION ALL
+
             SELECT
                 s.name AS subject_name,
                 ss.name AS sub_subject_name,
@@ -398,9 +373,9 @@ def get_dashboard_insights(conn, user_id: int, subject: Optional[str] = None) ->
             LEFT JOIN topics t ON q.topic_id = t.topic_id
             WHERE ps.user_id = %s AND pa.selected_answer IS NOT NULL
             """,
-            (user_id,),
+            (user_id, user_id),
         )
-        rows.extend(cursor.fetchall())
+        rows = cursor.fetchall()
 
         # Determine top 3 subjects if filtering by "Others"
         subj_totals: dict[str, int] = {}

@@ -3,6 +3,7 @@ Authentication helpers: Supabase Auth token verification + signed HttpOnly
 session cookie management.
 """
 
+import functools
 import hashlib
 import json
 import os
@@ -19,6 +20,7 @@ COOKIE_NAME = "portal_session"
 SESSION_MAX_AGE_SECONDS = 60 * 60 * 24 * 30  # 30 days
 
 
+@functools.lru_cache(maxsize=1)
 def _get_serializer() -> URLSafeTimedSerializer:
     raw_secret = (
         os.getenv("SESSION_SECRET", "").strip()
