@@ -1,0 +1,515 @@
+import { useEffect, useState } from 'react';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { apiFetch } from '../lib/api';
+import '../styles/companion.css';
+
+const TILE_COLORS = ['#10b981', '#3b82f6', '#8b5cf6', '#f59e0b'];
+
+export function CompanionHubPage() {
+  const { inviteCode } = useParams();
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+
+  const [search, setSearch] = useState('');
+  const [filterTab, setFilterTab] = useState('all');
+
+  const [newPlanOpen, setNewPlanOpen] = useState(false);
+  const [newPlanTitle, setNewPlanTitle] = useState('');
+  const [newPlanInviteRole, setNewPlanInviteRole] = useState('viewer');
+  const [creatingPlan, setCreatingPlan] = useState(false);
+  const [planErr, setPlanErr] = useState('');
+
+  const [sharePlan, setSharePlan] = useState(null);
+  const [inviteIdent, setInviteIdent] = useState('');
+  const [inviteRole, setInviteRole] = useState('editor');
+  const [shareMsg, setShareMsg] = useState({ text: '', type: '' });
+  const [copiedLink, setCopiedLink] = useState(false);
+
+  const { data: plansData, isLoading } = useQuery({
+    queryKey: ['companion-plans'],
+    queryFn: () => apiFetch('/api/companion/plans'),
+  });
+  const plans = plansData?.plans || [];
+
+  // Handle /companion/join/:inviteCode
+  useEffect(() => {
+    if (!inviteCode) return;
+    apiFetch(`/api/companion/join/${encodeURIComponent(inviteCode)}`, { method: 'POST' })
+      .then((res) => {
+        queryClient.invalidateQueries({ queryKey: ['companion-plans'] });
+        if (res.plan?.plan_id) {
+          localStorage.setItem('companion_last_plan', res.plan.plan_id);
+          navigate(`/companion/plan/${encodeURIComponent(res.plan.plan_id)}`, { replace: true });
+        } else {
+          navigate('/companion', { replace: true });
+        }
+      })
+      .catch(() => {
+        navigate('/companion', { replace: true });
+      });
+  }, [inviteCode, navigate, queryClient]);
+
+  // Handle /companion?last=1 (fallback when quick-jump clicked before any plan was cached)
+  useEffect(() => {
+    if (searchParams.get('last') === '1' && plans.length > 0) {
+      const targetId = localStorage.getItem('companion_last_plan') || plans[0].plan_id;
+      localStorage.setItem('companion_last_plan', targetId);
+      navigate(`/companion/plan/${encodeURIComponent(targetId)}`, { replace: true });
+    }
+  }, [searchParams, plans, navigate]);
+
+  const { data: membersData, refetch: refetchMembers } = useQuery({
+    queryKey: ['companion-members', sharePlan?.plan_id],
+    queryFn: () => apiFetch(`/api/companion/plans/${sharePlan.plan_id}/members`),
+    enabled: Boolean(sharePlan?.plan_id),
+  });
+
+  function openPlan(planId) {
+    localStorage.setItem('companion_last_plan', planId);
+    navigate(`/companion/plan/${encodeURIComponent(planId)}`);
+  }
+
+  async function handleCreatePlan(e) {
+    e.preventDefault();
+    setPlanErr('');
+    setCreatingPlan(true);
+    try {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Kolkata';
+      const res = await apiFetch('/api/companion/plans', {
+        method: 'POST',
+        body: JSON.stringify({
+          title: newPlanTitle.trim(),
+          timezone: tz,
+          invite_role: newPlanInviteRole,
+        }),
+      });
+      await queryClient.invalidateQueries({ queryKey: ['companion-plans'] });
+      setNewPlanOpen(false);
+      if (res.plan?.plan_id) {
+        openPlan(res.plan.plan_id);
+      }
+    } catch (err) {
+      setPlanErr(err.message || 'Could not create study plan.');
+    } finally {
+      setCreatingPlan(false);
+    }
+  }
+
+  async function handleRenamePlan(e, plan) {
+    e.stopPropagation();
+    const nextTitle = window.prompt('Rename study plan:', plan.title);
+    if (!nextTitle || !nextTitle.trim() || nextTitle.trim() === plan.title) return;
+    try {
+      await apiFetch(`/api/companion/plans/${plan.plan_id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ title: nextTitle.trim() }),
+      });
+      queryClient.invalidateQueries({ queryKey: ['companion-plans'] });
+    } catch (err) {
+      alert(err.message || 'Could not rename plan.');
+    }
+  }
+
+  async function handleDeletePlan(e, plan) {
+    e.stopPropagation();
+    if (!window.confirm(`Delete "${plan.title}" and all its study blocks?`)) return;
+    try {
+      await apiFetch(`/api/companion/plans/${plan.plan_id}`, { method: 'DELETE' });
+      if (localStorage.getItem('companion_last_plan') === plan.plan_id) {
+        localStorage.removeItem('companion_last_plan');
+      }
+      queryClient.invalidateQueries({ queryKey: ['companion-plans'] });
+    } catch (err) {
+      alert(err.message || 'Could not delete plan.');
+    }
+  }
+
+  async function handleInvite(e) {
+    e.preventDefault();
+    setShareMsg({ text: '', type: '' });
+    if (!inviteIdent.trim() || !sharePlan) return;
+    try {
+      await apiFetch(`/api/companion/plans/${sharePlan.plan_id}/members`, {
+        method: 'POST',
+        body: JSON.stringify({ identifier: inviteIdent.trim(), role: inviteRole }),
+      });
+      setInviteIdent('');
+      setShareMsg({ text: 'Collaborator added!', type: 'ok' });
+      refetchMembers();
+      queryClient.invalidateQueries({ queryKey: ['companion-plans'] });
+    } catch (err) {
+      setShareMsg({ text: err.message || 'Could not invite user.', type: 'err' });
+    }
+  }
+
+  async function handleRoleChange(memberUserId, val) {
+    if (!sharePlan) return;
+    setShareMsg({ text: '', type: '' });
+    try {
+      if (val === 'remove') {
+        await apiFetch(`/api/companion/plans/${sharePlan.plan_id}/members/${memberUserId}`, {
+          method: 'DELETE',
+        });
+      } else {
+        await apiFetch(`/api/companion/plans/${sharePlan.plan_id}/members/${memberUserId}`, {
+          method: 'PATCH',
+          body: JSON.stringify({ role: val }),
+        });
+      }
+      refetchMembers();
+      queryClient.invalidateQueries({ queryKey: ['companion-plans'] });
+    } catch (err) {
+      setShareMsg({ text: err.message || 'Could not update role.', type: 'err' });
+    }
+  }
+
+  async function handleInviteLinkRoleChange(nextRole) {
+    if (!sharePlan) return;
+    try {
+      await apiFetch(`/api/companion/plans/${sharePlan.plan_id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ invite_role: nextRole }),
+      });
+      refetchMembers();
+      queryClient.invalidateQueries({ queryKey: ['companion-plans'] });
+    } catch (_) {}
+  }
+
+  function copyInviteUrl() {
+    const code = membersData?.invite_code || sharePlan?.invite_code;
+    if (!code) return;
+    const url = `${window.location.origin}/companion/join/${code}`;
+    navigator.clipboard?.writeText(url).catch(() => {});
+    setCopiedLink(true);
+    setTimeout(() => setCopiedLink(false), 1800);
+  }
+
+  const ownedCount = plans.filter((p) => p.my_role === 'owner').length;
+  const sharedCount = plans.filter((p) => p.my_role !== 'owner').length;
+
+  const filteredPlans = plans.filter((p) => {
+    if (filterTab === 'owned' && p.my_role !== 'owner') return false;
+    if (filterTab === 'shared' && p.my_role === 'owner') return false;
+    if (search.trim() && !p.title.toLowerCase().includes(search.trim().toLowerCase())) return false;
+    return true;
+  });
+
+  return (
+    <div className="comp-theme-scope comp-hub-main">
+      <div className="comp-hub-shell">
+        <section className="comp-top-card">
+          <div className="comp-header-row">
+            <div className="comp-header-title">
+              <h1>Companion</h1>
+              <p>Click any study plan tile to open its calendar workspace, or create a new plan with friends</p>
+            </div>
+            <div className="comp-header-actions">
+              <div className="comp-search-box">
+                <span className="comp-search-icon">&#128269;</span>
+                <input
+                  type="text"
+                  placeholder="Search study plans..."
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                />
+              </div>
+              <button
+                type="button"
+                className="comp-add-btn"
+                onClick={() => {
+                  setNewPlanTitle('');
+                  setNewPlanInviteRole('viewer');
+                  setPlanErr('');
+                  setNewPlanOpen(true);
+                }}
+              >
+                + Create New Plan
+              </button>
+            </div>
+          </div>
+
+          <div className="comp-filter-tabs">
+            <button
+              type="button"
+              className={`comp-cat-tab${filterTab === 'all' ? ' active' : ''}`}
+              onClick={() => setFilterTab('all')}
+            >
+              All Plans ({plans.length})
+            </button>
+            <button
+              type="button"
+              className={`comp-cat-tab${filterTab === 'owned' ? ' active' : ''}`}
+              onClick={() => setFilterTab('owned')}
+            >
+              Owned by Me ({ownedCount})
+            </button>
+            <button
+              type="button"
+              className={`comp-cat-tab${filterTab === 'shared' ? ' active' : ''}`}
+              onClick={() => setFilterTab('shared')}
+            >
+              Shared with Me ({sharedCount})
+            </button>
+          </div>
+        </section>
+
+        {isLoading ? (
+          <div className="comp-top-card">Loading your study plans...</div>
+        ) : (
+          <div className="comp-plans-grid">
+            {filteredPlans.map((p, idx) => {
+              const roleLabel =
+                p.my_role === 'owner' ? 'Owner' : p.my_role === 'editor' ? 'Can Edit' : 'View Only';
+              const roleCls = p.my_role === 'owner' ? '' : p.my_role;
+              const accent = TILE_COLORS[idx % TILE_COLORS.length];
+              const count = p.block_count ?? 0;
+
+              return (
+                <article
+                  key={p.plan_id}
+                  className="comp-plan-tile"
+                  style={{ '--tile-accent': accent }}
+                  onClick={() => openPlan(p.plan_id)}
+                >
+                  <div>
+                    <div className="comp-tile-top">
+                      <span className={`comp-role-badge ${roleCls}`}>{roleLabel}</span>
+                      {p.my_role === 'owner' && (
+                        <div className="comp-tile-actions">
+                          <button
+                            type="button"
+                            className="comp-tile-icon-btn"
+                            title="Share & Permissions"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setShareMsg({ text: '', type: '' });
+                              setInviteIdent('');
+                              setSharePlan(p);
+                            }}
+                          >
+                            &#128101;
+                          </button>
+                          <button
+                            type="button"
+                            className="comp-tile-icon-btn"
+                            title="Rename Plan"
+                            onClick={(e) => handleRenamePlan(e, p)}
+                          >
+                            &#9998;
+                          </button>
+                          <button
+                            type="button"
+                            className="comp-tile-icon-btn danger"
+                            title="Delete Plan"
+                            onClick={(e) => handleDeletePlan(e, p)}
+                          >
+                            &#128465;
+                          </button>
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="comp-tile-title">{p.title}</div>
+                    <div className="comp-tile-sub">
+                      {(p.members || []).length} member{(p.members || []).length === 1 ? '' : 's'} • {count} scheduled block
+                      {count === 1 ? '' : 's'}
+                    </div>
+                  </div>
+
+                  <div className="comp-tile-bottom">
+                    <div
+                      className="comp-avatar-stack"
+                      title={(p.members || []).map((m) => m.name || m.username).join(', ')}
+                    >
+                      {(p.members || []).slice(0, 4).map((m, mIdx) => (
+                        <div
+                          key={m.user_id}
+                          className="comp-mini-av"
+                          style={{ background: TILE_COLORS[mIdx % TILE_COLORS.length] }}
+                        >
+                          {m.avatar_url ? (
+                            <img src={m.avatar_url} alt={m.name || m.username} />
+                          ) : (
+                            (m.name || m.username || 'U')[0].toUpperCase()
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                    <span style={{ fontSize: 12.5, fontWeight: 700, color: 'var(--c-accent-text)' }}>
+                      Open Calendar &#8594;
+                    </span>
+                  </div>
+                </article>
+              );
+            })}
+
+            <button
+              type="button"
+              className="comp-plan-tile-new"
+              onClick={() => {
+                setNewPlanTitle('');
+                setNewPlanInviteRole('viewer');
+                setPlanErr('');
+                setNewPlanOpen(true);
+              }}
+            >
+              <span style={{ fontSize: 28, lineHeight: 1 }}>+</span>
+              <span style={{ fontWeight: 700, fontSize: 14 }}>Create New Plan</span>
+              <span style={{ fontSize: 12 }}>Co-plan with a friend</span>
+            </button>
+          </div>
+        )}
+      </div>
+
+      {/* Create New Plan Modal */}
+      {newPlanOpen && (
+        <div className="comp-modal-backdrop" onClick={() => setNewPlanOpen(false)}>
+          <div className="comp-modal-card" onClick={(e) => e.stopPropagation()}>
+            <div className="comp-modal-head">
+              <div className="comp-modal-title">Create New Study Plan</div>
+              <button type="button" className="comp-close-x" onClick={() => setNewPlanOpen(false)}>
+                &times;
+              </button>
+            </div>
+            <form onSubmit={handleCreatePlan}>
+              {planErr && <div className="comp-alert err">{planErr}</div>}
+              <div className="comp-field">
+                <label htmlFor="hub-new-plan-title">Plan Title</label>
+                <input
+                  id="hub-new-plan-title"
+                  type="text"
+                  required
+                  placeholder="e.g. SSC CGL Next Week Sprint"
+                  value={newPlanTitle}
+                  onChange={(e) => setNewPlanTitle(e.target.value)}
+                />
+              </div>
+              <div className="comp-field">
+                <label htmlFor="hub-new-plan-role">Default Invite Link Permission</label>
+                <select
+                  id="hub-new-plan-role"
+                  value={newPlanInviteRole}
+                  onChange={(e) => setNewPlanInviteRole(e.target.value)}
+                >
+                  <option value="viewer">View Only</option>
+                  <option value="editor">Can Edit</option>
+                </select>
+              </div>
+              <div className="comp-modal-actions">
+                <button type="submit" className="comp-btn-primary" disabled={creatingPlan}>
+                  {creatingPlan ? 'Creating...' : 'Create Plan & Open Calendar'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Share & Permissions Modal */}
+      {sharePlan && (
+        <div className="comp-modal-backdrop" onClick={() => setSharePlan(null)}>
+          <div className="comp-modal-card" onClick={(e) => e.stopPropagation()}>
+            <div className="comp-modal-head">
+              <div className="comp-modal-title">Share &amp; Permissions — {sharePlan.title}</div>
+              <button type="button" className="comp-close-x" onClick={() => setSharePlan(null)}>
+                &times;
+              </button>
+            </div>
+
+            {shareMsg.text && <div className={`comp-alert ${shareMsg.type}`}>{shareMsg.text}</div>}
+
+            <form className="comp-field" onSubmit={handleInvite}>
+              <label htmlFor="hub-share-invite">Invite friend by @username or email</label>
+              <div style={{ display: 'flex', gap: 8 }}>
+                <input
+                  id="hub-share-invite"
+                  type="text"
+                  placeholder="@friend_username or email"
+                  value={inviteIdent}
+                  onChange={(e) => setInviteIdent(e.target.value)}
+                />
+                <select
+                  style={{ width: 120, flexShrink: 0 }}
+                  value={inviteRole}
+                  onChange={(e) => setInviteRole(e.target.value)}
+                >
+                  <option value="editor">Can Edit</option>
+                  <option value="viewer">View Only</option>
+                </select>
+                <button
+                  type="submit"
+                  className="comp-btn-primary"
+                  style={{ flex: '0 0 auto', padding: '0 16px' }}
+                >
+                  Invite
+                </button>
+              </div>
+            </form>
+
+            <div>
+              {(membersData?.members || sharePlan.members || []).map((m) => (
+                <div key={m.user_id} className="comp-collab-row">
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
+                    <div
+                      className="comp-mini-av"
+                      style={{ width: 32, height: 32, background: '#10b981', marginLeft: 0 }}
+                    >
+                      {(m.name || m.username || 'U')[0].toUpperCase()}
+                    </div>
+                    <div>
+                      <div style={{ fontWeight: 700, fontSize: 13.5 }}>{m.name || m.username}</div>
+                      <div style={{ fontSize: 12, color: 'var(--c-muted)' }}>@{m.username}</div>
+                    </div>
+                  </div>
+                  {m.role === 'owner' ? (
+                    <span className="comp-role-badge">Owner</span>
+                  ) : (
+                    <select
+                      className="comp-collab-select"
+                      value={m.role}
+                      onChange={(e) => handleRoleChange(m.user_id, e.target.value)}
+                    >
+                      <option value="editor">Can Edit</option>
+                      <option value="viewer">View Only</option>
+                      <option value="remove">Remove</option>
+                    </select>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                marginTop: 14,
+                paddingTop: 14,
+                borderTop: '1px solid var(--c-border)',
+                gap: 8,
+                flexWrap: 'wrap',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <span style={{ fontSize: 12, color: 'var(--c-muted)' }}>Link joins as:</span>
+                <select
+                  className="comp-collab-select"
+                  value={membersData?.invite_role || sharePlan.invite_role || 'viewer'}
+                  onChange={(e) => handleInviteLinkRoleChange(e.target.value)}
+                >
+                  <option value="viewer">View Only</option>
+                  <option value="editor">Can Edit</option>
+                </select>
+              </div>
+              <button type="button" className="gcal-pill-btn" onClick={copyInviteUrl}>
+                {copiedLink ? 'Copied!' : 'Copy Invite Link'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

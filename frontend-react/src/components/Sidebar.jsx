@@ -1,6 +1,19 @@
-import { NavLink } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
 
 export function Sidebar() {
+  const navigate = useNavigate();
+
+  function handleQuickOpenLastPlan(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    const lastId = localStorage.getItem('companion_last_plan');
+    if (lastId) {
+      navigate(`/companion/plan/${encodeURIComponent(lastId)}`);
+    } else {
+      navigate('/companion?last=1');
+    }
+  }
+
   return (
     <aside id="sidebar-container" className="sidebar">
       <NavLink to="/" className="sidebar-logo">
@@ -21,8 +34,18 @@ export function Sidebar() {
         <NavLink to="/bookmarks" className={({ isActive }) => `nav-item${isActive ? ' active' : ''}`}>
           <span className="nav-icon">&#128278;</span> Bookmarks
         </NavLink>
-        <NavLink to="/companion" className={({ isActive }) => `nav-item${isActive ? ' active' : ''}`}>
-          <span className="nav-icon">&#128101;</span> Companion
+        <NavLink to="/companion" className={({ isActive }) => `nav-item nav-item-split${isActive ? ' active' : ''}`}>
+          <span className="nav-split-main">
+            <span className="nav-icon">&#128101;</span> Companion
+          </span>
+          <button
+            type="button"
+            className="nav-quick-jump"
+            title="Jump directly to your last opened Companion plan"
+            onClick={handleQuickOpenLastPlan}
+          >
+            &#128197;&#8599;
+          </button>
         </NavLink>
       </nav>
 

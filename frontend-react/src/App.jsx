@@ -9,17 +9,19 @@ import { PracticePage } from './pages/PracticePage';
 import { MockTestsPage } from './pages/MockTestsPage';
 import { HandPickPage } from './pages/HandPickPage';
 import { ProfilePage } from './pages/ProfilePage';
-import { CompanionPage } from './pages/CompanionPage';
+import { CompanionHubPage } from './pages/CompanionHubPage';
+import { CompanionCalendarPage } from './pages/CompanionCalendarPage';
 
 export function App() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route path="/companion/plan/:planId" element={<CompanionCalendarPage />} />
         <Route element={<Layout />}>
           <Route path="/" element={<HomePage />} />
           <Route path="/bookmarks" element={<BookmarksPage />} />
-          <Route path="/companion" element={<CompanionPage />} />
-          <Route path="/companion/join/:inviteCode" element={<CompanionPage />} />
+          <Route path="/companion" element={<CompanionHubPage />} />
+          <Route path="/companion/join/:inviteCode" element={<CompanionHubPage />} />
           <Route path="/revision" element={<RevisionPage />} />
           <Route path="/previous-year" element={<PreviousYearPage />} />
           <Route path="/attempted" element={<AttemptedTestsPage />} />

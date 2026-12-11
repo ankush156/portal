@@ -28,6 +28,7 @@ def get_user_plans(conn, user_id: int) -> list[dict]:
                 sp.invite_code,
                 sp.invite_role,
                 sp.timezone,
+                sp.notes,
                 sp.created_at,
                 spm.role AS my_role
             FROM study_plans sp
@@ -71,8 +72,21 @@ def get_user_plans(conn, user_id: int) -> list[dict]:
                 }
             )
 
+        cursor.execute(
+            f"""
+            SELECT plan_id, COUNT(*) AS cnt
+            FROM study_blocks
+            WHERE plan_id IN ({placeholders})
+            GROUP BY plan_id
+            """,
+            tuple(plan_ids),
+        )
+        counts_by_plan = {r["plan_id"]: int(r["cnt"]) for r in cursor.fetchall()}
+
         for p in plans:
             p["members"] = members_by_plan.get(p["plan_id"], [])
+            p["block_count"] = counts_by_plan.get(p["plan_id"], 0)
+            p["notes"] = p.get("notes") or ""
             if p.get("created_at"):
                 p["created_at"] = p["created_at"].isoformat()
         return plans
@@ -631,5 +645,94 @@ def get_companion_mock_tests(conn, user_id: int) -> list[dict]:
             (user_id,),
         )
         return cursor.fetchall()
+    finally:
+        cursor.close()
+
+
+def get_plan_notes(conn, plan_id: str) -> str:
+    cursor = conn.cursor()
+    try:
+        cursor.execute("SELECT notes FROM study_plans WHERE plan_id = %s", (plan_id,))
+        row = cursor.fetchone()
+        return (row[0] or "") if row else ""
+    finally:
+        cursor.close()
+
+
+def update_plan_notes(conn, plan_id: str, notes: str) -> None:
+    cursor = conn.cursor()
+    try:
+        cursor.execute(
+            "UPDATE study_plans SET notes = %s WHERE plan_id = %s",
+            (notes or "", plan_id),
+        )
+    finally:
+        cursor.close()
+
+
+def get_plan_tasks(conn, plan_id: str) -> list[dict]:
+    cursor = conn.cursor(dictionary=True)
+    try:
+        cursor.execute(
+            """
+            SELECT task_id, plan_id, text, is_done, created_by, created_at
+            FROM study_plan_tasks
+            WHERE plan_id = %s
+            ORDER BY created_at ASC
+            """,
+            (plan_id,),
+        )
+        rows = cursor.fetchall()
+        for r in rows:
+            r["is_done"] = bool(r["is_done"])
+            if r.get("created_at"):
+                r["created_at"] = r["created_at"].isoformat()
+        return rows
+    finally:
+        cursor.close()
+
+
+def create_plan_task(conn, plan_id: str, user_id: int, text: str) -> dict:
+    task_id = str(uuid.uuid4())
+    clean = (text or "").strip()[:500]
+    cursor = conn.cursor()
+    try:
+        cursor.execute(
+            """
+            INSERT INTO study_plan_tasks (task_id, plan_id, text, is_done, created_by)
+            VALUES (%s, %s, %s, FALSE, %s)
+            """,
+            (task_id, plan_id, clean, user_id),
+        )
+    finally:
+        cursor.close()
+    return {"task_id": task_id, "plan_id": plan_id, "text": clean, "is_done": False, "created_by": user_id}
+
+
+def update_plan_task(conn, task_id: str, is_done: bool) -> Optional[str]:
+    cursor = conn.cursor()
+    try:
+        cursor.execute("SELECT plan_id FROM study_plan_tasks WHERE task_id = %s", (task_id,))
+        row = cursor.fetchone()
+        if not row:
+            return None
+        cursor.execute(
+            "UPDATE study_plan_tasks SET is_done = %s WHERE task_id = %s",
+            (bool(is_done), task_id),
+        )
+        return row[0]
+    finally:
+        cursor.close()
+
+
+def delete_plan_task(conn, task_id: str) -> Optional[str]:
+    cursor = conn.cursor()
+    try:
+        cursor.execute("SELECT plan_id FROM study_plan_tasks WHERE task_id = %s", (task_id,))
+        row = cursor.fetchone()
+        if not row:
+            return None
+        cursor.execute("DELETE FROM study_plan_tasks WHERE task_id = %s", (task_id,))
+        return row[0]
     finally:
         cursor.close()

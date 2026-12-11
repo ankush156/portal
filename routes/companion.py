@@ -12,8 +12,10 @@ from pydantic import BaseModel, Field
 from auth import get_current_user
 from database.attempts import get_test_attempts_history
 from database.companion import (
+    create_plan_task,
     create_study_block,
     create_study_plan,
+    delete_plan_task,
     delete_study_block,
     delete_study_plan,
     find_cross_plan_conflicts,
@@ -24,11 +26,15 @@ from database.companion import (
     get_plan_blocks,
     get_plan_members,
     get_plan_membership,
+    get_plan_notes,
+    get_plan_tasks,
     get_segment_with_plan,
     get_user_plans,
     join_plan_by_invite_code,
     remove_plan_member,
+    update_plan_notes,
     update_plan_settings,
+    update_plan_task,
     update_study_block,
     upsert_plan_member,
 )
@@ -236,12 +242,16 @@ def list_blocks(
         e_str = end_date.isoformat()
         blocks = get_plan_blocks(conn, plan_id, s_str, e_str)
         busy_blocks = get_other_plans_busy_blocks(conn, uid, plan_id, s_str, e_str)
+        notes = get_plan_notes(conn, plan_id)
+        tasks = get_plan_tasks(conn, plan_id)
 
     return {
         "role": membership["role"],
         "timezone": membership["timezone"],
         "blocks": blocks,
         "busy_blocks": busy_blocks,
+        "notes": notes,
+        "tasks": tasks,
     }
 
 
@@ -504,3 +514,73 @@ def start_scheduled_mock(segment_id: str, current_user: dict = Depends(get_curre
         conn.commit()
 
     return {"test_id": test_id, "next_attempt_no": next_attempt_no}
+
+
+class NotesUpdateRequest(BaseModel):
+    notes: str = Field("", max_length=10000)
+
+
+class CreateTaskRequest(BaseModel):
+    text: str = Field(..., min_length=1, max_length=500)
+
+
+class UpdateTaskRequest(BaseModel):
+    is_done: bool
+
+
+@router.put("/plans/{plan_id}/notes")
+def save_notes(plan_id: str, payload: NotesUpdateRequest, current_user: dict = Depends(get_current_user)):
+    uid = current_user["user_id"]
+    with get_db_connection() as conn:
+        membership = get_plan_membership(conn, plan_id, uid)
+        if not membership:
+            raise HTTPException(status_code=404, detail="Study plan not found.")
+        if membership["role"] not in ("owner", "editor"):
+            raise HTTPException(status_code=403, detail="View-only members cannot edit study notes.")
+        update_plan_notes(conn, plan_id, payload.notes)
+        conn.commit()
+    return {"success": True}
+
+
+@router.post("/plans/{plan_id}/tasks")
+def add_task(plan_id: str, payload: CreateTaskRequest, current_user: dict = Depends(get_current_user)):
+    uid = current_user["user_id"]
+    with get_db_connection() as conn:
+        membership = get_plan_membership(conn, plan_id, uid)
+        if not membership:
+            raise HTTPException(status_code=404, detail="Study plan not found.")
+        if membership["role"] not in ("owner", "editor"):
+            raise HTTPException(status_code=403, detail="View-only members cannot add tasks.")
+        task = create_plan_task(conn, plan_id, uid, payload.text)
+        conn.commit()
+    return {"task": task}
+
+
+@router.patch("/tasks/{task_id}")
+def toggle_task(task_id: str, payload: UpdateTaskRequest, current_user: dict = Depends(get_current_user)):
+    uid = current_user["user_id"]
+    with get_db_connection() as conn:
+        plan_id = update_plan_task(conn, task_id, payload.is_done)
+        if not plan_id:
+            raise HTTPException(status_code=404, detail="Task not found.")
+        membership = get_plan_membership(conn, plan_id, uid)
+        if not membership or membership["role"] not in ("owner", "editor"):
+            conn.rollback()
+            raise HTTPException(status_code=403, detail="You do not have permission to update this task.")
+        conn.commit()
+    return {"success": True}
+
+
+@router.delete("/tasks/{task_id}")
+def remove_task(task_id: str, current_user: dict = Depends(get_current_user)):
+    uid = current_user["user_id"]
+    with get_db_connection() as conn:
+        plan_id = delete_plan_task(conn, task_id)
+        if not plan_id:
+            raise HTTPException(status_code=404, detail="Task not found.")
+        membership = get_plan_membership(conn, plan_id, uid)
+        if not membership or membership["role"] not in ("owner", "editor"):
+            conn.rollback()
+            raise HTTPException(status_code=403, detail="You do not have permission to delete this task.")
+        conn.commit()
+    return {"success": True}

@@ -437,10 +437,26 @@ def create_tables():
                 invite_code VARCHAR(32) NOT NULL,
                 invite_role VARCHAR(16) NOT NULL DEFAULT 'viewer',
                 timezone    VARCHAR(64) NOT NULL DEFAULT 'Asia/Kolkata',
+                notes       TEXT NULL,
                 created_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
 
                 UNIQUE KEY uniq_study_plan_invite (invite_code),
                 FOREIGN KEY (owner_id) REFERENCES users(user_id) ON DELETE CASCADE
+            )
+        """)
+
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS study_plan_tasks (
+                task_id    CHAR(36) PRIMARY KEY,
+                plan_id    CHAR(36) NOT NULL,
+                text       VARCHAR(500) NOT NULL,
+                is_done    BOOLEAN NOT NULL DEFAULT FALSE,
+                created_by INT NOT NULL,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+                INDEX idx_study_plan_tasks_plan (plan_id),
+                FOREIGN KEY (plan_id) REFERENCES study_plans(plan_id) ON DELETE CASCADE,
+                FOREIGN KEY (created_by) REFERENCES users(user_id) ON DELETE CASCADE
             )
         """)
 
@@ -501,6 +517,7 @@ def create_tables():
         _safe_add_column_to_table(cursor, conn, "mock_tests", "user_id", "INT NOT NULL DEFAULT 1")
         _safe_add_column_to_table(cursor, conn, "question_bookmarks", "note", "TEXT NULL")
         _safe_add_column_to_table(cursor, conn, "question_bookmarks", "mastery_status", "VARCHAR(20) NOT NULL DEFAULT 'review'")
+        _safe_add_column_to_table(cursor, conn, "study_plans", "notes", "TEXT NULL")
 
         cursor.close()
         conn.commit()
@@ -911,9 +928,23 @@ def _create_tables_postgres(cursor):
             invite_code VARCHAR(32) NOT NULL UNIQUE,
             invite_role VARCHAR(16) NOT NULL DEFAULT 'viewer' CHECK (invite_role IN ('editor', 'viewer')),
             timezone VARCHAR(64) NOT NULL DEFAULT 'Asia/Kolkata',
+            notes TEXT NULL,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
     """)
+    cursor.execute("ALTER TABLE study_plans ADD COLUMN IF NOT EXISTS notes TEXT NULL")
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS study_plan_tasks (
+            task_id CHAR(36) PRIMARY KEY,
+            plan_id CHAR(36) NOT NULL REFERENCES study_plans(plan_id) ON DELETE CASCADE,
+            text VARCHAR(500) NOT NULL,
+            is_done BOOLEAN NOT NULL DEFAULT FALSE,
+            created_by INT NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+    """)
+    cursor.execute("CREATE INDEX IF NOT EXISTS idx_study_plan_tasks_plan ON study_plan_tasks (plan_id)")
 
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS study_plan_members (

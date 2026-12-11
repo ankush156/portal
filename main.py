@@ -143,8 +143,9 @@ def serve_profile(request: Request):
 
 
 @app.get("/companion")
+@app.get("/companion/plan/{plan_id}")
 @app.get("/companion/join/{invite_code}")
-def serve_companion(request: Request, invite_code: str = None):
+def serve_companion(request: Request, plan_id: str = None, invite_code: str = None):
     return _spa_or_legacy(request, "frontend/home/home.html")
 
 
