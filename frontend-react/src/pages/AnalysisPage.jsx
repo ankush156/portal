@@ -42,7 +42,7 @@ export function AnalysisPage() {
     queryKey: ['attempt-detail', attemptId],
     queryFn: () => apiFetch(`/api/attempts/${encodeURIComponent(attemptId)}`),
     enabled: Boolean(attemptId),
-    staleTime: 120_000,
+    staleTime: 5 * 60_000,
   });
 
   const testId = attemptData?.testId;
@@ -51,21 +51,21 @@ export function AnalysisPage() {
     queryKey: ['test-detail', testId],
     queryFn: () => apiFetch(`/api/tests/${encodeURIComponent(testId)}`).catch(() => null),
     enabled: Boolean(testId),
-    staleTime: 120_000,
+    staleTime: 5 * 60_000,
   });
 
   const { data: historyData } = useQuery({
     queryKey: ['test-attempts-history', testId],
     queryFn: () => apiFetch(`/api/tests/${encodeURIComponent(testId)}/attempts`).catch(() => null),
     enabled: Boolean(testId),
-    staleTime: 60_000,
+    staleTime: 5 * 60_000,
   });
 
   const { data: hierData } = useQuery({
     queryKey: ['hierarchy'],
     queryFn: () => apiFetch('/api/hierarchy').catch(() => null),
     enabled: Boolean(attemptData),
-    staleTime: 300_000,
+    staleTime: 30 * 60_000,
   });
 
   const { enriched, sectionsOrder } = useMemo(() => {

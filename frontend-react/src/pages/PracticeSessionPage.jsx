@@ -86,7 +86,11 @@ export default function PracticeSessionPage() {
         let initTimeSpent = [];
 
         if (isAnalysis) {
-          const data = await apiFetch(`/api/practice/session/${encodeURIComponent(sessionId)}`);
+          const data = await queryClient.fetchQuery({
+            queryKey: ['practice-session', sessionId],
+            queryFn: () => apiFetch(`/api/practice/session/${encodeURIComponent(sessionId)}`),
+            staleTime: 5 * 60_000,
+          });
           if (cancelled) return;
           loadedQuestions = Array.isArray(data?.questions) ? data.questions : [];
           if (!loadedQuestions.length) {
@@ -125,7 +129,11 @@ export default function PracticeSessionPage() {
         const len = loadedQuestions.length;
         const initBookmarks = new Array(len).fill(false);
         try {
-          const bmRes = await apiFetch('/api/bookmarks?user_id=1');
+          const bmRes = await queryClient.fetchQuery({
+            queryKey: ['bookmarks'],
+            queryFn: () => apiFetch('/api/bookmarks'),
+            staleTime: 5 * 60_000,
+          });
           if (!cancelled && Array.isArray(bmRes?.bookmarks)) {
             const ids = new Set(bmRes.bookmarks.map((b) => b.questionId));
             loadedQuestions.forEach((q, idx) => {
@@ -288,7 +296,9 @@ export default function PracticeSessionPage() {
         return next;
       });
       queryClient.invalidateQueries({ queryKey: ['bookmarks'] });
+      queryClient.invalidateQueries({ queryKey: ['bookmarked-questions'] });
       queryClient.invalidateQueries({ queryKey: ['dashboard-stats'] });
+      queryClient.invalidateQueries({ queryKey: ['dashboard-insights'] });
     } catch (err) {
       console.error('Bookmark error:', err);
     }
@@ -382,6 +392,7 @@ export default function PracticeSessionPage() {
           method: 'POST',
           body: JSON.stringify({ sessionId, answers: answersPayload }),
         });
+        queryClient.invalidateQueries({ queryKey: ['practice-session', sessionId] });
         queryClient.invalidateQueries({ queryKey: ['practice-sessions'] });
         queryClient.invalidateQueries({ queryKey: ['dashboard-stats'] });
         queryClient.invalidateQueries({ queryKey: ['dashboard-insights'] });

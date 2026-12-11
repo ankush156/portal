@@ -54,7 +54,7 @@ export function MockTestsPage() {
   const { data, isLoading } = useQuery({
     queryKey: ['mock-tests'],
     queryFn: () => apiFetch('/api/mock-tests'),
-    staleTime: 60_000,
+    staleTime: 5 * 60_000,
   });
 
   const allTests = data?.mock_tests || [];

@@ -59,7 +59,7 @@ export function ProfilePage() {
   const { data: meData, isLoading: loading } = useQuery({
     queryKey: ['auth-me'],
     queryFn: () => apiFetch('/api/auth/me'),
-    staleTime: 60_000,
+    staleTime: 15 * 60_000,
   });
   const user = meData?.user || null;
 
@@ -116,6 +116,7 @@ export function ProfilePage() {
         }),
       });
       queryClient.setQueryData(['auth-me'], { user: data.user });
+      queryClient.invalidateQueries({ queryKey: ['auth-me'], refetchType: 'none' });
       setProfileMsg({ text: 'Profile updated successfully!', type: 'ok' });
     } catch (err) {
       setProfileMsg({ text: err.message || 'Could not update profile.', type: 'err' });

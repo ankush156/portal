@@ -176,13 +176,13 @@ export function BookmarksPage() {
   const { data: hierarchyData } = useQuery({
     queryKey: ['hierarchy'],
     queryFn: () => apiFetch('/api/hierarchy'),
-    staleTime: 300_000,
+    staleTime: 30 * 60_000,
   });
 
   const { data: bmData, isLoading } = useQuery({
     queryKey: ['bookmarked-questions'],
     queryFn: () => apiFetch('/api/user/bookmarked-questions'),
-    staleTime: 60_000,
+    staleTime: 5 * 60_000,
   });
 
   const allBookmarks = Array.isArray(bmData) ? bmData : bmData?.questions || [];
@@ -268,6 +268,8 @@ export function BookmarksPage() {
       body: JSON.stringify({ questionId }),
     });
     queryClient.invalidateQueries({ queryKey: ['bookmarked-questions'] });
+    queryClient.invalidateQueries({ queryKey: ['bookmarks'] });
+    queryClient.invalidateQueries({ queryKey: ['dashboard-insights'] });
   }
 
   const fcCurrent = filteredBookmarks[fcIndex] || null;

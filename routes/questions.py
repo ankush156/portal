@@ -32,7 +32,7 @@ def get_hierarchy(response: Response):
     hierarchy as four flat, ID-linked arrays in a single response,
     cached in memory for 5 minutes.
     """
-    response.headers["Cache-Control"] = "public, max-age=300"
+    response.headers["Cache-Control"] = "public, max-age=1800"
 
     def _load():
         with get_db_connection() as conn:
@@ -43,7 +43,7 @@ def get_hierarchy(response: Response):
                 sub_topics=get_all_sub_topics(conn),
             )
 
-    return get_or_set("hierarchy:all", 300, _load)
+    return get_or_set("hierarchy:all", 1800, _load)
 
 
 from schemas.questions import UpdateQuestionNoteRequest, UpdateQuestionRatingRequest

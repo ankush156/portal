@@ -55,7 +55,7 @@ export function AttemptedTestsPage() {
   const { data, isLoading } = useQuery({
     queryKey: ['user-attempts'],
     queryFn: () => apiFetch('/api/user/attempts?offset=0&limit=100'),
-    staleTime: 60_000,
+    staleTime: 5 * 60_000,
   });
 
   const allAttempts = data?.attempts || [];

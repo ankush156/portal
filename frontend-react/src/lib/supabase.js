@@ -43,6 +43,11 @@ export async function logoutUser() {
   }
   clearSupabaseLocalTokens();
   try {
+    sessionStorage.removeItem('portal_rq_cache_v1');
+  } catch (_) {
+    // Ignore storage errors
+  }
+  try {
     await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' });
   } catch (_) {
     // Ignore network errors on logout

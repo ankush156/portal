@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { apiFetch } from '../lib/api';
@@ -31,7 +31,7 @@ export function RevisionPage() {
   const { data: hierarchyData } = useQuery({
     queryKey: ['hierarchy'],
     queryFn: () => apiFetch('/api/hierarchy'),
-    staleTime: 300_000,
+    staleTime: 30 * 60_000,
   });
 
   function getDateRange() {
@@ -60,22 +60,35 @@ export function RevisionPage() {
   }
 
   const { sDate, eDate } = getDateRange();
-  const params = new URLSearchParams();
-  if (sDate && eDate) {
-    params.set('start_date', sDate);
-    params.set('end_date', eDate);
-    params.set('focus_mode', currentFocus);
-  }
-  if (subjectId) params.set('subject_id', subjectId);
-  if (subSubjectId) params.set('sub_subject_id', subSubjectId);
-  if (topicId) params.set('topic_id', topicId);
-  if (subTopicId) params.set('sub_topic_id', subTopicId);
+  const [debouncedFilterKey, setDebouncedFilterKey] = useState(
+    `${sDate}|${eDate}|${currentFocus}|${subjectId}|${subSubjectId}|${topicId}|${subTopicId}`
+  );
+
+  useEffect(() => {
+    const nextKey = `${sDate}|${eDate}|${currentFocus}|${subjectId}|${subSubjectId}|${topicId}|${subTopicId}`;
+    const timer = setTimeout(() => setDebouncedFilterKey(nextKey), 250);
+    return () => clearTimeout(timer);
+  }, [sDate, eDate, currentFocus, subjectId, subSubjectId, topicId, subTopicId]);
+
+  const [dSDate, dEDate, dFocus, dSubj, dSubSubj, dTopic, dSubTopic] = debouncedFilterKey.split('|');
 
   const { data: summary } = useQuery({
-    queryKey: ['revision-summary', sDate, eDate, currentFocus, subjectId, subSubjectId, topicId, subTopicId],
-    queryFn: () => apiFetch(`/api/revision/summary?${params.toString()}`),
-    enabled: Boolean(sDate && eDate),
-    staleTime: 60_000,
+    queryKey: ['revision-summary', dSDate, dEDate, dFocus, dSubj, dSubSubj, dTopic, dSubTopic],
+    queryFn: () => {
+      const p = new URLSearchParams();
+      if (dSDate && dEDate) {
+        p.set('start_date', dSDate);
+        p.set('end_date', dEDate);
+        p.set('focus_mode', dFocus);
+      }
+      if (dSubj) p.set('subject_id', dSubj);
+      if (dSubSubj) p.set('sub_subject_id', dSubSubj);
+      if (dTopic) p.set('topic_id', dTopic);
+      if (dSubTopic) p.set('sub_topic_id', dSubTopic);
+      return apiFetch(`/api/revision/summary?${p.toString()}`);
+    },
+    enabled: Boolean(dSDate && dEDate && dSDate !== 'null' && dEDate !== 'null'),
+    staleTime: 5 * 60_000,
   });
 
   const subjects = hierarchyData?.subjects || [];

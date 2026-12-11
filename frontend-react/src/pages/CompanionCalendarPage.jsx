@@ -154,7 +154,7 @@ export function CompanionCalendarPage() {
   const { data: plansData } = useQuery({
     queryKey: ['companion-plans'],
     queryFn: () => apiFetch('/api/companion/plans'),
-    staleTime: 60_000,
+    staleTime: 5 * 60_000,
   });
   const plans = plansData?.plans || [];
   const mockTests = plansData?.mock_tests || [];
@@ -261,7 +261,7 @@ export function CompanionCalendarPage() {
         `/api/companion/plans/${planId}/blocks?start_date=${queryStartDate}&end_date=${queryEndDate}`
       ),
     enabled: Boolean(planId),
-    staleTime: 15_000,
+    staleTime: isSharedPlan ? 15_000 : 120_000,
     refetchInterval: isSharedPlan ? 15_000 : false,
     refetchIntervalInBackground: false,
   });
@@ -280,7 +280,7 @@ export function CompanionCalendarPage() {
     queryKey: ['companion-members', planId],
     queryFn: () => apiFetch(`/api/companion/plans/${planId}/members`),
     enabled: Boolean(planId) && activeRailTab === 'friends',
-    staleTime: 60_000,
+    staleTime: 5 * 60_000,
   });
 
   function scrollToCurrentTime(smooth = false) {

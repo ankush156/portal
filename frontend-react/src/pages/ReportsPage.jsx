@@ -24,7 +24,7 @@ export function ReportsPage() {
   const { data: reports = [], isLoading, isError } = useQuery({
     queryKey: ['reports', tab],
     queryFn: () => apiFetch(`/api/reports?status=${encodeURIComponent(tab)}`),
-    staleTime: 30_000,
+    staleTime: 5 * 60_000,
   });
 
   function openEditModal(report) {

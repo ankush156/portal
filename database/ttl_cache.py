@@ -28,3 +28,7 @@ def invalidate_prefix(prefix: str) -> None:
         doomed = [k for k in _STORE if k.startswith(prefix)]
         for k in doomed:
             _STORE.pop(k, None)
+
+
+def invalidate_user_dashboard(user_id: int) -> None:
+    invalidate_prefix(f"dash:{user_id}:")

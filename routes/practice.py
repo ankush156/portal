@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException
 from auth import get_current_user
 from database.database import get_db_connection
+from database.ttl_cache import invalidate_user_dashboard
 from database.practice import (
     create_practice_session, 
     get_more_practice_questions, 
@@ -59,6 +60,7 @@ def submit_practice(payload: SubmitPracticeRequest, current_user: dict = Depends
         save_practice_answers(conn, payload.session_id, payload.answers)
 
         conn.commit()
+    invalidate_user_dashboard(current_user["user_id"])
 
     return SubmitPracticeResponse(success=True)
 

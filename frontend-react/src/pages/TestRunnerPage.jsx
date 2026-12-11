@@ -123,7 +123,12 @@ export default function TestRunnerPage() {
         const fetchUrl =
           `/api/tests/${encodeURIComponent(testId)}` +
           (sectionParam ? `?section=${encodeURIComponent(sectionParam)}` : '');
-        const testData = await apiFetch(fetchUrl);
+        const testQueryKey = sectionParam ? ['test-detail', testId, sectionParam] : ['test-detail', testId];
+        const testData = await queryClient.fetchQuery({
+          queryKey: testQueryKey,
+          queryFn: () => apiFetch(fetchUrl),
+          staleTime: isAnalysisRoute ? 5 * 60_000 : 30_000,
+        });
         if (cancelled) return;
 
         setIsMockTest(Boolean(testData.isMockTest));
@@ -136,7 +141,11 @@ export default function TestRunnerPage() {
 
         let attemptData = null;
         if (isAnalysisRoute && attemptParam) {
-          attemptData = await apiFetch(`/api/attempts/${encodeURIComponent(attemptParam)}`);
+          attemptData = await queryClient.fetchQuery({
+            queryKey: ['attempt-detail', attemptParam],
+            queryFn: () => apiFetch(`/api/attempts/${encodeURIComponent(attemptParam)}`),
+            staleTime: 5 * 60_000,
+          });
           if (cancelled) return;
 
           if (attemptData.sectionName) {
@@ -180,9 +189,13 @@ export default function TestRunnerPage() {
           });
         }
 
-        // Fetch existing bookmarks
+        // Fetch existing bookmarks from shared React Query cache
         try {
-          const bmRes = await apiFetch('/api/bookmarks?user_id=1');
+          const bmRes = await queryClient.fetchQuery({
+            queryKey: ['bookmarks'],
+            queryFn: () => apiFetch('/api/bookmarks'),
+            staleTime: 5 * 60_000,
+          });
           if (!cancelled && Array.isArray(bmRes?.bookmarks)) {
             const bmIds = new Set(bmRes.bookmarks.map((b) => b.questionId));
             loadedQuestions.forEach((q, idx) => {
@@ -492,6 +505,7 @@ export default function TestRunnerPage() {
             body: JSON.stringify({ isWatchOut: nextVal }),
           }
         );
+        queryClient.invalidateQueries({ queryKey: ['attempt-detail', String(attemptId)] });
       } catch (err) {
         console.error('Watch-out PATCH error:', err);
       }
@@ -515,7 +529,9 @@ export default function TestRunnerPage() {
         return next;
       });
       queryClient.invalidateQueries({ queryKey: ['bookmarks'] });
+      queryClient.invalidateQueries({ queryKey: ['bookmarked-questions'] });
       queryClient.invalidateQueries({ queryKey: ['dashboard-stats'] });
+      queryClient.invalidateQueries({ queryKey: ['dashboard-insights'] });
     } catch (err) {
       console.error('Bookmark toggle error:', err);
     }
@@ -538,6 +554,7 @@ export default function TestRunnerPage() {
             : q
         )
       );
+      queryClient.invalidateQueries({ queryKey: ['test-detail', testId] });
       setNoteEditMode(false);
       setNoteForceShowCard(false);
     } catch (err) {
@@ -562,6 +579,7 @@ export default function TestRunnerPage() {
             : q
         )
       );
+      queryClient.invalidateQueries({ queryKey: ['test-detail', testId] });
       setNoteEditMode(false);
       setNoteForceShowCard(false);
     } catch (err) {
@@ -585,6 +603,7 @@ export default function TestRunnerPage() {
             : q
         )
       );
+      queryClient.invalidateQueries({ queryKey: ['test-detail', testId] });
       setRatingOpen(false);
     } catch (err) {
       console.error('Failed to save rating:', err);
@@ -693,6 +712,8 @@ export default function TestRunnerPage() {
         queryClient.invalidateQueries({ queryKey: ['user-attempts'] });
         queryClient.invalidateQueries({ queryKey: ['mock-tests'] });
         queryClient.invalidateQueries({ queryKey: ['pyq-tests'] });
+        queryClient.invalidateQueries({ queryKey: ['test-detail', testId] });
+        queryClient.invalidateQueries({ queryKey: ['test-attempts-history', testId] });
         navigate(`/analysis/${encodeURIComponent(savedAttemptId)}`);
         return;
       }

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiFetch } from '../lib/api';
 import '../styles/test_modals.css';
 
@@ -80,6 +80,7 @@ export function SubmitSummaryModal({ open, stats, onCancel, onConfirm, submittin
 }
 
 export function ReportQuestionModal({ questionId, onClose, onSubmitted }) {
+  const queryClient = useQueryClient();
   const [reason, setReason] = useState('Wrong Question');
   const [comments, setComments] = useState('');
   const [error, setError] = useState('');
@@ -108,6 +109,7 @@ export function ReportQuestionModal({ questionId, onClose, onSubmitted }) {
           comments: comments.trim() || null,
         }),
       });
+      queryClient.invalidateQueries({ queryKey: ['reports'] });
       onSubmitted?.(questionId);
       onClose?.();
     } catch (err) {
@@ -167,6 +169,7 @@ export function ReportQuestionModal({ questionId, onClose, onSubmitted }) {
 }
 
 export function AddToHandPickModal({ questionId, onClose }) {
+  const queryClient = useQueryClient();
   const [testName, setTestName] = useState('');
   const [subjectName, setSubjectName] = useState('');
   const [categoryName, setCategoryName] = useState('');
@@ -177,14 +180,14 @@ export function AddToHandPickModal({ questionId, onClose }) {
     queryKey: ['hand-pick'],
     queryFn: () => apiFetch('/api/hand-pick'),
     enabled: Boolean(questionId),
-    staleTime: 60_000,
+    staleTime: 5 * 60_000,
   });
 
   const { data: hierData } = useQuery({
     queryKey: ['hierarchy'],
     queryFn: () => apiFetch('/api/hierarchy'),
     enabled: Boolean(questionId),
-    staleTime: 300_000,
+    staleTime: 30 * 60_000,
   });
 
   useEffect(() => {
@@ -251,6 +254,8 @@ export function AddToHandPickModal({ questionId, onClose }) {
       if (data.success === false) {
         setMsg({ text: '⚠ This question is already in that test.', type: 'err' });
       } else {
+        queryClient.invalidateQueries({ queryKey: ['hand-pick'] });
+        queryClient.invalidateQueries({ queryKey: ['custom-test', match.custom_mock_test_id] });
         setMsg({ text: '✓ Added successfully!', type: 'ok' });
         setTimeout(() => onClose?.(), 1000);
       }

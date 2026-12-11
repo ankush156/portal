@@ -30,7 +30,7 @@ export function CompanionHubPage() {
   const { data: plansData, isLoading } = useQuery({
     queryKey: ['companion-plans'],
     queryFn: () => apiFetch('/api/companion/plans'),
-    staleTime: 60_000,
+    staleTime: 5 * 60_000,
   });
   const plans = plansData?.plans || [];
 
@@ -65,7 +65,7 @@ export function CompanionHubPage() {
     queryKey: ['companion-members', sharePlan?.plan_id],
     queryFn: () => apiFetch(`/api/companion/plans/${sharePlan.plan_id}/members`),
     enabled: Boolean(sharePlan?.plan_id),
-    staleTime: 60_000,
+    staleTime: 5 * 60_000,
   });
 
   function openPlan(planId) {
@@ -141,6 +141,7 @@ export function CompanionHubPage() {
       setShareMsg({ text: 'Collaborator added!', type: 'ok' });
       refetchMembers();
       queryClient.invalidateQueries({ queryKey: ['companion-plans'] });
+      queryClient.invalidateQueries({ queryKey: ['companion-members', sharePlan.plan_id] });
     } catch (err) {
       setShareMsg({ text: err.message || 'Could not invite user.', type: 'err' });
     }
@@ -162,6 +163,7 @@ export function CompanionHubPage() {
       }
       refetchMembers();
       queryClient.invalidateQueries({ queryKey: ['companion-plans'] });
+      queryClient.invalidateQueries({ queryKey: ['companion-members', sharePlan.plan_id] });
     } catch (err) {
       setShareMsg({ text: err.message || 'Could not update role.', type: 'err' });
     }
@@ -176,6 +178,7 @@ export function CompanionHubPage() {
       });
       refetchMembers();
       queryClient.invalidateQueries({ queryKey: ['companion-plans'] });
+      queryClient.invalidateQueries({ queryKey: ['companion-members', sharePlan.plan_id] });
     } catch (_) {}
   }
 

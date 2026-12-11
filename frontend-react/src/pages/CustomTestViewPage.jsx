@@ -58,14 +58,14 @@ export function CustomTestViewPage() {
     queryKey: ['custom-test', customMockTestId],
     queryFn: () => apiFetch(`/api/hand-pick/${encodeURIComponent(customMockTestId)}`),
     enabled: Boolean(customMockTestId),
-    staleTime: 60_000,
+    staleTime: 5 * 60_000,
   });
 
   const { data: allTestsData } = useQuery({
     queryKey: ['hand-pick'],
     queryFn: () => apiFetch('/api/hand-pick'),
     enabled: Boolean(moveQId),
-    staleTime: 60_000,
+    staleTime: 5 * 60_000,
   });
 
   const meta = data?.meta || null;

@@ -138,26 +138,26 @@ export function HomePage() {
   const { data: hierarchy } = useQuery({
     queryKey: ['hierarchy'],
     queryFn: () => apiFetch('/api/hierarchy'),
-    staleTime: 300_000,
+    staleTime: 30 * 60_000,
   });
 
   const { data: filtersMeta } = useQuery({
     queryKey: ['filters-metadata'],
     queryFn: () => apiFetch('/api/filters-metadata'),
     enabled: showFilters,
-    staleTime: 300_000,
+    staleTime: 30 * 60_000,
   });
 
   const { data: statsData } = useQuery({
     queryKey: ['dashboard-stats', selectedYear],
     queryFn: () => apiFetch(`/api/dashboard/stats?year=${selectedYear}`),
-    staleTime: 60_000,
+    staleTime: 5 * 60_000,
   });
 
   const { data: insightsData } = useQuery({
     queryKey: ['dashboard-insights', activeSubject],
     queryFn: () => apiFetch(`/api/dashboard/insights?subject=${encodeURIComponent(activeSubject)}`),
-    staleTime: 60_000,
+    staleTime: 5 * 60_000,
   });
 
   const { data: recentData } = useQuery({
@@ -167,7 +167,7 @@ export function HomePage() {
       if (selectedDate) url += `&date=${encodeURIComponent(selectedDate)}`;
       return apiFetch(url);
     },
-    staleTime: 60_000,
+    staleTime: 5 * 60_000,
   });
 
   const subjects = hierarchy?.subjects || [];

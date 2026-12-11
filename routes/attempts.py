@@ -19,6 +19,7 @@ from fastapi import APIRouter, Depends, HTTPException
 
 from auth import get_current_user
 from database.database import bulk_execute_values, get_db_connection
+from database.ttl_cache import invalidate_user_dashboard
 from database.attempts import (
     insert_attempt,
     insert_attempt_answers,
@@ -159,6 +160,7 @@ def submit_attempt(payload: SubmitAttemptRequest, current_user: dict = Depends(g
 
             conn.commit()
             cursor.close()
+            invalidate_user_dashboard(uid)
 
             return SubmitAttemptResponse(
                 attempt_id=attempt_id,
@@ -199,6 +201,7 @@ def submit_attempt(payload: SubmitAttemptRequest, current_user: dict = Depends(g
         
         # Commit the updates since update_question_scores relies on the caller to commit
         conn.commit()
+        invalidate_user_dashboard(uid)
 
     return SubmitAttemptResponse(
         attempt_id=attempt_id,

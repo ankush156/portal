@@ -13,7 +13,7 @@ export function AccountMenu() {
   const { data: meData } = useQuery({
     queryKey: ['auth-me'],
     queryFn: () => apiFetch('/api/auth/me'),
-    staleTime: 60_000,
+    staleTime: 15 * 60_000,
   });
 
   const user = meData?.user || null;

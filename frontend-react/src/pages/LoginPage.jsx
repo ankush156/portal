@@ -91,6 +91,9 @@ export function LoginPage() {
       const err = await res.json().catch(() => ({}));
       throw new Error(err.detail || 'Failed to establish server session.');
     }
+    try {
+      sessionStorage.removeItem('portal_rq_cache_v1');
+    } catch (_) {}
     queryClient.clear();
     navigate('/', { replace: true });
   }

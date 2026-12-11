@@ -14,6 +14,7 @@ from fastapi import APIRouter, Depends, HTTPException
 
 from auth import get_current_user
 from database.database import get_db_connection
+from database.ttl_cache import invalidate_user_dashboard
 from database.bookmarks import (
     toggle_bookmark,
     get_bookmarks,
@@ -45,6 +46,7 @@ def toggle(payload: BookmarkToggleRequest, current_user: dict = Depends(get_curr
     with get_db_connection() as conn:
         bookmarked = toggle_bookmark(conn, current_user["user_id"], payload.question_id, payload.test_id)
         conn.commit()
+    invalidate_user_dashboard(current_user["user_id"])
 
     return BookmarkToggleResponse(
         question_id=payload.question_id,

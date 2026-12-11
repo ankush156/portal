@@ -47,13 +47,13 @@ export function PracticePage() {
   const { data: hierarchy } = useQuery({
     queryKey: ['hierarchy'],
     queryFn: () => apiFetch('/api/hierarchy'),
-    staleTime: 300_000,
+    staleTime: 30 * 60_000,
   });
 
   const { data: sessionsData, isLoading } = useQuery({
     queryKey: ['practice-sessions'],
     queryFn: () => apiFetch('/api/practice/sessions'),
-    staleTime: 60_000,
+    staleTime: 5 * 60_000,
   });
 
   const subjects = hierarchy?.subjects || [];

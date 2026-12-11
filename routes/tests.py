@@ -251,7 +251,7 @@ def get_filters_metadata(response: Response):
     Returns unique non-null values for asked_in and source to populate
     the advanced filters dropdowns on the frontend (cached 5 minutes).
     """
-    response.headers["Cache-Control"] = "public, max-age=300"
+    response.headers["Cache-Control"] = "public, max-age=1800"
 
     def _load():
         with get_db_connection() as conn:
@@ -277,4 +277,4 @@ def get_filters_metadata(response: Response):
                 cursor.close()
         return {"asked_in": asked_in_list, "source": source_list}
 
-    return get_or_set("filters_metadata:all", 300, _load)
+    return get_or_set("filters_metadata:all", 1800, _load)

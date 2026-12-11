@@ -16,14 +16,14 @@ export function PreviousYearPage() {
   const { data: metaData } = useQuery({
     queryKey: ['pyq-meta'],
     queryFn: () => apiFetch('/api/pyq/meta'),
-    staleTime: 300_000,
+    staleTime: 30 * 60_000,
   });
 
   const { data: sectionsData, isLoading: loadingSections } = useQuery({
     queryKey: ['pyq-sections', currentExam],
     queryFn: () => apiFetch(`/api/pyq/sections?exam_name=${encodeURIComponent(currentExam)}`),
     enabled: currentMode === 'sectional',
-    staleTime: 300_000,
+    staleTime: 30 * 60_000,
   });
 
   const sectionsList = sectionsData?.sections || [];
@@ -44,7 +44,7 @@ export function PreviousYearPage() {
       return apiFetch(`/api/pyq/tests?${params.toString()}`);
     },
     enabled: currentMode !== 'sectional' || Boolean(activeSection),
-    staleTime: 60_000,
+    staleTime: 5 * 60_000,
   });
 
   const orgData = metaData?.metadata?.SSC || {};

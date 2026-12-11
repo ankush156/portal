@@ -1,19 +1,63 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { QueryClient, QueryClientProvider, dehydrate, hydrate } from '@tanstack/react-query';
 import { ThemeProvider } from './context/ThemeContext';
 import { App } from './App';
 import './styles/tokens.css';
 import './styles/sidebar.css';
 
+export const RQ_CACHE_STORAGE_KEY = 'portal_rq_cache_v1';
+const PERSIST_PREFIXES = new Set([
+  'auth-me',
+  'hierarchy',
+  'filters-metadata',
+  'pyq-meta',
+  'pyq-sections',
+  'dashboard-stats',
+  'dashboard-insights',
+  'dashboard-recent',
+]);
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      staleTime: 120_000,
+      staleTime: 5 * 60_000,
+      gcTime: 30 * 60_000,
       refetchOnWindowFocus: false,
       retry: 1,
     },
   },
+});
+
+try {
+  const raw = sessionStorage.getItem(RQ_CACHE_STORAGE_KEY);
+  if (raw) {
+    const parsed = JSON.parse(raw);
+    if (parsed && Date.now() - (parsed.ts || 0) < 30 * 60_000 && parsed.state) {
+      hydrate(queryClient, parsed.state);
+    } else {
+      sessionStorage.removeItem(RQ_CACHE_STORAGE_KEY);
+    }
+  }
+} catch {
+  // Ignore corrupted storage
+}
+
+let persistTimer = null;
+queryClient.getQueryCache().subscribe(() => {
+  if (persistTimer) return;
+  persistTimer = setTimeout(() => {
+    persistTimer = null;
+    try {
+      const state = dehydrate(queryClient, {
+        shouldDehydrateQuery: (q) =>
+          q.state.status === 'success' && PERSIST_PREFIXES.has(String(q.queryKey?.[0] || '')),
+      });
+      sessionStorage.setItem(RQ_CACHE_STORAGE_KEY, JSON.stringify({ ts: Date.now(), state }));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, 400);
 });
 
 createRoot(document.getElementById('root')).render(

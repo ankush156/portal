@@ -55,13 +55,13 @@ export function HandPickPage() {
     queryKey: ['hierarchy'],
     queryFn: () => apiFetch('/api/hierarchy'),
     enabled: modalOpen,
-    staleTime: 300_000,
+    staleTime: 30 * 60_000,
   });
 
   const { data, isLoading } = useQuery({
     queryKey: ['hand-pick'],
     queryFn: () => apiFetch('/api/hand-pick'),
-    staleTime: 60_000,
+    staleTime: 5 * 60_000,
   });
 
   const allTests = data?.custom_tests || [];

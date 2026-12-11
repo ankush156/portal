@@ -59,7 +59,7 @@ def get_pyq_metadata(response: Response):
     """
     Returns available organisations, exam types, tiers, and years (cached 5 minutes).
     """
-    response.headers["Cache-Control"] = "public, max-age=300"
+    response.headers["Cache-Control"] = "public, max-age=1800"
 
     def _load():
         with get_db_connection() as conn:
@@ -101,7 +101,7 @@ def get_pyq_metadata(response: Response):
 
         return {"metadata": meta}
 
-    return get_or_set("pyq_meta:all", 300, _load)
+    return get_or_set("pyq_meta:all", 1800, _load)
 
 
 @router.get("/sections")
@@ -109,7 +109,7 @@ def get_pyq_sections(response: Response, exam_name: Optional[str] = None):
     """
     Returns the standard 4 sections with test and question counts (cached 5 minutes).
     """
-    response.headers["Cache-Control"] = "public, max-age=300"
+    response.headers["Cache-Control"] = "public, max-age=1800"
     cache_key = f"pyq_sections:{exam_name or ''}"
 
     def _load():
@@ -180,7 +180,7 @@ def get_pyq_sections(response: Response, exam_name: Optional[str] = None):
 
         return {"sections": sections}
 
-    return get_or_set(cache_key, 300, _load)
+    return get_or_set(cache_key, 1800, _load)
 
 
 @router.get("/tests")
