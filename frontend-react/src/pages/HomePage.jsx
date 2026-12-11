@@ -77,14 +77,15 @@ const StudyHeatmapCard = memo(function StudyHeatmapCard({
                           key={iso}
                           className={`day-cell ${selectedDate === iso ? 'selected' : ''}`}
                           data-level={lvl}
-                          onMouseEnter={(e) =>
+                          onMouseEnter={(e) => {
+                            const maxW = typeof window !== 'undefined' ? window.innerWidth : 1024;
                             setTooltip({
                               visible: true,
                               text: `${stat.questions_solved} solved • ${qCount} quiz${qCount === 1 ? '' : 'zes'} on ${formatDatePretty(iso)}`,
-                              x: e.clientX + 10,
-                              y: e.clientY - 30,
-                            })
-                          }
+                              x: Math.min(Math.max(8, e.clientX + 10), Math.max(8, maxW - 230)),
+                              y: Math.max(8, e.clientY - 34),
+                            });
+                          }}
                           onMouseLeave={() => setTooltip((t) => ({ ...t, visible: false }))}
                           onClick={() => onSelectDate(iso)}
                         />
@@ -290,7 +291,7 @@ export function HomePage() {
         <div className="topbar-actions">
           <button id="theme-toggle" className="theme-toggle-btn" type="button" onClick={toggleTheme}>
             <span>{isDark ? '☀️' : '🌙'}</span>
-            <span>{isDark ? 'Light Mode' : 'Dark Mode'}</span>
+            <span className="theme-mode-text">{isDark ? 'Light Mode' : 'Dark Mode'}</span>
           </button>
           <span className="topbar-icon">&#128276;</span>
           <AccountMenu />
@@ -770,7 +771,7 @@ export function HomePage() {
                     const accText = item.accuracy != null ? `${item.accuracy}% accuracy` : '';
                     return (
                       <div key={item.id} className="exam-row">
-                        <div>
+                        <div className="exam-main">
                           <div className="exam-title">{item.test_name}</div>
                           <div className="exam-meta">{[dt, accText].filter(Boolean).join(' • ')}</div>
                         </div>

@@ -73,6 +73,7 @@ html.dark .portal-account-wrap {
   top: calc(100% + 10px);
   right: 0;
   width: 320px;
+  max-width: calc(100vw - 24px);
   background: var(--acc-surface-2);
   border: 1px solid var(--acc-border-strong);
   border-radius: 22px;
