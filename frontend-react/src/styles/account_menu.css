@@ -10,6 +10,13 @@
   position: relative;
   display: inline-flex;
   align-items: center;
+  box-sizing: border-box;
+}
+
+.portal-account-wrap *,
+.portal-account-wrap *::before,
+.portal-account-wrap *::after {
+  box-sizing: border-box;
 }
 
 html.dark .portal-account-wrap {
@@ -23,7 +30,7 @@ html.dark .portal-account-wrap {
   --acc-shadow-lg: 0 18px 46px rgba(0, 0, 0, 0.65);
 }
 
-.portal-avatar-ring {
+.portal-account-wrap .portal-avatar-ring {
   width: 38px;
   height: 38px;
   border-radius: 50%;
@@ -37,11 +44,11 @@ html.dark .portal-account-wrap {
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.portal-avatar-ring:hover {
+.portal-account-wrap .portal-avatar-ring:hover {
   transform: scale(1.04);
 }
 
-.portal-avatar-inner {
+.portal-account-wrap .portal-avatar-inner {
   width: 100%;
   height: 100%;
   border-radius: 50%;
@@ -55,13 +62,13 @@ html.dark .portal-account-wrap {
   overflow: hidden;
 }
 
-.portal-avatar-inner img {
+.portal-account-wrap .portal-avatar-inner img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.portal-account-popover {
+.portal-account-wrap .portal-account-popover {
   position: absolute;
   top: calc(100% + 10px);
   right: 0;
@@ -76,13 +83,13 @@ html.dark .portal-account-wrap {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
-.portal-acc-close-row {
+.portal-account-wrap .portal-acc-close-row {
   display: flex;
   justify-content: flex-end;
   margin-bottom: 4px;
 }
 
-.portal-acc-close-btn {
+.portal-account-wrap .portal-acc-close-btn {
   width: 30px;
   height: 30px;
   border-radius: 50%;
@@ -96,12 +103,12 @@ html.dark .portal-account-wrap {
   font-size: 16px;
 }
 
-.portal-acc-close-btn:hover {
+.portal-account-wrap .portal-acc-close-btn:hover {
   background: var(--acc-surface-3);
   color: var(--acc-text);
 }
 
-.portal-acc-card {
+.portal-account-wrap .portal-acc-card {
   background: var(--acc-surface);
   border-radius: 16px;
   padding: 14px;
@@ -111,7 +118,7 @@ html.dark .portal-account-wrap {
   margin-bottom: 8px;
 }
 
-.portal-acc-av-lg {
+.portal-account-wrap .portal-acc-av-lg {
   width: 52px;
   height: 52px;
   border-radius: 50%;
@@ -121,7 +128,7 @@ html.dark .portal-account-wrap {
   flex-shrink: 0;
 }
 
-.portal-acc-av-in {
+.portal-account-wrap .portal-acc-av-in {
   width: 100%;
   height: 100%;
   border-radius: 50%;
@@ -135,13 +142,13 @@ html.dark .portal-account-wrap {
   overflow: hidden;
 }
 
-.portal-acc-av-in img {
+.portal-account-wrap .portal-acc-av-in img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.portal-acc-pencil {
+.portal-account-wrap .portal-acc-pencil {
   position: absolute;
   right: -2px;
   bottom: -2px;
@@ -158,7 +165,7 @@ html.dark .portal-account-wrap {
   cursor: pointer;
 }
 
-.portal-acc-menu-btn {
+.portal-account-wrap .portal-acc-menu-btn {
   width: 100%;
   display: flex;
   align-items: center;
@@ -175,10 +182,10 @@ html.dark .portal-account-wrap {
   text-align: left;
 }
 
-.portal-acc-menu-btn:last-child {
+.portal-account-wrap .portal-acc-menu-btn:last-child {
   margin-bottom: 0;
 }
 
-.portal-acc-menu-btn:hover {
+.portal-account-wrap .portal-acc-menu-btn:hover {
   background: var(--acc-surface-3);
 }

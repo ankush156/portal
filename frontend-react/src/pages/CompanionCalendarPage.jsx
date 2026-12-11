@@ -77,7 +77,7 @@ export function CompanionCalendarPage() {
 
   const [viewMode, setViewMode] = useState('week');
   const [leftCollapsed, setLeftCollapsed] = useState(false);
-  const [rightCollapsed, setRightCollapsed] = useState(false);
+  const [rightCollapsed, setRightCollapsed] = useState(true);
   const [activeRailTab, setActiveRailTab] = useState(null);
 
   const [viewMenuOpen, setViewMenuOpen] = useState(false);
@@ -810,7 +810,9 @@ export function CompanionCalendarPage() {
               onClick={() => setLeftCollapsed((c) => !c)}
               title="Toggle sidebar"
             >
-              &#9776;
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" />
+              </svg>
             </button>
 
             <button
@@ -825,8 +827,7 @@ export function CompanionCalendarPage() {
 
             <button
               type="button"
-              className="gcal-pill-btn"
-              style={{ padding: '6px 12px' }}
+              className="gcal-pill-btn gcal-plans-pill"
               onClick={() => navigate('/companion')}
               title="Back to Companion Plans Hub"
             >
@@ -837,11 +838,25 @@ export function CompanionCalendarPage() {
           <button type="button" className="gcal-pill-btn" onClick={jumpToToday}>
             Today
           </button>
-          <button type="button" className="gcal-icon-circle" onClick={() => navigateDate(-1)} title="Previous">
-            &#8249;
+          <button
+            type="button"
+            className="gcal-icon-circle gcal-chevron-btn"
+            onClick={() => navigateDate(-1)}
+            title="Previous"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+            </svg>
           </button>
-          <button type="button" className="gcal-icon-circle" onClick={() => navigateDate(1)} title="Next">
-            &#8250;
+          <button
+            type="button"
+            className="gcal-icon-circle gcal-chevron-btn"
+            onClick={() => navigateDate(1)}
+            title="Next"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+            </svg>
           </button>
           <span className="gcal-date-label">{headerTitle}</span>
           {activePlan && (
@@ -851,7 +866,7 @@ export function CompanionCalendarPage() {
           )}
         </div>
 
-        <div className="gcal-top-right">
+        <div className={`gcal-top-right${rightCollapsed ? ' rail-collapsed' : ''}`}>
           <button
             type="button"
             className="gcal-icon-circle"
@@ -861,20 +876,9 @@ export function CompanionCalendarPage() {
               setTimeout(() => peopleInputRef.current?.focus(), 50);
             }}
           >
-            &#128269;
-          </button>
-
-          <button
-            type="button"
-            className="gcal-icon-circle"
-            title="Color legend"
-            onClick={() =>
-              alert(
-                'Emerald = Study Mode\nAmber = Mock Test (can only be attempted during scheduled time window)\nDashed = Overlaid blocks from your other Companion plans'
-              )
-            }
-          >
-            &#63;
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+            </svg>
           </button>
 
           <button
@@ -883,7 +887,9 @@ export function CompanionCalendarPage() {
             title="Collaborators & Share settings"
             onClick={() => toggleRailDrawer('friends')}
           >
-            &#9881;
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z" />
+            </svg>
           </button>
 
           {/* Week v Dropdown */}
@@ -1130,7 +1136,7 @@ export function CompanionCalendarPage() {
         </aside>
 
         {/* Center Calendar Surface */}
-        <section className="gcal-center">
+        <section className={`gcal-center${rightCollapsed ? ' rail-collapsed' : ''}`}>
           <div ref={calBodyRef} className="gcal-cal-body">
             {viewMode === 'month' ? (
               <>
@@ -1178,7 +1184,7 @@ export function CompanionCalendarPage() {
             ) : (
               <>
                 <div className={`gcal-header-row ${viewMode}`}>
-                  <div className="gcal-gutter-head">Time</div>
+                  <div className="gcal-gutter-head">IST</div>
                   {visibleDays.map((d) => (
                     <div
                       key={d.iso}
@@ -1196,11 +1202,15 @@ export function CompanionCalendarPage() {
 
                 <div className={`gcal-grid-wrap ${viewMode}`}>
                   <div className="gcal-time-gutter">
-                    {Array.from({ length: 24 }, (_, h) => (
-                      <div key={h} className="gcal-time-label">
-                        {fmtMinute(h * 60)}
-                      </div>
-                    ))}
+                    {Array.from({ length: 24 }, (_, h) =>
+                      h === 0 ? (
+                        <div key={h} className="gcal-time-label" />
+                      ) : (
+                        <div key={h} className="gcal-time-label with-tick">
+                          <span>{fmtMinute(h * 60)}</span>
+                        </div>
+                      )
+                    )}
                     {hasTodayVisible && (
                       <div className="gcal-now-badge" style={{ top: nowTopPx }}>
                         {fmtShortNow(now)}
@@ -1622,11 +1632,12 @@ export function CompanionCalendarPage() {
           <div style={{ flex: 1 }} />
           <button
             type="button"
-            className="gcal-rail-btn"
-            title={rightCollapsed ? 'Show side panel' : 'Hide side panel'}
+            className="gcal-rail-btn gcal-rail-collapse-tab"
+            title={rightCollapsed ? undefined : 'Hide side panel'}
             onClick={toggleRightRail}
           >
-            {rightCollapsed ? '‹' : '›'}
+            <span>{rightCollapsed ? '‹' : '›'}</span>
+            {rightCollapsed && <span className="gcal-rail-collapse-tip">Show side panel</span>}
           </button>
         </aside>
       </div>

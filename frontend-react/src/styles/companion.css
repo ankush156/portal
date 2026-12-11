@@ -1,11 +1,11 @@
 .comp-theme-scope {
-  --c-bg: #f8fafc;
+  --c-bg: #f8fafd;
   --c-surface: #ffffff;
-  --c-surface-2: #f1f5f9;
+  --c-surface-2: #eef2f6;
   --c-surface-3: #e2e8f0;
   --c-border: #e2e8f0;
   --c-border-strong: #cbd5e1;
-  --c-border-grid: #e8edf3;
+  --c-border-grid: #dadce0;
   --c-text: #0f172a;
   --c-text-2: #334155;
   --c-muted: #64748b;
@@ -28,13 +28,13 @@
 }
 
 html.dark .comp-theme-scope {
-  --c-bg: #131314;
-  --c-surface: #1b1c1e;
+  --c-bg: #1b1b1c;
+  --c-surface: #131314;
   --c-surface-2: #242629;
-  --c-surface-3: #2d3035;
+  --c-surface-3: #2e3035;
   --c-border: #2c2e33;
   --c-border-strong: #3c4047;
-  --c-border-grid: rgba(255, 255, 255, 0.07);
+  --c-border-grid: rgba(255, 255, 255, 0.11);
   --c-text: #e8eaed;
   --c-text-2: #c4c7c5;
   --c-muted: #9aa0a6;
@@ -361,26 +361,25 @@ html.dark .comp-theme-scope {
 }
 
 .gcal-topbar {
-  height: 62px;
+  height: 64px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 16px;
   background: var(--c-bg);
-  border-bottom: 1px solid var(--c-border);
   gap: 12px;
 }
 
 .gcal-top-left {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   min-width: 0;
 }
 
 .gcal-brand-group {
-  width: 240px;
+  width: 232px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -390,12 +389,12 @@ html.dark .comp-theme-scope {
 
 .gcal-brand-group.compact {
   width: auto;
-  margin-right: 10px;
+  margin-right: 12px;
 }
 
 .gcal-icon-circle {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   border: none;
   background: transparent;
@@ -408,6 +407,12 @@ html.dark .comp-theme-scope {
   flex-shrink: 0;
 }
 
+.gcal-chevron-btn {
+  width: 32px;
+  height: 32px;
+  font-size: 20px;
+}
+
 .gcal-icon-circle:hover {
   background: var(--c-surface-2);
   color: var(--c-text);
@@ -417,13 +422,14 @@ html.dark .comp-theme-scope {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 12px;
+  height: 40px;
+  padding: 0 12px;
   border-radius: 10px;
   border: 1px solid var(--c-border);
   background: var(--c-surface);
   color: var(--c-text);
-  font-size: 14.5px;
-  font-weight: 700;
+  font-size: 16px;
+  font-weight: 500;
   cursor: pointer;
   flex-shrink: 0;
 }
@@ -448,15 +454,24 @@ html.dark .comp-theme-scope {
 .gcal-pill-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  padding: 7px 14px;
+  height: 40px;
+  padding: 0 22px;
   border-radius: 999px;
   border: 1px solid var(--c-border-strong);
   background: transparent;
   color: var(--c-text);
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.1px;
   cursor: pointer;
+}
+
+.gcal-plans-pill {
+  height: 36px;
+  padding: 0 14px;
+  font-size: 13.5px;
 }
 
 .gcal-pill-btn:hover {
@@ -464,10 +479,11 @@ html.dark .comp-theme-scope {
 }
 
 .gcal-date-label {
-  font-size: 18px;
-  font-weight: 500;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
   color: var(--c-text);
-  margin-left: 6px;
+  margin-left: 8px;
   white-space: nowrap;
 }
 
@@ -488,26 +504,33 @@ html.dark .comp-theme-scope {
 .gcal-top-right {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   position: relative;
+  margin-right: 40px;
+  transition: margin-right 0.2s ease;
+}
+
+.gcal-top-right.rail-collapsed {
+  margin-right: 0;
 }
 
 .gcal-view-dropdown-wrap {
   position: relative;
-  margin: 0 4px;
+  margin: 0 0 0 8px;
 }
 
 .gcal-view-pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 7px 14px;
+  height: 40px;
+  padding: 0 16px;
   border-radius: 999px;
   border: 1px solid var(--c-border-strong);
-  background: var(--c-surface);
+  background: transparent;
   color: var(--c-text);
-  font-size: 13.5px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 500;
   cursor: pointer;
 }
 
@@ -559,6 +582,7 @@ html.dark .comp-theme-scope {
   display: flex;
   min-height: 0;
   overflow: hidden;
+  position: relative;
 }
 
 .gcal-left {
@@ -589,13 +613,14 @@ html.dark .comp-theme-scope {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  padding: 13px 20px;
+  height: 54px;
+  padding: 0 20px;
   border-radius: 16px;
   border: 1px solid var(--c-border-strong);
   background: var(--c-surface-2);
   color: var(--c-text);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
   box-shadow: var(--c-shadow);
 }
@@ -619,14 +644,14 @@ html.dark .comp-theme-scope {
 }
 
 .gcal-mini-title {
-  font-size: 13.5px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 500;
   color: var(--c-text);
 }
 
 .gcal-mini-nav {
-  width: 26px;
-  height: 26px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   border: none;
   background: transparent;
@@ -647,19 +672,21 @@ html.dark .comp-theme-scope {
 }
 
 .gcal-mini-dow {
-  font-size: 10.5px;
-  font-weight: 600;
+  font-size: 10px;
+  font-weight: 500;
   color: var(--c-muted);
   padding: 4px 0;
 }
 
 .gcal-mini-day {
-  height: 28px;
+  width: 26px;
+  height: 26px;
+  margin: 0 auto;
   border-radius: 50%;
   border: none;
   background: transparent;
   color: var(--c-text);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 500;
   cursor: pointer;
   display: flex;
@@ -692,8 +719,9 @@ html.dark .comp-theme-scope {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 9px 12px;
-  border-radius: 10px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 8px;
   background: var(--c-surface-2);
   border: 1px solid var(--c-border);
 }
@@ -722,8 +750,8 @@ html.dark .comp-theme-scope {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 500;
   color: var(--c-text);
   padding: 4px 2px;
 }
@@ -756,11 +784,20 @@ html.dark .comp-theme-scope {
   min-width: 0;
   margin: 0 0 10px 0;
   background: var(--c-surface);
-  border-radius: 20px;
-  border: 1px solid var(--c-border);
+  border-radius: 24px;
+  border: none;
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  transition: margin-right 0.2s ease, margin-left 0.2s ease;
+}
+
+.gcal-left.collapsed + .gcal-center {
+  margin-left: 16px;
+}
+
+.gcal-center.rail-collapsed {
+  margin-right: 16px;
 }
 
 .gcal-cal-body {
@@ -779,7 +816,7 @@ html.dark .comp-theme-scope {
 
 .gcal-cal-body::-webkit-scrollbar-track {
   background: transparent;
-  margin: 12px 0;
+  margin: 84px 0 12px;
 }
 
 .gcal-cal-body::-webkit-scrollbar-thumb {
@@ -798,7 +835,7 @@ html.dark .comp-theme-scope {
 .gcal-header-row {
   display: grid;
   background: var(--c-surface);
-  border-bottom: 1px solid var(--c-border);
+  border-bottom: 1px solid var(--c-border-grid);
   position: sticky;
   top: 0;
   z-index: 6;
@@ -813,20 +850,46 @@ html.dark .comp-theme-scope {
 }
 
 .gcal-gutter-head {
-  border-right: 1px solid var(--c-border);
-  padding: 10px 6px;
-  font-size: 10.5px;
+  position: relative;
+  padding: 8px 12px 6px 8px;
+  font-size: 10px;
+  font-weight: 400;
   color: var(--c-muted);
+  text-align: right;
   display: flex;
   align-items: flex-end;
-  justify-content: center;
+  justify-content: flex-end;
+}
+
+.gcal-gutter-head::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 1px;
+  height: 20px;
+  background: var(--c-border-grid);
 }
 
 .gcal-day-head {
-  padding: 10px 6px;
+  position: relative;
+  padding: 10px 4px 10px;
   text-align: center;
-  border-right: 1px solid var(--c-border-grid);
   cursor: pointer;
+}
+
+.gcal-day-head::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 1px;
+  height: 20px;
+  background: var(--c-border-grid);
+}
+
+.gcal-day-head:last-child::after {
+  display: none;
 }
 
 .gcal-day-head:hover {
@@ -835,7 +898,8 @@ html.dark .comp-theme-scope {
 
 .gcal-day-head .dow {
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 500;
+  letter-spacing: 0.6px;
   color: var(--c-muted);
   text-transform: uppercase;
 }
@@ -844,11 +908,12 @@ html.dark .comp-theme-scope {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1;
   margin-top: 2px;
 }
 
@@ -857,8 +922,9 @@ html.dark .comp-theme-scope {
 }
 
 .gcal-day-head.today .dom {
-  background: #8ab4f8;
-  color: #0f172a;
+  background: #a8c7fa;
+  color: #062e6f;
+  font-weight: 400;
 }
 
 .gcal-grid-wrap {
@@ -877,21 +943,35 @@ html.dark .comp-theme-scope {
 
 .gcal-time-gutter {
   background: var(--c-surface);
-  border-right: 1px solid var(--c-border);
+  border-right: 1px solid var(--c-border-grid);
   position: relative;
 }
 
 .gcal-time-label {
+  position: relative;
   height: 52px;
-  padding: 0 8px;
-  text-align: right;
-  font-size: 10.5px;
+  padding-right: 12px;
+  font-size: 10px;
+  font-weight: 400;
   color: var(--c-muted);
-  transform: translateY(-7px);
 }
 
-.gcal-time-label:first-child {
-  transform: translateY(2px);
+.gcal-time-label span {
+  position: absolute;
+  right: 12px;
+  top: 0;
+  transform: translateY(-50%);
+  white-space: nowrap;
+}
+
+.gcal-time-label.with-tick::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 8px;
+  height: 1px;
+  background: var(--c-border-grid);
 }
 
 .gcal-day-col {
@@ -899,6 +979,10 @@ html.dark .comp-theme-scope {
   border-right: 1px solid var(--c-border-grid);
   min-width: 105px;
   user-select: none;
+}
+
+.gcal-day-col:last-child {
+  border-right: none;
 }
 
 .gcal-day-col.today-col {
@@ -909,6 +993,10 @@ html.dark .comp-theme-scope {
   height: 52px;
   border-bottom: 1px solid var(--c-border-grid);
   cursor: crosshair;
+}
+
+.gcal-hour-slot:last-child {
+  border-bottom: none;
 }
 
 .gcal-hour-slot:hover {
@@ -1243,14 +1331,17 @@ html.dark .comp-theme-scope {
   width: 0;
   overflow: hidden;
   background: var(--c-surface);
-  border-left: 1px solid var(--c-border);
-  transition: width 0.2s ease;
+  border-radius: 24px;
+  margin: 0;
+  border: none;
+  transition: width 0.2s ease, margin 0.2s ease;
   display: flex;
   flex-direction: column;
 }
 
 .gcal-rail-drawer.open {
   width: 295px;
+  margin: 0 0 10px 10px;
 }
 
 .gcal-rail-drawer-inner {
@@ -1272,7 +1363,7 @@ html.dark .comp-theme-scope {
 }
 
 .gcal-right-rail {
-  width: 54px;
+  width: 56px;
   flex-shrink: 0;
   background: var(--c-bg);
   display: flex;
@@ -1280,12 +1371,14 @@ html.dark .comp-theme-scope {
   align-items: center;
   padding: 12px 0;
   gap: 12px;
-  border-left: 1px solid var(--c-border);
+  position: relative;
   transition: width 0.2s ease;
 }
 
 .gcal-right-rail.collapsed {
-  width: 32px;
+  width: 0;
+  padding: 0;
+  overflow: visible;
 }
 
 .gcal-right-rail.collapsed .gcal-rail-tool,
@@ -1305,6 +1398,7 @@ html.dark .comp-theme-scope {
   display: flex;
   align-items: center;
   justify-content: center;
+  position: relative;
 }
 
 .gcal-rail-btn:hover {
@@ -1314,6 +1408,52 @@ html.dark .comp-theme-scope {
 .gcal-rail-btn.active {
   background: var(--c-surface-3);
   color: var(--c-accent-text);
+}
+
+/* Collapsed bottom-right peeking pill tab + hover reveal + "Show side panel" tooltip */
+.gcal-right-rail.collapsed .gcal-rail-collapse-tab {
+  position: fixed;
+  right: 0;
+  bottom: 14px;
+  width: 46px;
+  height: 44px;
+  border-radius: 999px 0 0 999px;
+  background: var(--c-surface-2);
+  border: 1px solid var(--c-border-strong);
+  border-right: none;
+  color: var(--c-text);
+  font-size: 20px;
+  padding-right: 6px;
+  box-shadow: -2px 2px 10px rgba(0, 0, 0, 0.28);
+  transform: translateX(16px);
+  transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1), background 0.15s ease;
+  z-index: 50;
+}
+
+.gcal-right-rail.collapsed .gcal-rail-collapse-tab:hover {
+  transform: translateX(0);
+  background: var(--c-surface-3);
+}
+
+.gcal-rail-collapse-tip {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 10px);
+  right: 10px;
+  background: var(--c-surface-3);
+  color: var(--c-text);
+  border: 1px solid var(--c-border-strong);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 8px;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: var(--c-shadow-lg);
+}
+
+.gcal-right-rail.collapsed .gcal-rail-collapse-tab:hover .gcal-rail-collapse-tip {
+  display: block;
 }
 
 .gcal-rail-divider {
