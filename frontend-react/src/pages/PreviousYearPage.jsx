@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { apiFetch } from '../lib/api';
 import '../styles/previous_year.css';
@@ -195,17 +196,17 @@ export function PreviousYearPage() {
                     <div className="pyq-row-actions">
                       {isDone ? (
                         <>
-                          <a href={`/analysis/${test.attempt_id}`} className="btn-secondary">
+                          <Link to={`/analysis/${test.attempt_id}`} className="btn-secondary">
                             Analysis
-                          </a>
-                          <a href={testUrl} className="btn-primary">
+                          </Link>
+                          <Link to={testUrl} className="btn-primary">
                             Retake
-                          </a>
+                          </Link>
                         </>
                       ) : (
-                        <a href={testUrl} className="btn-primary">
+                        <Link to={testUrl} className="btn-primary">
                           {isProg ? 'Resume' : 'Start Test'}
-                        </a>
+                        </Link>
                       )}
                     </div>
                   </div>

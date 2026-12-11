@@ -1,0 +1,1438 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { useQueryClient } from '@tanstack/react-query';
+import { apiFetch } from '../lib/api';
+import { useTheme } from '../context/ThemeContext';
+import {
+  RichHtmlContent,
+  RichOptionLabel,
+  buildExplanationHtml,
+  buildQuestionHtml,
+  getQuestionOptions,
+} from '../components/RichQuestionRenderer';
+import {
+  AddToHandPickModal,
+  ReportQuestionModal,
+  SubmitSummaryModal,
+} from '../components/TestModals';
+import '../styles/test_runner.css';
+
+function formatHMS(totalSeconds) {
+  const sec = Math.max(0, Number(totalSeconds) || 0);
+  const h = String(Math.floor(sec / 3600)).padStart(2, '0');
+  const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+  const s = String(sec % 60).padStart(2, '0');
+  return `${h}:${m}:${s}`;
+}
+
+function checkCorrectness(q, ans) {
+  if (ans === null || ans === undefined) return false;
+  if (Array.isArray(ans)) return JSON.stringify(ans) === q.correctAnswer;
+  return ans === q.correctAnswer;
+}
+
+export default function TestRunnerPage() {
+  const { testId } = useParams();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const { theme, toggleTheme } = useTheme();
+
+  const searchParams = useMemo(() => new URLSearchParams(location.search), [location.search]);
+  const modeParam = searchParams.get('mode');
+  const attemptParam = searchParams.get('attemptId');
+  const sectionParam = searchParams.get('section');
+  const isPracticeRevision = searchParams.get('practice') === 'true';
+  const targetQId = searchParams.get('qId');
+  const targetQNum = searchParams.get('q');
+
+  const isAnalysisRoute = modeParam === 'analysis' && Boolean(attemptParam);
+
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
+  const [testTitle, setTestTitle] = useState('Test');
+  const [isMockTest, setIsMockTest] = useState(true);
+
+  const [questions, setQuestions] = useState([]);
+  const [userAnswers, setUserAnswers] = useState([]);
+  const [reattemptAnswers, setReattemptAnswers] = useState([]);
+  const [reviewStatus, setReviewStatus] = useState([]);
+  const [everMarked, setEverMarked] = useState([]);
+  const [isWatchOut, setIsWatchOut] = useState([]);
+  const [bookmarkStatus, setBookmarkStatus] = useState([]);
+  const [visitedStatus, setVisitedStatus] = useState([]);
+  const [questionTimeSpent, setQuestionTimeSpent] = useState([]);
+
+  const [currentIdx, setCurrentIdx] = useState(0);
+  const [currentLang, setCurrentLang] = useState('en');
+  const [activeSectionName, setActiveSectionName] = useState(null);
+  const [mode, setMode] = useState('test'); // 'quiz' | 'test'
+  const [activeMode, setActiveMode] = useState(isAnalysisRoute ? 'analysis' : 'normal');
+  const [submitted, setSubmitted] = useState(isAnalysisRoute);
+  const [fallbackReview, setFallbackReview] = useState(false);
+  const [reviewFilter, setReviewFilter] = useState('all');
+  const [isReattemptActive, setIsReattemptActive] = useState(false);
+  const [attemptId, setAttemptId] = useState(attemptParam || null);
+  const [startedAt, setStartedAt] = useState(() => new Date().toISOString());
+
+  const [totalTimerSeconds, setTotalTimerSeconds] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  // Modals & Popovers
+  const [submitStats, setSubmitStats] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [generatingMore, setGeneratingMore] = useState(false);
+  const [reportQId, setReportQId] = useState(null);
+  const [handPickQId, setHandPickQId] = useState(null);
+
+  // Rating Popover
+  const [ratingOpen, setRatingOpen] = useState(false);
+  const [ratingVal, setRatingVal] = useState(15);
+  const [savingRating, setSavingRating] = useState(false);
+  const ratingPanelRef = useRef(null);
+  const rateBtnRef = useRef(null);
+
+  // Notes Editor
+  const [noteEditMode, setNoteEditMode] = useState(false);
+  const [noteForceShowCard, setNoteForceShowCard] = useState(false);
+  const [noteDraft, setNoteDraft] = useState('');
+  const [savingNote, setSavingNote] = useState(false);
+
+  const currentIdxRef = useRef(currentIdx);
+  currentIdxRef.current = currentIdx;
+
+  // Load test (and attempt if analysis mode)
+  useEffect(() => {
+    let cancelled = false;
+    async function load() {
+      if (!testId) {
+        setLoadError('Invalid test URL.');
+        setLoading(false);
+        return;
+      }
+      setLoading(true);
+      setLoadError('');
+      setFallbackReview(false);
+      setIsReattemptActive(false);
+      setReviewFilter('all');
+      setTotalTimerSeconds(0);
+      setIsPaused(false);
+      setCurrentLang('en');
+
+      try {
+        const fetchUrl =
+          `/api/tests/${encodeURIComponent(testId)}` +
+          (sectionParam ? `?section=${encodeURIComponent(sectionParam)}` : '');
+        const testData = await apiFetch(fetchUrl);
+        if (cancelled) return;
+
+        setIsMockTest(Boolean(testData.isMockTest));
+        let loadedQuestions = Array.isArray(testData.questions) ? testData.questions : [];
+        if (loadedQuestions.length === 0) {
+          setLoadError('This test has no questions.');
+          setLoading(false);
+          return;
+        }
+
+        let attemptData = null;
+        if (isAnalysisRoute && attemptParam) {
+          attemptData = await apiFetch(`/api/attempts/${encodeURIComponent(attemptParam)}`);
+          if (cancelled) return;
+
+          if (attemptData.sectionName) {
+            const secQs = loadedQuestions.filter((q) => q.sectionName === attemptData.sectionName);
+            if (secQs.length > 0) loadedQuestions = secQs;
+          } else if (
+            Array.isArray(attemptData.answers) &&
+            attemptData.answers.length > 0 &&
+            attemptData.answers.length < loadedQuestions.length
+          ) {
+            const ansQIds = new Set(attemptData.answers.map((a) => a.questionId));
+            const matchingQs = loadedQuestions.filter((q) => ansQIds.has(q.questionId));
+            if (matchingQs.length === attemptData.answers.length) {
+              loadedQuestions = matchingQs;
+            }
+          }
+        }
+
+        const len = loadedQuestions.length;
+        const initUserAnswers = new Array(len).fill(null);
+        const initReattempt = new Array(len).fill(null);
+        const initReview = new Array(len).fill(false);
+        const initEverMarked = new Array(len).fill(false);
+        const initWatchOut = new Array(len).fill(false);
+        const initBookmarks = new Array(len).fill(false);
+        const initVisited = new Array(len).fill(false);
+        const initTimeSpent = new Array(len).fill(0);
+
+        if (attemptData && Array.isArray(attemptData.answers)) {
+          const qIdxMap = {};
+          loadedQuestions.forEach((q, idx) => {
+            qIdxMap[q.questionId] = idx;
+          });
+          attemptData.answers.forEach((ans) => {
+            const idx = qIdxMap[ans.questionId];
+            if (idx === undefined) return;
+            initUserAnswers[idx] = ans.selectedAnswer ?? null;
+            initEverMarked[idx] = Boolean(ans.wasMarkedReview);
+            initWatchOut[idx] = Boolean(ans.isWatchOut);
+            initTimeSpent[idx] = Number(ans.timeSpentSeconds) || 0;
+          });
+        }
+
+        // Fetch existing bookmarks
+        try {
+          const bmRes = await apiFetch('/api/bookmarks?user_id=1');
+          if (!cancelled && Array.isArray(bmRes?.bookmarks)) {
+            const bmIds = new Set(bmRes.bookmarks.map((b) => b.questionId));
+            loadedQuestions.forEach((q, idx) => {
+              initBookmarks[idx] = bmIds.has(q.questionId);
+            });
+          }
+        } catch {
+          // non-fatal
+        }
+
+        // Compute initial index supporting both qId and 1-based q
+        let startIdx = 0;
+        if (targetQId) {
+          const found = loadedQuestions.findIndex((q) => String(q.questionId) === String(targetQId));
+          if (found !== -1) startIdx = found;
+        } else if (targetQNum) {
+          const parsed = parseInt(targetQNum, 10);
+          if (Number.isFinite(parsed) && parsed >= 1 && parsed <= len) {
+            startIdx = parsed - 1;
+          }
+        }
+
+        if (!isAnalysisRoute) {
+          initVisited[startIdx] = true;
+        }
+
+        // Compute title & section state
+        let title = testData.testName || 'Practice Test';
+        if (isAnalysisRoute && attemptData) {
+          const secName =
+            attemptData.sectionName ||
+            (loadedQuestions.length > 0 &&
+            loadedQuestions[0].sectionName &&
+            loadedQuestions.every((q) => q.sectionName === loadedQuestions[0].sectionName)
+              ? loadedQuestions[0].sectionName
+              : null);
+          if (secName && !title.includes(secName)) {
+            title += ` [${secName}]`;
+          }
+        }
+
+        const uniqueSecs = [];
+        loadedQuestions.forEach((q) => {
+          const s = q.sectionName || 'Default Section';
+          if (!uniqueSecs.includes(s)) uniqueSecs.push(s);
+        });
+        const initialSection =
+          uniqueSecs.length > 1 ? loadedQuestions[startIdx]?.sectionName || uniqueSecs[0] : null;
+
+        setQuestions(loadedQuestions);
+        setUserAnswers(initUserAnswers);
+        setReattemptAnswers(initReattempt);
+        setReviewStatus(initReview);
+        setEverMarked(initEverMarked);
+        setIsWatchOut(initWatchOut);
+        setBookmarkStatus(initBookmarks);
+        setVisitedStatus(initVisited);
+        setQuestionTimeSpent(initTimeSpent);
+        setCurrentIdx(startIdx);
+        setActiveSectionName(initialSection);
+        setTestTitle(title);
+        document.title = `Test Portal - ${title}`;
+
+        if (isAnalysisRoute) {
+          setActiveMode('analysis');
+          setSubmitted(true);
+          setAttemptId(attemptParam);
+        } else {
+          setActiveMode('normal');
+          setSubmitted(false);
+          setAttemptId(null);
+          setStartedAt(new Date().toISOString());
+          if (testData.nextAttemptNo) {
+            const nextParams = new URLSearchParams(location.search);
+            nextParams.set('attemptNo', String(testData.nextAttemptNo));
+            navigate(`${location.pathname}?${nextParams.toString()}`, { replace: true });
+          }
+        }
+      } catch (err) {
+        if (!cancelled) {
+          setLoadError(err?.message || 'Could not load this test.');
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    }
+    load();
+    return () => {
+      cancelled = true;
+    };
+    // Intentionally keyed on route & primary query flags so replaceState for attemptNo doesn't re-fetch
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [testId, modeParam, attemptParam, sectionParam]);
+
+  // Stopwatch timers (only in normal mode when active, not submitted, not paused)
+  useEffect(() => {
+    if (loading || loadError || activeMode === 'analysis' || submitted || isPaused || !questions.length) {
+      return undefined;
+    }
+    const timer = setInterval(() => {
+      setTotalTimerSeconds((prev) => prev + 1);
+      setQuestionTimeSpent((prev) => {
+        const idx = currentIdxRef.current;
+        if (idx < 0 || idx >= prev.length) return prev;
+        const copy = [...prev];
+        copy[idx] = (copy[idx] || 0) + 1;
+        return copy;
+      });
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [loading, loadError, activeMode, submitted, isPaused, questions.length]);
+
+  // Close rating popover on outside click & reset per-question UI when currentIdx changes
+  useEffect(() => {
+    setRatingOpen(false);
+    setNoteEditMode(false);
+    setNoteForceShowCard(false);
+  }, [currentIdx]);
+
+  useEffect(() => {
+    if (!ratingOpen) return undefined;
+    function handleOutsideClick(e) {
+      if (
+        ratingPanelRef.current &&
+        !ratingPanelRef.current.contains(e.target) &&
+        rateBtnRef.current &&
+        !rateBtnRef.current.contains(e.target)
+      ) {
+        setRatingOpen(false);
+      }
+    }
+    document.addEventListener('click', handleOutsideClick);
+    return () => document.removeEventListener('click', handleOutsideClick);
+  }, [ratingOpen]);
+
+  // Section mapping
+  const { sectionNames, sectionMap } = useMemo(() => {
+    const map = {};
+    questions.forEach((q, idx) => {
+      const sec = q.sectionName || 'Default Section';
+      if (!map[sec]) map[sec] = [];
+      map[sec].push(idx);
+    });
+    return { sectionNames: Object.keys(map), sectionMap: map };
+  }, [questions]);
+
+  const currentQuestion = questions[currentIdx] || null;
+
+  const questionHtml = useMemo(
+    () => buildQuestionHtml(currentQuestion, currentLang),
+    [currentQuestion, currentLang]
+  );
+  const currentOptions = useMemo(
+    () => getQuestionOptions(currentQuestion, currentLang),
+    [currentQuestion, currentLang]
+  );
+  const explanationHtml = useMemo(
+    () => buildExplanationHtml(currentQuestion),
+    [currentQuestion]
+  );
+
+  const effectiveAnswer =
+    activeMode === 'analysis' && isReattemptActive
+      ? reattemptAnswers[currentIdx] ?? null
+      : userAnswers[currentIdx] ?? null;
+
+  const showFeedback =
+    (activeMode === 'normal' && (submitted || (mode === 'quiz' && effectiveAnswer !== null))) ||
+    (activeMode === 'analysis' && (!isReattemptActive || effectiveAnswer !== null));
+
+  const hasExplanation = Boolean(
+    currentQuestion &&
+      (Array.isArray(currentQuestion.explanationJson)
+        ? currentQuestion.explanationJson.length > 0
+        : Boolean(currentQuestion.explanation))
+  );
+
+  function markVisitedAndGo(idx) {
+    if (!submitted && activeMode !== 'analysis') {
+      setVisitedStatus((prev) => {
+        if (prev[idx]) return prev;
+        const next = [...prev];
+        next[idx] = true;
+        return next;
+      });
+    }
+    const targetSec = questions[idx]?.sectionName || 'Default Section';
+    if (sectionNames.length > 1 && targetSec && targetSec !== activeSectionName) {
+      setActiveSectionName(targetSec);
+    }
+    setCurrentIdx(idx);
+  }
+
+  function switchSection(secName) {
+    setActiveSectionName(secName);
+    const list = sectionMap[secName];
+    if (list && list.length > 0) {
+      markVisitedAndGo(list[0]);
+    }
+  }
+
+  function matchesFilter(idx, filter) {
+    const ans = userAnswers[idx];
+    const isAttempted = ans !== null && ans !== undefined;
+    const isCorrect = isAttempted && ans === questions[idx]?.correctAnswer;
+    if (filter === 'correct') return isCorrect;
+    if (filter === 'incorrect') return isAttempted && !isCorrect;
+    if (filter === 'unattempted') return !isAttempted;
+    if (filter === 'watchout') return Boolean(isWatchOut[idx]);
+    return true;
+  }
+
+  function navigateQuestion(step) {
+    if (reviewFilter !== 'all') {
+      let nextIdx = currentIdx + step;
+      while (nextIdx >= 0 && nextIdx < questions.length) {
+        if (matchesFilter(nextIdx, reviewFilter)) {
+          markVisitedAndGo(nextIdx);
+          return;
+        }
+        nextIdx += step;
+      }
+      return;
+    }
+    const clamped = Math.max(0, Math.min(questions.length - 1, currentIdx + step));
+    markVisitedAndGo(clamped);
+  }
+
+  function handleSelectReviewFilter(filter) {
+    setReviewFilter(filter);
+    for (let i = 0; i < questions.length; i += 1) {
+      if (matchesFilter(i, filter)) {
+        markVisitedAndGo(i);
+        return;
+      }
+    }
+  }
+
+  function selectAnswer(key) {
+    if (activeMode === 'analysis') {
+      if (!isReattemptActive) return;
+      if (reattemptAnswers[currentIdx] !== null) return;
+      setReattemptAnswers((prev) => {
+        const next = [...prev];
+        next[currentIdx] = key;
+        return next;
+      });
+    } else {
+      if (submitted) return;
+      setUserAnswers((prev) => {
+        const next = [...prev];
+        next[currentIdx] = key;
+        return next;
+      });
+    }
+  }
+
+  function handleClearOption() {
+    if (activeMode === 'analysis') {
+      if (!isReattemptActive) return;
+      setReattemptAnswers((prev) => {
+        const next = [...prev];
+        next[currentIdx] = null;
+        return next;
+      });
+    } else {
+      if (submitted) return;
+      setUserAnswers((prev) => {
+        const next = [...prev];
+        next[currentIdx] = null;
+        return next;
+      });
+    }
+  }
+
+  function toggleReview() {
+    if (submitted || activeMode === 'analysis') return;
+    setReviewStatus((prev) => {
+      const next = [...prev];
+      const nextVal = !next[currentIdx];
+      next[currentIdx] = nextVal;
+      if (nextVal) {
+        setEverMarked((em) => {
+          const emCopy = [...em];
+          emCopy[currentIdx] = true;
+          return emCopy;
+        });
+      }
+      return next;
+    });
+  }
+
+  async function toggleWatchOut() {
+    const nextVal = !isWatchOut[currentIdx];
+    setIsWatchOut((prev) => {
+      const next = [...prev];
+      next[currentIdx] = nextVal;
+      return next;
+    });
+
+    if (attemptId !== null && currentQuestion) {
+      try {
+        await apiFetch(
+          `/api/attempts/${encodeURIComponent(attemptId)}/answers/${encodeURIComponent(currentQuestion.questionId)}/watch-out`,
+          {
+            method: 'PATCH',
+            body: JSON.stringify({ isWatchOut: nextVal }),
+          }
+        );
+      } catch (err) {
+        console.error('Watch-out PATCH error:', err);
+      }
+    }
+  }
+
+  async function toggleBookmark() {
+    if (!currentQuestion) return;
+    try {
+      const data = await apiFetch('/api/bookmarks/toggle', {
+        method: 'POST',
+        body: JSON.stringify({
+          questionId: currentQuestion.questionId,
+          userId: 1,
+          testId,
+        }),
+      });
+      setBookmarkStatus((prev) => {
+        const next = [...prev];
+        next[currentIdx] = Boolean(data.bookmarked);
+        return next;
+      });
+      queryClient.invalidateQueries({ queryKey: ['bookmarks'] });
+      queryClient.invalidateQueries({ queryKey: ['dashboard-stats'] });
+    } catch (err) {
+      console.error('Bookmark toggle error:', err);
+    }
+  }
+
+  async function handleSaveNote() {
+    const text = noteDraft.trim();
+    if (!text || !currentQuestion) return;
+    setSavingNote(true);
+    try {
+      await apiFetch(`/api/questions/${encodeURIComponent(currentQuestion.questionId)}/notes`, {
+        method: 'PUT',
+        body: JSON.stringify({ userAddedExplanation: text }),
+      });
+      const nowIso = new Date().toISOString();
+      setQuestions((prev) =>
+        prev.map((q, idx) =>
+          idx === currentIdx
+            ? { ...q, userAddedExplanation: text, userAddedExplanationUpdatedAt: nowIso }
+            : q
+        )
+      );
+      setNoteEditMode(false);
+      setNoteForceShowCard(false);
+    } catch (err) {
+      console.error('Failed to save note:', err);
+      window.alert('Failed to save note. Please try again.');
+    } finally {
+      setSavingNote(false);
+    }
+  }
+
+  async function handleDeleteNote() {
+    if (!currentQuestion || !window.confirm('Are you sure you want to delete this note?')) return;
+    try {
+      await apiFetch(`/api/questions/${encodeURIComponent(currentQuestion.questionId)}/notes`, {
+        method: 'PUT',
+        body: JSON.stringify({ userAddedExplanation: null }),
+      });
+      setQuestions((prev) =>
+        prev.map((q, idx) =>
+          idx === currentIdx
+            ? { ...q, userAddedExplanation: null, userAddedExplanationUpdatedAt: null }
+            : q
+        )
+      );
+      setNoteEditMode(false);
+      setNoteForceShowCard(false);
+    } catch (err) {
+      console.error('Failed to delete note:', err);
+    }
+  }
+
+  async function handleSaveRating() {
+    if (!currentQuestion) return;
+    setSavingRating(true);
+    try {
+      await apiFetch(`/api/questions/${encodeURIComponent(currentQuestion.questionId)}/rating`, {
+        method: 'PUT',
+        body: JSON.stringify({ userGivenRating: Number(ratingVal) }),
+      });
+      const nowIso = new Date().toISOString();
+      setQuestions((prev) =>
+        prev.map((q, idx) =>
+          idx === currentIdx
+            ? { ...q, userGivenRating: Number(ratingVal), userGivenRatingUpdatedAt: nowIso }
+            : q
+        )
+      );
+      setRatingOpen(false);
+    } catch (err) {
+      console.error('Failed to save rating:', err);
+    } finally {
+      setSavingRating(false);
+    }
+  }
+
+  function handleToggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.().catch((err) => {
+        console.error('Fullscreen error:', err);
+      });
+    } else {
+      document.exitFullscreen?.();
+    }
+  }
+
+  function handleReattemptToggle(checked) {
+    setIsReattemptActive(checked);
+    if (checked) {
+      setReattemptAnswers((prev) => {
+        const next = [...prev];
+        next[currentIdx] = null;
+        return next;
+      });
+    }
+  }
+
+  function openConfirmSubmit() {
+    const total = questions.length;
+    let answered = 0;
+    let notAnswered = 0;
+    let notVisited = 0;
+    let markedReview = 0;
+    let markedAnswered = 0;
+
+    for (let i = 0; i < total; i += 1) {
+      const ans = userAnswers[i];
+      const rev = reviewStatus[i];
+      const vis = visitedStatus[i];
+      if (ans !== null && rev) markedAnswered += 1;
+      else if (ans !== null && !rev) answered += 1;
+      else if (ans === null && rev) markedReview += 1;
+      else if (ans === null && !rev && vis) notAnswered += 1;
+      else if (ans === null && !rev && !vis) notVisited += 1;
+    }
+
+    setSubmitStats({
+      total,
+      answered,
+      notAnswered,
+      notVisited,
+      markedReview,
+      markedAnswered,
+      timeRemaining: formatHMS(totalTimerSeconds),
+    });
+  }
+
+  async function confirmAndSubmitTest() {
+    setSubmitting(true);
+    setSubmitted(true);
+    setSubmitStats(null);
+
+    if (isPracticeRevision) {
+      setFallbackReview(true);
+      setReviewFilter('all');
+      setCurrentIdx(0);
+      setSubmitting(false);
+      return;
+    }
+
+    const answersPayload = questions.map((q, i) => {
+      let ans = userAnswers[i];
+      if (Array.isArray(ans)) ans = JSON.stringify(ans);
+      return {
+        questionId: q.questionId,
+        selectedAnswer: ans,
+        isCorrect: checkCorrectness(q, userAnswers[i]),
+        wasMarkedReview: everMarked[i],
+        isWatchOut: isWatchOut[i],
+        timeSpentSeconds: questionTimeSpent[i],
+      };
+    });
+
+    const currentSec =
+      sectionParam || (sectionNames.length === 1 && sectionNames[0] !== 'Default Section' ? sectionNames[0] : null);
+
+    try {
+      const data = await apiFetch('/api/attempts', {
+        method: 'POST',
+        body: JSON.stringify({
+          testId,
+          userId: 1,
+          startedAt,
+          timeTaken: totalTimerSeconds,
+          section: currentSec,
+          answers: answersPayload,
+        }),
+      });
+      const savedAttemptId = data?.attemptId;
+      if (savedAttemptId) {
+        queryClient.invalidateQueries({ queryKey: ['dashboard-stats'] });
+        queryClient.invalidateQueries({ queryKey: ['dashboard-insights'] });
+        queryClient.invalidateQueries({ queryKey: ['dashboard-recent'] });
+        queryClient.invalidateQueries({ queryKey: ['user-attempts'] });
+        queryClient.invalidateQueries({ queryKey: ['mock-tests'] });
+        queryClient.invalidateQueries({ queryKey: ['pyq-tests'] });
+        navigate(`/analysis/${encodeURIComponent(savedAttemptId)}`);
+        return;
+      }
+      setFallbackReview(true);
+      setReviewFilter('all');
+      setCurrentIdx(0);
+    } catch (err) {
+      console.error('Failed to persist attempt:', err);
+      setFallbackReview(true);
+      setReviewFilter('all');
+      setCurrentIdx(0);
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  async function handleGenerateMoreQuestions() {
+    const payloadStr = sessionStorage.getItem('revisionPracticePayload');
+    if (!payloadStr) {
+      window.alert('Could not find revision filters. Please start a new revision session.');
+      return;
+    }
+    let payload;
+    try {
+      payload = JSON.parse(payloadStr);
+    } catch {
+      window.alert('Invalid revision filters. Please start a new revision session.');
+      return;
+    }
+    payload.excludeQuestionIds = questions.map((q) => q.questionId);
+    setGeneratingMore(true);
+    try {
+      const data = await apiFetch('/api/generate-revision-questions', {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      });
+      if (!data?.questions || data.questions.length === 0) {
+        window.alert('No more questions available for this timeframe!');
+        return;
+      }
+      const oldLen = questions.length;
+      const newCount = data.questions.length;
+      setQuestions((prev) => prev.concat(data.questions));
+      setUserAnswers((prev) => prev.concat(new Array(newCount).fill(null)));
+      setReattemptAnswers((prev) => prev.concat(new Array(newCount).fill(null)));
+      setReviewStatus((prev) => prev.concat(new Array(newCount).fill(false)));
+      setEverMarked((prev) => prev.concat(new Array(newCount).fill(false)));
+      setIsWatchOut((prev) => prev.concat(new Array(newCount).fill(false)));
+      setBookmarkStatus((prev) => prev.concat(new Array(newCount).fill(false)));
+      setVisitedStatus((prev) => prev.concat(new Array(newCount).fill(false)));
+      setQuestionTimeSpent((prev) => prev.concat(new Array(newCount).fill(0)));
+      setCurrentIdx(oldLen);
+    } catch (err) {
+      console.error(err);
+      window.alert(err?.message || 'Could not load more questions.');
+    } finally {
+      setGeneratingMore(false);
+    }
+  }
+
+  // Palette computations
+  const paletteIndices = useMemo(() => {
+    if (activeSectionName && sectionMap[activeSectionName]) {
+      return sectionMap[activeSectionName];
+    }
+    return questions.map((_, idx) => idx);
+  }, [activeSectionName, sectionMap, questions]);
+
+  const paletteStats = useMemo(() => {
+    let correctCnt = 0;
+    let incorrectCnt = 0;
+    let reviewCnt = 0;
+    let unattemptedCnt = 0;
+
+    const nodes = paletteIndices.map((qIdx, pos) => {
+      const ans = userAnswers[qIdx];
+      const classes = ['palette-node'];
+      if (qIdx === currentIdx) classes.push('active');
+
+      if (submitted || activeMode === 'analysis') {
+        if (ans !== null && ans !== undefined) {
+          if (ans === questions[qIdx]?.correctAnswer) {
+            classes.push('correct');
+            correctCnt += 1;
+          } else {
+            classes.push('incorrect');
+            incorrectCnt += 1;
+          }
+        } else {
+          if (visitedStatus[qIdx]) classes.push('not-answered');
+          unattemptedCnt += 1;
+        }
+      } else if (reviewStatus[qIdx]) {
+        classes.push('reviewed');
+        reviewCnt += 1;
+      } else if (ans !== null && ans !== undefined) {
+        classes.push('attempted');
+        if (mode === 'quiz') {
+          if (ans === questions[qIdx]?.correctAnswer) {
+            classes.push('correct');
+            correctCnt += 1;
+          } else {
+            classes.push('incorrect');
+            incorrectCnt += 1;
+          }
+        }
+      } else {
+        if (visitedStatus[qIdx]) classes.push('not-answered');
+        unattemptedCnt += 1;
+      }
+
+      if (bookmarkStatus[qIdx]) classes.push('bookmarked');
+      if (isWatchOut[qIdx]) classes.push('watched');
+
+      return {
+        qIdx,
+        label: activeSectionName && sectionMap[activeSectionName] ? pos + 1 : qIdx + 1,
+        className: classes.join(' '),
+      };
+    });
+
+    const showCounts = mode === 'quiz' || submitted || activeMode === 'analysis';
+    return {
+      nodes,
+      correctCnt: showCounts ? correctCnt : '-',
+      incorrectCnt: showCounts ? incorrectCnt : '-',
+      reviewCnt,
+      unattemptedCnt,
+    };
+  }, [
+    paletteIndices,
+    userAnswers,
+    currentIdx,
+    submitted,
+    activeMode,
+    questions,
+    visitedStatus,
+    reviewStatus,
+    mode,
+    bookmarkStatus,
+    isWatchOut,
+    activeSectionName,
+    sectionMap,
+  ]);
+
+  if (loading) {
+    return (
+      <div className="tr-shell" style={{ alignItems: 'center', justifyContent: 'center' }}>
+        <div style={{ fontSize: '1rem', fontWeight: 600 }}>Loading test...</div>
+      </div>
+    );
+  }
+
+  if (loadError || !currentQuestion) {
+    return (
+      <div
+        className="tr-shell"
+        style={{ alignItems: 'center', justifyContent: 'center', gap: 16, padding: 24 }}
+      >
+        <div style={{ fontSize: '1.05rem', fontWeight: 600, color: '#ef4444' }}>
+          {loadError || 'This test has no questions.'}
+        </div>
+        <button type="button" className="action-btn" onClick={() => navigate('/')}>
+          Back to Home
+        </button>
+      </div>
+    );
+  }
+
+  const isInAnalysisOrReview = activeMode === 'analysis' || fallbackReview;
+  const canClear =
+    (activeMode === 'normal' && !submitted) || (activeMode === 'analysis' && isReattemptActive);
+
+  let modeTagText = 'Test Mode (Feedback at End)';
+  if (activeMode === 'analysis') modeTagText = 'Analysis Mode';
+  else if (fallbackReview) modeTagText = 'Analysis Mode (not saved)';
+  else if (mode === 'quiz') modeTagText = 'Quiz Mode (Instant Feedback)';
+
+  const showUserNotesCard =
+    showFeedback &&
+    hasExplanation &&
+    activeMode === 'analysis' &&
+    (Boolean(currentQuestion.userAddedExplanation) || noteEditMode || noteForceShowCard);
+
+  return (
+    <div className={`tr-shell ${isInAnalysisOrReview ? 'analysis-mode' : ''}`}>
+      <header className="test-header">
+        <div className="header-left">
+          <div className="header-title-main" title={testTitle}>
+            {testTitle}
+          </div>
+        </div>
+
+        <div className="header-center">
+          <div className="timer-container">
+            <div className="timer-label">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>{' '}
+              TIME
+            </div>
+            <div className="timer-value">
+              {activeMode === 'analysis' ? 'Analysis' : formatHMS(totalTimerSeconds)}
+            </div>
+          </div>
+        </div>
+
+        <div className="header-right">
+          <button
+            type="button"
+            className="theme-toggle-btn"
+            onClick={toggleTheme}
+            title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+          >
+            {theme === 'dark' ? (
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+              </svg>
+            ) : (
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <circle cx="12" cy="12" r="5" />
+                <line x1="12" y1="1" x2="12" y2="3" />
+                <line x1="12" y1="21" x2="12" y2="23" />
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                <line x1="1" y1="12" x2="3" y2="12" />
+                <line x1="21" y1="12" x2="23" y2="12" />
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+              </svg>
+            )}
+          </button>
+
+          {!isInAnalysisOrReview && (
+            <div className="mode-toggle">
+              {isMockTest && (
+                <button
+                  type="button"
+                  className={`mode-btn ${mode === 'quiz' ? 'active' : ''}`}
+                  onClick={() => setMode('quiz')}
+                >
+                  Quiz
+                </button>
+              )}
+              <button
+                type="button"
+                className={`mode-btn ${mode === 'test' ? 'active' : ''}`}
+                onClick={() => setMode('test')}
+              >
+                Test
+              </button>
+            </div>
+          )}
+
+          <button type="button" className="fullscreen-btn" onClick={handleToggleFullscreen}>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+            </svg>{' '}
+            Fullscreen
+          </button>
+
+          {!isInAnalysisOrReview && (
+            <button
+              type="button"
+              className="header-pause-btn"
+              onClick={() => {
+                if (!submitted) setIsPaused(true);
+              }}
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <rect x="6" y="4" width="4" height="16" />
+                <rect x="14" y="4" width="4" height="16" />
+              </svg>{' '}
+              Pause
+            </button>
+          )}
+        </div>
+      </header>
+
+      {sectionNames.length > 1 && (
+        <div className="test-section-bar">
+          <div className="section-bar-left">
+            <span className="sections-label">SECTIONS |</span>
+            <div className="section-tabs">
+              {sectionNames.map((secName) => (
+                <button
+                  key={secName}
+                  type="button"
+                  className={`section-tab-btn ${activeSectionName === secName ? 'active' : ''}`}
+                  onClick={() => switchSection(secName)}
+                >
+                  {secName}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="section-bar-right">
+            <div className="lang-selector-wrap">
+              <label htmlFor="lang-select">View in</label>
+              <select
+                id="lang-select"
+                className="lang-select"
+                value={currentLang}
+                onChange={(e) => setCurrentLang(e.target.value)}
+              >
+                <option value="en">English</option>
+                <option value="hi">Hindi</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <div className="app-container">
+        {isPaused && (
+          <div className="pause-overlay">
+            <div className="pause-content">
+              <h2>Test Paused</h2>
+              <p>Your timer is paused and the questions are hidden.</p>
+              <button type="button" className="resume-btn" onClick={() => setIsPaused(false)}>
+                ▶ Resume
+              </button>
+            </div>
+          </div>
+        )}
+
+        <main className="main-quiz-area">
+          {isInAnalysisOrReview && (
+            <div className="analysis-filters">
+              {[
+                { key: 'all', label: 'All Questions' },
+                { key: 'incorrect', label: 'Incorrect Only' },
+                { key: 'unattempted', label: 'Unattempted Only' },
+                { key: 'correct', label: 'Correct Only' },
+                { key: 'watchout', label: 'Watch Out Only' },
+              ].map((chip) => (
+                <button
+                  key={chip.key}
+                  type="button"
+                  className={`filter-chip ${reviewFilter === chip.key ? 'active' : ''}`}
+                  onClick={() => handleSelectReviewFilter(chip.key)}
+                >
+                  {chip.label}
+                </button>
+              ))}
+            </div>
+          )}
+
+          <div className="workspace-stack">
+            <div className="questions-card">
+              <div className="card-header-title">
+                <span>Question</span>
+                {currentQuestion.askedIn && (
+                  <span className="q-asked-in-tag">Asked In: {currentQuestion.askedIn}</span>
+                )}
+              </div>
+
+              <div className="question-header">
+                <div className="question-header-left">
+                  <span className="q-num-display">
+                    Question {currentIdx + 1} of {questions.length}
+                  </span>
+                  <span className="q-mode-tag">{modeTagText}</span>
+                </div>
+
+                <div className="question-header-actions">
+                  <button
+                    type="button"
+                    className={`header-action-btn bookmark-btn ${bookmarkStatus[currentIdx] ? 'active' : ''}`}
+                    onClick={toggleBookmark}
+                  >
+                    {bookmarkStatus[currentIdx] ? '★ Bookmarked' : '★ Bookmark'}
+                  </button>
+
+                  <button
+                    type="button"
+                    className={`header-action-btn watch-out-btn ${isWatchOut[currentIdx] ? 'active' : ''}`}
+                    onClick={toggleWatchOut}
+                  >
+                    {isWatchOut[currentIdx] ? '⚠ Watching' : '⚠ Watch Out'}
+                  </button>
+
+                  {currentQuestion.isActive !== false && (
+                    <button
+                      type="button"
+                      className={`header-action-btn report-btn ${currentQuestion.isReported ? 'reported' : ''}`}
+                      disabled={Boolean(currentQuestion.isReported)}
+                      onClick={() => {
+                        if (!currentQuestion.isReported) setReportQId(currentQuestion.questionId);
+                      }}
+                    >
+                      {currentQuestion.isReported ? '🚩 Reported' : '🚩 Report'}
+                    </button>
+                  )}
+
+                  <button
+                    ref={rateBtnRef}
+                    type="button"
+                    className={`header-action-btn rate-btn ${currentQuestion.userGivenRating ? 'active' : ''}`}
+                    onClick={() => {
+                      if (!ratingOpen) {
+                        setRatingVal(currentQuestion.userGivenRating || 15);
+                      }
+                      setRatingOpen((v) => !v);
+                    }}
+                  >
+                    {currentQuestion.userGivenRating
+                      ? `⭐ ${currentQuestion.userGivenRating}/100`
+                      : '⭐ Rate'}
+                  </button>
+
+                  <button
+                    type="button"
+                    className="header-action-btn hp-btn-add"
+                    onClick={() => setHandPickQId(currentQuestion.questionId)}
+                  >
+                    ✍+ Hand Pick
+                  </button>
+
+                  {ratingOpen && (
+                    <div ref={ratingPanelRef} className="rating-panel">
+                      <input
+                        type="range"
+                        className="rating-slider"
+                        min="1"
+                        max="100"
+                        value={ratingVal}
+                        onChange={(e) => setRatingVal(Number(e.target.value))}
+                      />
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                        <span style={{ fontWeight: 600, fontSize: '0.95rem' }}>{ratingVal}</span>
+                        <button
+                          type="button"
+                          className="action-btn"
+                          style={{ padding: '4px 12px', fontSize: '0.8rem', borderRadius: 20 }}
+                          disabled={savingRating}
+                          onClick={handleSaveRating}
+                        >
+                          {savingRating ? 'Saving...' : 'Save'}
+                        </button>
+                      </div>
+                      <div className="rating-panel-arrow" />
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <RichHtmlContent className="question-text-box" html={questionHtml} />
+
+              <div className="options-grid">
+                {currentOptions.map((opt) => {
+                  const isSelected = effectiveAnswer === opt.id;
+                  const optClasses = ['option-btn'];
+                  if (isSelected) optClasses.push('selected');
+                  if (showFeedback) {
+                    if (opt.id === currentQuestion.correctAnswer) optClasses.push('correct-show');
+                    if (isSelected && opt.id !== currentQuestion.correctAnswer) {
+                      optClasses.push('incorrect-show');
+                    }
+                  }
+                  const isDisabled =
+                    currentQuestion.isActive === false ||
+                    (activeMode === 'analysis'
+                      ? !isReattemptActive || reattemptAnswers[currentIdx] !== null
+                      : showFeedback);
+
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      className={optClasses.join(' ')}
+                      disabled={isDisabled}
+                      onClick={() => selectAnswer(opt.id)}
+                    >
+                      <span className="opt-label">{opt.id}) </span>
+                      <RichOptionLabel opt={opt} />
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="time-spent-tag">
+                Time spent on this question: {questionTimeSpent[currentIdx] || 0}s
+              </div>
+            </div>
+
+            {showUserNotesCard && (
+              <div className="user-notes-card">
+                <div className="notes-header-title">
+                  <span>Your Notes</span>
+                </div>
+
+                {noteEditMode ? (
+                  <div>
+                    <textarea
+                      className="user-note-textarea"
+                      rows={4}
+                      value={noteDraft}
+                      onChange={(e) => setNoteDraft(e.target.value)}
+                      placeholder="Add your notes here..."
+                      autoFocus
+                    />
+                    <div style={{ marginTop: 8, display: 'flex', gap: 10, justifyContent: 'flex-end' }}>
+                      <button
+                        type="button"
+                        className="action-btn secondary"
+                        style={{ padding: '6px 12px', fontSize: '0.9rem' }}
+                        onClick={() => {
+                          setNoteEditMode(false);
+                          if (!currentQuestion.userAddedExplanation) {
+                            setNoteForceShowCard(false);
+                          }
+                        }}
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="button"
+                        className="action-btn"
+                        style={{ padding: '6px 12px', fontSize: '0.9rem' }}
+                        disabled={savingNote}
+                        onClick={handleSaveNote}
+                      >
+                        {savingNote ? 'Saving...' : 'Save Note'}
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="user-note-box">
+                    <div className="user-note-actions">
+                      <button
+                        type="button"
+                        className="icon-btn"
+                        title="Edit Note"
+                        onClick={() => {
+                          setNoteDraft(currentQuestion.userAddedExplanation || '');
+                          setNoteEditMode(true);
+                        }}
+                      >
+                        ✎
+                      </button>
+                      <button
+                        type="button"
+                        className="icon-btn delete"
+                        title="Delete Note"
+                        onClick={handleDeleteNote}
+                      >
+                        🗑
+                      </button>
+                    </div>
+                    <div className="user-note-text">{currentQuestion.userAddedExplanation}</div>
+                    {currentQuestion.userAddedExplanationUpdatedAt && (
+                      <div className="user-note-timestamp">
+                        Last edited: {new Date(currentQuestion.userAddedExplanationUpdatedAt).toLocaleString()}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {showFeedback && hasExplanation && (
+              <div className="meaning-card">
+                <div className="meaning-header-title">
+                  <span>Explanation</span>
+                  {activeMode === 'analysis' &&
+                    !currentQuestion.userAddedExplanation &&
+                    !noteEditMode &&
+                    !noteForceShowCard && (
+                      <button
+                        type="button"
+                        className="add-note-btn"
+                        onClick={() => {
+                          setNoteDraft('');
+                          setNoteForceShowCard(true);
+                          setNoteEditMode(true);
+                        }}
+                      >
+                        + Add Note
+                      </button>
+                    )}
+                </div>
+                <RichHtmlContent className="exp-content" html={explanationHtml} />
+              </div>
+            )}
+          </div>
+
+          <div className="nav-buttons">
+            <div className="nav-left-group">
+              <button
+                type="button"
+                className="action-btn secondary"
+                disabled={currentIdx === 0}
+                onClick={() => navigateQuestion(-1)}
+              >
+                Previous
+              </button>
+              {activeMode !== 'analysis' && (
+                <button
+                  type="button"
+                  className={`action-btn review-btn ${reviewStatus[currentIdx] ? 'marked' : ''}`}
+                  onClick={toggleReview}
+                >
+                  {reviewStatus[currentIdx] ? 'Unmark Review' : 'Mark for Review'}
+                </button>
+              )}
+            </div>
+
+            {activeMode === 'analysis' && (
+              <div className="reattempt-toggle-box">
+                <span className="reattempt-label">Re-attempt Questions</span>
+                <label className="switch-label">
+                  <input
+                    type="checkbox"
+                    checked={isReattemptActive}
+                    onChange={(e) => handleReattemptToggle(e.target.checked)}
+                  />
+                  <span className="slider" />
+                </label>
+              </div>
+            )}
+
+            <div className="nav-right-group">
+              {canClear && (
+                <button type="button" className="action-btn secondary" onClick={handleClearOption}>
+                  Clear Option
+                </button>
+              )}
+              <button
+                type="button"
+                className="action-btn"
+                disabled={currentIdx === questions.length - 1}
+                onClick={() => navigateQuestion(1)}
+              >
+                Next
+              </button>
+            </div>
+          </div>
+        </main>
+
+        <aside className="test-palette-sidebar">
+          <div className="score-stats">
+            <div className="stat-badge">
+              <span className="badge-square badge-green">{paletteStats.correctCnt}</span> Correct
+            </div>
+            <div className="stat-badge">
+              <span className="badge-square badge-red">{paletteStats.incorrectCnt}</span> Incorrect
+            </div>
+            <div className="stat-badge">
+              <span className="badge-square badge-purple">{paletteStats.reviewCnt}</span> Reviewed
+            </div>
+            <div className="stat-badge">
+              <span className="badge-square badge-white">{paletteStats.unattemptedCnt}</span> Remaining
+            </div>
+          </div>
+
+          <div className="palette-title">QUESTION PALETTE</div>
+
+          <div className="palette-grid">
+            {paletteStats.nodes.map((node) => (
+              <div
+                key={node.qIdx}
+                className={node.className}
+                onClick={() => markVisitedAndGo(node.qIdx)}
+              >
+                {node.label}
+              </div>
+            ))}
+          </div>
+
+          <div className="tr-sidebar-footer">
+            {!isInAnalysisOrReview && (
+              <button
+                type="button"
+                className="action-btn submit-btn"
+                style={{ width: '100%', padding: '8px 12px', fontSize: '0.88rem' }}
+                disabled={submitting}
+                onClick={openConfirmSubmit}
+              >
+                {submitting ? 'Submitting…' : 'Submit Test'}
+              </button>
+            )}
+
+            {isPracticeRevision && activeMode === 'normal' && (
+              <button
+                type="button"
+                className="action-btn generate-more-btn"
+                style={{ width: '100%', padding: '8px 12px', fontSize: '0.88rem' }}
+                disabled={fallbackReview || submitting || generatingMore}
+                onClick={handleGenerateMoreQuestions}
+              >
+                {generatingMore ? 'Generating...' : 'Generate More'}
+              </button>
+            )}
+
+            {activeMode === 'analysis' && attemptId && (
+              <button
+                type="button"
+                className="action-btn analysis-back-btn"
+                style={{ width: '100%', padding: '8px 12px', fontSize: '0.88rem' }}
+                onClick={() => navigate(`/analysis/${encodeURIComponent(attemptId)}`)}
+              >
+                Back to Report
+              </button>
+            )}
+
+            {fallbackReview && (
+              <button
+                type="button"
+                className="action-btn secondary secondary-home-btn"
+                style={{ width: '100%', padding: '8px 12px', fontSize: '0.88rem' }}
+                onClick={() => navigate('/')}
+              >
+                Back to Home
+              </button>
+            )}
+          </div>
+        </aside>
+      </div>
+
+      <SubmitSummaryModal
+        open={Boolean(submitStats)}
+        stats={submitStats}
+        submitting={submitting}
+        onCancel={() => setSubmitStats(null)}
+        onConfirm={confirmAndSubmitTest}
+      />
+
+      <ReportQuestionModal
+        questionId={reportQId}
+        onClose={() => setReportQId(null)}
+        onSubmitted={(qId) => {
+          setQuestions((prev) =>
+            prev.map((q) => (q.questionId === qId ? { ...q, isReported: true } : q))
+          );
+        }}
+      />
+
+      <AddToHandPickModal questionId={handPickQId} onClose={() => setHandPickQId(null)} />
+    </div>
+  );
+}

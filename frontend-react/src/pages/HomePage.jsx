@@ -1,5 +1,5 @@
 import { memo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { apiFetch } from '../lib/api';
 import { useTheme } from '../context/ThemeContext';
@@ -112,6 +112,7 @@ const StudyHeatmapCard = memo(function StudyHeatmapCard({
 });
 
 export function HomePage() {
+  const navigate = useNavigate();
   const { isDark, toggleTheme } = useTheme();
 
   const [examGoal, setExamGoal] = useState(() => localStorage.getItem('portal_exam_goal') || 'SSC CGL');
@@ -204,7 +205,7 @@ export function HomePage() {
         alert('No questions found for this selection. Try a broader topic.');
         return;
       }
-      window.location.href = `/tests/${data.testId}?attemptNo=${data.nextAttemptNo}`;
+      navigate(`/tests/${data.testId}?attemptNo=${data.nextAttemptNo}`);
     } catch (err) {
       alert(err.message || 'Something went wrong generating the test.');
     } finally {
@@ -775,9 +776,9 @@ export function HomePage() {
                         </div>
                         <div className="exam-right">
                           <span className="score-pill">{scoreText}</span>
-                          <a className="analysis-btn" href={item.review_url}>
+                          <Link className="analysis-btn" to={item.review_url}>
                             Analysis
-                          </a>
+                          </Link>
                         </div>
                       </div>
                     );

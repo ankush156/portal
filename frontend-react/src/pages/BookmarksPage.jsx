@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiFetch } from '../lib/api';
 import '../styles/bookmarks.css';
@@ -477,9 +478,9 @@ export function BookmarksPage() {
                         </button>
                       </div>
                       {sourceHref && (
-                        <a href={sourceHref} className="bm-source-link">
+                        <Link to={sourceHref} className="bm-source-link">
                           View Source Test &rarr;
-                        </a>
+                        </Link>
                       )}
                     </div>
                   </div>

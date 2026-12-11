@@ -15,6 +15,14 @@ const CompanionHubPage = lazy(() => import('./pages/CompanionHubPage').then((m) 
 const CompanionCalendarPage = lazy(() =>
   import('./pages/CompanionCalendarPage').then((m) => ({ default: m.CompanionCalendarPage }))
 );
+const LoginPage = lazy(() => import('./pages/LoginPage').then((m) => ({ default: m.LoginPage })));
+const AnalysisPage = lazy(() => import('./pages/AnalysisPage').then((m) => ({ default: m.AnalysisPage })));
+const TestRunnerPage = lazy(() => import('./pages/TestRunnerPage'));
+const PracticeSessionPage = lazy(() => import('./pages/PracticeSessionPage'));
+const CustomTestViewPage = lazy(() =>
+  import('./pages/CustomTestViewPage').then((m) => ({ default: m.CustomTestViewPage }))
+);
+const ReportsPage = lazy(() => import('./pages/ReportsPage').then((m) => ({ default: m.ReportsPage })));
 
 function PageFallback() {
   return (
@@ -29,6 +37,12 @@ export function App() {
     <BrowserRouter>
       <Suspense fallback={<PageFallback />}>
         <Routes>
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/tests/:testId" element={<TestRunnerPage />} />
+          <Route path="/analysis/:attemptId" element={<AnalysisPage />} />
+          <Route path="/practice/session/:sessionId" element={<PracticeSessionPage />} />
+          <Route path="/hand-pick/:customMockTestId" element={<CustomTestViewPage />} />
+          <Route path="/reports" element={<ReportsPage />} />
           <Route path="/companion/plan/:planId" element={<CompanionCalendarPage />} />
           <Route element={<Layout />}>
             <Route path="/" element={<HomePage />} />

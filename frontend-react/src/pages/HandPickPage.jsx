@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiFetch } from '../lib/api';
 import '../styles/hand_pick.css';
@@ -33,6 +34,7 @@ function getSizeBucket(q) {
 }
 
 export function HandPickPage() {
+  const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [activeSubject, setActiveSubject] = useState('All');
   const [activeCategory, setActiveCategory] = useState('All');
@@ -110,7 +112,8 @@ export function HandPickPage() {
         body: JSON.stringify({ name: name.trim(), subject: subject.trim(), category: category.trim() }),
       });
       setModalOpen(false);
-      window.location.href = `/hand-pick/${res.custom_mock_test_id}`;
+      queryClient.invalidateQueries({ queryKey: ['hand-pick'] });
+      navigate(`/hand-pick/${res.custom_mock_test_id}`);
     } catch (err) {
       setModalError(err.message || 'Failed to create test.');
       setCreating(false);
@@ -243,7 +246,7 @@ export function HandPickPage() {
                       key={t.custom_mock_test_id}
                       className={`pick-card ${qs > 0 ? 'ready' : ''}`.trim()}
                       onClick={() => {
-                        window.location.href = `/hand-pick/${t.custom_mock_test_id}`;
+                        navigate(`/hand-pick/${t.custom_mock_test_id}`);
                       }}
                     >
                       <div className="pick-info">
@@ -257,13 +260,13 @@ export function HandPickPage() {
                         </div>
                       </div>
                       <div className="pick-actions">
-                        <a
+                        <Link
                           className="btn btn-primary"
-                          href={`/hand-pick/${t.custom_mock_test_id}`}
+                          to={`/hand-pick/${t.custom_mock_test_id}`}
                           onClick={(e) => e.stopPropagation()}
                         >
                           Open →
-                        </a>
+                        </Link>
                         <button
                           type="button"
                           className="btn btn-del"

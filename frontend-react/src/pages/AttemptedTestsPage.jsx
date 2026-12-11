@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { apiFetch } from '../lib/api';
 import '../styles/attempted.css';
@@ -244,15 +245,15 @@ export function AttemptedTestsPage() {
                                 </span>
                               </div>
                               <div className="actions">
-                                <a className="btn" href={`/tests/${attempt.testId}?mode=analysis&attemptId=${attempt.attemptId}`}>
+                                <Link className="btn" to={`/tests/${attempt.testId}?mode=analysis&attemptId=${attempt.attemptId}`}>
                                   Solution
-                                </a>
-                                <a className="btn" href={`/analysis/${attempt.attemptId}`}>
+                                </Link>
+                                <Link className="btn" to={`/analysis/${attempt.attemptId}`}>
                                   Analysis
-                                </a>
-                                <a
+                                </Link>
+                                <Link
                                   className="btn btn-primary"
-                                  href={`/tests/${attempt.testId}`}
+                                  to={`/tests/${attempt.testId}`}
                                   onClick={(e) => {
                                     if (!window.confirm('Are you sure you want to start a new reattempt for this test?')) {
                                       e.preventDefault();
@@ -260,7 +261,7 @@ export function AttemptedTestsPage() {
                                   }}
                                 >
                                   Reattempt →
-                                </a>
+                                </Link>
                               </div>
                             </div>
                           </article>

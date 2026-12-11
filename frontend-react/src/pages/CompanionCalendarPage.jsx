@@ -675,7 +675,7 @@ export function CompanionCalendarPage() {
       const res = await apiFetch(`/api/companion/segments/${mockModal.seg.segment_id}/start-mock`, {
         method: 'POST',
       });
-      window.location.href = `/tests/${res.test_id}`;
+      navigate(`/tests/${res.test_id}`);
     } catch (err) {
       setMockModal((prev) => (prev ? { ...prev, err: err.message || 'Cannot start Mock Test.' } : null));
     } finally {

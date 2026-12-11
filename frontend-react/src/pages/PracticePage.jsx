@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { apiFetch } from '../lib/api';
 import '../styles/practice.css';
@@ -31,6 +32,7 @@ function fmtTime(sec) {
 }
 
 export function PracticePage() {
+  const navigate = useNavigate();
   const [subjectId, setSubjectId] = useState('');
   const [subSubjectId, setSubSubjectId] = useState('');
   const [topicId, setTopicId] = useState('');
@@ -84,7 +86,7 @@ export function PracticePage() {
         return;
       }
       sessionStorage.setItem('practiceQuestions', JSON.stringify(data.questions));
-      window.location.href = `/practice/session/${data.sessionId}`;
+      navigate(`/practice/session/${data.sessionId}`, { state: { questions: data.questions } });
     } catch (err) {
       alert(err.message);
     } finally {
@@ -269,9 +271,9 @@ export function PracticePage() {
                         </div>
                         <div className="card-right">
                           <span className="acc-pill">{acc}% Acc</span>
-                          <a className="btn btn-review" href={`/practice/session/${encodeURIComponent(session.sessionId)}?mode=analysis`}>
+                          <Link className="btn btn-review" to={`/practice/session/${encodeURIComponent(session.sessionId)}?mode=analysis`}>
                             Review →
-                          </a>
+                          </Link>
                         </div>
                       </div>
                       <div className="progress-track">

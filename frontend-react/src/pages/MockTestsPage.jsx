@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiFetch } from '../lib/api';
 import '../styles/mock_tests.css';
@@ -33,6 +34,7 @@ function getLengthBucket(q) {
 }
 
 export function MockTestsPage() {
+  const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [activeSubject, setActiveSubject] = useState('All');
   const [activeCategory, setActiveCategory] = useState('All');
@@ -98,7 +100,7 @@ export function MockTestsPage() {
     try {
       const res = await apiFetch(`/api/mock-tests/${t.mock_test_id}/start`, { method: 'POST' });
       if (res.test_id) {
-        window.location.href = `/tests/${res.test_id}?attemptNo=${res.next_attempt_no || 1}`;
+        navigate(`/tests/${res.test_id}?attemptNo=${res.next_attempt_no || 1}`);
       }
     } catch (err) {
       alert(err.message);
@@ -288,9 +290,9 @@ export function MockTestsPage() {
                                 Reattempt →
                               </button>
                               {t.latest_attempt_id && (
-                                <a className="btn" href={`/analysis/${t.latest_attempt_id}`}>
+                                <Link className="btn" to={`/analysis/${t.latest_attempt_id}`}>
                                   Analysis
-                                </a>
+                                </Link>
                               )}
                             </>
                           ) : (

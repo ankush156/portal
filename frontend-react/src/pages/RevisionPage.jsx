@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { apiFetch } from '../lib/api';
 import '../styles/revision.css';
@@ -8,6 +9,7 @@ function todayIso() {
 }
 
 export function RevisionPage() {
+  const navigate = useNavigate();
   const [subjectId, setSubjectId] = useState('');
   const [subSubjectId, setSubSubjectId] = useState('');
   const [topicId, setTopicId] = useState('');
@@ -115,7 +117,7 @@ export function RevisionPage() {
       } else {
         url += '?attemptNo=1';
       }
-      window.location.href = url;
+      navigate(url);
     } catch (err) {
       alert(err.message);
     } finally {
