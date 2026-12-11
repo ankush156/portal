@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { apiFetch } from '../lib/api';
 import { useTheme } from '../context/ThemeContext';
-import { ProfileDrawer } from '../components/ProfileDrawer';
+import { AccountMenu } from '../components/AccountMenu';
 import '../styles/home.css';
 
 const SUBJECT_COLORS = ['#00b8a3', '#ffc01e', '#ff375f', '#60a5fa'];
@@ -20,7 +20,6 @@ function formatDatePretty(isoDate) {
 
 export function HomePage() {
   const { isDark, toggleTheme } = useTheme();
-  const [drawerOpen, setDrawerOpen] = useState(false);
 
   const [examGoal, setExamGoal] = useState(() => localStorage.getItem('portal_exam_goal') || 'SSC CGL');
   const [subjectId, setSubjectId] = useState('');
@@ -201,11 +200,7 @@ export function HomePage() {
             <span>{isDark ? 'Light Mode' : 'Dark Mode'}</span>
           </button>
           <span className="topbar-icon">&#128276;</span>
-          <div className="avatar" onClick={() => setDrawerOpen(true)} title="Profile & Logout">
-            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
-              <path d="M12 12C14.21 12 16 10.21 16 8C16 5.79 14.21 4 12 4C9.79 4 8 5.79 8 8C8 10.21 9.79 12 12 12ZM12 14C9.33 14 4 15.34 4 18V20H20V18C20 15.34 14.67 14 12 14Z" />
-            </svg>
-          </div>
+          <AccountMenu />
         </div>
       </div>
 
@@ -771,8 +766,6 @@ export function HomePage() {
           {tooltip.text}
         </div>
       )}
-
-      <ProfileDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
     </div>
   );
 }

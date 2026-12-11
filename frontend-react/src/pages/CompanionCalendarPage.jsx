@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiFetch } from '../lib/api';
-import { logoutUser } from '../lib/supabase';
 import '../styles/companion.css';
 
 const SLOT_H = 52;
@@ -83,7 +82,6 @@ export function CompanionCalendarPage() {
 
   const [viewMenuOpen, setViewMenuOpen] = useState(false);
   const [createMenuOpen, setCreateMenuOpen] = useState(false);
-  const [accountOpen, setAccountOpen] = useState(false);
 
   // Checked overlay plan IDs (besides active plan)
   const [overlayPlanIds, setOverlayPlanIds] = useState(() => new Set());
@@ -148,17 +146,10 @@ export function CompanionCalendarPage() {
     function handleOutsideClick() {
       setViewMenuOpen(false);
       setCreateMenuOpen(false);
-      setAccountOpen(false);
     }
     document.addEventListener('click', handleOutsideClick);
     return () => document.removeEventListener('click', handleOutsideClick);
   }, []);
-
-  const { data: meData } = useQuery({
-    queryKey: ['auth-me'],
-    queryFn: () => apiFetch('/api/auth/me'),
-  });
-  const currentUser = meData?.user || null;
 
   const { data: plansData } = useQuery({
     queryKey: ['companion-plans'],
@@ -803,8 +794,6 @@ export function CompanionCalendarPage() {
   const nowTopPx = (nowMin / 60) * SLOT_H;
   const hasTodayVisible = visibleDays.some((d) => d.today);
 
-  const userInitial = ((currentUser?.name || currentUser?.username || currentUser?.email || 'U')[0] || 'U').toUpperCase();
-
   const myPlans = plans.filter((p) => p.my_role === 'owner');
   const sharedPlans = plans.filter((p) => p.my_role !== 'owner');
   const visibleOverlayBlocks = busyBlocks.filter((b) => overlayPlanIds.has(b.plan_id));
@@ -905,7 +894,6 @@ export function CompanionCalendarPage() {
               onClick={(e) => {
                 e.stopPropagation();
                 setCreateMenuOpen(false);
-                setAccountOpen(false);
                 setViewMenuOpen((o) => !o);
               }}
             >
@@ -935,94 +923,6 @@ export function CompanionCalendarPage() {
               </div>
             )}
           </div>
-
-          {/* Profile Avatar + Universal Account Popover */}
-          <button
-            type="button"
-            className="gcal-avatar-ring"
-            title="Account"
-            onClick={(e) => {
-              e.stopPropagation();
-              setViewMenuOpen(false);
-              setCreateMenuOpen(false);
-              setAccountOpen((o) => !o);
-            }}
-          >
-            <span className="gcal-avatar-inner">
-              {currentUser?.avatar_url ? (
-                <img src={currentUser.avatar_url} alt={currentUser.name || 'Avatar'} />
-              ) : (
-                userInitial
-              )}
-            </span>
-          </button>
-
-          {accountOpen && (
-            <div className="gcal-account-popover" onClick={(e) => e.stopPropagation()}>
-              <div className="gcal-acc-close-row">
-                <button
-                  type="button"
-                  className="gcal-icon-circle"
-                  style={{ width: 30, height: 30, fontSize: 16 }}
-                  onClick={() => setAccountOpen(false)}
-                >
-                  &times;
-                </button>
-              </div>
-              <div className="gcal-acc-card">
-                <div className="gcal-acc-av-lg">
-                  <div className="gcal-acc-av-in">
-                    {currentUser?.avatar_url ? (
-                      <img src={currentUser.avatar_url} alt={currentUser.name || 'Avatar'} />
-                    ) : (
-                      userInitial
-                    )}
-                  </div>
-                  <button
-                    type="button"
-                    className="gcal-acc-pencil"
-                    title="Edit Profile"
-                    onClick={() => navigate('/profile')}
-                  >
-                    &#9998;
-                  </button>
-                </div>
-                <div style={{ minWidth: 0 }}>
-                  <div style={{ fontSize: 15, fontWeight: 700 }}>{currentUser?.name || 'User'}</div>
-                  <div
-                    style={{
-                      fontSize: 12.5,
-                      color: 'var(--c-muted)',
-                      whiteSpace: 'nowrap',
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis',
-                    }}
-                  >
-                    {currentUser?.email || `@${currentUser?.username || 'user'}`}
-                  </div>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                className="gcal-acc-menu-btn"
-                onClick={() => navigate('/profile')}
-              >
-                <span>&#9998;</span>
-                <span>Manage Account &amp; Password</span>
-              </button>
-
-              <button
-                type="button"
-                className="gcal-acc-menu-btn"
-                style={{ color: 'var(--c-rose)' }}
-                onClick={() => logoutUser()}
-              >
-                <span>&#8618;</span>
-                <span>Sign out</span>
-              </button>
-            </div>
-          )}
         </div>
       </header>
 
@@ -1036,7 +936,6 @@ export function CompanionCalendarPage() {
               onClick={(e) => {
                 e.stopPropagation();
                 setViewMenuOpen(false);
-                setAccountOpen(false);
                 setCreateMenuOpen((o) => !o);
               }}
             >

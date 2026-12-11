@@ -153,18 +153,6 @@ html.dark .page-home {
   cursor: pointer;
 }
 
-.page-home .avatar {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: #0e8c45;
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
-
 .page-home .home-container {
   width: 100%;
   padding: 20px 24px 44px;
