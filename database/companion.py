@@ -713,7 +713,7 @@ def get_yesterday_wrong_questions(
     try:
         date_cond = (
             "ta.started_at >= (CURRENT_DATE - INTERVAL '1 day') AND ta.started_at < CURRENT_DATE"
-            if is_postgres()
+            if is_postgres(conn)
             else "ta.started_at >= DATE_SUB(CURDATE(), INTERVAL 1 DAY) AND ta.started_at < CURDATE()"
         )
         params: list = [user_id]
@@ -762,7 +762,7 @@ def resolve_composed_questions(conn, user_id: int, question_config: dict) -> lis
                 ordered.append(qid)
 
     batches = question_config.get("batches") or []
-    rand_fn = "RANDOM()" if is_postgres() else "RAND()"
+    rand_fn = "RANDOM()" if is_postgres(conn) else "RAND()"
     cursor = conn.cursor()
     try:
         for b in batches:

@@ -2029,3 +2029,28 @@ html:not(.dark) .gcal-event-edit-btn:hover {
   border-color: var(--c-accent);
   color: #fff;
 }
+
+.de-avatar-ring {
+  width: 34px;
+  height: 34px;
+  border-radius: 99px;
+  padding: 2px;
+  background: linear-gradient(135deg, #10b981, #3b82f6);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.de-avatar-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--c-surface);
+  color: var(--c-text);
+  font-size: 13px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

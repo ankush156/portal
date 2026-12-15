@@ -451,6 +451,7 @@ export function CompanionDayEditorPage() {
     });
   }, [miniMonthDate]);
 
+  const todayIso = toIsoDate(new Date());
   const parsedSel = parseIsoDate(selectedIso);
   const dateHeading = `${DAY_SHORT[parsedSel.getDay()]}, ${MON_NAMES[parsedSel.getMonth()].slice(0, 3)} ${parsedSel.getDate()}, ${parsedSel.getFullYear()}`;
   const totalBlockDur = Math.max(15, endMin - startMin);
@@ -470,25 +471,43 @@ export function CompanionDayEditorPage() {
           <div className="gcal-brand-group">
             <button
               type="button"
-              className="gcal-plans-btn"
+              className="gcal-home-pill"
               onClick={() => navigate(`/companion/plan/${planId}`)}
             >
-              <span>&#8962;</span>
+              <span className="gcal-home-badge">&#8962;</span>
               <span>Calendar</span>
             </button>
-            <button type="button" className="gcal-plans-btn" onClick={() => navigate('/companion')}>
-              <span>Plans</span>
+            <button
+              type="button"
+              className="gcal-pill-btn gcal-plans-pill"
+              onClick={() => navigate('/companion')}
+            >
+              Plans
             </button>
           </div>
 
-          <button type="button" className="gcal-pill-btn" onClick={() => changeDate(toIsoDate(new Date()))}>
+          <button type="button" className="gcal-pill-btn" onClick={() => changeDate(todayIso)}>
             Today
           </button>
-          <button type="button" className="gcal-icon-btn" title="Previous Day" onClick={() => stepDay(-1)}>
-            &lsaquo;
+          <button
+            type="button"
+            className="gcal-icon-circle gcal-chevron-btn"
+            title="Previous Day"
+            onClick={() => stepDay(-1)}
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+            </svg>
           </button>
-          <button type="button" className="gcal-icon-btn" title="Next Day" onClick={() => stepDay(1)}>
-            &rsaquo;
+          <button
+            type="button"
+            className="gcal-icon-circle gcal-chevron-btn"
+            title="Next Day"
+            onClick={() => stepDay(1)}
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+            </svg>
           </button>
           <div className="gcal-date-label">{dateHeading}</div>
           {activePlan && <span className="gcal-plan-chip">{activePlan.title}</span>}
@@ -500,8 +519,8 @@ export function CompanionDayEditorPage() {
               + New Study Block
             </button>
           )}
-          <div className="gcal-avatar-ring" title={user?.name || user?.username || 'Profile'}>
-            <div className="gcal-avatar-inner">
+          <div className="de-avatar-ring" title={user?.name || user?.username || 'Profile'}>
+            <div className="de-avatar-inner">
               {(user?.name || user?.username || 'U')[0].toUpperCase()}
             </div>
           </div>
@@ -510,7 +529,7 @@ export function CompanionDayEditorPage() {
 
       <div className="de-workspace">
         {/* LEFT: Mini Month Calendar (space below left empty) */}
-        <aside className="de-pane" style={{ padding: 14 }}>
+        <aside className="gcal-left" style={{ width: 240, padding: '10px 8px', borderRight: 'none' }}>
           <div className="gcal-mini-head" style={{ marginBottom: 8 }}>
             <span className="gcal-mini-title">
               {MON_NAMES[miniMonthDate.getMonth()]} {miniMonthDate.getFullYear()}
@@ -518,23 +537,21 @@ export function CompanionDayEditorPage() {
             <div style={{ display: 'flex', gap: 4 }}>
               <button
                 type="button"
-                className="gcal-icon-btn"
-                style={{ width: 26, height: 26 }}
+                className="gcal-mini-nav"
                 onClick={() =>
                   setMiniMonthDate((d) => new Date(d.getFullYear(), d.getMonth() - 1, 1))
                 }
               >
-                &lsaquo;
+                &#8249;
               </button>
               <button
                 type="button"
-                className="gcal-icon-btn"
-                style={{ width: 26, height: 26 }}
+                className="gcal-mini-nav"
                 onClick={() =>
                   setMiniMonthDate((d) => new Date(d.getFullYear(), d.getMonth() + 1, 1))
                 }
               >
-                &rsaquo;
+                &#8250;
               </button>
             </div>
           </div>
@@ -548,7 +565,9 @@ export function CompanionDayEditorPage() {
               <button
                 key={c.iso}
                 type="button"
-                className={`gcal-mini-day${c.inMonth ? '' : ' muted'}${c.iso === selectedIso ? ' active' : ''}`}
+                className={`gcal-mini-day${c.inMonth ? '' : ' other'}${c.iso === todayIso ? ' today' : ''}${
+                  c.iso === selectedIso ? ' selected' : ''
+                }`}
                 onClick={() => changeDate(c.iso)}
               >
                 {c.day}
@@ -805,7 +824,14 @@ export function CompanionDayEditorPage() {
                         <select
                           disabled={!editable}
                           value={seg.mode}
-                          onChange={(e) => updateSegment(idx, { mode: e.target.value })}
+                          onChange={(e) => {
+                            const nextMode = e.target.value;
+                            const mName = mockTests.find((m) => m.mock_test_id === seg.mock_test_id)?.mock_name;
+                            updateSegment(idx, {
+                              mode: nextMode,
+                              title: nextMode === 'mock' && mName ? mName : seg.title,
+                            });
+                          }}
                         >
                           <option value="study">Study Mode</option>
                           <option value="mock">Mock Test (Exam)</option>
@@ -827,7 +853,14 @@ export function CompanionDayEditorPage() {
                           <select
                             disabled={!editable}
                             value={seg.mock_test_id}
-                            onChange={(e) => updateSegment(idx, { mock_test_id: e.target.value })}
+                            onChange={(e) => {
+                              const nextId = e.target.value;
+                              const mName = mockTests.find((m) => m.mock_test_id === nextId)?.mock_name;
+                              updateSegment(idx, {
+                                mock_test_id: nextId,
+                                title: mName || seg.title,
+                              });
+                            }}
                           >
                             {mockTests.map((m) => (
                               <option key={m.mock_test_id} value={m.mock_test_id}>
