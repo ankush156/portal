@@ -31,6 +31,7 @@ from database.companion import (
     get_yesterday_wrong_questions,
     join_plan_by_invite_code,
     remove_plan_member,
+    resolve_composed_questions,
     update_plan_notes,
     update_plan_settings,
     update_plan_task,
@@ -481,7 +482,7 @@ def start_scheduled_mock(segment_id: str, current_user: dict = Depends(get_curre
         if not membership:
             raise HTTPException(status_code=403, detail="You do not have access to this study plan.")
 
-        if seg["mode"] != "mock" or not seg.get("mock_test_id"):
+        if seg["mode"] != "mock" or (not seg.get("mock_test_id") and not seg.get("question_config")):
             raise HTTPException(status_code=400, detail="This segment is not linked to a Mock Test.")
 
         now_local = _now_in_tz(seg.get("timezone") or "Asia/Kolkata")
@@ -506,19 +507,26 @@ def start_scheduled_mock(segment_id: str, current_user: dict = Depends(get_curre
                 ),
             )
 
-        mock_test_id = seg["mock_test_id"]
-        question_ids = get_mock_test_question_ids(conn, mock_test_id, user_id=None)
+        mock_test_id = seg.get("mock_test_id")
+        q_cfg = seg.get("question_config")
+        question_ids = resolve_composed_questions(conn, uid, q_cfg) if isinstance(q_cfg, dict) else []
+        if not question_ids and mock_test_id:
+            question_ids = get_mock_test_question_ids(conn, mock_test_id, user_id=None)
         if not question_ids:
             raise HTTPException(status_code=404, detail="Linked Mock Test has no questions.")
 
         cursor = conn.cursor()
-        cursor.execute("SELECT subject_id FROM mock_tests WHERE mock_test_id = %s", (mock_test_id,))
-        row = cursor.fetchone()
+        subject_id = None
+        if mock_test_id:
+            cursor.execute("SELECT subject_id FROM mock_tests WHERE mock_test_id = %s", (mock_test_id,))
+            row = cursor.fetchone()
+            if row:
+                subject_id = row[0]
+        if subject_id is None:
+            cursor.execute("SELECT subject_id FROM questions WHERE question_id = %s", (question_ids[0],))
+            qrow = cursor.fetchone()
+            subject_id = qrow[0] if qrow else 1
         cursor.close()
-        if not row:
-            raise HTTPException(status_code=404, detail="Linked Mock Test not found.")
-
-        subject_id = row[0]
         test_id = create_test(
             conn,
             subject_id=subject_id,

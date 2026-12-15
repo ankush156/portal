@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiFetch } from '../lib/api';
@@ -46,7 +46,15 @@ export function CompanionDayEditorPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const user = null;
+  const loadedKeyRef = useRef('');
+
+  const { data: meData } = useQuery({
+    queryKey: ['auth-me'],
+    queryFn: () => apiFetch('/api/auth/me'),
+    staleTime: 5 * 60_000,
+    retry: false,
+  });
+  const user = meData?.user || meData || null;
 
   const initialDate = searchParams.get('date') || toIsoDate(new Date());
   const initialBlockId = searchParams.get('block') || null;
@@ -236,6 +244,10 @@ export function CompanionDayEditorPage() {
 
   useEffect(() => {
     if (loadingBlocks) return;
+    const loadKey = `${selectedIso}:${initialBlockId || 'auto'}`;
+    if (loadedKeyRef.current === loadKey) return;
+    loadedKeyRef.current = loadKey;
+
     if (editingId) {
       const found = dayBlocks.find((b) => b.block_id === editingId);
       if (found) {
@@ -243,15 +255,16 @@ export function CompanionDayEditorPage() {
         return;
       }
     }
-    if (dayBlocks.length > 0 && segments.length === 0) {
+    if (dayBlocks.length > 0) {
       loadBlockIntoEditor(dayBlocks[0], 0, false);
-    } else if (dayBlocks.length === 0 && segments.length === 0) {
+    } else {
       startNewBlock();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dayBlocks, loadingBlocks, selectedIso]);
 
   function changeDate(nextIso) {
+    loadedKeyRef.current = '';
     setSelectedIso(nextIso);
     const d = parseIsoDate(nextIso);
     setMiniMonthDate(new Date(d.getFullYear(), d.getMonth(), 1));
@@ -450,7 +463,7 @@ export function CompanionDayEditorPage() {
     (revCfg.enabled ? Number(revCfg.count) || 0 : 0);
 
   return (
-    <div className="de-shell">
+    <div className="comp-theme-scope de-shell">
       {/* Topbar (aligned with Calendar, no hamburger icon) */}
       <header className="gcal-topbar">
         <div className="gcal-top-left">

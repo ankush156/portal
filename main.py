@@ -104,6 +104,7 @@ def serve_login(request: Request):
 @app.get("/profile")
 @app.get("/companion")
 @app.get("/companion/plan/{plan_id}")
+@app.get("/companion/plan/{plan_id}/day")
 @app.get("/companion/join/{invite_code}")
 def serve_spa_routes(request: Request):
     return _protected_spa(request)

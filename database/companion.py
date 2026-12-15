@@ -650,6 +650,8 @@ def get_segment_with_plan(conn, segment_id: str) -> Optional[dict]:
                 sbs.start_minute,
                 sbs.end_minute,
                 sbs.mock_test_id,
+                sbs.notes,
+                sbs.question_config,
                 sb.plan_id,
                 sb.block_date,
                 sp.timezone
@@ -665,6 +667,12 @@ def get_segment_with_plan(conn, segment_id: str) -> Optional[dict]:
             row["block_date"] = str(row["block_date"])
             row["start_minute"] = int(row["start_minute"])
             row["end_minute"] = int(row["end_minute"])
+            raw_cfg = row.get("question_config")
+            if isinstance(raw_cfg, str) and raw_cfg.strip():
+                try:
+                    row["question_config"] = json.loads(raw_cfg)
+                except Exception:
+                    row["question_config"] = None
         return row
     finally:
         cursor.close()
@@ -734,6 +742,67 @@ def get_yesterday_wrong_questions(
         return {"available_count": len(q_ids), "question_ids": q_ids}
     finally:
         cursor.close()
+
+
+def resolve_composed_questions(conn, user_id: int, question_config: dict) -> list[str]:
+    """Resolves deduplicated question IDs from a segment's composed question_config."""
+    from database.mock_tests import get_mock_test_question_ids
+
+    seen: set[str] = set()
+    ordered: list[str] = []
+
+    def _add(ids: list[str]):
+        for qid in ids:
+            if qid and qid not in seen:
+                seen.add(qid)
+                ordered.append(qid)
+
+    batches = question_config.get("batches") or []
+    rand_fn = "RANDOM()" if is_postgres() else "RAND()"
+    cursor = conn.cursor()
+    try:
+        for b in batches:
+            kind = b.get("kind")
+            cnt = max(1, min(int(b.get("count") or 10), 200))
+            if kind == "existing" and b.get("mock_test_id"):
+                qids = get_mock_test_question_ids(conn, b["mock_test_id"], user_id=None)
+                _add(qids[:cnt])
+            elif kind == "4tier" and b.get("subject_id"):
+                conds = ["subject_id = %s"]
+                params: list = [int(b["subject_id"])]
+                if b.get("sub_subject_id"):
+                    conds.append("sub_subject_id = %s")
+                    params.append(int(b["sub_subject_id"]))
+                if b.get("topic_id"):
+                    conds.append("topic_id = %s")
+                    params.append(int(b["topic_id"]))
+                if b.get("sub_topic_id"):
+                    conds.append("sub_topic_id = %s")
+                    params.append(int(b["sub_topic_id"]))
+                diff = (b.get("difficulty") or "").strip().lower()
+                if diff in ("easy", "medium", "hard"):
+                    conds.append("LOWER(difficulty) = %s")
+                    params.append(diff)
+                where_sql = " AND ".join(conds)
+                cursor.execute(
+                    f"SELECT question_id FROM questions WHERE {where_sql} ORDER BY {rand_fn} LIMIT %s",
+                    tuple(params + [cnt]),
+                )
+                _add([r[0] for r in cursor.fetchall()])
+    finally:
+        cursor.close()
+
+    rev = question_config.get("revision") or {}
+    if rev.get("enabled"):
+        yw = get_yesterday_wrong_questions(
+            conn,
+            user_id=user_id,
+            subject_id=rev.get("subject_id"),
+            limit=int(rev.get("count") or 10),
+        )
+        _add(yw.get("question_ids") or [])
+
+    return ordered
 
 
 def get_plan_notes(conn, plan_id: str) -> str:
