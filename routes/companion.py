@@ -507,37 +507,42 @@ def start_scheduled_mock(segment_id: str, current_user: dict = Depends(get_curre
                 ),
             )
 
-        mock_test_id = seg.get("mock_test_id")
-        q_cfg = seg.get("question_config")
-        question_ids = resolve_composed_questions(conn, uid, q_cfg) if isinstance(q_cfg, dict) else []
-        if not question_ids and mock_test_id:
-            question_ids = get_mock_test_question_ids(conn, mock_test_id, user_id=None)
-        if not question_ids:
-            raise HTTPException(status_code=404, detail="Linked Mock Test has no questions.")
+        try:
+            mock_test_id = seg.get("mock_test_id")
+            q_cfg = seg.get("question_config")
+            question_ids = resolve_composed_questions(conn, uid, q_cfg) if isinstance(q_cfg, dict) else []
+            if not question_ids and mock_test_id:
+                question_ids = get_mock_test_question_ids(conn, mock_test_id, user_id=None)
+            if not question_ids:
+                raise HTTPException(status_code=404, detail="Linked Mock Test has no questions.")
 
-        cursor = conn.cursor()
-        subject_id = None
-        if mock_test_id:
-            cursor.execute("SELECT subject_id FROM mock_tests WHERE mock_test_id = %s", (mock_test_id,))
-            row = cursor.fetchone()
-            if row:
-                subject_id = row[0]
-        if subject_id is None:
-            cursor.execute("SELECT subject_id FROM questions WHERE question_id = %s", (question_ids[0],))
-            qrow = cursor.fetchone()
-            subject_id = qrow[0] if qrow else 1
-        cursor.close()
-        test_id = create_test(
-            conn,
-            subject_id=subject_id,
-            sub_subject_id=None,
-            topic_id=None,
-            sub_topic_id=None,
-            question_count=len(question_ids),
-            mock_test_id=mock_test_id,
-        )
-        insert_test_questions(conn, test_id=test_id, question_ids=question_ids)
-        conn.commit()
+            cursor = conn.cursor()
+            subject_id = None
+            if mock_test_id:
+                cursor.execute("SELECT subject_id FROM mock_tests WHERE mock_test_id = %s", (mock_test_id,))
+                row = cursor.fetchone()
+                if row:
+                    subject_id = row[0]
+            if subject_id is None:
+                cursor.execute("SELECT subject_id FROM questions WHERE question_id = %s", (question_ids[0],))
+                qrow = cursor.fetchone()
+                subject_id = qrow[0] if qrow else 1
+            cursor.close()
+            test_id = create_test(
+                conn,
+                subject_id=subject_id,
+                sub_subject_id=None,
+                topic_id=None,
+                sub_topic_id=None,
+                question_count=len(question_ids),
+                mock_test_id=mock_test_id,
+            )
+            insert_test_questions(conn, test_id=test_id, question_ids=question_ids)
+            conn.commit()
+        except HTTPException:
+            raise
+        except Exception as exc:
+            raise HTTPException(status_code=500, detail=f"Failed to start mock test: {exc}")
 
     return {"test_id": test_id, "next_attempt_no": 1}
 

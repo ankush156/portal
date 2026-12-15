@@ -696,7 +696,16 @@ export function CompanionDayEditorPage() {
                       onChange={(e) => {
                         const v = Number(e.target.value);
                         setStartMin(v);
-                        if (segments.length) updateSegment(0, { start_minute: v });
+                        const nextEnd = endMin <= v ? Math.min(1440, v + 60) : endMin;
+                        if (nextEnd !== endMin) setEndMin(nextEnd);
+                        setSegments((prev) => {
+                          if (!prev.length) return prev;
+                          const copy = prev.map((s) => ({ ...s }));
+                          copy[0].start_minute = v;
+                          if (copy[0].end_minute <= v) copy[0].end_minute = Math.min(nextEnd, v + 15);
+                          copy[copy.length - 1].end_minute = nextEnd;
+                          return copy;
+                        });
                       }}
                     >
                       {timeOptionsStart.map((m) => (

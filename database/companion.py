@@ -718,9 +718,13 @@ def get_yesterday_wrong_questions(
         )
         params: list = [user_id]
         subj_sql = ""
-        if subject_id and str(subject_id).strip().lower() not in ("", "all"):
-            subj_sql = " AND q.subject_id = %s"
-            params.append(subject_id.strip())
+        if subject_id is not None and str(subject_id).strip().lower() not in ("", "all"):
+            try:
+                subj_val = int(str(subject_id).strip())
+                subj_sql = " AND q.subject_id = %s"
+                params.append(subj_val)
+            except ValueError:
+                pass
 
         cursor.execute(
             f"""
@@ -779,10 +783,6 @@ def resolve_composed_questions(conn, user_id: int, question_config: dict) -> lis
                 if b.get("sub_topic_id"):
                     conds.append("sub_topic_id = %s")
                     params.append(int(b["sub_topic_id"]))
-                diff = (b.get("difficulty") or "").strip().lower()
-                if diff in ("easy", "medium", "hard"):
-                    conds.append("LOWER(difficulty) = %s")
-                    params.append(diff)
                 where_sql = " AND ".join(conds)
                 cursor.execute(
                     f"SELECT question_id FROM questions WHERE {where_sql} ORDER BY {rand_fn} LIMIT %s",
