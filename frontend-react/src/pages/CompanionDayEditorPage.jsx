@@ -471,15 +471,15 @@ export function CompanionDayEditorPage() {
           <div className="gcal-brand-group">
             <button
               type="button"
-              className="gcal-home-pill"
+              className="de-back-pill"
               onClick={() => navigate(`/companion/plan/${planId}`)}
             >
-              <span className="gcal-home-badge">&#8962;</span>
+              <span className="de-back-badge">&#8962;</span>
               <span>Calendar</span>
             </button>
             <button
               type="button"
-              className="gcal-pill-btn gcal-plans-pill"
+              className="de-back-pill"
               onClick={() => navigate('/companion')}
             >
               Plans
@@ -491,7 +491,7 @@ export function CompanionDayEditorPage() {
           </button>
           <button
             type="button"
-            className="gcal-icon-circle gcal-chevron-btn"
+            className="gcal-icon-circle de-chevron-btn"
             title="Previous Day"
             onClick={() => stepDay(-1)}
           >
@@ -501,7 +501,7 @@ export function CompanionDayEditorPage() {
           </button>
           <button
             type="button"
-            className="gcal-icon-circle gcal-chevron-btn"
+            className="gcal-icon-circle de-chevron-btn"
             title="Next Day"
             onClick={() => stepDay(1)}
           >
@@ -529,7 +529,7 @@ export function CompanionDayEditorPage() {
 
       <div className="de-workspace">
         {/* LEFT: Mini Month Calendar (space below left empty) */}
-        <aside className="gcal-left" style={{ width: 240, padding: '10px 8px', borderRight: 'none' }}>
+        <aside className="gcal-left" style={{ width: 240, padding: '16px 14px' }}>
           <div className="gcal-mini-head" style={{ marginBottom: 8 }}>
             <span className="gcal-mini-title">
               {MON_NAMES[miniMonthDate.getMonth()]} {miniMonthDate.getFullYear()}
@@ -576,14 +576,17 @@ export function CompanionDayEditorPage() {
           </div>
         </aside>
 
+        <div className="day-editor-grid">
         {/* MIDDLE: Today's Blocks */}
         <section className="de-pane">
           <div className="de-pane-head">
             <div>
               <div className="de-pane-title">Today&apos;s Blocks</div>
-              <div className="de-pane-sub">Click a block to edit, or Detail on any section</div>
+              <div className="de-pane-sub">Click any block or inner section to edit it on the right</div>
             </div>
-            <span className="gcal-plan-chip">{dayBlocks.length}</span>
+            <span style={{ fontSize: 12, fontFamily: 'monospace', color: 'var(--c-muted)' }}>
+              {dayBlocks.length} block{dayBlocks.length === 1 ? '' : 's'}
+            </span>
           </div>
 
           <div className="de-pane-body">
@@ -603,15 +606,17 @@ export function CompanionDayEditorPage() {
                     onClick={() => loadBlockIntoEditor(blk, 0, false)}
                   >
                     <div className="de-block-card-head">
-                      <span style={{ fontWeight: 700, fontSize: 13 }}>{blk.title}</span>
-                      <span style={{ fontSize: 11, color: 'var(--c-muted)' }}>
+                      <span style={{ fontWeight: 700, fontSize: 13.5 }}>{blk.title}</span>
+                      <span style={{ fontSize: 11.5, color: 'var(--c-muted)' }}>
                         {fmtMinute(blk.start_minute)} – {fmtMinute(blk.end_minute)}
                       </span>
                     </div>
                     {(blk.segments || []).map((seg, sIdx) => (
                       <div
                         key={seg.segment_id || sIdx}
-                        className={`de-seg-row${isSelected && detailOnly && focusedSegIdx === sIdx ? ' active-seg' : ''}`}
+                        className={`de-seg-row${seg.mode === 'mock' ? ' mock' : ''}${
+                          isSelected && detailOnly && focusedSegIdx === sIdx ? ' active-seg' : ''
+                        }`}
                         onClick={(e) => {
                           e.stopPropagation();
                           loadBlockIntoEditor(blk, sIdx, false);
@@ -661,20 +666,18 @@ export function CompanionDayEditorPage() {
                   ? `${blockTitle || 'Study Block'} • ${fmtMinute(focusedSeg?.start_minute || 0)} – ${fmtMinute(
                       focusedSeg?.end_minute || 0
                     )}`
-                  : `Manage contiguous time sections for ${selectedIso}`}
+                  : 'Add 1, 2, 3, 4+ contiguous time sections'}
               </div>
             </div>
-            <div style={{ display: 'flex', gap: 8 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               {detailOnly && (
                 <button type="button" className="gcal-pill-btn" onClick={() => setDetailOnly(false)}>
                   &larr; Full Block
                 </button>
               )}
-              {editable && (
-                <button type="button" className="comp-btn-primary" disabled={saving} onClick={handleSaveBlock}>
-                  {saving ? 'Saving...' : 'Save Block'}
-                </button>
-              )}
+              <span className="gcal-plan-chip" style={{ fontFamily: 'monospace' }}>
+                {Math.floor(totalBlockDur / 60)}h {String(totalBlockDur % 60).padStart(2, '0')}m
+              </span>
             </div>
           </div>
 
@@ -909,10 +912,15 @@ export function CompanionDayEditorPage() {
                   </div>
                 ))}
 
-                {editable && editingId && (
-                  <div style={{ display: 'flex', justifyContent: 'flex-start' }}>
-                    <button type="button" className="comp-btn-danger" disabled={saving} onClick={handleDeleteBlock}>
-                      Delete Block
+                {editable && (
+                  <div className="comp-modal-actions" style={{ marginTop: 6 }}>
+                    {editingId && (
+                      <button type="button" className="comp-btn-danger" disabled={saving} onClick={handleDeleteBlock}>
+                        Delete Block
+                      </button>
+                    )}
+                    <button type="button" className="comp-btn-primary" disabled={saving} onClick={handleSaveBlock}>
+                      {saving ? 'Saving...' : 'Save Block'}
                     </button>
                   </div>
                 )}
@@ -954,6 +962,13 @@ export function CompanionDayEditorPage() {
                     onChange={(e) => updateSegment(focusedSegIdx, { notes: e.target.value })}
                   />
                 </div>
+                {editable && (
+                  <div className="comp-modal-actions" style={{ marginTop: 4 }}>
+                    <button type="button" className="comp-btn-primary" disabled={saving} onClick={handleSaveBlock}>
+                      {saving ? 'Saving...' : 'Save Block'}
+                    </button>
+                  </div>
+                )}
               </div>
             ) : focusedSeg ? (
               /* MOCK TEST 4-CARD DETAIL MODE */
@@ -1445,10 +1460,19 @@ export function CompanionDayEditorPage() {
                     </div>
                   )}
                 </div>
+
+                {editable && (
+                  <div className="comp-modal-actions" style={{ marginTop: 6 }}>
+                    <button type="button" className="comp-btn-primary" disabled={saving} onClick={handleSaveBlock}>
+                      {saving ? 'Saving...' : 'Save Block'}
+                    </button>
+                  </div>
+                )}
               </>
             ) : null}
           </div>
         </section>
+        </div>
       </div>
     </div>
   );
