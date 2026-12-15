@@ -3,6 +3,7 @@ Database helpers for the Companion collaborative study planner.
 Supports PostgreSQL (Supabase) and MySQL.
 """
 
+import json
 import secrets
 import uuid
 from typing import Optional
@@ -342,7 +343,7 @@ def delete_study_plan(conn, plan_id: str) -> None:
 
 
 def get_plan_blocks(conn, plan_id: str, start_date: str, end_date: str) -> list[dict]:
-    """Returns blocks with ordered child segments (1–2) for the requested date range."""
+    """Returns blocks with ordered child segments (1..N) for the requested date range."""
     cursor = conn.cursor(dictionary=True)
     try:
         cursor.execute(
@@ -385,6 +386,8 @@ def get_plan_blocks(conn, plan_id: str, start_date: str, end_date: str) -> list[
                 sbs.start_minute,
                 sbs.end_minute,
                 sbs.mock_test_id,
+                sbs.notes,
+                sbs.question_config,
                 mt.mock_name
             FROM study_block_segments sbs
             LEFT JOIN mock_tests mt ON mt.mock_test_id = sbs.mock_test_id
@@ -395,6 +398,15 @@ def get_plan_blocks(conn, plan_id: str, start_date: str, end_date: str) -> list[
         )
         segs_by_block: dict[str, list[dict]] = {bid: [] for bid in block_ids}
         for s in cursor.fetchall():
+            raw_cfg = s.get("question_config")
+            parsed_cfg = None
+            if isinstance(raw_cfg, (dict, list)):
+                parsed_cfg = raw_cfg
+            elif isinstance(raw_cfg, str) and raw_cfg.strip():
+                try:
+                    parsed_cfg = json.loads(raw_cfg)
+                except Exception:
+                    parsed_cfg = None
             segs_by_block[s["block_id"]].append(
                 {
                     "segment_id": s["segment_id"],
@@ -405,6 +417,8 @@ def get_plan_blocks(conn, plan_id: str, start_date: str, end_date: str) -> list[
                     "end_minute": int(s["end_minute"]),
                     "mock_test_id": s.get("mock_test_id"),
                     "mock_name": s.get("mock_name"),
+                    "notes": s.get("notes") or "",
+                    "question_config": parsed_cfg,
                 }
             )
 
@@ -563,31 +577,36 @@ def update_study_block(
 
 
 def _insert_segments(conn, cursor, block_id: str, segments: list[dict]) -> None:
-    rows = [
-        (
-            str(uuid.uuid4()),
-            block_id,
-            idx,
-            seg["mode"],
-            seg["title"],
-            seg["start_minute"],
-            seg["end_minute"],
-            seg.get("mock_test_id"),
+    rows = []
+    for idx, seg in enumerate(segments, start=1):
+        cfg = seg.get("question_config")
+        cfg_json = json.dumps(cfg) if isinstance(cfg, (dict, list)) else (cfg if isinstance(cfg, str) else None)
+        rows.append(
+            (
+                str(uuid.uuid4()),
+                block_id,
+                idx,
+                seg["mode"],
+                seg["title"],
+                seg["start_minute"],
+                seg["end_minute"],
+                seg.get("mock_test_id"),
+                seg.get("notes") or None,
+                cfg_json,
+            )
         )
-        for idx, seg in enumerate(segments[:2], start=1)
-    ]
     bulk_execute_values(
         conn,
         cursor,
         pg_sql="""
             INSERT INTO study_block_segments
-                (segment_id, block_id, position, mode, title, start_minute, end_minute, mock_test_id)
+                (segment_id, block_id, position, mode, title, start_minute, end_minute, mock_test_id, notes, question_config)
             VALUES %s
         """,
         mysql_sql="""
             INSERT INTO study_block_segments
-                (segment_id, block_id, position, mode, title, start_minute, end_minute, mock_test_id)
-            VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+                (segment_id, block_id, position, mode, title, start_minute, end_minute, mock_test_id, notes, question_config)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
         """,
         rows=rows,
     )
@@ -671,6 +690,48 @@ def get_companion_mock_tests(conn, user_id: int) -> list[dict]:
             (user_id,),
         )
         return cursor.fetchall()
+    finally:
+        cursor.close()
+
+
+def get_yesterday_wrong_questions(
+    conn,
+    user_id: int,
+    subject_id: Optional[str] = None,
+    limit: int = 10,
+) -> dict:
+    """Returns yesterday's wrong question IDs (and total available count) for `user_id`, optionally filtered by subject_id."""
+    cursor = conn.cursor(dictionary=True)
+    try:
+        date_cond = (
+            "ta.started_at >= (CURRENT_DATE - INTERVAL '1 day') AND ta.started_at < CURRENT_DATE"
+            if is_postgres()
+            else "ta.started_at >= DATE_SUB(CURDATE(), INTERVAL 1 DAY) AND ta.started_at < CURDATE()"
+        )
+        params: list = [user_id]
+        subj_sql = ""
+        if subject_id and str(subject_id).strip().lower() not in ("", "all"):
+            subj_sql = " AND q.subject_id = %s"
+            params.append(subject_id.strip())
+
+        cursor.execute(
+            f"""
+            SELECT DISTINCT taa.question_id
+            FROM test_attempt_answers taa
+            JOIN test_attempts ta ON ta.attempt_id = taa.attempt_id
+            JOIN questions q ON q.question_id = taa.question_id
+            WHERE ta.user_id = %s
+              AND taa.is_correct = FALSE
+              AND taa.selected_answer IS NOT NULL
+              AND {date_cond}
+              {subj_sql}
+            LIMIT %s
+            """,
+            tuple(params + [max(1, min(int(limit or 10), 200))]),
+        )
+        rows = cursor.fetchall()
+        q_ids = [r["question_id"] for r in rows]
+        return {"available_count": len(q_ids), "question_ids": q_ids}
     finally:
         cursor.close()
 

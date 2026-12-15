@@ -15,6 +15,9 @@ const CompanionHubPage = lazy(() => import('./pages/CompanionHubPage').then((m) 
 const CompanionCalendarPage = lazy(() =>
   import('./pages/CompanionCalendarPage').then((m) => ({ default: m.CompanionCalendarPage }))
 );
+const CompanionDayEditorPage = lazy(() =>
+  import('./pages/CompanionDayEditorPage').then((m) => ({ default: m.CompanionDayEditorPage }))
+);
 const LoginPage = lazy(() => import('./pages/LoginPage').then((m) => ({ default: m.LoginPage })));
 const AnalysisPage = lazy(() => import('./pages/AnalysisPage').then((m) => ({ default: m.AnalysisPage })));
 const TestRunnerPage = lazy(() => import('./pages/TestRunnerPage'));
@@ -44,6 +47,7 @@ export function App() {
           <Route path="/hand-pick/:customMockTestId" element={<CustomTestViewPage />} />
           <Route path="/reports" element={<ReportsPage />} />
           <Route path="/companion/plan/:planId" element={<CompanionCalendarPage />} />
+          <Route path="/companion/plan/:planId/day" element={<CompanionDayEditorPage />} />
           <Route element={<Layout />}>
             <Route path="/" element={<HomePage />} />
             <Route path="/bookmarks" element={<BookmarksPage />} />

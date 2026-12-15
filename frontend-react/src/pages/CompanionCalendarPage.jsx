@@ -116,19 +116,15 @@ export function CompanionCalendarPage() {
   const [evColor, setEvColor] = useState('green');
   const [evStartMin, setEvStartMin] = useState(540);
   const [evEndMin, setEvEndMin] = useState(600);
-  const [isSplit, setIsSplit] = useState(false);
-  const [splitMin, setSplitMin] = useState(570);
-  const [sub1Mode, setSub1Mode] = useState('study');
-  const [sub1Title, setSub1Title] = useState('');
-  const [sub1MockId, setSub1MockId] = useState('');
-  const [sub2Mode, setSub2Mode] = useState('mock');
-  const [sub2Title, setSub2Title] = useState('');
-  const [sub2MockId, setSub2MockId] = useState('');
+  const [modalSegs, setModalSegs] = useState([
+    { mode: 'study', title: '', mock_test_id: '', start_minute: 540, end_minute: 600, notes: '', question_config: null },
+  ]);
   const [blockErr, setBlockErr] = useState('');
   const [conflictPrompt, setConflictPrompt] = useState(null);
   const [savingBlock, setSavingBlock] = useState(false);
 
   const [mockModal, setMockModal] = useState(null);
+  const [studyModal, setStudyModal] = useState(null);
   const [launchingMock, setLaunchingMock] = useState(false);
 
   useEffect(() => {
@@ -335,12 +331,6 @@ export function CompanionCalendarPage() {
     return opts;
   }, []);
 
-  const splitOptions = useMemo(() => {
-    const opts = [];
-    for (let m = evStartMin + 15; m < evEndMin; m += 15) opts.push(m);
-    return opts;
-  }, [evStartMin, evEndMin]);
-
   function jumpToToday() {
     const n = new Date();
     const today = new Date(n.getFullYear(), n.getMonth(), n.getDate());
@@ -455,14 +445,17 @@ export function CompanionCalendarPage() {
     setEvColor('green');
     setEvStartMin(safeStart);
     setEvEndMin(safeEnd);
-    setIsSplit(false);
-    setSplitMin(defaultSplit);
-    setSub1Mode('study');
-    setSub1Title('');
-    setSub1MockId(defaultMock);
-    setSub2Mode('mock');
-    setSub2Title('');
-    setSub2MockId(defaultMock);
+    setModalSegs([
+      {
+        mode: 'study',
+        title: '',
+        mock_test_id: defaultMock,
+        start_minute: safeStart,
+        end_minute: safeEnd,
+        notes: '',
+        question_config: null,
+      },
+    ]);
     setBlockErr('');
     setConflictPrompt(null);
     setEventModalOpen(true);
@@ -470,13 +463,29 @@ export function CompanionCalendarPage() {
 
   function openEditBlockModal(block) {
     const segs = block.segments || [];
-    const s1 = segs[0] || {
-      mode: 'study',
-      title: block.title,
-      start_minute: block.start_minute,
-      end_minute: block.end_minute,
-    };
     const defaultMock = mockTests[0]?.mock_test_id || '';
+    const loadedSegs =
+      segs.length > 0
+        ? segs.map((s) => ({
+            mode: s.mode || 'study',
+            title: s.mode === 'study' ? s.title || '' : '',
+            mock_test_id: s.mock_test_id || defaultMock,
+            start_minute: s.start_minute,
+            end_minute: s.end_minute,
+            notes: s.notes || '',
+            question_config: s.question_config || null,
+          }))
+        : [
+            {
+              mode: 'study',
+              title: block.title,
+              mock_test_id: defaultMock,
+              start_minute: block.start_minute,
+              end_minute: block.end_minute,
+              notes: '',
+              question_config: null,
+            },
+          ];
 
     setEditingBlockId(block.block_id);
     setEvTitle(block.title);
@@ -484,32 +493,7 @@ export function CompanionCalendarPage() {
     setEvColor(block.color || 'green');
     setEvStartMin(block.start_minute);
     setEvEndMin(block.end_minute);
-    setSub1Mode(s1.mode);
-    setSub1Title(s1.mode === 'study' ? s1.title : '');
-    setSub1MockId(s1.mock_test_id || defaultMock);
-
-    if (segs.length === 2) {
-      const s2 = segs[1];
-      setIsSplit(true);
-      setSplitMin(s1.end_minute);
-      setSub2Mode(s2.mode);
-      setSub2Title(s2.mode === 'study' ? s2.title : '');
-      setSub2MockId(s2.mock_test_id || defaultMock);
-    } else {
-      setIsSplit(false);
-      setSplitMin(
-        Math.min(
-          block.end_minute - 15,
-          Math.max(
-            block.start_minute + 15,
-            block.start_minute + Math.round(((block.end_minute - block.start_minute) * 2) / 3 / 15) * 15
-          )
-        )
-      );
-      setSub2Mode('mock');
-      setSub2Title('');
-      setSub2MockId(defaultMock);
-    }
+    setModalSegs(loadedSegs);
 
     setBlockErr('');
     setConflictPrompt(null);
@@ -520,39 +504,109 @@ export function CompanionCalendarPage() {
     setEvStartMin(nextStart);
     const nextEnd = evEndMin <= nextStart ? Math.min(1440, nextStart + 60) : evEndMin;
     if (nextEnd !== evEndMin) setEvEndMin(nextEnd);
-    if (nextEnd - nextStart < 30) {
-      setIsSplit(false);
-    } else if (splitMin <= nextStart || splitMin >= nextEnd) {
-      setSplitMin(Math.min(nextEnd - 15, Math.max(nextStart + 15, nextStart + 30)));
-    }
+    setModalSegs((prev) => {
+      if (!prev.length) return prev;
+      const copy = prev.map((s) => ({ ...s }));
+      copy[0].start_minute = nextStart;
+      if (copy[0].end_minute <= nextStart) {
+        copy[0].end_minute = Math.min(nextEnd, nextStart + 15);
+      }
+      copy[copy.length - 1].end_minute = nextEnd;
+      return copy;
+    });
   }
 
   function handleParentEndChange(nextEnd) {
     setEvEndMin(nextEnd);
-    if (nextEnd - evStartMin < 30) {
-      setIsSplit(false);
-    } else if (splitMin <= evStartMin || splitMin >= nextEnd) {
-      setSplitMin(Math.min(nextEnd - 15, Math.max(evStartMin + 15, evStartMin + 30)));
-    }
+    setModalSegs((prev) => {
+      if (!prev.length) return prev;
+      const copy = prev.map((s) => ({ ...s }));
+      copy[copy.length - 1].end_minute = nextEnd;
+      if (copy[copy.length - 1].start_minute >= nextEnd) {
+        copy[copy.length - 1].start_minute = Math.max(evStartMin, nextEnd - 15);
+      }
+      return copy;
+    });
+  }
+
+  function addModalSegment() {
+    const defaultMock = mockTests[0]?.mock_test_id || '';
+    setModalSegs((prev) => {
+      const copy = prev.map((s) => ({ ...s }));
+      const last = copy[copy.length - 1];
+      if (last && last.end_minute - last.start_minute >= 30) {
+        const mid =
+          last.start_minute + Math.round((last.end_minute - last.start_minute) / 2 / 15) * 15;
+        const oldEnd = last.end_minute;
+        last.end_minute = mid;
+        copy.push({
+          mode: 'study',
+          title: '',
+          mock_test_id: defaultMock,
+          start_minute: mid,
+          end_minute: oldEnd,
+          notes: '',
+          question_config: null,
+        });
+        return copy;
+      }
+      const nextEnd = Math.min(1440, evEndMin + 30);
+      if (nextEnd > evEndMin) {
+        setEvEndMin(nextEnd);
+        copy.push({
+          mode: 'study',
+          title: '',
+          mock_test_id: defaultMock,
+          start_minute: evEndMin,
+          end_minute: nextEnd,
+          notes: '',
+          question_config: null,
+        });
+      }
+      return copy;
+    });
+  }
+
+  function removeModalSegment(idx) {
+    setModalSegs((prev) => {
+      if (prev.length <= 1) return prev;
+      const copy = prev.filter((_, i) => i !== idx).map((s) => ({ ...s }));
+      copy[0].start_minute = evStartMin;
+      for (let i = 0; i < copy.length - 1; i++) {
+        copy[i + 1].start_minute = copy[i].end_minute;
+      }
+      copy[copy.length - 1].end_minute = evEndMin;
+      return copy;
+    });
+  }
+
+  function updateModalSegment(idx, patch) {
+    setModalSegs((prev) => {
+      const copy = prev.map((s, i) => (i === idx ? { ...s, ...patch } : { ...s }));
+      if (patch.end_minute !== undefined && idx < copy.length - 1) {
+        copy[idx + 1].start_minute = patch.end_minute;
+      }
+      if (patch.start_minute !== undefined && idx > 0) {
+        copy[idx - 1].end_minute = patch.start_minute;
+      }
+      return copy;
+    });
   }
 
   function buildSegmentsPayload(parentTitle) {
     const getMockName = (id) => mockTests.find((m) => m.mock_test_id === id)?.mock_name || 'Mock Test';
-    const buildOne = (mode, customTitle, mockId, sMin, eMin, fallback) => ({
-      mode,
-      title: mode === 'mock' ? getMockName(mockId) : customTitle.trim() || fallback,
-      start_minute: sMin,
-      end_minute: eMin,
-      mock_test_id: mode === 'mock' ? mockId : null,
-    });
-
-    if (isSplit && evEndMin - evStartMin >= 30) {
-      return [
-        buildOne(sub1Mode, sub1Title, sub1MockId, evStartMin, splitMin, `${parentTitle} (Part 1)`),
-        buildOne(sub2Mode, sub2Title, sub2MockId, splitMin, evEndMin, `${parentTitle} (Part 2)`),
-      ];
-    }
-    return [buildOne(sub1Mode, sub1Title, sub1MockId, evStartMin, evEndMin, parentTitle)];
+    return modalSegs.map((s, idx) => ({
+      mode: s.mode,
+      title:
+        s.mode === 'mock'
+          ? getMockName(s.mock_test_id)
+          : (s.title || '').trim() || (modalSegs.length > 1 ? `${parentTitle} (Part ${idx + 1})` : parentTitle),
+      start_minute: s.start_minute,
+      end_minute: s.end_minute,
+      mock_test_id: s.mode === 'mock' ? s.mock_test_id || null : null,
+      notes: s.mode === 'study' ? s.notes || '' : null,
+      question_config: s.mode === 'mock' ? s.question_config || null : null,
+    }));
   }
 
   async function submitBlock(allowOverlap = false) {
@@ -561,11 +615,11 @@ export function CompanionCalendarPage() {
     setSavingBlock(true);
 
     try {
-      const cleanTitle = evTitle.trim() || sub1Title.trim() || 'Study Block';
+      const cleanTitle = evTitle.trim() || modalSegs[0]?.title?.trim() || 'Study Block';
       const segments = buildSegmentsPayload(cleanTitle);
       for (const seg of segments) {
-        if (seg.mode === 'mock' && !seg.mock_test_id) {
-          throw new Error('Please select a Mock Test (or create one in Mock Tests first).');
+        if (seg.mode === 'mock' && !seg.mock_test_id && !seg.question_config) {
+          throw new Error('Please select a Mock Test (or configure questions in Day Plan).');
         }
       }
 
@@ -661,7 +715,7 @@ export function CompanionCalendarPage() {
   function handleSegmentClick(e, block, seg) {
     e.stopPropagation();
     if (seg.mode !== 'mock') {
-      openEditBlockModal(block);
+      setStudyModal({ block, seg });
       return;
     }
     const status = getMockWindowStatus(block.block_date, seg.start_minute, seg.end_minute, now);
@@ -1297,90 +1351,53 @@ export function CompanionCalendarPage() {
                           return (
                             <div
                               key={block.block_id}
-                              className="gcal-event-block"
+                              className={`gcal-event-block color-${block.color || 'green'}`}
                               style={{ top, height }}
                               onMouseDown={(e) => e.stopPropagation()}
                             >
-                              {editable && (
-                                <button
-                                  type="button"
-                                  className="gcal-edit-fab"
-                                  title="Edit block"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    openEditBlockModal(block);
-                                  }}
-                                >
-                                  &#9998;
-                                </button>
-                              )}
+                              <div className="gcal-event-head">
+                                <div className="gcal-event-head-row">
+                                  <span className="gcal-event-title">{block.title}</span>
+                                  {editable && (
+                                    <button
+                                      type="button"
+                                      className="gcal-event-edit-btn"
+                                      title="Edit Study Block"
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        openEditBlockModal(block);
+                                      }}
+                                    >
+                                      &#9998; Edit
+                                    </button>
+                                  )}
+                                </div>
+                                <span className="gcal-event-time">
+                                  {fmtMinute(block.start_minute)} – {fmtMinute(block.end_minute)}
+                                </span>
+                              </div>
 
-                              <div className="gcal-split-body">
+                              <div className="gcal-seg-list">
                                 {segs.map((seg) => {
                                   const segDur = Math.max(15, seg.end_minute - seg.start_minute);
-                                  const pct = (segDur / totalDur) * 100;
-                                  const segPx = (segDur / totalDur) * height;
-                                  const isCompact = segPx < 42;
-                                  const colorClass =
-                                    seg.mode === 'mock'
-                                      ? 'mock'
-                                      : block.color === 'blue' || block.color === 'purple'
-                                        ? block.color
-                                        : 'study';
-
-                                  const mockStatus =
-                                    seg.mode === 'mock'
-                                      ? getMockWindowStatus(block.block_date, seg.start_minute, seg.end_minute, now)
-                                      : null;
-
-                                  const badge =
-                                    seg.mode === 'mock' ? (
-                                      mockStatus === 'open' ? (
-                                        <span className="gcal-lock-pill open">&#128275; Attempt Now</span>
-                                      ) : mockStatus === 'ended' ? (
-                                        <span className="gcal-lock-pill ended">Ended</span>
-                                      ) : (
-                                        <span className="gcal-lock-pill locked">
-                                          &#128274; {fmtMinute(seg.start_minute)}
-                                        </span>
-                                      )
-                                    ) : null;
-
-                                  if (isCompact) {
-                                    return (
-                                      <div
-                                        key={seg.segment_id || seg.position}
-                                        className={`gcal-sub compact ${colorClass}`}
-                                        style={{ flex: `0 0 ${pct}%` }}
-                                        onClick={(e) => handleSegmentClick(e, block, seg)}
-                                        title={`${seg.title} (${fmtMinute(seg.start_minute)} – ${fmtMinute(
-                                          seg.end_minute
-                                        )})`}
-                                      >
-                                        <div className="gcal-ev-title">{seg.title || block.title}</div>
-                                        {badge}
-                                      </div>
-                                    );
-                                  }
-
+                                  const isMock = seg.mode === 'mock';
                                   return (
                                     <div
                                       key={seg.segment_id || seg.position}
-                                      className={`gcal-sub ${colorClass}`}
-                                      style={{ flex: `0 0 ${pct}%` }}
+                                      className={`gcal-seg-chip${isMock ? ' mock' : ''}`}
+                                      style={{ flex: `${segDur} 1 0%` }}
                                       onClick={(e) => handleSegmentClick(e, block, seg)}
-                                      title={`${seg.title} (${fmtMinute(seg.start_minute)} – ${fmtMinute(
+                                      title={`${seg.title || block.title} (${fmtMinute(seg.start_minute)} – ${fmtMinute(
                                         seg.end_minute
                                       )})`}
                                     >
-                                      <div className="gcal-sub-top">
-                                        <span className="gcal-kind">
-                                          {seg.mode === 'mock' ? 'Mock Test' : 'Study Mode'} •{' '}
-                                          {fmtMinute(seg.start_minute)} – {fmtMinute(seg.end_minute)}
-                                        </span>
-                                        {badge}
+                                      <div className="gcal-seg-chip-title">
+                                        {isMock ? '📝 ' : '📖 '}
+                                        {seg.title || block.title}
                                       </div>
-                                      <div className="gcal-ev-title">{seg.title || block.title}</div>
+                                      <span className="gcal-seg-chip-time">
+                                        {fmtMinute(seg.start_minute)} – {fmtMinute(seg.end_minute)}
+                                      </span>
                                     </div>
                                   );
                                 })}
@@ -1820,118 +1837,66 @@ export function CompanionCalendarPage() {
               </div>
 
               <div className="comp-split-head">
-                <span style={{ fontSize: 12.5, fontWeight: 700 }}>Activities Inside Block (Max 2)</span>
+                <span style={{ fontSize: 12.5, fontWeight: 700 }}>SECTIONS</span>
                 {editable && (
-                  <button
-                    type="button"
-                    className="comp-split-toggle"
-                    disabled={evEndMin - evStartMin < 30}
-                    onClick={() => setIsSplit((s) => !s)}
-                  >
-                    {isSplit ? 'Combine into 1 Activity' : '+ Split into 2 Parts'}
+                  <button type="button" className="comp-split-toggle" onClick={addModalSegment}>
+                    + Add Section
                   </button>
                 )}
               </div>
 
-              {isSplit && splitOptions.length > 0 && (
-                <div className="comp-field">
-                  <label htmlFor="ev-split-time">Split Time (Part 1 ends / Part 2 starts)</label>
-                  <select
-                    id="ev-split-time"
-                    disabled={!editable}
-                    value={splitMin}
-                    onChange={(e) => setSplitMin(Number(e.target.value))}
-                  >
-                    {splitOptions.map((m) => (
-                      <option key={m} value={m}>
-                        {fmtMinute(m)}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              )}
-
-              <div className="comp-sub-box">
-                <div className="comp-sub-box-head">
-                  <span>{isSplit ? 'Sub-Activity 1 (First Part)' : 'Activity'}</span>
-                  <span style={{ color: 'var(--c-muted)' }}>
-                    {fmtMinute(evStartMin)} – {fmtMinute(isSplit ? splitMin : evEndMin)}
-                  </span>
-                </div>
-                <div className="comp-row-2">
-                  <div className="comp-field" style={{ marginBottom: 4 }}>
-                    <label>Mode</label>
-                    <select disabled={!editable} value={sub1Mode} onChange={(e) => setSub1Mode(e.target.value)}>
-                      <option value="study">Study Mode</option>
-                      <option value="mock">Mock Test (Exam)</option>
-                    </select>
-                  </div>
-                  {sub1Mode === 'study' ? (
-                    <div className="comp-field" style={{ marginBottom: 4 }}>
-                      <label>Topic / Note</label>
-                      <input
-                        type="text"
-                        disabled={!editable}
-                        placeholder="e.g. Quant Practice"
-                        value={sub1Title}
-                        onChange={(e) => setSub1Title(e.target.value)}
-                      />
-                    </div>
-                  ) : (
-                    <div className="comp-field" style={{ marginBottom: 4 }}>
-                      <label>Select Mock Test</label>
-                      <select disabled={!editable} value={sub1MockId} onChange={(e) => setSub1MockId(e.target.value)}>
-                        {mockTests.length === 0 ? (
-                          <option value="">No mock tests available</option>
-                        ) : (
-                          mockTests.map((m) => (
-                            <option key={m.mock_test_id} value={m.mock_test_id}>
-                              {m.mock_name}
-                            </option>
-                          ))
-                        )}
-                      </select>
-                    </div>
-                  )}
-                </div>
-                {sub1Mode === 'mock' && (
-                  <div style={{ fontSize: 11.5, color: 'var(--c-amber)', marginTop: 4 }}>
-                    Mock Test can only be attempted during its exact scheduled time window.
-                  </div>
-                )}
-              </div>
-
-              {isSplit && (
-                <div className="comp-sub-box">
+              {modalSegs.map((seg, idx) => (
+                <div key={idx} className="comp-sub-box">
                   <div className="comp-sub-box-head">
-                    <span>Sub-Activity 2 (Second Part)</span>
-                    <span style={{ color: 'var(--c-muted)' }}>
-                      {fmtMinute(splitMin)} – {fmtMinute(evEndMin)}
-                    </span>
+                    <span>Sub-Activity {idx + 1}</span>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                      <span style={{ color: 'var(--c-muted)' }}>
+                        {fmtMinute(seg.start_minute)} – {fmtMinute(seg.end_minute)}
+                      </span>
+                      {editable && modalSegs.length > 1 && (
+                        <button
+                          type="button"
+                          className="comp-tile-icon-btn"
+                          style={{ width: 22, height: 22, fontSize: 12 }}
+                          title="Remove section"
+                          onClick={() => removeModalSegment(idx)}
+                        >
+                          &times;
+                        </button>
+                      )}
+                    </div>
                   </div>
                   <div className="comp-row-2">
                     <div className="comp-field" style={{ marginBottom: 4 }}>
                       <label>Mode</label>
-                      <select disabled={!editable} value={sub2Mode} onChange={(e) => setSub2Mode(e.target.value)}>
+                      <select
+                        disabled={!editable}
+                        value={seg.mode}
+                        onChange={(e) => updateModalSegment(idx, { mode: e.target.value })}
+                      >
                         <option value="study">Study Mode</option>
                         <option value="mock">Mock Test (Exam)</option>
                       </select>
                     </div>
-                    {sub2Mode === 'study' ? (
+                    {seg.mode === 'study' ? (
                       <div className="comp-field" style={{ marginBottom: 4 }}>
                         <label>Topic / Note</label>
                         <input
                           type="text"
                           disabled={!editable}
-                          placeholder="e.g. Revision"
-                          value={sub2Title}
-                          onChange={(e) => setSub2Title(e.target.value)}
+                          placeholder="e.g. Quant Practice"
+                          value={seg.title}
+                          onChange={(e) => updateModalSegment(idx, { title: e.target.value })}
                         />
                       </div>
                     ) : (
                       <div className="comp-field" style={{ marginBottom: 4 }}>
                         <label>Select Mock Test</label>
-                        <select disabled={!editable} value={sub2MockId} onChange={(e) => setSub2MockId(e.target.value)}>
+                        <select
+                          disabled={!editable}
+                          value={seg.mock_test_id}
+                          onChange={(e) => updateModalSegment(idx, { mock_test_id: e.target.value })}
+                        >
                           {mockTests.length === 0 ? (
                             <option value="">No mock tests available</option>
                           ) : (
@@ -1945,13 +1910,42 @@ export function CompanionCalendarPage() {
                       </div>
                     )}
                   </div>
-                  {sub2Mode === 'mock' && (
-                    <div style={{ fontSize: 11.5, color: 'var(--c-amber)', marginTop: 4 }}>
-                      Mock Test can only be attempted during its exact scheduled time window.
+                  <div className="comp-row-2">
+                    <div className="comp-field" style={{ marginBottom: 0 }}>
+                      <label>Start Time</label>
+                      <select
+                        disabled={!editable || idx === 0}
+                        value={seg.start_minute}
+                        onChange={(e) => updateModalSegment(idx, { start_minute: Number(e.target.value) })}
+                      >
+                        {timeOptions
+                          .filter((m) => m >= evStartMin && m < seg.end_minute)
+                          .map((m) => (
+                            <option key={m} value={m}>
+                              {fmtMinute(m)}
+                            </option>
+                          ))}
+                      </select>
                     </div>
-                  )}
+                    <div className="comp-field" style={{ marginBottom: 0 }}>
+                      <label>End Time</label>
+                      <select
+                        disabled={!editable || idx === modalSegs.length - 1}
+                        value={seg.end_minute}
+                        onChange={(e) => updateModalSegment(idx, { end_minute: Number(e.target.value) })}
+                      >
+                        {timeOptions
+                          .filter((m) => m > seg.start_minute && m <= evEndMin)
+                          .map((m) => (
+                            <option key={m} value={m}>
+                              {fmtMinute(m)}
+                            </option>
+                          ))}
+                      </select>
+                    </div>
+                  </div>
                 </div>
-              )}
+              ))}
 
               {editable && (
                 <div className="comp-modal-actions">
@@ -1963,6 +1957,18 @@ export function CompanionCalendarPage() {
                       onClick={handleDeleteBlock}
                     >
                       Delete
+                    </button>
+                  )}
+                  {editingBlockId && (
+                    <button
+                      type="button"
+                      className="gcal-pill-btn"
+                      onClick={() => {
+                        setEventModalOpen(false);
+                        navigate(`/companion/plan/${planId}/day?date=${evDate}&block=${editingBlockId}`);
+                      }}
+                    >
+                      Open in Day Plan
                     </button>
                   )}
                   <button type="submit" className="comp-btn-primary" disabled={savingBlock}>
@@ -2043,6 +2049,93 @@ export function CompanionCalendarPage() {
                   {launchingMock ? 'Starting...' : 'Attempt Mock Test Now'}
                 </button>
               )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Study Section Details Modal */}
+      {studyModal && (
+        <div className="comp-modal-backdrop" onClick={() => setStudyModal(null)}>
+          <div className="comp-modal-card" style={{ maxWidth: 460 }} onClick={(e) => e.stopPropagation()}>
+            <div className="comp-modal-head">
+              <h3>Study Section Details</h3>
+              <button type="button" className="comp-close-x" onClick={() => setStudyModal(null)}>
+                &times;
+              </button>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+                <span
+                  style={{
+                    fontSize: 11,
+                    fontWeight: 700,
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.04em',
+                    padding: '3px 9px',
+                    borderRadius: 99,
+                    background: 'var(--c-accent-soft)',
+                    color: 'var(--c-accent-text)',
+                  }}
+                >
+                  &#128214; Study Mode
+                </span>
+                <span style={{ fontSize: 12, color: 'var(--c-muted)', fontWeight: 600 }}>
+                  {studyModal.block.block_date} &bull; {fmtMinute(studyModal.seg.start_minute)} –{' '}
+                  {fmtMinute(studyModal.seg.end_minute)}
+                </span>
+              </div>
+              <div>
+                <div style={{ fontSize: 11, color: 'var(--c-muted)', fontWeight: 600, marginBottom: 2 }}>
+                  Block: {studyModal.block.title}
+                </div>
+                <div style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.3 }}>
+                  {(studyModal.seg.title || '').replace(/^Study Mode:\s*/i, '') || studyModal.block.title}
+                </div>
+              </div>
+              <div
+                style={{
+                  padding: 12,
+                  borderRadius: 10,
+                  background: 'var(--c-surface-2)',
+                  border: '1px solid var(--c-border)',
+                  fontSize: 13,
+                  lineHeight: 1.5,
+                }}
+              >
+                <div
+                  style={{
+                    fontSize: 11,
+                    fontWeight: 700,
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.04em',
+                    color: 'var(--c-muted)',
+                    marginBottom: 4,
+                  }}
+                >
+                  What You Are Studying
+                </div>
+                {studyModal.seg.notes ||
+                  `Focused study session covering ${(studyModal.seg.title || '').replace(/^Study Mode:\s*/i, '') || studyModal.block.title}.`}
+              </div>
+              <div className="comp-modal-actions">
+                <button type="button" className="gcal-pill-btn" onClick={() => setStudyModal(null)}>
+                  Close
+                </button>
+                {editable && (
+                  <button
+                    type="button"
+                    className="comp-btn-primary"
+                    onClick={() => {
+                      const b = studyModal.block;
+                      setStudyModal(null);
+                      navigate(`/companion/plan/${planId}/day?date=${b.block_date}&block=${b.block_id}`);
+                    }}
+                  >
+                    &#9998; Edit in Day Plan
+                  </button>
+                )}
+              </div>
             </div>
           </div>
         </div>

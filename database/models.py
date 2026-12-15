@@ -502,6 +502,8 @@ def create_tables():
                 start_minute INT NOT NULL,
                 end_minute   INT NOT NULL,
                 mock_test_id CHAR(36) NULL,
+                notes        TEXT NULL,
+                question_config TEXT NULL,
 
                 UNIQUE KEY uniq_block_segment_pos (block_id, position),
                 FOREIGN KEY (block_id) REFERENCES study_blocks(block_id) ON DELETE CASCADE
@@ -518,6 +520,8 @@ def create_tables():
         _safe_add_column_to_table(cursor, conn, "question_bookmarks", "note", "TEXT NULL")
         _safe_add_column_to_table(cursor, conn, "question_bookmarks", "mastery_status", "VARCHAR(20) NOT NULL DEFAULT 'review'")
         _safe_add_column_to_table(cursor, conn, "study_plans", "notes", "TEXT NULL")
+        _safe_add_column_to_table(cursor, conn, "study_block_segments", "notes", "TEXT NULL")
+        _safe_add_column_to_table(cursor, conn, "study_block_segments", "question_config", "TEXT NULL")
 
         cursor.close()
         conn.commit()
@@ -977,15 +981,20 @@ def _create_tables_postgres(cursor):
         CREATE TABLE IF NOT EXISTS study_block_segments (
             segment_id CHAR(36) PRIMARY KEY,
             block_id CHAR(36) NOT NULL REFERENCES study_blocks(block_id) ON DELETE CASCADE,
-            position INT NOT NULL CHECK (position IN (1, 2)),
+            position INT NOT NULL CHECK (position >= 1),
             mode VARCHAR(16) NOT NULL DEFAULT 'study' CHECK (mode IN ('study', 'mock')),
             title VARCHAR(255) NOT NULL,
             start_minute INT NOT NULL,
             end_minute INT NOT NULL,
             mock_test_id CHAR(36) NULL,
+            notes TEXT NULL,
+            question_config TEXT NULL,
             UNIQUE (block_id, position)
         )
     """)
+    cursor.execute("ALTER TABLE study_block_segments DROP CONSTRAINT IF EXISTS study_block_segments_position_check")
+    cursor.execute("ALTER TABLE study_block_segments ADD COLUMN IF NOT EXISTS notes TEXT NULL")
+    cursor.execute("ALTER TABLE study_block_segments ADD COLUMN IF NOT EXISTS question_config TEXT NULL")
 
     # Performance indexes for frequent joins, filters, and dashboard queries
     cursor.execute("CREATE INDEX IF NOT EXISTS idx_questions_subject ON questions (subject_id)")

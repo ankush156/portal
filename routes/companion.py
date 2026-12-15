@@ -3,7 +3,7 @@ Companion collaborative study planner API routes.
 """
 
 from datetime import date, datetime, timedelta, timezone
-from typing import Literal, Optional
+from typing import Any, Literal, Optional
 from zoneinfo import ZoneInfo
 
 from fastapi import APIRouter, Depends, HTTPException, Query
@@ -28,6 +28,7 @@ from database.companion import (
     get_plan_tasks,
     get_segment_with_plan,
     get_user_plans,
+    get_yesterday_wrong_questions,
     join_plan_by_invite_code,
     remove_plan_member,
     update_plan_notes,
@@ -81,6 +82,8 @@ class SegmentInput(BaseModel):
     start_minute: int = Field(..., ge=0, lt=1440)
     end_minute: int = Field(..., gt=0, le=1440)
     mock_test_id: Optional[str] = None
+    notes: Optional[str] = Field(None, max_length=5000)
+    question_config: Optional[dict[str, Any]] = None
 
 
 class SaveBlockRequest(BaseModel):
@@ -89,7 +92,7 @@ class SaveBlockRequest(BaseModel):
     start_minute: int = Field(..., ge=0, lt=1440)
     end_minute: int = Field(..., gt=0, le=1440)
     color: Literal["green", "blue", "purple", "amber"] = "green"
-    segments: list[SegmentInput] = Field(..., min_length=1, max_length=2)
+    segments: list[SegmentInput] = Field(..., min_length=1, max_length=20)
     allow_overlap: bool = False
 
 
@@ -105,8 +108,8 @@ class UpdateMemberRoleRequest(BaseModel):
 def _validate_block_payload(conn, payload: SaveBlockRequest) -> list[dict]:
     if payload.start_minute >= payload.end_minute:
         raise HTTPException(status_code=400, detail="End time must be after start time.")
-    if len(payload.segments) > 2:
-        raise HTTPException(status_code=400, detail="A block can contain at most 2 sub-activities.")
+    if len(payload.segments) > 20:
+        raise HTTPException(status_code=400, detail="A block can contain at most 20 sub-activities.")
 
     segs = payload.segments
     if segs[0].start_minute != payload.start_minute or segs[-1].end_minute != payload.end_minute:
@@ -115,11 +118,12 @@ def _validate_block_payload(conn, payload: SaveBlockRequest) -> list[dict]:
             detail="Sub-activities must cover the exact start and end time of the parent block.",
         )
 
-    if len(segs) == 2 and segs[0].end_minute != segs[1].start_minute:
-        raise HTTPException(
-            status_code=400,
-            detail="Sub-activity 1 end time must match Sub-activity 2 start time.",
-        )
+    for idx in range(len(segs) - 1):
+        if segs[idx].end_minute != segs[idx + 1].start_minute:
+            raise HTTPException(
+                status_code=400,
+                detail=f"Sub-activity {idx + 1} end time must match Sub-activity {idx + 2} start time.",
+            )
 
     cursor = conn.cursor()
     try:
@@ -129,20 +133,26 @@ def _validate_block_payload(conn, payload: SaveBlockRequest) -> list[dict]:
                 raise HTTPException(status_code=400, detail="Each sub-activity must have positive duration.")
             mock_id = (seg.mock_test_id or "").strip() or None
             seg_title = seg.title.strip()[:255]
+            q_cfg = seg.question_config if isinstance(seg.question_config, dict) else None
             if seg.mode == "mock":
-                if not mock_id:
-                    raise HTTPException(status_code=400, detail="Please select a Mock Test for Mock Test sub-activity.")
-                cursor.execute(
-                    "SELECT mock_name FROM mock_tests WHERE mock_test_id = %s AND is_active = TRUE",
-                    (mock_id,),
-                )
-                row = cursor.fetchone()
-                if not row:
-                    raise HTTPException(status_code=404, detail="Selected Mock Test was not found.")
-                if not seg_title:
-                    seg_title = row[0]
+                if mock_id:
+                    cursor.execute(
+                        "SELECT mock_name FROM mock_tests WHERE mock_test_id = %s AND is_active = TRUE",
+                        (mock_id,),
+                    )
+                    row = cursor.fetchone()
+                    if not row:
+                        raise HTTPException(status_code=404, detail="Selected Mock Test was not found.")
+                    if not seg_title:
+                        seg_title = row[0]
+                elif not q_cfg:
+                    raise HTTPException(
+                        status_code=400,
+                        detail="Please select a Mock Test or configure questions for Mock Test sub-activity.",
+                    )
             else:
                 mock_id = None
+                q_cfg = None
             validated.append(
                 {
                     "mode": seg.mode,
@@ -150,6 +160,8 @@ def _validate_block_payload(conn, payload: SaveBlockRequest) -> list[dict]:
                     "start_minute": seg.start_minute,
                     "end_minute": seg.end_minute,
                     "mock_test_id": mock_id,
+                    "notes": (seg.notes or "").strip() or None,
+                    "question_config": q_cfg,
                 }
             )
         return validated
@@ -168,6 +180,17 @@ def list_plans(current_user: dict = Depends(get_current_user)):
             plans = get_user_plans(conn, uid)
         mock_tests = get_companion_mock_tests(conn, uid)
     return {"plans": plans, "mock_tests": mock_tests}
+
+
+@router.get("/yesterday-wrong")
+def preview_yesterday_wrong(
+    subject_id: Optional[str] = Query(None),
+    limit: int = Query(10, ge=1, le=200),
+    current_user: dict = Depends(get_current_user),
+):
+    with get_db_connection() as conn:
+        res = get_yesterday_wrong_questions(conn, current_user["user_id"], subject_id=subject_id, limit=limit)
+    return res
 
 
 @router.post("/plans")

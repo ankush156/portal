@@ -342,9 +342,32 @@ export function CompanionHubPage() {
                         </div>
                       ))}
                     </div>
-                    <span style={{ fontSize: 12.5, fontWeight: 700, color: 'var(--c-accent-text)' }}>
-                      Open Calendar &#8594;
-                    </span>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                      <button
+                        type="button"
+                        className="comp-tile-icon-btn"
+                        style={{
+                          width: 'auto',
+                          padding: '5px 10px',
+                          borderRadius: 99,
+                          fontSize: 12,
+                          fontWeight: 700,
+                          color: 'var(--c-text)',
+                          background: 'var(--c-surface-2)',
+                          border: '1px solid var(--c-border-strong)',
+                        }}
+                        title="Open Single-Day Plan Editor"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          navigate(`/companion/plan/${p.plan_id}/day`);
+                        }}
+                      >
+                        &#9998; Edit
+                      </button>
+                      <span style={{ fontSize: 12.5, fontWeight: 700, color: 'var(--c-accent-text)' }}>
+                        Open Calendar &#8594;
+                      </span>
+                    </div>
                   </div>
                 </article>
               );
