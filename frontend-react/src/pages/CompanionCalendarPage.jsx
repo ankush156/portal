@@ -1918,7 +1918,7 @@ export function CompanionCalendarPage() {
                         value={seg.start_minute}
                         onChange={(e) => updateModalSegment(idx, { start_minute: Number(e.target.value) })}
                       >
-                        {timeOptions
+                        {timeOptionsStart
                           .filter((m) => m >= evStartMin && m < seg.end_minute)
                           .map((m) => (
                             <option key={m} value={m}>
@@ -1934,7 +1934,7 @@ export function CompanionCalendarPage() {
                         value={seg.end_minute}
                         onChange={(e) => updateModalSegment(idx, { end_minute: Number(e.target.value) })}
                       >
-                        {timeOptions
+                        {timeOptionsEnd
                           .filter((m) => m > seg.start_minute && m <= evEndMin)
                           .map((m) => (
                             <option key={m} value={m}>
