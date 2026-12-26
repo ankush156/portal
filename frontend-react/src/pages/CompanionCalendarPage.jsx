@@ -3,8 +3,10 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiFetch } from '../lib/api';
 import '../styles/companion.css';
+import {CompanionDayStrip,MODE_ICON,invalidateCompanion} from '../components/CompanionActivityDetails';
+import {CompanionDayEditorPage} from './CompanionDayEditorPage';
 
-const SLOT_H = 52;
+
 const DOW_SHORT = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 const DOW_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const MON_NAMES = [
@@ -56,8 +58,25 @@ function getMockWindowStatus(blockDateIso, startMin, endMin, now) {
   return 'open';
 }
 
-export function CompanionCalendarPage() {
-  const { planId } = useParams();
+function layoutLanes(blocks){
+  const groups=[];let group=[],end=-1;
+  for(const b of [...blocks].sort((a,b)=>a.start_minute-b.start_minute||a.end_minute-b.end_minute)){
+    if(group.length&&b.start_minute>=end){groups.push(group);group=[];end=-1;}
+    group.push(b);end=Math.max(end,b.end_minute);
+  }
+  if(group.length)groups.push(group);
+  const result=new Map();
+  for(const rows of groups){
+    const ends=[], assigned=[];
+    for(const b of rows){let lane=ends.findIndex(t=>t<=b.start_minute);if(lane<0)lane=ends.length;ends[lane]=b.end_minute;assigned.push([b.block_id,lane]);}
+    for(const [id,lane] of assigned)result.set(id,{lane,lanes:ends.length});
+  }
+  return result;
+}
+
+export function CompanionCalendarPage({globalMode=false}={}) {
+  const { planId:routePlanId } = useParams();
+  const planId=globalMode?'global':routePlanId;
   const navigate = useNavigate();
   const queryClient = useQueryClient();
 
@@ -79,6 +98,17 @@ export function CompanionCalendarPage() {
   const [leftCollapsed, setLeftCollapsed] = useState(false);
   const [rightCollapsed, setRightCollapsed] = useState(true);
   const [activeRailTab, setActiveRailTab] = useState(null);
+  const [selectedBlockId,setSelectedBlockId]=useState(null);
+  const [selectedSegment,setSelectedSegment]=useState(null);
+  const [editor,setEditor]=useState(null);
+  const [lastPanel,setLastPanel]=useState('activity');
+  const [hoverBlock,setHoverBlock]=useState(null);
+  const [tool,setTool]=useState(null);
+  const [backlogDate,setBacklogDate]=useState(toIsoDate(new Date()));
+  const [backlogTime,setBacklogTime]=useState('09:00');
+  const [filterModes,setFilterModes]=useState([]);
+  const [density,setDensity]=useState(52);
+  const SLOT_H=density;
 
   const [viewMenuOpen, setViewMenuOpen] = useState(false);
   const [createMenuOpen, setCreateMenuOpen] = useState(false);
@@ -129,7 +159,7 @@ export function CompanionCalendarPage() {
   const [launchingMock, setLaunchingMock] = useState(false);
 
   useEffect(() => {
-    if (planId) {
+    if (planId && !globalMode) {
       localStorage.setItem('companion_last_plan', planId);
     }
   }, [planId]);
@@ -157,8 +187,8 @@ export function CompanionCalendarPage() {
   const mockTests = plansData?.mock_tests || [];
 
   const activePlan = useMemo(
-    () => plans.find((p) => p.plan_id === planId) || null,
-    [plans, planId]
+    () => globalMode ? {plan_id:'global',title:'Global Calendar',my_role:'viewer'} : plans.find((p) => p.plan_id === planId) || null,
+    [plans, planId,globalMode]
   );
 
   // If URL planId is missing/deleted once plans load, redirect back to Hub
@@ -169,7 +199,7 @@ export function CompanionCalendarPage() {
   }, [plansData, plans.length, activePlan, navigate]);
 
   const myRole = activePlan?.my_role || 'viewer';
-  const editable = myRole === 'owner' || myRole === 'editor';
+  const editable = !globalMode && ['owner','admin','editor'].includes(myRole);
   const todayIso = toIsoDate(now);
 
   // Compute date range for Day / Week / Month
@@ -255,7 +285,7 @@ export function CompanionCalendarPage() {
     queryKey: ['companion-blocks', planId, queryStartDate, queryEndDate],
     queryFn: () =>
       apiFetch(
-        `/api/companion/plans/${planId}/blocks?start_date=${queryStartDate}&end_date=${queryEndDate}`
+        globalMode ? `/api/companion/global?start_date=${queryStartDate}&end_date=${queryEndDate}` : `/api/companion/plans/${planId}/blocks?start_date=${queryStartDate}&end_date=${queryEndDate}`
       ),
     enabled: Boolean(planId),
     staleTime: isSharedPlan ? 15_000 : 120_000,
@@ -263,7 +293,26 @@ export function CompanionCalendarPage() {
     refetchIntervalInBackground: false,
   });
 
-  const blocks = blocksData?.blocks || [];
+  const allBlocks=blocksData?.blocks||[];
+  const blocks=filterModes.length?allBlocks.filter(b=>b.segments.some(seg=>filterModes.includes(seg.mode))):allBlocks;
+  const selectedBlock=allBlocks.find(b=>b.block_id===selectedBlockId);
+  const todayBlocks=allBlocks.filter(b=>b.block_date===todayIso);
+  const todaySegs=todayBlocks.flatMap(b=>b.segments.filter(x=>x.mode!=='break'));
+  const complete=todaySegs.filter(x=>x.track?.state_code==='completed').length;
+  const todayPct=todaySegs.length?Math.round(100*complete/todaySegs.length):0;
+  const {data:prefs}=useQuery({queryKey:['companion-preferences'],queryFn:()=>apiFetch('/api/companion/preferences')});
+  useEffect(()=>{if(prefs){setFilterModes(prefs.calendar_filters?.modes||[]);setDensity(prefs.calendar_settings?.density||52);}},[prefs]);
+  async function updatePrefs(settings,filters){try{await apiFetch('/api/companion/preferences',{method:'PATCH',body:JSON.stringify({calendar_settings:settings,calendar_filters:filters})});queryClient.invalidateQueries({queryKey:['companion-preferences']});}catch(e){alert(e.message);}}
+  const {data:analytics}=useQuery({queryKey:['companion-analytics',planId,queryStartDate,queryEndDate],queryFn:()=>apiFetch(`/api/companion/analytics?start_date=${queryStartDate}&end_date=${queryEndDate}${globalMode?'':'&plan_id='+planId}`),enabled:tool==='analysis'});
+  const {data:backlog}=useQuery({queryKey:['companion-backlog',planId],queryFn:()=>apiFetch(`/api/companion/plans/${planId}/backlog`),enabled:!globalMode&&tool==='backlog'});
+  const {data:history}=useQuery({queryKey:['companion-history',planId],queryFn:()=>apiFetch(`/api/companion/plans/${planId}/history`),enabled:!globalMode&&tool==='history'});
+  async function scheduleItem(item){
+    const [h,m]=backlogTime.split(':').map(Number);
+    try{await apiFetch(`/api/companion/plans/${planId}/backlog/${item.backlog_id}/schedule`,{method:'POST',body:JSON.stringify({block_date:backlogDate,start_minute:h*60+m,allow_overlap:false})});invalidateCompanion(queryClient);queryClient.invalidateQueries({queryKey:['companion-backlog',planId]});}
+    catch(e){alert(e.message);}
+  }
+  async function historyAction(id,action){try{await apiFetch(`/api/companion/plans/${planId}/history/${id}/${action}`,{method:'POST'});invalidateCompanion(queryClient);queryClient.invalidateQueries({queryKey:['companion-history',planId]});}catch(e){alert(e.message);}}
+
   const busyBlocks = blocksData?.busy_blocks || [];
   const planTasks = blocksData?.tasks || [];
 
@@ -276,7 +325,7 @@ export function CompanionCalendarPage() {
   const { data: membersData, refetch: refetchMembers } = useQuery({
     queryKey: ['companion-members', planId],
     queryFn: () => apiFetch(`/api/companion/plans/${planId}/members`),
-    enabled: Boolean(planId) && activeRailTab === 'friends',
+    enabled: !globalMode && Boolean(planId) && activeRailTab === 'friends',
     staleTime: 5 * 60_000,
   });
 
@@ -355,7 +404,9 @@ export function CompanionCalendarPage() {
     setMiniMonthDate(new Date(next.getFullYear(), next.getMonth(), 1));
   }
 
-  function toggleOverlayPlan(targetPlanId) {
+  async function toggleOverlayPlan(targetPlanId) {
+    if(globalMode){const p=plans.find(x=>x.plan_id===targetPlanId);try{await apiFetch(`/api/companion/plans/${targetPlanId}/preferences`,{method:'PATCH',body:JSON.stringify({show_in_global:!p?.show_in_global})});invalidateCompanion(queryClient);}catch(e){alert(e.message);}return;}
+
     if (targetPlanId === planId) return;
     setOverlayPlanIds((prev) => {
       const next = new Set(prev);
@@ -366,16 +417,13 @@ export function CompanionCalendarPage() {
   }
 
   function toggleRailDrawer(tab) {
-    if (rightCollapsed) setRightCollapsed(false);
-    setActiveRailTab((prev) => (prev === tab ? null : tab));
+    if(activeRailTab===tab){setActiveRailTab(null);setLeftCollapsed(false);setRightCollapsed(true);}else openSide(tab);
   }
 
+  function openSide(tab){setLastPanel(tab);setActiveRailTab(tab);setRightCollapsed(false);setLeftCollapsed(true);setHoverBlock(null);}
   function toggleRightRail() {
-    setRightCollapsed((prev) => {
-      const next = !prev;
-      if (next) setActiveRailTab(null);
-      return next;
-    });
+    if(activeRailTab){setLastPanel(activeRailTab);setActiveRailTab(null);setRightCollapsed(true);setLeftCollapsed(false);}
+    else {openSide(lastPanel);}
   }
 
   async function handlePeopleInviteSubmit(e) {
@@ -427,81 +475,17 @@ export function CompanionCalendarPage() {
     }
   }
 
-  function openNewBlockModal(dateIso, startM, endM) {
-    if (!editable) return;
-    const safeStart = Math.max(0, Math.min(1425, startM));
-    const safeEnd = Math.min(1440, Math.max(safeStart + 15, endM));
-    const defaultMock = mockTests[0]?.mock_test_id || '';
-    const defaultSplit =
-      safeEnd - safeStart >= 30
-        ? Math.min(
-            safeEnd - 15,
-            Math.max(safeStart + 15, safeStart + Math.round(((safeEnd - safeStart) * 2) / 3 / 15) * 15)
-          )
-        : safeStart + 15;
-
-    setEditingBlockId(null);
-    setEditingVersion(null);
-    setEvTitle('');
-    setEvDate(dateIso);
-    setEvColor('green');
-    setEvStartMin(safeStart);
-    setEvEndMin(safeEnd);
-    setModalSegs([
-      {
-        mode: 'study',
-        title: '',
-        mock_test_id: defaultMock,
-        start_minute: safeStart,
-        end_minute: safeEnd,
-        notes: '',
-        question_config: null,
-      },
-    ]);
-    setBlockErr('');
-    setConflictPrompt(null);
-    setEventModalOpen(true);
+  function openNewBlockModal(dateIso,startMin,endMin) {
+    if(!editable)return;
+    setEditor({planId,date:dateIso,newBlock:true,start:startMin,end:endMin,key:'new-'+Date.now()});
+    openSide('editor');
   }
 
-  function openEditBlockModal(block) {
-    const segs = block.segments || [];
-    const defaultMock = mockTests[0]?.mock_test_id || '';
-    const loadedSegs =
-      segs.length > 0
-        ? segs.map((s) => ({
-            segment_id: s.segment_id || null,
-            mode: s.mode || 'study',
-            title: s.title || '',
-            mock_test_id: s.mock_test_id || defaultMock,
-            start_minute: s.start_minute,
-            end_minute: s.end_minute,
-            notes: s.notes || '',
-            question_config: s.question_config || null,
-          }))
-        : [
-            {
-              mode: 'study',
-              title: block.title,
-              mock_test_id: defaultMock,
-              start_minute: block.start_minute,
-              end_minute: block.end_minute,
-              notes: '',
-              question_config: null,
-            },
-          ];
-
-    setEditingBlockId(block.block_id);
-    setEditingVersion(block.version ?? null);
-    setEvTitle(block.title);
-    setEvDate(block.block_date);
-    setEvColor(block.color || 'green');
-    setEvStartMin(block.start_minute);
-    setEvEndMin(block.end_minute);
-    setModalSegs(loadedSegs);
-
-    setBlockErr('');
-    setConflictPrompt(null);
-    setEventModalOpen(true);
+  function openEditBlockModal(block,segmentId=null) {
+    const role=block.my_role||myRole;
+    if(!['owner','admin','editor'].includes(role))return;
+    setEditor({planId:block.plan_id||planId,date:block.block_date,blockId:block.block_id,segmentId,key:block.block_id+'-'+(segmentId||'full')});
+    openSide('editor');
   }
 
   function handleParentStartChange(nextStart) {
@@ -718,14 +702,10 @@ export function CompanionCalendarPage() {
     document.addEventListener('mouseup', onUp);
   }
 
-  function handleSegmentClick(e, block, seg) {
+  function handleSegmentClick(e,block,seg) {
     e.stopPropagation();
-    if (seg.mode !== 'mock') {
-      setStudyModal({ block, seg });
-      return;
-    }
-    const status = getMockWindowStatus(block.block_date, seg.start_minute, seg.end_minute, now);
-    setMockModal({ block, seg, status, err: '' });
+    const target=seg||block.segments.find(s=>s.mode==='mock')||block.segments.find(s=>s.mode==='study')||block.segments[0];
+    setSelectedBlockId(block.block_id);setSelectedSegment(target?.segment_id||null);openSide('activity');
   }
 
   async function handleLaunchMock() {
@@ -876,7 +856,7 @@ export function CompanionCalendarPage() {
   }, [busyBlocks, overlayPlanIds]);
 
   return (
-    <div className="comp-theme-scope gcal-shell">
+    <div className="comp-theme-scope gcal-shell" style={{"--cp-slot":SLOT_H+"px"}}>
       {/* Top Bar */}
       <header className="gcal-topbar">
         <div className="gcal-top-left">
@@ -969,6 +949,17 @@ export function CompanionCalendarPage() {
             </svg>
           </button>
 
+          <div className="cp-toolbar">
+            {[['settings','⚙','Calendar Settings'],['filters','≡','Calendar Filters'],['analysis','▥','Analysis'],...(!globalMode?[['history','↶','Undo / Redo'],['backlog','☷','Unscheduled']]:[])].map(([id,icon,label])=><button className="gcal-icon-circle" title={label} aria-label={label} key={id} onClick={e=>{e.stopPropagation();setTool(tool===id?null:id);}}>{icon}</button>)}
+            {tool&&<div className="cp-toolbar-popup" onClick={e=>e.stopPropagation()}>
+              <header><strong>{{settings:'Calendar Settings',filters:'Calendar Filters',analysis:'Analysis',history:'Undo / Redo',backlog:'Unscheduled'}[tool]}</strong><button onClick={()=>setTool(null)}>×</button></header>
+              {tool==='settings'&&<><label>Calendar density <select value={density} onChange={e=>setDensity(+e.target.value)}><option value={40}>Compact</option><option value={52}>Standard</option><option value={68}>Comfortable</option></select></label><div className="cp-actions"><button onClick={()=>setDensity(52)}>Reset</button><button onClick={()=>{updatePrefs({density},null);setTool(null);}}>Apply</button></div></>}
+              {tool==='filters'&&<>{Object.keys(MODE_ICON).map(mode=><label key={mode}><input type="checkbox" checked={filterModes.includes(mode)} onChange={()=>setFilterModes(prev=>prev.includes(mode)?prev.filter(x=>x!==mode):[...prev,mode])}/>{mode}</label>)}<div className="cp-actions"><button onClick={()=>setFilterModes([])}>Reset</button><button onClick={()=>{updatePrefs(null,{modes:filterModes});setTool(null);}}>Apply</button></div></>}
+              {tool==='analysis'&&<><div className="cp-analytics-compact">{[['Planned',analytics?.summary?.planned+' min'],['Actual',analytics?.summary?.actual+' min'],['Completed',analytics?.summary?.complete],['Partial',analytics?.summary?.partial],['Skipped',analytics?.summary?.skipped],['Mocks',analytics?.summary?.mocks]].map(([k,v])=><div key={k}><small>{k}</small><strong>{analytics?v:'—'}</strong></div>)}</div><button className='cp-primary' onClick={()=>navigate('/companion/analytics?start='+queryStartDate+'&end='+queryEndDate+(globalMode?'':'&plan='+planId))}>Open Analysis</button></>}
+              {tool==='history'&&<div className="cp-history-list">{(history?.changes||history?.history||[]).map(h=><div key={h.change_id}><span>{h.operation}</span><button onClick={()=>historyAction(h.change_id,'undo')}>Undo</button><button onClick={()=>historyAction(h.change_id,'redo')}>Redo</button></div>)}</div>}
+              {tool==='backlog'&&<div><label>New date <input type='date' value={backlogDate} onChange={e=>setBacklogDate(e.target.value)}/></label><label>Time <input type='time' value={backlogTime} onChange={e=>setBacklogTime(e.target.value)}/></label>{(backlog?.items||[]).filter(b=>b.backlog_status==='pending').map(b=><div className='cp-backlog-row' key={b.backlog_id}><span>{b.title} · {b.duration_minutes}m</span><button onClick={()=>scheduleItem(b)}>Schedule</button></div>)}{!(backlog?.items||[]).some(b=>b.backlog_status==='pending')&&<small>No unscheduled activities</small>}</div>}
+            </div>}
+          </div>
           {/* Week v Dropdown */}
           <div className="gcal-view-dropdown-wrap">
             <button
@@ -1120,7 +1111,7 @@ export function CompanionCalendarPage() {
           </div>
 
           {/* Search for people */}
-          <form onSubmit={handlePeopleInviteSubmit}>
+          <form onSubmit={handlePeopleInviteSubmit} style={globalMode?{display:"none"}:undefined}>
             <div className="gcal-people-search">
               <span style={{ fontSize: 14, color: 'var(--c-muted)' }}>&#128101;</span>
               <input
@@ -1144,6 +1135,7 @@ export function CompanionCalendarPage() {
             )}
           </form>
 
+          <div className="cp-calendar-progress"><div><strong>Today's Progress</strong><b>{todayPct}%</b></div><div className="cp-progress-line"><i style={{width:todayPct+'%'}}/></div><small>{complete} of {todaySegs.length} activities complete</small></div>
           {/* My Plans checkboxes */}
           <div className="gcal-list-group">
             <div className="gcal-group-head">
@@ -1152,7 +1144,7 @@ export function CompanionCalendarPage() {
             </div>
             {myPlans.map((p) => {
               const isActive = p.plan_id === planId;
-              const checked = isActive || overlayPlanIds.has(p.plan_id);
+              const checked = globalMode ? p.show_in_global!==false : isActive || overlayPlanIds.has(p.plan_id);
               return (
                 <label key={p.plan_id} className="gcal-check-row">
                   <input
@@ -1186,7 +1178,7 @@ export function CompanionCalendarPage() {
               </div>
               {sharedPlans.map((p) => {
                 const isActive = p.plan_id === planId;
-                const checked = isActive || overlayPlanIds.has(p.plan_id);
+                const checked = globalMode ? p.show_in_global!==false : isActive || overlayPlanIds.has(p.plan_id);
                 return (
                   <label key={p.plan_id} className="gcal-check-row">
                     <input
@@ -1297,6 +1289,7 @@ export function CompanionCalendarPage() {
 
                   {visibleDays.map((d) => {
                     const dayBlocks = blocksByDate.get(d.iso) || [];
+                    const laneMap=layoutLanes(dayBlocks);
                     const dayOverlay = overlayByDate.get(d.iso) || [];
                     const showPreview = dragPreview && dragPreview.dayIso === d.iso;
 
@@ -1341,9 +1334,14 @@ export function CompanionCalendarPage() {
                           const top = (block.start_minute / 60) * SLOT_H + 2;
                           const totalDur = Math.max(15, block.end_minute - block.start_minute);
                           const height = Math.max((totalDur / 60) * SLOT_H - 4, 26);
+                          const {lane,lanes}=laneMap.get(block.block_id)||{lane:0,lanes:1};
+                          const expanded=hoverBlock===block.block_id&&!activeRailTab;
+                          const fullHeight=Math.max(height,40+(block.segments?.length||1)*29);
+                          const next=dayBlocks.find(other=>other.start_minute>=block.end_minute);
+                          const growTop=next&&next.start_minute* SLOT_H/60 < top+fullHeight?Math.max(0,top-(fullHeight-height)):top;
                           const segs =
                             block.segments && block.segments.length > 0
-                              ? block.segments.slice(0, 2)
+                              ? block.segments
                               : [
                                   {
                                     segment_id: block.block_id,
@@ -1357,14 +1355,17 @@ export function CompanionCalendarPage() {
                           return (
                             <div
                               key={block.block_id}
-                              className={`gcal-event-block color-${block.color || 'green'}`}
-                              style={{ top, height }}
+                              className={`gcal-event-block color-${block.color || 'green'} ${expanded?'cp-expanded':''}`}
+                              style={{ top:expanded?growTop:top, height:expanded?fullHeight:height,left:'calc('+(100*lane/lanes)+'% + 3px)',right:'calc('+(100*(lanes-lane-1)/lanes)+'% + 3px)'}}
+                              onClick={e=>handleSegmentClick(e,block,null)}
+                              onMouseEnter={()=>{if(!activeRailTab&&fullHeight>height)setHoverBlock(block.block_id);}}
+                              onMouseLeave={()=>setHoverBlock(null)}
                               onMouseDown={(e) => e.stopPropagation()}
                             >
                               <div className="gcal-event-head">
                                 <div className="gcal-event-head-row">
                                   <span className="gcal-event-title">{block.title}</span>
-                                  {editable && (
+                                  {(editable||globalMode&&block.my_role!=='viewer') && (
                                     <button
                                       type="button"
                                       className="gcal-event-edit-btn"
@@ -1390,7 +1391,7 @@ export function CompanionCalendarPage() {
                                   return (
                                     <div
                                       key={seg.segment_id || seg.position}
-                                      className={`gcal-seg-chip${isMock ? ' mock' : ''}`}
+                                      className={`gcal-seg-chip mode-${seg.mode}${isMock ? ' mock' : ''}`}
                                       style={{ flex: `${segDur} 1 0%` }}
                                       onClick={(e) => handleSegmentClick(e, block, seg)}
                                       title={`${seg.title || block.title} (${fmtMinute(seg.start_minute)} – ${fmtMinute(
@@ -1398,7 +1399,7 @@ export function CompanionCalendarPage() {
                                       )})`}
                                     >
                                       <div className="gcal-seg-chip-title">
-                                        {isMock ? '📝 ' : '📖 '}
+                                        {MODE_ICON[seg.mode]||'◈'}
                                         {seg.title || block.title}
                                       </div>
                                       <span className="gcal-seg-chip-time">
@@ -1429,6 +1430,8 @@ export function CompanionCalendarPage() {
         {/* Right Slide-Out Tool Drawer */}
         <aside className={`gcal-rail-drawer${activeRailTab ? ' open' : ''}`}>
           <div className="gcal-rail-drawer-inner">
+            {editor&&<div style={{display:activeRailTab==='editor'?'flex':'none',flexDirection:'column',minHeight:0,flex:1}}><CompanionDayEditorPage key={editor.key} embedded={editor}/></div>}
+            {activeRailTab==='activity'&&selectedBlock&&<><div className="gcal-rail-drawer-head"><strong>Activity Details</strong>{['owner','admin','editor'].includes(selectedBlock.my_role||myRole)&&<button className="gcal-pill-btn" onClick={()=>openEditBlockModal(selectedBlock)}>Edit</button>}</div><CompanionDayStrip key={selectedBlockId+':'+selectedSegment} blocks={[selectedBlock]} initialSegment={selectedSegment} role={myRole} now={now} onEdit={['owner','admin','editor'].includes(selectedBlock.my_role||myRole)?openEditBlockModal:null}/></>}
             {activeRailTab === 'notes' && (
               <>
                 <div className="gcal-rail-drawer-head">
@@ -1630,6 +1633,7 @@ export function CompanionCalendarPage() {
         </aside>
 
         {/* Right Quick-Rail */}
+        {(activeRailTab||editor||selectedBlock)&&<button className={`cp-edge-tab ${activeRailTab?"cp-edge-open":""}`} title={activeRailTab?"Collapse panel":"Restore panel"} onClick={toggleRightRail}>{activeRailTab?"›":"‹"}</button>}
         <aside className={`gcal-right-rail${rightCollapsed ? ' collapsed' : ''}`}>
           <button
             type="button"

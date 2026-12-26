@@ -41,8 +41,9 @@ function defaultQuestionConfig(mockId = '') {
   };
 }
 
-export function CompanionDayEditorPage() {
-  const { planId } = useParams();
+export function CompanionDayEditorPage({embedded=null}={}) {
+  const { planId:routePlanId } = useParams();
+  const planId=embedded?.planId||routePlanId;
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -56,8 +57,8 @@ export function CompanionDayEditorPage() {
   });
   const user = meData?.user || meData || null;
 
-  const initialDate = searchParams.get('date') || toIsoDate(new Date());
-  const initialBlockId = searchParams.get('block') || null;
+  const initialDate = embedded?.date || searchParams.get('date') || toIsoDate(new Date());
+  const initialBlockId = embedded?.blockId || searchParams.get('block') || null;
 
   const [selectedIso, setSelectedIso] = useState(initialDate);
   const [miniMonthDate, setMiniMonthDate] = useState(() => {
@@ -78,6 +79,8 @@ export function CompanionDayEditorPage() {
   const [saveMsg, setSaveMsg] = useState('');
   const [saveErr, setSaveErr] = useState('');
   const [saving, setSaving] = useState(false);
+  const [repeat,setRepeat]=useState({mode:'none',interval:1,end:'count',count:3});
+  const [seriesScope,setSeriesScope]=useState('one');
 
   // Mock Detail Mode composer states
   const [mockTab, setMockTab] = useState('existing');
@@ -110,7 +113,7 @@ export function CompanionDayEditorPage() {
     [plansData, planId]
   );
   const mockTests = plansData?.mock_tests || [];
-  const editable = activePlan ? activePlan.my_role === 'owner' || activePlan.my_role === 'editor' : true;
+  const editable = activePlan ? ['owner','admin','editor'].includes(activePlan.my_role) : true;
 
   const { data: blocksData, isLoading: loadingBlocks } = useQuery({
     queryKey: ['companion-blocks', planId, selectedIso],
@@ -183,8 +186,8 @@ export function CompanionDayEditorPage() {
 
   function loadBlockIntoEditor(blk, segIdx = 0, openDetail = false) {
     if (!blk) return;
-    const defaultMock = mockTests[0]?.mock_test_id || '';
-    setEditingId(blk.block_id);
+    const defaultMock = '';
+    setEditingId(blk.block_id);setRepeat({mode:'none',interval:1,end:'count',count:3});setSeriesScope('one');
     setEditingVersion(blk.version ?? null);
     setBlockTitle(blk.title || '');
     setBlockColor(blk.color || 'green');
@@ -192,6 +195,7 @@ export function CompanionDayEditorPage() {
     setEndMin(blk.end_minute);
     const segs = (blk.segments || []).map((s) => ({
       segment_id: s.segment_id || null,
+      subject_id:s.subject_id, activity_type:s.activity_type, linked_mock_segment_id:s.linked_mock_segment_id, auto_link:s.auto_link, locked:s.locked,
       mode: s.mode || 'study',
       title: s.title || '',
       mock_test_id: s.mock_test_id || defaultMock,
@@ -222,9 +226,9 @@ export function CompanionDayEditorPage() {
   }
 
   function startNewBlock() {
-    const defaultMock = mockTests[0]?.mock_test_id || '';
+    const defaultMock = '';
     setEditingId(null);
-    setEditingVersion(null);
+    setEditingVersion(null);setRepeat({mode:'none',interval:1,end:'count',count:3});setSeriesScope('one');
     setDetailOnly(false);
     setFocusedSegIdx(0);
     setBlockTitle('Focused Study Block');
@@ -255,10 +259,13 @@ export function CompanionDayEditorPage() {
     if (editingId) {
       const found = dayBlocks.find((b) => b.block_id === editingId);
       if (found) {
-        loadBlockIntoEditor(found, focusedSegIdx, detailOnly);
+        const target=embedded?.segmentId||searchParams.get('segment');
+        const idx=target?found.segments.findIndex(s=>s.segment_id===target):focusedSegIdx;
+        loadBlockIntoEditor(found, Math.max(0,idx), Boolean(target)||detailOnly);
         return;
       }
     }
+    if(embedded?.newBlock){startNewBlock();if(embedded.start!=null){setStartMin(embedded.start);setEndMin(embedded.end);setSegments([{mode:'study',title:'Study',start_minute:embedded.start,end_minute:embedded.end,notes:'',question_config:null}]);}return;}
     if (dayBlocks.length > 0) {
       loadBlockIntoEditor(dayBlocks[0], 0, false);
     } else {
@@ -299,41 +306,15 @@ export function CompanionDayEditorPage() {
   }
 
   function addSection() {
-    const defaultMock = mockTests[0]?.mock_test_id || '';
-    setSegments((prev) => {
-      const copy = prev.map((s) => ({ ...s }));
-      const last = copy[copy.length - 1];
-      if (last && last.end_minute - last.start_minute >= 30) {
-        const mid =
-          last.start_minute + Math.round((last.end_minute - last.start_minute) / 2 / 15) * 15;
-        const oldEnd = last.end_minute;
-        last.end_minute = mid;
-        copy.push({
-          mode: 'study',
-          title: `Section ${copy.length + 1}`,
-          mock_test_id: defaultMock,
-          start_minute: mid,
-          end_minute: oldEnd,
-          notes: '',
-          question_config: defaultQuestionConfig(defaultMock),
-        });
-        return copy;
-      }
-      const nextEnd = Math.min(1440, endMin + 30);
-      if (nextEnd > endMin) {
-        setEndMin(nextEnd);
-        copy.push({
-          mode: 'study',
-          title: `Section ${copy.length + 1}`,
-          mock_test_id: defaultMock,
-          start_minute: endMin,
-          end_minute: nextEnd,
-          notes: '',
-          question_config: defaultQuestionConfig(defaultMock),
-        });
-      }
-      return copy;
-    });
+    const available=endMin-startMin;
+    if(segments.length>=20||available<60+segments.length*15){setSaveErr('Not enough time inside this block for another 60-minute session. Adjust the block time above.');return;}
+    const oldMinutes=available-60;
+    const step=Math.floor(oldMinutes/segments.length/15)*15;
+    if(step<15){setSaveErr('Not enough room for another session.');return;}
+    let cursor=startMin;
+    const copy=segments.map((seg,i)=>{const end=i===segments.length-1?endMin-60:cursor+step;const next={...seg,start_minute:cursor,end_minute:end};cursor=end;return next;});
+    copy.push({mode:'study',title:'Section '+(copy.length+1),mock_test_id:'',start_minute:endMin-60,end_minute:endMin,notes:'',question_config:null});
+    setSegments(copy);setSaveErr('');
   }
 
   function removeSection(idx) {
@@ -379,7 +360,7 @@ export function CompanionDayEditorPage() {
     updateSegment(focusedSegIdx, { question_config: nextCfg });
   }
 
-  async function handleSaveBlock() {
+  async function handleSaveBlock(e,allowOverlap=false) {
     setSaveErr('');
     setSaveMsg('');
     setSaving(true);
@@ -388,6 +369,7 @@ export function CompanionDayEditorPage() {
       const getMockName = (id) => mockTests.find((m) => m.mock_test_id === id)?.mock_name || 'Mock Test';
       const payloadSegs = segments.map((s, idx) => ({
         segment_id: s.segment_id || null,
+        subject_id:s.subject_id, activity_type:s.activity_type, linked_mock_segment_id:s.linked_mock_segment_id, auto_link:s.auto_link,
         mode: s.mode,
         title:
           s.mode === 'mock'
@@ -396,7 +378,7 @@ export function CompanionDayEditorPage() {
         start_minute: s.start_minute,
         end_minute: s.end_minute,
         mock_test_id: s.mode === 'mock' ? s.mock_test_id || null : null,
-        notes: s.mode === 'study' ? s.notes || '' : null,
+        notes: s.notes || '',
         question_config: s.mode === 'mock' ? s.question_config || null : null,
       }));
 
@@ -411,11 +393,13 @@ export function CompanionDayEditorPage() {
           end_minute: endMin,
           color: blockColor,
           segments: payloadSegs,
-          allow_overlap: true,
+          allow_overlap: allowOverlap,
+          recurrence:!editingId&&repeat.mode!=='none'?repeat:null,series_scope:seriesScope,
           expected_version: editingId ? editingVersion : null,
         }),
       });
       await queryClient.invalidateQueries({ queryKey: ['companion-blocks', planId] });
+      queryClient.invalidateQueries({queryKey:['companion-dashboard']});queryClient.invalidateQueries({queryKey:['companion-global']});
       if (res?.block_id) setEditingId(res.block_id);
       if (res?.version) setEditingVersion(res.version);
       if (Array.isArray(res?.segment_ids)) {
@@ -425,6 +409,7 @@ export function CompanionDayEditorPage() {
       }
       setSaveMsg('Saved to calendar plan!');
     } catch (err) {
+      if(err.status===409 && /conflict/i.test(err.message) && !allowOverlap && window.confirm(err.message+' Save overlapping blocks anyway?')){await handleSaveBlock(null,true);return;}
       setSaveErr(err.message || 'Could not save block.');
     } finally {
       setSaving(false);
@@ -433,6 +418,7 @@ export function CompanionDayEditorPage() {
 
   async function handleDeleteBlock() {
     if (!editingId) return;
+    if(!window.confirm('Delete this block? Its previous history stays available.'))return;
     setSaving(true);
     try {
       await apiFetch(`/api/companion/blocks/${editingId}`, { method: 'DELETE' });
@@ -478,7 +464,7 @@ export function CompanionDayEditorPage() {
     (revCfg.enabled ? Number(revCfg.count) || 0 : 0);
 
   return (
-    <div className="comp-theme-scope de-shell">
+    <div className={"comp-theme-scope de-shell "+(embedded?"cp-embedded-editor":"")}>
       {/* Topbar (aligned with Calendar, no hamburger icon) */}
       <header className="gcal-topbar">
         <div className="gcal-top-left">
@@ -633,7 +619,7 @@ export function CompanionDayEditorPage() {
                         }`}
                         onClick={(e) => {
                           e.stopPropagation();
-                          loadBlockIntoEditor(blk, sIdx, false);
+                          loadBlockIntoEditor(blk, sIdx, true);
                         }}
                       >
                         <div style={{ minWidth: 0, flex: 1 }}>
@@ -670,7 +656,7 @@ export function CompanionDayEditorPage() {
             <div>
               <div className="de-pane-title">
                 {detailOnly && focusedSeg
-                  ? `Detail Mode — Sub-Activity ${focusedSegIdx + 1}`
+                  ? `Configure ${focusedSeg.mode==="mock"?"Mock":"Activity"}`
                   : editingId
                     ? 'Edit Study Block'
                     : 'New Study Block'}
@@ -773,6 +759,9 @@ export function CompanionDayEditorPage() {
                   </div>
                 </div>
 
+                <div className="comp-row-2">
+                  {!editingId?<><div className="comp-field"><label>Repeat</label><select value={repeat.mode} onChange={e=>setRepeat({...repeat,mode:e.target.value})}><option value="none">Does not repeat</option><option value="day">Daily</option><option value="week">Weekly</option><option value="month">Monthly</option></select></div>{repeat.mode!=='none'&&<div className="comp-field"><label>Occurrences</label><input type="number" min="2" max="366" value={repeat.count} onChange={e=>setRepeat({...repeat,count:+e.target.value})}/></div>}</>:dayBlocks.find(b=>b.block_id===editingId)?.series_id&&<div className="comp-field"><label>Apply to</label><select value={seriesScope} onChange={e=>setSeriesScope(e.target.value)}><option value="one">Only this block</option><option value="next">This and following</option><option value="all">All occurrences</option></select></div>}
+                </div>
                 {/* Block Timeline Preview */}
                 <div>
                   <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--c-muted)', marginBottom: 4 }}>
@@ -851,12 +840,12 @@ export function CompanionDayEditorPage() {
                           }}
                         >
                           <option value="study">Study Mode</option>
-                          <option value="mock">Mock Test (Exam)</option>
+                          <option value="mock">Mock Test (Exam)</option><option value="break">Break</option><option value="analysis">Analysis</option><option value="custom">Other activity</option>
                         </select>
                       </div>
-                      {seg.mode === 'study' ? (
+                      {seg.mode !== 'mock' ? (
                         <div className="comp-field" style={{ marginBottom: 4 }}>
-                          <label>Topic / Note</label>
+                          <label>Activity title</label>
                           <input
                             type="text"
                             disabled={!editable}
@@ -866,7 +855,7 @@ export function CompanionDayEditorPage() {
                         </div>
                       ) : (
                         <div className="comp-field" style={{ marginBottom: 4 }}>
-                          <label>Select Mock Test</label>
+                          <label>Existing mock (optional)</label>
                           <select
                             disabled={!editable}
                             value={seg.mock_test_id}
@@ -875,10 +864,12 @@ export function CompanionDayEditorPage() {
                               const mName = mockTests.find((m) => m.mock_test_id === nextId)?.mock_name;
                               updateSegment(idx, {
                                 mock_test_id: nextId,
+                                question_config:nextId?defaultQuestionConfig(nextId):{batches:[]},
                                 title: mName || seg.title,
                               });
                             }}
                           >
+                            <option value="">Configure later</option>
                             {mockTests.map((m) => (
                               <option key={m.mock_test_id} value={m.mock_test_id}>
                                 {m.mock_name}
@@ -939,11 +930,11 @@ export function CompanionDayEditorPage() {
                   </div>
                 )}
               </>
-            ) : focusedSeg?.mode === 'study' ? (
+            ) : focusedSeg && focusedSeg.mode !== 'mock' ? (
               /* STUDY DETAIL MODE */
               <div className="de-card">
                 <div className="de-card-head">
-                  <span className="de-card-title">Study Section Details</span>
+                  <span className="de-card-title">{focusedSeg.mode==='analysis'?'Analysis session':focusedSeg.mode==='break'?'Break details':'Study session'}</span>
                   <span style={{ fontSize: 11.5, color: 'var(--c-muted)' }}>
                     {fmtMinute(focusedSeg.start_minute)} – {fmtMinute(focusedSeg.end_minute)}
                   </span>
@@ -957,6 +948,7 @@ export function CompanionDayEditorPage() {
                     onChange={(e) => updateSegment(focusedSegIdx, { title: e.target.value })}
                   />
                 </div>
+                {focusedSeg.mode==='analysis'&&<div className="comp-field"><label>Linked Mock</label><select value={focusedSeg.linked_mock_segment_id||''} disabled={!editable} onChange={e=>updateSegment(focusedSegIdx,{linked_mock_segment_id:e.target.value||null,auto_link:!e.target.value})}><option value="">Suggested previous mock</option>{dayBlocks.flatMap(b=>b.segments.filter(s=>s.mode==='mock').map(s=><option key={s.segment_id} value={s.segment_id}>{s.title}</option>))}</select>{(()=>{const linked=dayBlocks.flatMap(b=>b.segments).find(x=>x.segment_id===focusedSeg.linked_mock_segment_id)||dayBlocks.find(b=>b.block_id===editingId)?.segments.slice(0,focusedSegIdx).reverse().find(x=>x.mode==='mock');const r=linked?.mock_run?.result;return r?<div className="cp-mock-result"><strong>{r.score}/{r.max_score??r.total*2} marks</strong><span>{r.attempted??r.correct+r.wrong}/{r.total} attempted · {r.accuracy}% accuracy</span><button type="button" onClick={()=>navigate('/analysis/'+linked.mock_run.attempt_id)}>View Result</button></div>:<small>No submitted mock linked yet.</small>;})()}</div>}
                 <div className="comp-field">
                   <label>What You Are Studying (Notes &amp; Goals)</label>
                   <textarea
@@ -987,39 +979,9 @@ export function CompanionDayEditorPage() {
             ) : focusedSeg ? (
               /* MOCK TEST 4-CARD DETAIL MODE */
               <>
-                {/* Card 1: Time & Mode */}
                 <div className="de-card">
-                  <div className="de-card-head">
-                    <span className="de-card-title">1. Time &amp; Mode (Sub-Activity {focusedSegIdx + 1})</span>
-                    <span style={{ fontSize: 11.5, color: 'var(--c-muted)' }}>
-                      {fmtMinute(focusedSeg.start_minute)} – {fmtMinute(focusedSeg.end_minute)}
-                    </span>
-                  </div>
-                  <div className="comp-row-2">
-                    <div className="comp-field" style={{ marginBottom: 0 }}>
-                      <label>Mode</label>
-                      <select
-                        disabled={!editable}
-                        value={focusedSeg.mode}
-                        onChange={(e) => updateSegment(focusedSegIdx, { mode: e.target.value })}
-                      >
-                        <option value="study">Study Mode</option>
-                        <option value="mock">Mock Test (Exam)</option>
-                      </select>
-                    </div>
-                    <div className="comp-field" style={{ marginBottom: 0 }}>
-                      <label>Mock Test Title</label>
-                      <input
-                        type="text"
-                        disabled={!editable}
-                        value={focusedSeg.title}
-                        onChange={(e) => updateSegment(focusedSegIdx, { title: e.target.value })}
-                        placeholder="Custom Mock Name"
-                      />
-                    </div>
-                  </div>
+                  <div className="comp-field" style={{marginBottom:0}}><label>Mock Test Title</label><input disabled={!editable} value={focusedSeg.title} onChange={e=>updateSegment(focusedSegIdx,{title:e.target.value})}/></div>
                 </div>
-
                 {/* Card 2: Selected Questions Summary (Share Bars) */}
                 <div className="de-card">
                   <div className="de-card-head">
@@ -1389,7 +1351,7 @@ export function CompanionDayEditorPage() {
                             padding: 10,
                             fontSize: 12.5,
                           }}
-                          placeholder="Q1: ...&#10;Q2: ..."
+                          placeholder="Paste format not yet configured"
                         />
                       </div>
                       <div style={{ display: 'flex', alignItems: 'flex-end', gap: 10 }}>
@@ -1406,7 +1368,7 @@ export function CompanionDayEditorPage() {
                         <button
                           type="button"
                           className="comp-btn-primary"
-                          disabled={!editable || !bulkText.trim()}
+                          disabled={true} title="Bulk format pending; this is not ready for importing questions."
                           onClick={() => {
                             addBatchToFocusedMock({
                               id: `b_${Date.now()}`,
@@ -1475,6 +1437,15 @@ export function CompanionDayEditorPage() {
                   )}
                 </div>
 
+                <div className="de-card">
+                  <div className="de-card-head"><span className="de-card-title">Marking &amp; Timing</span></div>
+                  <div className="comp-row-2">
+                    {["positive","negative"].map((k,i)=><div className="comp-field" key={k}><label>{i?'Negative marks':'Marks per correct'}</label><input type="number" min="0" step=".25" disabled={!editable} value={focusedSeg.question_config?.[k]??(i ? 0.5 : 2)} onChange={e=>updateSegment(focusedSegIdx,{question_config:{...focusedSeg.question_config,[k]:e.target.value}})}/></div>)}
+                  </div>
+                  <div className="comp-row-2"><div className="comp-field"><label>Timing</label><select disabled={!editable} value={focusedSeg.question_config?.timing_mode||'per_question'} onChange={e=>updateSegment(focusedSegIdx,{question_config:{...focusedSeg.question_config,timing_mode:e.target.value}})}><option value="per_question">Per question</option><option value="total">Total time</option></select></div>
+                  <div className="comp-field"><label>Minutes</label><input type="number" min=".1" step=".1" disabled={!editable} value={focusedSeg.question_config?.timing_mode==='total'?(focusedSeg.question_config?.total_minutes??30):(focusedSeg.question_config?.minutes_per_question??1)} onChange={e=>updateSegment(focusedSegIdx,{question_config:{...focusedSeg.question_config,[focusedSeg.question_config?.timing_mode==='total'?'total_minutes':'minutes_per_question']:e.target.value}})}/></div></div>
+                  {[['group','Group by batch'],['shuffle','Shuffle questions'],['options','Shuffle options'],['fresh','Fresh questions only']].map(([k,label])=><label key={k} style={{display:'flex',gap:8,fontSize:12,margin:5}}><input type="checkbox" disabled={!editable} checked={Boolean(focusedSeg.question_config?.[k])} onChange={e=>updateSegment(focusedSegIdx,{question_config:{...focusedSeg.question_config,[k]:e.target.checked}})}/>{label}</label>)}
+                </div>
                 {editable && (
                   <div className="comp-modal-actions" style={{ marginTop: 6 }}>
                     <button type="button" className="comp-btn-primary" disabled={saving} onClick={handleSaveBlock}>

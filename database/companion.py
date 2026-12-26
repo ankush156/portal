@@ -1101,7 +1101,7 @@ def attach_member_progress(conn, blocks, user_id):
             (user_id, *ids))
         progress = {r["segment_id"]: r for r in cursor.fetchall()}
         cursor.execute(f"""SELECT DISTINCT ON (r.segment_id) r.segment_id,r.run_id,r.test_id,r.run_status,
-            r.attempt_id,r.expires_at,r.duration_seconds,a.score,a.correct_count,a.incorrect_count,
+            r.attempt_id,r.expires_at,r.duration_seconds,r.config_snapshot,a.score,a.correct_count,a.incorrect_count,
             a.unanswered_count,a.total_questions,a.accuracy,a.time_taken
             FROM study_segment_mock_runs r LEFT JOIN test_attempts a ON a.attempt_id=r.attempt_id AND a.user_id=r.user_id
             WHERE r.user_id=%s AND r.segment_id IN ({marks})
@@ -1120,6 +1120,8 @@ def attach_member_progress(conn, blocks, user_id):
                     }
                     if run["attempt_id"]:
                         mock["result"] = {
+                            "max_score": float((run.get("config_snapshot") or {}).get("positive",2))*int(run["total_questions"] or 0),
+                            "attempted": int(run["correct_count"] or 0)+int(run["incorrect_count"] or 0),
                             "score": float(run["score"] or 0), "correct": int(run["correct_count"] or 0),
                             "wrong": int(run["incorrect_count"] or 0), "skipped": int(run["unanswered_count"] or 0),
                             "total": int(run["total_questions"] or 0), "accuracy": float(run["accuracy"] or 0),
@@ -1248,7 +1250,7 @@ def calendar_summary(blocks, now=None):
     """Derive dashboard + week analytics from the same user-scoped rows."""
     now = _aware(now) or datetime.now(timezone.utc)
     stats = {"planned":0,"actual":0,"complete":0,"count":0,"due":0,"upcoming":0,"partial":0,"skipped":0,
-        "inprogress":0,"mocks":0,"scores":[],"days":{}}
+        "inprogress":0,"mocks":0,"scores":[],"days":{},"modes":{}}
     for block in blocks:
         for seg in block["segments"]:
             if seg["mode"]=="break" or seg.get("activity_type")=="Breaks":continue
@@ -1259,6 +1261,9 @@ def calendar_summary(blocks, now=None):
             day=stats["days"].setdefault(block["block_date"],{"date":block["block_date"],"planned":0,"actual":0})
             day["planned"]+=duration;day["actual"]+=actual
             stats["count"]+=1;stats["planned"]+=duration;stats["actual"]+=actual
+            mode=stats["modes"].setdefault(seg["mode"],{"mode":seg["mode"],"planned":0,"actual":0,"activities":0,"complete":0})
+            mode["planned"]+=duration;mode["actual"]+=actual;mode["activities"]+=1
+            if state=="completed":mode["complete"]+=1
             if state in ("scheduled","rescheduled") and plan_time(block,seg["start_minute"])>now:stats["upcoming"]+=1
             else:stats["due"]+=1
             if state=="completed":stats["complete"]+=1
@@ -1269,6 +1274,7 @@ def calendar_summary(blocks, now=None):
             if result:stats["mocks"]+=1;stats["scores"].append(result)
     stats["percent"]=round(100*stats["complete"]/stats["due"]) if stats["due"] else 0
     stats["days"]=[stats["days"][key] for key in sorted(stats["days"])]
+    stats["modes"]=list(stats["modes"].values())
     return stats
 
 # ===== Backlog and recurring block lifecycle =====

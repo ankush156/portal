@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiFetch } from '../lib/api';
 import '../styles/companion.css';
+import { CompanionDayStrip,dayIso,localClock,invalidateCompanion } from '../components/CompanionActivityDetails';
 
 const TILE_COLORS = ['#10b981', '#3b82f6', '#8b5cf6', '#f59e0b'];
 
@@ -12,6 +13,11 @@ export function CompanionHubPage() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
 
+  const [day,setDay]=useState(dayIso());
+  const [now,setNow]=useState(new Date());
+  const [todayJump,setTodayJump]=useState(0);
+  const dayScroll=useRef(null);
+  const autoScrolled=useRef('');
   const [search, setSearch] = useState('');
   const [filterTab, setFilterTab] = useState('all');
 
@@ -27,19 +33,38 @@ export function CompanionHubPage() {
   const [shareMsg, setShareMsg] = useState({ text: '', type: '' });
   const [copiedLink, setCopiedLink] = useState(false);
 
-  const { data: plansData, isLoading } = useQuery({
-    queryKey: ['companion-plans'],
-    queryFn: () => apiFetch('/api/companion/plans'),
-    staleTime: 5 * 60_000,
+  const { data: plansData, isLoading, error: dashboardError } = useQuery({
+    queryKey: ['companion-dashboard',day],
+    queryFn: () => apiFetch(`/api/companion/dashboard?day=${day}`),
+    staleTime: 15_000,refetchInterval:30_000,
   });
   const plans = plansData?.plans || [];
+  const dayBlocks=plansData?.blocks||[];
+  useEffect(()=>{const t=setInterval(()=>setNow(new Date()),30000);return()=>clearInterval(t);},[]);
+  useEffect(()=>{
+    const scroll=dayScroll.current;
+    if(!scroll||!plansData||isLoading)return;
+    const key=day+':'+todayJump;
+    if(autoScrolled.current===key)return;
+    autoScrolled.current=key;
+    if(day!==dayIso()){scroll.scrollTop=0;return;}
+    const clock=localClock(Intl.DateTimeFormat().resolvedOptions().timeZone,now);
+    const active=dayBlocks.find(b=>b.start_minute<=clock.minute&&b.end_minute>clock.minute)||dayBlocks.find(b=>b.start_minute>=clock.minute);
+    if(active){
+      const node=scroll.querySelector(`[data-block-id="${active.block_id}"]`);
+      if(node)scroll.scrollTop=scroll.scrollTop+node.getBoundingClientRect().top-scroll.getBoundingClientRect().top-4;
+    }
+  },[day,plansData,isLoading,todayJump]);
+  function changeDay(delta){const d=new Date(day+'T12:00:00');d.setDate(d.getDate()+delta);setDay(dayIso(d));}
+  async function togglePin(e,p){e.stopPropagation();try{await apiFetch(`/api/companion/plans/${p.plan_id}/preferences`,{method:'PATCH',body:JSON.stringify({pinned:!p.pinned_at})});invalidateCompanion(queryClient);}catch(err){alert(err.message);}}
+
 
   // Handle /companion/join/:inviteCode
   useEffect(() => {
     if (!inviteCode) return;
     apiFetch(`/api/companion/join/${encodeURIComponent(inviteCode)}`, { method: 'POST' })
       .then((res) => {
-        queryClient.invalidateQueries({ queryKey: ['companion-plans'] });
+        invalidateCompanion(queryClient);
         if (res.plan?.plan_id) {
           localStorage.setItem('companion_last_plan', res.plan.plan_id);
           navigate(`/companion/plan/${encodeURIComponent(res.plan.plan_id)}`, { replace: true });
@@ -87,7 +112,7 @@ export function CompanionHubPage() {
           invite_role: newPlanInviteRole,
         }),
       });
-      await queryClient.invalidateQueries({ queryKey: ['companion-plans'] });
+      await invalidateCompanion(queryClient);
       setNewPlanOpen(false);
       if (res.plan?.plan_id) {
         openPlan(res.plan.plan_id);
@@ -108,7 +133,7 @@ export function CompanionHubPage() {
         method: 'PATCH',
         body: JSON.stringify({ title: nextTitle.trim() }),
       });
-      queryClient.invalidateQueries({ queryKey: ['companion-plans'] });
+      invalidateCompanion(queryClient);
     } catch (err) {
       alert(err.message || 'Could not rename plan.');
     }
@@ -122,7 +147,7 @@ export function CompanionHubPage() {
       if (localStorage.getItem('companion_last_plan') === plan.plan_id) {
         localStorage.removeItem('companion_last_plan');
       }
-      queryClient.invalidateQueries({ queryKey: ['companion-plans'] });
+      invalidateCompanion(queryClient);
     } catch (err) {
       alert(err.message || 'Could not delete plan.');
     }
@@ -140,7 +165,7 @@ export function CompanionHubPage() {
       setInviteIdent('');
       setShareMsg({ text: 'Collaborator added!', type: 'ok' });
       refetchMembers();
-      queryClient.invalidateQueries({ queryKey: ['companion-plans'] });
+      invalidateCompanion(queryClient);
       queryClient.invalidateQueries({ queryKey: ['companion-members', sharePlan.plan_id] });
     } catch (err) {
       setShareMsg({ text: err.message || 'Could not invite user.', type: 'err' });
@@ -162,7 +187,7 @@ export function CompanionHubPage() {
         });
       }
       refetchMembers();
-      queryClient.invalidateQueries({ queryKey: ['companion-plans'] });
+      invalidateCompanion(queryClient);
       queryClient.invalidateQueries({ queryKey: ['companion-members', sharePlan.plan_id] });
     } catch (err) {
       setShareMsg({ text: err.message || 'Could not update role.', type: 'err' });
@@ -177,7 +202,7 @@ export function CompanionHubPage() {
         body: JSON.stringify({ invite_role: nextRole }),
       });
       refetchMembers();
-      queryClient.invalidateQueries({ queryKey: ['companion-plans'] });
+      invalidateCompanion(queryClient);
       queryClient.invalidateQueries({ queryKey: ['companion-members', sharePlan.plan_id] });
     } catch (_) {}
   }
@@ -194,7 +219,7 @@ export function CompanionHubPage() {
   const ownedCount = plans.filter((p) => p.my_role === 'owner').length;
   const sharedCount = plans.filter((p) => p.my_role !== 'owner').length;
 
-  const filteredPlans = plans.filter((p) => {
+  const filteredPlans = [...plans].sort((a,b)=>Number(Boolean(b.pinned_at))-Number(Boolean(a.pinned_at))).filter((p) => {
     if (filterTab === 'owned' && p.my_role !== 'owner') return false;
     if (filterTab === 'shared' && p.my_role === 'owner') return false;
     if (search.trim() && !p.title.toLowerCase().includes(search.trim().toLowerCase())) return false;
@@ -260,13 +285,21 @@ export function CompanionHubPage() {
           </div>
         </section>
 
+        <div className="cp-hub-layout">
+        <div className="cp-hub-plans">
+          <section className="cp-global-hero">
+            <div><small>YOUR STUDY WORKSPACE</small><h2>Global Calendar</h2><p>All plans, one schedule.</p></div>
+            <button className="cp-primary" onClick={()=>navigate('/companion/global')}>Open Calendar →</button>
+          </section>
+          <div className="cp-my-plans-heading"><h2>My Plans</h2><small>{filteredPlans.length} plans</small></div>
+          {dashboardError&&<div role="alert" className="comp-alert err">{dashboardError.message}</div>}
         {isLoading ? (
           <div className="comp-top-card">Loading your study plans...</div>
         ) : (
           <div className="comp-plans-grid">
             {filteredPlans.map((p, idx) => {
               const roleLabel =
-                p.my_role === 'owner' ? 'Owner' : p.my_role === 'editor' ? 'Can Edit' : 'View Only';
+                p.my_role === 'owner' ? 'Owner' : p.my_role === 'admin' ? 'Admin' : p.my_role === 'editor' ? 'Can Edit' : 'View Only';
               const roleCls = p.my_role === 'owner' ? '' : p.my_role;
               const accent = TILE_COLORS[idx % TILE_COLORS.length];
               const count = p.block_count ?? 0;
@@ -281,6 +314,7 @@ export function CompanionHubPage() {
                   <div>
                     <div className="comp-tile-top">
                       <span className={`comp-role-badge ${roleCls}`}>{roleLabel}</span>
+                      <button type="button" className="comp-tile-icon-btn" title={p.pinned_at?"Unpin plan":"Pin plan"} onClick={e=>togglePin(e,p)}>{p.pinned_at?"★":"☆"}</button>
                       {p.my_role === 'owner' && (
                         <div className="comp-tile-actions">
                           <button
@@ -321,6 +355,7 @@ export function CompanionHubPage() {
                       {(p.members || []).length} member{(p.members || []).length === 1 ? '' : 's'} • {count} scheduled block
                       {count === 1 ? '' : 's'}
                     </div>
+                    <div className="cp-week-progress"><div><span>{p.week_summary?.complete||0}/{p.week_summary?.due||0} activities complete</span><strong>{p.week_summary?.percent||0}%</strong></div><div className="cp-progress-line"><i style={{width:`${p.week_summary?.percent||0}%`}}/></div><small>{Math.round((p.week_summary?.actual||0)/60*10)/10}h studied · {Math.round((p.week_summary?.planned||0)/60*10)/10}h planned</small></div>
                   </div>
 
                   <div className="comp-tile-bottom">
@@ -389,6 +424,12 @@ export function CompanionHubPage() {
             </button>
           </div>
         )}
+        </div>
+        <aside className="cp-today-panel">
+          <header><div><h2>{day===dayIso()?"Today's Plan":"Daily Plan"}</h2><small>{new Date(day+'T12:00:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'})}</small></div><div className="cp-day-nav"><button aria-label="Previous day" onClick={()=>changeDay(-1)}>‹</button><button onClick={()=>{setDay(dayIso());setTodayJump(x=>x+1);}}>Today</button><button aria-label="Next day" onClick={()=>changeDay(1)}>›</button></div></header>
+          <div className="cp-today-scroll" ref={dayScroll}>{isLoading?<div className="cp-empty">Loading schedule…</div>:<CompanionDayStrip key={day} blocks={dayBlocks} now={now}/>}<div className="cp-scroll-spacer"/></div>
+        </aside>
+        </div>
       </div>
 
       {/* Create New Plan Modal */}

@@ -64,7 +64,7 @@ from database.companion import (
 )
 from database.database import get_db_connection, is_postgres
 from database.mock_tests import get_mock_test_question_ids
-from database.companion_mock import authorize_config, start_run, save_draft
+from database.companion_mock import authorize_config, start_run, save_draft, finalize_due_runs
 from schemas.attempts import AttemptAnswerIn
 
 router = APIRouter(prefix="/api/companion", tags=["companion"])
@@ -286,6 +286,7 @@ def list_blocks(
         raise HTTPException(status_code=400, detail="end_date must be >= start_date.")
 
     with get_db_connection() as conn:
+        if is_postgres(conn): finalize_due_runs(conn,uid)
         membership = get_plan_membership(conn, plan_id, uid)
         if not membership:
             raise HTTPException(status_code=404, detail="Study plan not found.")
@@ -798,6 +799,7 @@ def global_calendar(start_date: date=Query(...),end_date: date=Query(...),curren
     _window(start_date,end_date)
     uid=current_user["user_id"]
     with get_db_connection() as conn:
+        if is_postgres(conn): finalize_due_runs(conn,uid)
         _require_pg(conn)
         plans=get_user_plans(conn,uid)
         visible=[p for p in plans if p.get("show_in_global",True)]
@@ -813,6 +815,7 @@ def global_calendar(start_date: date=Query(...),end_date: date=Query(...),curren
 def companion_dashboard(day: date=Query(...),current_user: dict=Depends(get_current_user)):
     uid=current_user["user_id"]
     with get_db_connection() as conn:
+        if is_postgres(conn): finalize_due_runs(conn,uid)
         _require_pg(conn)
         plans=get_user_plans(conn,uid)
         preferences=get_companion_preferences(conn,uid)
@@ -840,6 +843,7 @@ def companion_analytics(start_date: date=Query(...),end_date: date=Query(...),pl
     _window(start_date,end_date)
     uid=current_user["user_id"]
     with get_db_connection() as conn:
+        if is_postgres(conn): finalize_due_runs(conn,uid)
         _require_pg(conn)
         plans=get_user_plans(conn,uid)
         if plan_id and not any(p["plan_id"]==plan_id for p in plans):

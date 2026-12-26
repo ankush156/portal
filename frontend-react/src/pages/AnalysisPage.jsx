@@ -4,8 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { apiFetch } from '../lib/api';
 import '../styles/analysis.css';
 
-const MARKS_CORRECT = 2;
-const MARKS_INCORRECT = -0.5;
+
 const CUTOFF_PERCENT = 0.7;
 
 function fmtHMS(totalSec) {
@@ -213,8 +212,8 @@ export function AnalysisPage() {
             <span>/</span>
             <span>Performance Analysis</span>
           </div>
-          <Link className="btn" to="/">
-            &larr; Home
+          <Link className="btn" to={attemptData?.companion?.returnPath || "/"}>
+            &larr; {attemptData?.companion ? "Companion" : "Home"}
           </Link>
         </header>
         <main className="container">
@@ -268,6 +267,8 @@ export function AnalysisPage() {
     sectionName,
   } = attemptData;
 
+  const MARKS_CORRECT = attemptData.companion?.positive ?? 2;
+  const MARKS_INCORRECT = -(attemptData.companion?.negative ?? 0.5);
   const maxScore = totalQuestions * MARKS_CORRECT;
   const avgTimeSecs = totalQuestions > 0 ? Math.round(timeTaken / totalQuestions) : 0;
   const cutoffScore = maxScore * CUTOFF_PERCENT;
@@ -336,8 +337,8 @@ export function AnalysisPage() {
               ))}
             </select>
           )}
-          <Link className="btn" to="/">
-            &larr; Home
+          <Link className="btn" to={attemptData.companion?.returnPath || "/"}>
+            &larr; {attemptData.companion ? "Companion" : "Home"}
           </Link>
         </div>
       </header>
@@ -357,9 +358,13 @@ export function AnalysisPage() {
               <button
                 type="button"
                 className="btn"
-                onClick={() => {
+                onClick={async () => {
                   if (window.confirm('Are you sure you want to start a new reattempt for this test?')) {
-                    navigate(reattemptUrl);
+                    if(!attemptData.companion) {navigate(reattemptUrl);return;}
+                    try {
+                      const res=await apiFetch(`/api/companion/segments/${attemptData.companion.segmentId}/start-mock?reattempt=true`,{method:'POST'});
+                      navigate(res.companion?.attemptId?`/analysis/${res.companion.attemptId}`:`/tests/${res.test_id}`);
+                    } catch(e){window.alert(e.message);}
                   }
                 }}
               >

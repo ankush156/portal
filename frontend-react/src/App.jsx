@@ -12,6 +12,7 @@ const MockTestsPage = lazy(() => import('./pages/MockTestsPage').then((m) => ({ 
 const HandPickPage = lazy(() => import('./pages/HandPickPage').then((m) => ({ default: m.HandPickPage })));
 const ProfilePage = lazy(() => import('./pages/ProfilePage').then((m) => ({ default: m.ProfilePage })));
 const CompanionHubPage = lazy(() => import('./pages/CompanionHubPage').then((m) => ({ default: m.CompanionHubPage })));
+const CompanionAnalyticsPage=lazy(()=>import('./pages/CompanionAnalyticsPage').then(m=>({default:m.CompanionAnalyticsPage})));
 const CompanionCalendarPage = lazy(() =>
   import('./pages/CompanionCalendarPage').then((m) => ({ default: m.CompanionCalendarPage }))
 );
@@ -46,6 +47,8 @@ export function App() {
           <Route path="/practice/session/:sessionId" element={<PracticeSessionPage />} />
           <Route path="/hand-pick/:customMockTestId" element={<CustomTestViewPage />} />
           <Route path="/reports" element={<ReportsPage />} />
+          <Route path="/companion/analytics" element={<CompanionAnalyticsPage/>} />
+          <Route path="/companion/global" element={<CompanionCalendarPage globalMode />} />
           <Route path="/companion/plan/:planId" element={<CompanionCalendarPage />} />
           <Route path="/companion/plan/:planId/day" element={<CompanionDayEditorPage />} />
           <Route element={<Layout />}>

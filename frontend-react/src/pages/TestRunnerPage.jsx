@@ -77,6 +77,13 @@ export default function TestRunnerPage() {
 
   const [totalTimerSeconds, setTotalTimerSeconds] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [companion, setCompanion] = useState(null);
+  const [remaining, setRemaining] = useState(0);
+  const [draftError, setDraftError] = useState('');
+  const draftQueue = useRef(Promise.resolve());
+  const autoSubmitRef = useRef(false);
+  const deadlineRef = useRef(0);
+  const latestDraft = useRef(null);
 
   // Modals & Popovers
   const [submitStats, setSubmitStats] = useState(null);
@@ -118,6 +125,7 @@ export default function TestRunnerPage() {
       setTotalTimerSeconds(0);
       setIsPaused(false);
       setCurrentLang('en');
+      setCompanion(null); autoSubmitRef.current = false; setDraftError('');
 
       try {
         const fetchUrl =
@@ -127,10 +135,24 @@ export default function TestRunnerPage() {
         const testData = await queryClient.fetchQuery({
           queryKey: testQueryKey,
           queryFn: () => apiFetch(fetchUrl),
-          staleTime: isAnalysisRoute ? 5 * 60_000 : 30_000,
+          staleTime: 0,
         });
         if (cancelled) return;
 
+        const cp = testData.companion;
+        setCompanion(cp || null);
+        if (cp && !isAnalysisRoute && cp.attemptId) {
+          navigate(`/analysis/${encodeURIComponent(cp.attemptId)}`, {replace:true});
+          return;
+        }
+        if (cp && !isAnalysisRoute && cp.status !== 'in_progress') {
+          throw new Error('This scheduled mock is no longer active.');
+        }
+        if (cp && !isAnalysisRoute) {
+          setMode('test');
+          deadlineRef.current = Date.now() + Math.max(0, Date.parse(cp.expiresAt)-Date.parse(cp.serverNow));
+          setRemaining(Math.max(0, Math.ceil((deadlineRef.current-Date.now())/1000)));
+        }
         setIsMockTest(Boolean(testData.isMockTest));
         let loadedQuestions = Array.isArray(testData.questions) ? testData.questions : [];
         if (loadedQuestions.length === 0) {
@@ -147,6 +169,8 @@ export default function TestRunnerPage() {
             staleTime: 5 * 60_000,
           });
           if (cancelled) return;
+          if (attemptData.testId !== testId) throw new Error('Attempt does not match this test.');
+          if (cp && !cp.attemptId) throw new Error('Submit this mock before viewing the solution.');
 
           if (attemptData.sectionName) {
             const secQs = loadedQuestions.filter((q) => q.sectionName === attemptData.sectionName);
@@ -189,6 +213,19 @@ export default function TestRunnerPage() {
           });
         }
 
+        if (cp && !isAnalysisRoute) {
+          loadedQuestions.forEach((q, i) => {
+            const a = cp.answersDraft?.[q.questionId];
+            if (!a) return;
+            initUserAnswers[i] = a.selected_answer ?? null;
+            initReview[i] = Boolean(a.was_marked_review);
+            initEverMarked[i] = Boolean(a.was_marked_review);
+            initWatchOut[i] = Boolean(a.is_watch_out);
+            initTimeSpent[i] = Number(a.time_spent_seconds)||0;
+            initVisited[i] = Boolean(a.selected_answer || a.time_spent_seconds);
+          });
+        }
+
         // Fetch existing bookmarks from shared React Query cache
         try {
           const bmRes = await queryClient.fetchQuery({
@@ -207,7 +244,7 @@ export default function TestRunnerPage() {
         }
 
         // Compute initial index supporting both qId and 1-based q
-        let startIdx = 0;
+        let startIdx = cp && !isAnalysisRoute ? Math.min(len-1,Math.max(0,cp.currentIndex||0)) : 0;
         if (targetQId) {
           const found = loadedQuestions.findIndex((q) => String(q.questionId) === String(targetQId));
           if (found !== -1) startIdx = found;
@@ -267,7 +304,8 @@ export default function TestRunnerPage() {
           setActiveMode('normal');
           setSubmitted(false);
           setAttemptId(null);
-          setStartedAt(new Date().toISOString());
+          setStartedAt(cp?.startedAt || new Date().toISOString());
+          if(cp) setTotalTimerSeconds(Math.max(0,Math.round(cp.durationSeconds-(deadlineRef.current-Date.now())/1000)));
           if (testData.nextAttemptNo) {
             const nextParams = new URLSearchParams(location.search);
             nextParams.set('attemptNo', String(testData.nextAttemptNo));
@@ -296,7 +334,8 @@ export default function TestRunnerPage() {
       return undefined;
     }
     const timer = setInterval(() => {
-      setTotalTimerSeconds((prev) => prev + 1);
+      setTotalTimerSeconds((prev) => companion ? Math.max(0,companion.durationSeconds-Math.max(0,Math.ceil((deadlineRef.current-Date.now())/1000))) : prev + 1);
+      if(companion) setRemaining(Math.max(0,Math.ceil((deadlineRef.current-Date.now())/1000)));
       setQuestionTimeSpent((prev) => {
         const idx = currentIdxRef.current;
         if (idx < 0 || idx >= prev.length) return prev;
@@ -306,7 +345,42 @@ export default function TestRunnerPage() {
       });
     }, 1000);
     return () => clearInterval(timer);
-  }, [loading, loadError, activeMode, submitted, isPaused, questions.length]);
+  }, [loading, loadError, activeMode, submitted, isPaused, questions.length, companion]);
+
+  // Keep server drafts in request order. A refreshed tab restores the persisted paper and answer map.
+  const makeAnswers = () => questions.map((q,i)=>({
+    question_id:q.questionId, selected_answer:userAnswers[i]||null, is_correct:false,
+    was_marked_review:Boolean(everMarked[i]),is_watch_out:Boolean(isWatchOut[i]),
+    time_spent_seconds:questionTimeSpent[i]||0
+  }));
+  latestDraft.current = {answers:makeAnswers(),current_index:currentIdx};
+  function queueDraft() {
+    if (!companion?.runId || submitted || activeMode==='analysis') return draftQueue.current;
+    const payload = latestDraft.current;
+    const runId = companion.runId;
+    draftQueue.current = draftQueue.current.catch(()=>{}).then(async()=>{
+      const res = await apiFetch(`/api/companion/runs/${runId}/draft`,{method:'PATCH',body:JSON.stringify(payload)});
+      setDraftError('');
+      if(res.attemptId) navigate(`/analysis/${res.attemptId}`,{replace:true});
+      return res;
+    }).catch(err=>{setDraftError(err.message||'Draft not synced. Retry before leaving.');return null;});
+    return draftQueue.current;
+  }
+  useEffect(()=>{
+    if(!companion?.runId || loading || submitted || activeMode==='analysis') return;
+    const t=setTimeout(queueDraft,150);
+    return ()=>clearTimeout(t);
+  },[companion?.runId,loading,submitted,activeMode,userAnswers,everMarked,isWatchOut,currentIdx]);
+  useEffect(()=>{
+    if(!companion?.runId || loading || submitted || activeMode==='analysis') return;
+    const t=setInterval(queueDraft,5000);
+    return ()=>clearInterval(t);
+  },[companion?.runId,loading,submitted,activeMode]);
+  useEffect(()=>{
+    if(!companion?.runId || loading || submitted || activeMode==='analysis' || remaining>0 || autoSubmitRef.current) return;
+    autoSubmitRef.current=true;
+    confirmAndSubmitTest();
+  },[companion?.runId,loading,submitted,activeMode,remaining]);
 
   // Close rating popover on outside click & reset per-question UI when currentIdx changes
   useEffect(() => {
@@ -659,7 +733,7 @@ export default function TestRunnerPage() {
       notVisited,
       markedReview,
       markedAnswered,
-      timeRemaining: formatHMS(totalTimerSeconds),
+      timeRemaining: formatHMS(companion ? remaining : totalTimerSeconds),
     });
   }
 
@@ -668,7 +742,7 @@ export default function TestRunnerPage() {
     setSubmitted(true);
     setSubmitStats(null);
 
-    if (isPracticeRevision) {
+    if (isPracticeRevision && !companion) {
       setFallbackReview(true);
       setReviewFilter('all');
       setCurrentIdx(0);
@@ -693,6 +767,7 @@ export default function TestRunnerPage() {
       sectionParam || (sectionNames.length === 1 && sectionNames[0] !== 'Default Section' ? sectionNames[0] : null);
 
     try {
+      if(companion) await draftQueue.current;
       const data = await apiFetch('/api/attempts', {
         method: 'POST',
         body: JSON.stringify({
@@ -712,16 +787,19 @@ export default function TestRunnerPage() {
         queryClient.invalidateQueries({ queryKey: ['user-attempts'] });
         queryClient.invalidateQueries({ queryKey: ['mock-tests'] });
         queryClient.invalidateQueries({ queryKey: ['pyq-tests'] });
-        queryClient.invalidateQueries({ queryKey: ['test-detail', testId] });
+        await queryClient.invalidateQueries({ queryKey: ['test-detail', testId] });
+        if(companion) queryClient.invalidateQueries({queryKey:['companion-dashboard']});
         queryClient.invalidateQueries({ queryKey: ['test-attempts-history', testId] });
         navigate(`/analysis/${encodeURIComponent(savedAttemptId)}`);
         return;
       }
+      if(companion) throw new Error('Submission was not confirmed. Please retry.');
       setFallbackReview(true);
       setReviewFilter('all');
       setCurrentIdx(0);
     } catch (err) {
       console.error('Failed to persist attempt:', err);
+      if(companion){setSubmitted(false);setDraftError(err.message||'Submission failed. Retry.');return;}
       setFallbackReview(true);
       setReviewFilter('all');
       setCurrentIdx(0);
@@ -914,10 +992,10 @@ export default function TestRunnerPage() {
                 <circle cx="12" cy="12" r="10" />
                 <polyline points="12 6 12 12 16 14" />
               </svg>{' '}
-              TIME
+              {companion ? 'TIME LEFT' : 'TIME'}
             </div>
             <div className="timer-value">
-              {activeMode === 'analysis' ? 'Analysis' : formatHMS(totalTimerSeconds)}
+              {activeMode === 'analysis' ? 'Analysis' : formatHMS(companion ? remaining : totalTimerSeconds)}
             </div>
           </div>
         </div>
@@ -948,7 +1026,7 @@ export default function TestRunnerPage() {
             )}
           </button>
 
-          {!isInAnalysisOrReview && (
+          {!isInAnalysisOrReview && !companion && (
             <div className="mode-toggle">
               {isMockTest && (
                 <button
@@ -976,7 +1054,7 @@ export default function TestRunnerPage() {
             Fullscreen
           </button>
 
-          {!isInAnalysisOrReview && (
+          {!isInAnalysisOrReview && !companion && (
             <button
               type="button"
               className="header-pause-btn"
@@ -994,6 +1072,8 @@ export default function TestRunnerPage() {
         </div>
       </header>
 
+      {draftError && <div role="alert" style={{padding:8,color:"#b45309",textAlign:"center"}}>{draftError}</div>}
+      {companion && !isInAnalysisOrReview && <div style={{display:"flex",justifyContent:"flex-end",padding:"4px 12px"}}><button type="button" className="action-btn" onClick={async()=>{const saved=await queueDraft();if(saved && !saved.attemptId)navigate(companion.returnPath||"/companion");}}>Save & return to Companion</button></div>}
       {sectionNames.length > 1 && (
         <div className="test-section-bar">
           <div className="section-bar-left">
@@ -1398,7 +1478,7 @@ export default function TestRunnerPage() {
               </button>
             )}
 
-            {isPracticeRevision && activeMode === 'normal' && (
+            {isPracticeRevision && !companion && activeMode === 'normal' && (
               <button
                 type="button"
                 className="action-btn generate-more-btn"

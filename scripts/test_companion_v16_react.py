@@ -1,0 +1,93 @@
+"""Browser smoke test against the built React app with isolated synthetic API fixtures.
+No live database, credentials, or external URLs are used.
+Run with COMPANION_REACT_BUILD pointing at the Vite output.
+"""
+import json, mimetypes, os
+from datetime import datetime,timedelta,timezone
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+build=Path(os.environ["COMPANION_REACT_BUILD"])
+now=datetime.now(timezone.utc)
+day=now.strftime("%Y-%m-%d")
+local=datetime.now()
+day=local.strftime("%Y-%m-%d")
+plan={"plan_id":"p1","title":"SSC Study","my_role":"owner","timezone":"UTC","members":[],"block_count":2,"show_in_global":True,"pinned_at":None,
+      "week_summary":{"complete":1,"due":2,"percent":50,"actual":30,"planned":120}}
+study={"segment_id":"s1","mode":"study","title":"Grammar","start_minute":0,"end_minute":60,"track":{"state":"Partial","state_code":"partial","percent":25},"notes":"Revise notes"}
+mock={"segment_id":"s2","mode":"mock","title":"Sectional mock","start_minute":60,"end_minute":120,"track":{"state":"Scheduled","state_code":"scheduled","percent":0},
+      "mock_test_id":"m1","question_config":{"batches":[{"id":"b1","kind":"existing","mock_test_id":"m1","count":1,"label":"Batch 1"}],"positive":3,"negative":1}}
+block={"block_id":"block1","plan_id":"p1","plan_title":"SSC Study","my_role":"owner","title":"Morning Block","block_date":day,"start_minute":0,"end_minute":120,
+       "timezone":"UTC","color":"green","version":1,"segments":[study,mock]}
+question={"questionId":"q1","question":"2 + 2?","optionA":"4","optionB":"3","optionC":"2","optionD":"5","correctAnswer":"","questionType":"standard"}
+run={"runId":"r1","status":"in_progress","attemptId":None,"startedAt":now.isoformat(),"expiresAt":(now+timedelta(minutes=10)).isoformat(),"serverNow":now.isoformat(),"durationSeconds":600,"currentIndex":0,"answersDraft":{},"positive":3,"negative":1,"maxScore":3,"segmentId":"s2","planId":"p1","returnPath":"/companion"}
+calls=[]
+def response(route):
+    req=route.request; path=req.url.split("portal.test",1)[-1].split("?")[0]
+    if not path.startswith("/api/"):
+        p=build/path.lstrip("/")
+        if not p.is_file():p=build/"index.html"
+        route.fulfill(status=200,body=p.read_bytes(),content_type=mimetypes.guess_type(p)[0] or "application/octet-stream");return
+    data={}
+    payload=req.post_data_json if req.post_data else None
+    calls.append((req.method,path,payload))
+    if path=="/api/companion/dashboard":data={"plans":[plan],"blocks":[block],"day":day,"preferences":{}}
+    elif path=="/api/companion/plans":data={"plans":[plan],"mock_tests":[{"mock_test_id":"m1","mock_name":"Paper","subject_name":"Math","category":"Mocks","total_questions":1}]}
+    elif path=="/api/companion/global" or path=="/api/companion/plans/p1/blocks":data={"blocks":[block],"plans":[plan],"role":"owner","timezone":"UTC","busy_blocks":[],"tasks":[]}
+    elif path=="/api/companion/preferences":data={"calendar_settings":{"density":52},"calendar_filters":{}}
+    elif path=="/api/auth/me":data={"user":{"user_id":101,"name":"QA","username":"qa"}}
+    elif path=="/api/hierarchy":data={"subjects":[],"subSubjects":[],"topics":[],"subTopics":[]}
+    elif path=="/api/companion/segments/s2/start-mock":data={"test_id":"t1","companion":run}
+    elif path=="/api/tests/t1":data={"testId":"t1","testName":"Sectional mock","nextAttemptNo":1,"isMockTest":True,"questions":[question],"companion":run}
+    elif path=="/api/companion/runs/r1/draft":data=run
+    elif path=="/api/bookmarks":data={"bookmarks":[]}
+    elif path=="/api/companion/plans/p1/preferences":data={"pinned":True}
+    elif path=="/api/companion/analytics":data={"summary":{"planned":120,"actual":30,"complete":1,"due":2,"percent":50,"partial":1,"skipped":0,"inprogress":0,"mocks":0,"days":[{"date":day,"planned":120,"actual":30}],"modes":[{"mode":"study","planned":60,"actual":30,"activities":1,"complete":0}],"scores":[]}}
+    elif path=="/api/attempts/a1":data={"attemptId":"a1","testId":"t1","userId":101,"startedAt":now.isoformat(),"timeTaken":20,"score":3,"correctCount":1,"incorrectCount":0,"unansweredCount":0,"totalQuestions":1,"accuracy":100,"completionRate":100,"answers":[{"questionId":"q1","selectedAnswer":"a","isCorrect":True,"wasMarkedReview":False,"isWatchOut":False,"timeSpentSeconds":20}],"companion":{**run,"status":"submitted","attemptId":"a1"}}
+    elif path=="/api/tests/t1/attempts":data={"testId":"t1","attempts":[]}
+    route.fulfill(status=200,json=data)
+
+with sync_playwright() as p:
+    browser=p.chromium.launch(executable_path=os.getenv("COMPANION_CHROMIUM","/usr/bin/chromium"),headless=True,args=["--no-sandbox"])
+    page=browser.new_page(viewport={"width":1440,"height":900})
+    errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
+    page.route("http://portal.test/**",response)
+    page.goto("http://portal.test/companion")
+    page.get_by_text("Today's Plan",exact=True).wait_for()
+    page.get_by_text("Grammar",exact=True).click()
+    page.get_by_role("slider",name="Completion percentage").wait_for()
+    page.get_by_text("Sectional mock",exact=True).click()
+    page.get_by_role("button",name="Start Mock").click()
+    page.wait_for_url("**/tests/t1**")
+    page.get_by_text("TIME LEFT",exact=True).wait_for()
+    assert page.get_by_text("Quiz",exact=True).count()==0
+    page.get_by_text("4",exact=True).first.click()
+    page.wait_for_timeout(350)
+    assert any(x[1]=="/api/companion/runs/r1/draft" and x[2] and x[2]["answers"][0]["selected_answer"]=="a" for x in calls),calls
+    page.get_by_text("Save & return to Companion").click()
+    page.wait_for_url("**/companion")
+    page.get_by_role("button",name="Open Calendar →").click()
+    page.wait_for_url("**/global")
+    page.get_by_text("Global Calendar",exact=True).first.wait_for()
+    page.get_by_role("button",name="Calendar Settings").click()
+    page.get_by_text("Calendar density").wait_for()
+    page.get_by_role("button",name="Apply",exact=True).click()
+    page.goto("http://portal.test/companion/plan/p1")
+    page.locator(".gcal-event-block").first.wait_for()
+    page.locator(".gcal-event-block").first.click()
+    page.get_by_text("Activity Details",exact=True).wait_for()
+    page.get_by_role("button",name="Edit",exact=True).last.click()
+    page.get_by_text("Edit Study Block",exact=True).last.wait_for()
+    title=page.locator(".cp-embedded-editor input[type=text]").first
+    title.fill("Draft retained")
+    page.get_by_title("Collapse panel").click()
+    page.get_by_title("Restore panel").click()
+    assert title.input_value()=="Draft retained"
+    page.goto("http://portal.test/companion/analytics?start="+day+"&end="+day)
+    page.get_by_text("Activity breakdown",exact=True).wait_for()
+    page.get_by_text("Daily progress",exact=True).wait_for()
+    page.goto("http://portal.test/analysis/a1")
+    page.get_by_text("Performance Analysis",exact=True).last.wait_for()
+    page.get_by_text("Correct Answers (+3 each)",exact=True).wait_for()
+    assert not errors,errors
+    print("PASS: React homepage, nested progress, real mock launch route, countdown, persisted draft, global calendar, toolbar settings and draft-safe editor collapse.")
+    browser.close()

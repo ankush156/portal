@@ -10,7 +10,7 @@ from fastapi import HTTPException
 from database.companion import get_segment_with_plan, get_plan_membership, plan_time, _aware
 from database.question_bank import get_random_questions
 from database.tests import create_test, insert_test_questions, get_test_questions
-from database.attempts import insert_attempt, insert_attempt_answers, get_attempt
+from database.attempts import insert_attempt, insert_attempt_answers, get_attempt, update_question_scores
 from schemas import QuestionOut
 
 MAX_QUESTIONS = 400
@@ -405,6 +405,7 @@ def finalize_run(conn, run, answers=None, now=None):
     aid,*_ = insert_attempt(conn,run["test_id"],run["user_id"],_aware(run["started_at"]).astimezone(timezone.utc).isoformat(),
                            elapsed,graded,len(paper),marks_correct=cfg["positive"],marks_incorrect=-cfg["negative"])
     insert_attempt_answers(conn,aid,graded)
+    update_question_scores(conn,graded)
     _write(conn,"""UPDATE study_segment_mock_runs SET run_status='submitted',attempt_id=%s,
         submitted_at=%s,updated_at=CURRENT_TIMESTAMP WHERE run_id=%s""",(aid,now,run["run_id"]))
     if run["segment_id"]:
@@ -428,3 +429,13 @@ def fetch_run_test(conn, uid, test_id, now=None):
                      for q in questions]
     return {"test_id":test_id,"test_name":_json(run["config_snapshot"])["title"],"next_attempt_no":1,
             "is_mock_test":True,"questions":questions,"companion":public_run(run)}
+
+def finalize_due_runs(conn, uid):
+    """Settle overdue runs on dashboard visits even if the runner tab was closed."""
+    now=datetime.now(timezone.utc)
+    due=_rows(conn,"SELECT * FROM study_segment_mock_runs WHERE user_id=%s AND run_status='in_progress' AND expires_at<=%s ORDER BY run_id FOR UPDATE",(uid,now))
+    for run in due:
+        finalize_run(conn,run,now=now)
+    if due:
+        conn.commit()
+    return len(due)
