@@ -13,6 +13,15 @@ from auth import get_current_user
 from database.companion import (
     CompanionConflict,
     get_block_segment_ids,
+    update_segment_progress,
+    get_companion_preferences,
+    save_companion_preferences,
+    save_member_preferences,
+    set_block_lock,
+    set_segment_lock,
+    calendar_summary,
+    effective_progress,
+    plan_time,
     create_plan_task,
     create_study_block,
     create_study_plan,
@@ -40,7 +49,7 @@ from database.companion import (
     update_study_block,
     upsert_plan_member,
 )
-from database.database import get_db_connection
+from database.database import get_db_connection, is_postgres
 from database.mock_tests import get_mock_test_question_ids
 from database.tests import create_test, insert_test_questions
 
@@ -70,24 +79,28 @@ def _fmt_minute(m: int) -> str:
 class CreatePlanRequest(BaseModel):
     title: str = Field(..., min_length=1, max_length=255)
     timezone: str = "Asia/Kolkata"
-    invite_role: Literal["editor", "viewer"] = "viewer"
+    invite_role: Literal["admin", "editor", "viewer"] = "viewer"
 
 
 class UpdatePlanRequest(BaseModel):
     title: Optional[str] = Field(None, min_length=1, max_length=255)
-    invite_role: Optional[Literal["editor", "viewer"]] = None
+    invite_role: Optional[Literal["admin", "editor", "viewer"]] = None
     timezone: Optional[str] = None
 
 
 class SegmentInput(BaseModel):
     segment_id: Optional[str] = Field(None, max_length=36)
-    mode: Literal["study", "mock"]
+    mode: Literal["study", "mock", "break", "analysis", "custom"]
     title: str = Field(..., min_length=1, max_length=255)
     start_minute: int = Field(..., ge=0, lt=1440)
     end_minute: int = Field(..., gt=0, le=1440)
     mock_test_id: Optional[str] = None
     notes: Optional[str] = Field(None, max_length=5000)
     question_config: Optional[dict[str, Any]] = None
+    subject_id: Optional[int] = Field(None, ge=1)
+    activity_type: Optional[str] = Field(None,max_length=32)
+    linked_mock_segment_id: Optional[str] = Field(None,max_length=36)
+    auto_link: bool = True
 
 
 class SaveBlockRequest(BaseModel):
@@ -103,14 +116,14 @@ class SaveBlockRequest(BaseModel):
 
 class InviteMemberRequest(BaseModel):
     identifier: str = Field(..., min_length=1, max_length=255)
-    role: Literal["editor", "viewer"] = "viewer"
+    role: Literal["admin", "editor", "viewer"] = "viewer"
 
 
 class UpdateMemberRoleRequest(BaseModel):
-    role: Literal["editor", "viewer"]
+    role: Literal["admin", "editor", "viewer"]
 
 
-def _validate_block_payload(conn, payload: SaveBlockRequest) -> list[dict]:
+def _validate_block_payload(conn, payload: SaveBlockRequest, user_id: int) -> list[dict]:
     if payload.start_minute >= payload.end_minute:
         raise HTTPException(status_code=400, detail="End time must be after start time.")
     if len(payload.segments) > 20:
@@ -150,17 +163,16 @@ def _validate_block_payload(conn, payload: SaveBlockRequest) -> list[dict]:
                         raise HTTPException(status_code=404, detail="Selected Mock Test was not found.")
                     if not seg_title:
                         seg_title = row[0]
-                elif not q_cfg:
-                    raise HTTPException(
-                        status_code=400,
-                        detail="Please select a Mock Test or configure questions for Mock Test sub-activity.",
-                    )
             else:
                 mock_id = None
                 q_cfg = None
+            if seg.linked_mock_segment_id:
+                linked = get_segment_with_plan(conn, seg.linked_mock_segment_id)
+                if seg.mode != "analysis" or not linked or linked["mode"] != "mock" or not get_plan_membership(conn,linked["plan_id"],user_id):
+                    raise HTTPException(status_code=403,detail="Linked mock is not available to this account.")
             validated.append(
                 {
-                    **({"segment_id": seg.segment_id} if "segment_id" in seg.model_fields_set else {}),
+                    **{k:getattr(seg,k) for k in ("segment_id","subject_id","activity_type","linked_mock_segment_id","auto_link") if k in seg.model_fields_set},
                     "mode": seg.mode,
                     "title": seg_title,
                     "start_minute": seg.start_minute,
@@ -223,8 +235,10 @@ def edit_plan(plan_id: str, payload: UpdatePlanRequest, current_user: dict = Dep
         membership = get_plan_membership(conn, plan_id, uid)
         if not membership:
             raise HTTPException(status_code=404, detail="Study plan not found.")
-        if membership["role"] != "owner":
-            raise HTTPException(status_code=403, detail="Only the plan owner can update plan settings.")
+        if membership["role"] not in ("owner","admin"):
+            raise HTTPException(status_code=403, detail="You cannot update plan settings.")
+        if membership["role"]!="owner" and payload.invite_role=="admin":
+            raise HTTPException(status_code=403,detail="Only the owner can grant admin invitations.")
         update_plan_settings(
             conn,
             plan_id,
@@ -267,7 +281,7 @@ def list_blocks(
             raise HTTPException(status_code=404, detail="Study plan not found.")
         s_str = start_date.isoformat()
         e_str = end_date.isoformat()
-        blocks = get_plan_blocks(conn, plan_id, s_str, e_str)
+        blocks = get_plan_blocks(conn, plan_id, s_str, e_str, user_id=uid)
         busy_blocks = get_other_plans_busy_blocks(conn, uid, plan_id, s_str, e_str)
         notes = membership.get("notes") or ""
         tasks = get_plan_tasks(conn, plan_id)
@@ -289,10 +303,10 @@ def add_block(plan_id: str, payload: SaveBlockRequest, current_user: dict = Depe
         membership = get_plan_membership(conn, plan_id, uid)
         if not membership:
             raise HTTPException(status_code=404, detail="Study plan not found.")
-        if membership["role"] not in ("owner", "editor"):
+        if membership["role"] not in ("owner", "admin", "editor"):
             raise HTTPException(status_code=403, detail="View-only members cannot add blocks.")
 
-        segments = _validate_block_payload(conn, payload)
+        segments = _validate_block_payload(conn, payload, uid)
         date_str = payload.block_date.isoformat()
 
         if not payload.allow_overlap:
@@ -333,10 +347,10 @@ def edit_block(block_id: str, payload: SaveBlockRequest, current_user: dict = De
         if not existing:
             raise HTTPException(status_code=404, detail="Study block not found.")
         membership = get_plan_membership(conn, existing["plan_id"], uid)
-        if not membership or membership["role"] not in ("owner", "editor"):
+        if not membership or membership["role"] not in ("owner", "admin", "editor"):
             raise HTTPException(status_code=403, detail="You do not have permission to edit this block.")
 
-        segments = _validate_block_payload(conn, payload)
+        segments = _validate_block_payload(conn, payload, uid)
         date_str = payload.block_date.isoformat()
 
         if not payload.allow_overlap:
@@ -380,7 +394,7 @@ def remove_block(block_id: str, current_user: dict = Depends(get_current_user)):
         if not existing:
             raise HTTPException(status_code=404, detail="Study block not found.")
         membership = get_plan_membership(conn, existing["plan_id"], uid)
-        if not membership or membership["role"] not in ("owner", "editor"):
+        if not membership or membership["role"] not in ("owner", "admin", "editor"):
             raise HTTPException(status_code=403, detail="You do not have permission to delete this block.")
         try:
             delete_study_block(conn, block_id)
@@ -402,7 +416,7 @@ def list_members(plan_id: str, current_user: dict = Depends(get_current_user)):
     return {
         "members": members,
         "my_role": membership["role"],
-        "invite_code": membership["invite_code"] if membership["role"] == "owner" else None,
+        "invite_code": membership["invite_code"] if membership["role"] in ("owner","admin") else None,
         "invite_role": membership["invite_role"],
     }
 
@@ -414,8 +428,10 @@ def invite_member(plan_id: str, payload: InviteMemberRequest, current_user: dict
         membership = get_plan_membership(conn, plan_id, uid)
         if not membership:
             raise HTTPException(status_code=404, detail="Study plan not found.")
-        if membership["role"] != "owner":
-            raise HTTPException(status_code=403, detail="Only the plan owner can invite collaborators.")
+        if membership["role"] not in ("owner","admin"):
+            raise HTTPException(status_code=403, detail="You cannot invite collaborators.")
+        if membership["role"]!="owner" and payload.role=="admin":
+            raise HTTPException(status_code=403, detail="Only the owner can grant admin access.")
 
         target = find_user_by_identifier(conn, payload.identifier)
         if not target:
@@ -426,6 +442,9 @@ def invite_member(plan_id: str, payload: InviteMemberRequest, current_user: dict
         if target["user_id"] == uid:
             raise HTTPException(status_code=400, detail="You are already the owner of this plan.")
 
+        existing_target = get_plan_membership(conn,plan_id,target["user_id"])
+        if existing_target and (existing_target["role"]=="owner" or membership["role"]=="admin" and existing_target["role"]=="admin"):
+            raise HTTPException(status_code=403,detail="Cannot change a protected member's role.")
         upsert_plan_member(conn, plan_id, target["user_id"], payload.role)
         conn.commit()
         members = get_plan_members(conn, plan_id)
@@ -444,8 +463,13 @@ def update_member_role(
         membership = get_plan_membership(conn, plan_id, uid)
         if not membership:
             raise HTTPException(status_code=404, detail="Study plan not found.")
-        if membership["role"] != "owner":
-            raise HTTPException(status_code=403, detail="Only the plan owner can change permissions.")
+        if membership["role"] not in ("owner","admin"):
+            raise HTTPException(status_code=403, detail="You cannot change permissions.")
+        target = get_plan_membership(conn,plan_id,member_user_id)
+        if not target:
+            raise HTTPException(status_code=404,detail="Member not found.")
+        if target["role"]=="owner" or membership["role"]=="admin" and (target["role"]=="admin" or payload.role=="admin"):
+            raise HTTPException(status_code=403,detail="Only the owner can manage admins.")
         if member_user_id == uid:
             raise HTTPException(status_code=400, detail="Owner role cannot be changed.")
 
@@ -462,8 +486,11 @@ def delete_member(plan_id: str, member_user_id: int, current_user: dict = Depend
         membership = get_plan_membership(conn, plan_id, uid)
         if not membership:
             raise HTTPException(status_code=404, detail="Study plan not found.")
-        if membership["role"] != "owner" and member_user_id != uid:
-            raise HTTPException(status_code=403, detail="Only the plan owner can remove collaborators.")
+        target = get_plan_membership(conn,plan_id,member_user_id)
+        if not target:
+            raise HTTPException(status_code=404,detail="Member not found.")
+        if member_user_id != uid and (membership["role"] not in ("owner","admin") or membership["role"]=="admin" and target["role"]=="admin"):
+            raise HTTPException(status_code=403, detail="You cannot remove this collaborator.")
         if not remove_plan_member(conn, plan_id, member_user_id):
             raise HTTPException(status_code=400, detail="Cannot remove the plan owner.")
         conn.commit()
@@ -581,7 +608,7 @@ def save_notes(plan_id: str, payload: NotesUpdateRequest, current_user: dict = D
         membership = get_plan_membership(conn, plan_id, uid)
         if not membership:
             raise HTTPException(status_code=404, detail="Study plan not found.")
-        if membership["role"] not in ("owner", "editor"):
+        if membership["role"] not in ("owner", "admin", "editor"):
             raise HTTPException(status_code=403, detail="View-only members cannot edit study notes.")
         update_plan_notes(conn, plan_id, payload.notes)
         conn.commit()
@@ -595,7 +622,7 @@ def add_task(plan_id: str, payload: CreateTaskRequest, current_user: dict = Depe
         membership = get_plan_membership(conn, plan_id, uid)
         if not membership:
             raise HTTPException(status_code=404, detail="Study plan not found.")
-        if membership["role"] not in ("owner", "editor"):
+        if membership["role"] not in ("owner", "admin", "editor"):
             raise HTTPException(status_code=403, detail="View-only members cannot add tasks.")
         task = create_plan_task(conn, plan_id, uid, payload.text)
         conn.commit()
@@ -610,7 +637,7 @@ def toggle_task(task_id: str, payload: UpdateTaskRequest, current_user: dict = D
         if not plan_id:
             raise HTTPException(status_code=404, detail="Task not found.")
         membership = get_plan_membership(conn, plan_id, uid)
-        if not membership or membership["role"] not in ("owner", "editor"):
+        if not membership or membership["role"] not in ("owner", "admin", "editor"):
             conn.rollback()
             raise HTTPException(status_code=403, detail="You do not have permission to update this task.")
         conn.commit()
@@ -625,8 +652,206 @@ def remove_task(task_id: str, current_user: dict = Depends(get_current_user)):
         if not plan_id:
             raise HTTPException(status_code=404, detail="Task not found.")
         membership = get_plan_membership(conn, plan_id, uid)
-        if not membership or membership["role"] not in ("owner", "editor"):
+        if not membership or membership["role"] not in ("owner", "admin", "editor"):
             conn.rollback()
             raise HTTPException(status_code=403, detail="You do not have permission to delete this task.")
         conn.commit()
     return {"success": True}
+
+# ===== User-scoped Companion v16 data =====
+
+def _require_pg(conn):
+    if not is_postgres(conn):
+        raise HTTPException(status_code=501, detail="This Companion feature requires the PostgreSQL schema migration.")
+
+
+def _membership(conn, plan_id, uid, edit=False):
+    member=get_plan_membership(conn,plan_id,uid)
+    if not member:
+        raise HTTPException(status_code=404,detail="Study plan not found.")
+    if edit and member["role"] not in ("owner","admin","editor"):
+        raise HTTPException(status_code=403,detail="This plan is read-only.")
+    return member
+
+
+def _window(start_date,end_date):
+    if end_date < start_date or (end_date-start_date).days>366:
+        raise HTTPException(status_code=400,detail="Choose a valid period of at most 367 days.")
+
+
+class SegmentProgressRequest(BaseModel):
+    state: Optional[Literal["scheduled","in_progress","partial","completed","skipped","rescheduled"]] = None
+    completion_percent: Optional[int] = Field(None,ge=0,le=100)
+    recorded_seconds: Optional[int] = Field(None,ge=0,le=604800)
+    personal_notes: Optional[str] = Field(None,max_length=5000)
+    remarks: Optional[str] = Field(None,max_length=2000)
+
+
+class MemberPreferencesRequest(BaseModel):
+    pinned: Optional[bool] = None
+    show_in_global: Optional[bool] = None
+
+
+class CalendarPreferencesRequest(BaseModel):
+    # Settings are shared only for the authenticated user; strict JSON-size caps.
+    calendar_settings: Optional[dict[str, Any]] = None
+    calendar_filters: Optional[dict[str, Any]] = None
+
+
+class LockRequest(BaseModel):
+    locked: bool
+
+
+@router.patch("/segments/{segment_id}/progress")
+def patch_segment_progress(segment_id: str,payload: SegmentProgressRequest,current_user: dict=Depends(get_current_user)):
+    uid=current_user["user_id"]
+    with get_db_connection() as conn:
+        _require_pg(conn)
+        segment=get_segment_with_plan(conn,segment_id)
+        if not segment:raise HTTPException(status_code=404,detail="Activity not found.")
+        _membership(conn,segment["plan_id"],uid,edit=True)
+        if payload.state=="rescheduled":
+            raise HTTPException(status_code=400,detail="Use the reschedule action and choose a new time.")
+        changes=payload.model_dump(exclude_none=True)
+        try:
+            track=update_segment_progress(conn,segment,uid,changes)
+            conn.commit()
+        except CompanionConflict as exc:
+            conn.rollback()
+            raise HTTPException(status_code=409,detail=str(exc)) from exc
+    return {"track":track}
+
+
+@router.get("/preferences")
+def preferences(current_user: dict=Depends(get_current_user)):
+    with get_db_connection() as conn:
+        _require_pg(conn)
+        return get_companion_preferences(conn,current_user["user_id"])
+
+
+@router.patch("/preferences")
+def patch_preferences(payload: CalendarPreferencesRequest,current_user: dict=Depends(get_current_user)):
+    import json
+    data=payload.model_dump(exclude_none=True)
+    if len(json.dumps(data))>16000:
+        raise HTTPException(status_code=400,detail="Calendar preferences are too large.")
+    settings=payload.calendar_settings or {}
+    # Keep only known visible options; do not let arbitrary keys become application settings.
+    keys={"snap","move","resize","delete","duplicate","paste","status","series","discard","bulk","conflict","density",
+          "busy","first","start","end","format","duration_study","duration_mock","duration_break","duration_analysis","view"}
+    if any(k not in keys for k in settings):
+        raise HTTPException(status_code=400,detail="Unknown calendar preference.")
+    bounds={"snap":(1,60),"density":(25,200),"first":(0,6),"start":(0,23),"end":(1,24),"duration_study":(1,1440),
+            "duration_mock":(1,1440),"duration_break":(1,1440),"duration_analysis":(1,1440)}
+    for key,(lo,hi) in bounds.items():
+        if key in settings and (type(settings[key]) is not int or not lo<=settings[key]<=hi):
+            raise HTTPException(status_code=400,detail=f"Invalid {key}.")
+    with get_db_connection() as conn:
+        _require_pg(conn)
+        existing=get_companion_preferences(conn,current_user["user_id"])
+        merged={**(existing["calendar_settings"] or {}),**settings}
+        if merged.get("start",0)>=merged.get("end",24):
+            raise HTTPException(status_code=400,detail="Calendar end must be after start.")
+        if "format" in settings and settings["format"] not in (12,24):
+            raise HTTPException(status_code=400,detail="Time format must be 12 or 24.")
+        result=save_companion_preferences(conn,current_user["user_id"],settings,payload.calendar_filters)
+        conn.commit()
+    return result
+
+
+@router.patch("/plans/{plan_id}/preferences")
+def patch_plan_preferences(plan_id: str,payload: MemberPreferencesRequest,current_user: dict=Depends(get_current_user)):
+    uid=current_user["user_id"]
+    with get_db_connection() as conn:
+        _require_pg(conn)
+        _membership(conn,plan_id,uid)
+        result=save_member_preferences(conn,plan_id,uid,payload.pinned,payload.show_in_global)
+        conn.commit()
+    return result
+
+
+@router.patch("/blocks/{block_id}/lock")
+def lock_block(block_id: str,payload: LockRequest,current_user: dict=Depends(get_current_user)):
+    uid=current_user["user_id"]
+    with get_db_connection() as conn:
+        _require_pg(conn)
+        block=get_block_by_id(conn,block_id)
+        if not block:raise HTTPException(status_code=404,detail="Study block not found.")
+        _membership(conn,block["plan_id"],uid,edit=True)
+        result=set_block_lock(conn,block_id,uid,payload.locked)
+        if not result:raise HTTPException(status_code=404,detail="Study block not found.")
+        conn.commit()
+    return result
+
+
+@router.patch("/segments/{segment_id}/lock")
+def lock_segment(segment_id: str,payload: LockRequest,current_user: dict=Depends(get_current_user)):
+    uid=current_user["user_id"]
+    with get_db_connection() as conn:
+        _require_pg(conn)
+        segment=get_segment_with_plan(conn,segment_id)
+        if not segment:raise HTTPException(status_code=404,detail="Activity not found.")
+        _membership(conn,segment["plan_id"],uid,edit=True)
+        try:
+            result=set_segment_lock(conn,segment_id,uid,payload.locked)
+            conn.commit()
+        except CompanionConflict as exc:
+            conn.rollback()
+            raise HTTPException(status_code=409,detail=str(exc)) from exc
+    return result
+
+
+@router.get("/global")
+def global_calendar(start_date: date=Query(...),end_date: date=Query(...),current_user: dict=Depends(get_current_user)):
+    _window(start_date,end_date)
+    uid=current_user["user_id"]
+    with get_db_connection() as conn:
+        _require_pg(conn)
+        plans=get_user_plans(conn,uid)
+        visible=[p for p in plans if p.get("show_in_global",True)]
+        blocks=[]
+        for plan in visible:
+            for block in get_plan_blocks(conn,plan["plan_id"],start_date.isoformat(),end_date.isoformat(),uid):
+                block["plan_title"]=plan["title"];block["my_role"]=plan["my_role"];blocks.append(block)
+        blocks.sort(key=lambda b:(b["block_date"],b["start_minute"],b["block_id"]))
+        return {"plans":plans,"visible_plan_ids":[p["plan_id"] for p in visible],"blocks":blocks,"summary":calendar_summary(blocks)}
+
+
+@router.get("/dashboard")
+def companion_dashboard(day: date=Query(...),current_user: dict=Depends(get_current_user)):
+    uid=current_user["user_id"]
+    with get_db_connection() as conn:
+        _require_pg(conn)
+        plans=get_user_plans(conn,uid)
+        preferences=get_companion_preferences(conn,uid)
+        first=int((preferences.get("calendar_settings") or {}).get("first",0))
+        dow=(day.weekday()+1)%7
+        # My Plans always uses current week, not the sidebar's browsed date.
+        today=_now_in_tz("Asia/Kolkata").date()
+        cur_dow=(today.weekday()+1)%7
+        week_start=today-timedelta(days=(cur_dow-first)%7)
+        week_end=week_start+timedelta(days=6)
+        blocks=[]
+        for plan in plans:
+            week=get_plan_blocks(conn,plan["plan_id"],week_start.isoformat(),week_end.isoformat(),uid)
+            plan["week_summary"]=calendar_summary(week)
+            plan["week_start"]=week_start.isoformat();plan["week_end"]=week_end.isoformat()
+            day_rows=([b for b in week if b["block_date"]==day.isoformat()] if week_start<=day<=week_end else get_plan_blocks(conn,plan["plan_id"],day.isoformat(),day.isoformat(),uid))
+            for block in day_rows:
+                block["plan_title"]=plan["title"];block["my_role"]=plan["my_role"];blocks.append(block)
+        blocks.sort(key=lambda b:(b["start_minute"],b["end_minute"],b["block_id"]))
+        return {"plans":plans,"day":day.isoformat(),"blocks":blocks,"preferences":preferences}
+
+
+@router.get("/analytics")
+def companion_analytics(start_date: date=Query(...),end_date: date=Query(...),plan_id: Optional[str]=Query(None),current_user: dict=Depends(get_current_user)):
+    _window(start_date,end_date)
+    uid=current_user["user_id"]
+    with get_db_connection() as conn:
+        _require_pg(conn)
+        plans=get_user_plans(conn,uid)
+        if plan_id and not any(p["plan_id"]==plan_id for p in plans):
+            raise HTTPException(status_code=404,detail="Study plan not found.")
+        selected=[p for p in plans if (p["plan_id"]==plan_id if plan_id else p.get("show_in_global",True))]
+        blocks=[b for p in selected for b in get_plan_blocks(conn,p["plan_id"],start_date.isoformat(),end_date.isoformat(),uid)]
+        return {"summary":calendar_summary(blocks),"plan_ids":[p["plan_id"] for p in selected],"start_date":start_date.isoformat(),"end_date":end_date.isoformat()}

@@ -6,6 +6,8 @@ Supports PostgreSQL (Supabase) and MySQL.
 import json
 import secrets
 import uuid
+from datetime import date, datetime, time, timedelta, timezone
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from typing import Optional
 
 from database.database import bulk_execute_values, is_postgres
@@ -27,7 +29,7 @@ def get_user_plans(conn, user_id: int) -> list[dict]:
     cursor = conn.cursor(dictionary=True)
     try:
         cursor.execute(
-            """
+            f"""
             SELECT
                 sp.plan_id,
                 sp.title,
@@ -38,8 +40,10 @@ def get_user_plans(conn, user_id: int) -> list[dict]:
                 sp.notes,
                 sp.created_at,
                 spm.role AS my_role
+                {", prefs.pinned_at, COALESCE(prefs.show_in_global,TRUE) AS show_in_global" if is_postgres(conn) else ", NULL AS pinned_at, TRUE AS show_in_global"}
             FROM study_plans sp
             JOIN study_plan_members spm ON spm.plan_id = sp.plan_id
+            {"LEFT JOIN study_plan_member_preferences prefs ON prefs.plan_id=spm.plan_id AND prefs.user_id=spm.user_id" if is_postgres(conn) else ""}
             WHERE spm.user_id = %s
             ORDER BY sp.created_at ASC
             """,
@@ -94,6 +98,10 @@ def get_user_plans(conn, user_id: int) -> list[dict]:
             p["members"] = members_by_plan.get(p["plan_id"], [])
             p["block_count"] = counts_by_plan.get(p["plan_id"], 0)
             p["notes"] = p.get("notes") or ""
+            if p["my_role"] not in ("owner", "admin"):
+                p["invite_code"] = None
+            if p.get("pinned_at"):
+                p["pinned_at"] = p["pinned_at"].isoformat()
             if p.get("created_at"):
                 p["created_at"] = p["created_at"].isoformat()
         return plans
@@ -113,7 +121,7 @@ def create_study_plan(
     invite_code = _new_invite_code()
     clean_title = (title or "My Study Plan").strip()[:255] or "My Study Plan"
     clean_tz = (timezone or "Asia/Kolkata").strip()[:64] or "Asia/Kolkata"
-    clean_invite_role = "editor" if invite_role == "editor" else "viewer"
+    clean_invite_role = invite_role if invite_role in ("editor","admin","viewer") else "viewer"
 
     cursor = conn.cursor()
     try:
@@ -223,7 +231,7 @@ def find_user_by_identifier(conn, identifier: str) -> Optional[dict]:
 
 
 def upsert_plan_member(conn, plan_id: str, user_id: int, role: str) -> None:
-    clean_role = "editor" if role == "editor" else "viewer"
+    clean_role = role if role in ("editor","admin","viewer") else "viewer"
     cursor = conn.cursor(dictionary=True)
     try:
         if is_postgres(conn):
@@ -297,7 +305,7 @@ def join_plan_by_invite_code(conn, invite_code: str, user_id: int) -> Optional[d
         if existing:
             return {"plan_id": plan["plan_id"], "title": plan["title"], "role": existing["role"]}
 
-        role = plan["invite_role"] if plan["invite_role"] in ("editor", "viewer") else "viewer"
+        role = plan["invite_role"] if plan["invite_role"] in ("admin", "editor", "viewer") else "viewer"
         cursor.execute(
             "INSERT INTO study_plan_members (plan_id, user_id, role) VALUES (%s, %s, %s)",
             (plan["plan_id"], user_id, role),
@@ -319,7 +327,7 @@ def update_plan_settings(
     if title is not None and title.strip():
         sets.append("title = %s")
         params.append(title.strip()[:255])
-    if invite_role in ("editor", "viewer"):
+    if invite_role in ("admin", "editor", "viewer"):
         sets.append("invite_role = %s")
         params.append(invite_role)
     if timezone is not None and timezone.strip():
@@ -346,7 +354,7 @@ def delete_study_plan(conn, plan_id: str) -> None:
         cursor.close()
 
 
-def get_plan_blocks(conn, plan_id: str, start_date: str, end_date: str) -> list[dict]:
+def get_plan_blocks(conn, plan_id: str, start_date: str, end_date: str, user_id: Optional[int] = None) -> list[dict]:
     """Returns blocks with ordered child segments (1..N) for the requested date range."""
     cursor = conn.cursor(dictionary=True)
     try:
@@ -364,9 +372,11 @@ def get_plan_blocks(conn, plan_id: str, start_date: str, end_date: str) -> list[
                 sb.updated_at,
                 {"sb.version, sb.locked, sb.series_id, sb.series_occurrence_date," if is_postgres(conn) else "1 AS version, FALSE AS locked,"}
                 u.username AS creator_username,
-                u.name AS creator_name
+                u.name AS creator_name,
+                sp.timezone
             FROM study_blocks sb
             JOIN users u ON u.user_id = sb.created_by
+            JOIN study_plans sp ON sp.plan_id = sb.plan_id
             WHERE sb.plan_id = %s
               {"AND sb.archived_at IS NULL" if is_postgres(conn) else ""}
               AND sb.block_date >= %s
@@ -444,6 +454,8 @@ def get_plan_blocks(conn, plan_id: str, start_date: str, end_date: str) -> list[
             if b.get("series_occurrence_date"):
                 b["series_occurrence_date"] = str(b["series_occurrence_date"])
             b["segments"] = segs_by_block.get(b["block_id"], [])
+        if user_id is not None and is_postgres(conn):
+            attach_member_progress(conn, blocks, user_id)
         return blocks
     finally:
         cursor.close()
@@ -676,6 +688,8 @@ def update_study_block(
                 cursor.execute("""INSERT INTO study_block_segments
                   (segment_id,block_id,position,mode,title,start_minute,end_minute,mock_test_id,notes,question_config)
                   VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""", (sid, block_id, position, *fields))
+            if pg:
+                _write_segment_metadata(cursor,sid,seg)
             result_ids.append(sid)
         cursor.execute(
             f"""UPDATE study_blocks SET title=%s, block_date=%s,start_minute=%s,end_minute=%s,color=%s,
@@ -686,6 +700,18 @@ def update_study_block(
         return {"segment_ids": result_ids, "version": int(parent["version"])+(1 if pg else 0)}
     finally:
         cursor.close()
+
+
+def _write_segment_metadata(cursor, sid, seg):
+    columns = ("subject_id","activity_type","linked_mock_segment_id","auto_link")
+    fields = [(key,seg[key]) for key in columns if key in seg]
+    if seg["mode"] != "analysis":
+        # Prevent stale links when the user changes mode.
+        fields = [(k,v) for k,v in fields if k not in ("linked_mock_segment_id","auto_link")]
+        fields.append(("linked_mock_segment_id",None))
+    if fields:
+        cursor.execute("UPDATE study_block_segments SET "+", ".join(k+"=%s" for k,_ in fields)+" WHERE segment_id=%s",
+            (*[v for _,v in fields],sid))
 
 
 def _insert_segments(conn, cursor, block_id: str, segments: list[dict]) -> None:
@@ -702,6 +728,9 @@ def _insert_segments(conn, cursor, block_id: str, segments: list[dict]) -> None:
           VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
         rows=rows,
     )
+    if is_postgres(conn):
+        for row, seg in zip(rows,segments):
+            _write_segment_metadata(cursor,row[0],seg)
 
 
 def get_block_segment_ids(conn, block_id: str) -> list[str]:
@@ -1008,3 +1037,235 @@ def delete_plan_task(conn, task_id: str) -> Optional[str]:
         return row[0]
     finally:
         cursor.close()
+
+# ============================================================
+# Companion v16: user-scoped tracking and personal preferences
+# ============================================================
+STATUS_LABELS = {
+    "scheduled": "Scheduled", "in_progress": "In progress", "partial": "Partially completed",
+    "completed": "Completed", "skipped": "Skipped", "rescheduled": "Rescheduled",
+}
+
+
+def plan_time(block, minute):
+    try:
+        tz = ZoneInfo(block.get("timezone") or "Asia/Kolkata")
+    except ZoneInfoNotFoundError:
+        tz = timezone.utc
+    day = date.fromisoformat(str(block["block_date"])[:10])
+    return datetime.combine(day, time(), tzinfo=tz) + timedelta(minutes=int(minute))
+
+
+def _aware(value):
+    if not value:
+        return None
+    if isinstance(value, str):
+        value = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    return value if value.tzinfo else value.replace(tzinfo=timezone.utc)
+
+
+def effective_progress(block, segment, progress=None, now=None):
+    """Pure state derivation. Passing time NEVER creates an explicit Skip."""
+    now = _aware(now) or datetime.now(timezone.utc)
+    item = progress or {}
+    state = item.get("state") or "scheduled"
+    recorded = max(int(item.get("recorded_seconds") or 0), 0)
+    active_since = _aware(item.get("active_since"))
+    end = plan_time(block, segment["end_minute"])
+    if active_since and state == "in_progress":
+        recorded += max(0, int((now - active_since).total_seconds()))
+    expired = now >= end and state in ("scheduled", "rescheduled")
+    state = "partial" if expired else state
+    percent = int(item.get("completion_percent") or 0)
+    return {
+        "state": STATUS_LABELS[state], "state_code": state,
+        "percent": 100 if state == "completed" else percent,
+        "seconds": recorded, "started": active_since.isoformat() if active_since else None,
+        "personal_notes": item.get("personal_notes") or "", "remarks": item.get("remarks") or "",
+        "auto_partial": bool(expired or item.get("auto_partial")),
+    }
+
+
+def attach_member_progress(conn, blocks, user_id):
+    """Never read another collaborator's progress or answer snapshots."""
+    ids = [seg["segment_id"] for block in blocks for seg in block["segments"]]
+    if not ids:
+        return
+    marks = ",".join(["%s"] * len(ids))
+    cursor = conn.cursor(dictionary=True)
+    try:
+        cursor.execute(f"""SELECT segment_id,state,completion_percent,recorded_seconds,active_since,
+              personal_notes,remarks,auto_partial
+            FROM study_segment_progress WHERE user_id=%s AND segment_id IN ({marks})""",
+            (user_id, *ids))
+        progress = {r["segment_id"]: r for r in cursor.fetchall()}
+        cursor.execute(f"""SELECT DISTINCT ON (r.segment_id) r.segment_id,r.run_id,r.test_id,r.run_status,
+            r.attempt_id,r.expires_at,r.duration_seconds,a.score,a.correct_count,a.incorrect_count,
+            a.unanswered_count,a.total_questions,a.accuracy,a.time_taken
+            FROM study_segment_mock_runs r LEFT JOIN test_attempts a ON a.attempt_id=r.attempt_id AND a.user_id=r.user_id
+            WHERE r.user_id=%s AND r.segment_id IN ({marks})
+            ORDER BY r.segment_id,r.started_at DESC,r.run_id DESC""", (user_id,*ids))
+        runs = {r["segment_id"]: r for r in cursor.fetchall()}
+        for block in blocks:
+            for segment in block["segments"]:
+                sid = segment["segment_id"]
+                track = effective_progress(block, segment, progress.get(sid))
+                run = runs.get(sid)
+                if run:
+                    mock = {
+                        "run_id": run["run_id"], "test_id": run["test_id"], "status": run["run_status"],
+                        "attempt_id": run["attempt_id"], "expires_at": run["expires_at"].isoformat(),
+                        "duration_seconds": run["duration_seconds"],
+                    }
+                    if run["attempt_id"]:
+                        mock["result"] = {
+                            "score": float(run["score"] or 0), "correct": int(run["correct_count"] or 0),
+                            "wrong": int(run["incorrect_count"] or 0), "skipped": int(run["unanswered_count"] or 0),
+                            "total": int(run["total_questions"] or 0), "accuracy": float(run["accuracy"] or 0),
+                            "seconds": int(run["time_taken"] or 0),
+                        }
+                    segment["mock_run"] = mock
+                segment["track"] = track
+    finally:
+        cursor.close()
+
+
+def update_segment_progress(conn, segment, user_id, changes, now=None):
+    now = _aware(now) or datetime.now(timezone.utc)
+    cursor = conn.cursor(dictionary=True)
+    try:
+        # Serialize progression with activity edits/locks.
+        cursor.execute("""SELECT sb.locked AS block_locked,sbs.locked AS segment_locked
+            FROM study_block_segments sbs JOIN study_blocks sb ON sb.block_id=sbs.block_id
+            WHERE segment_id=%s AND sb.archived_at IS NULL AND sbs.archived_at IS NULL
+            FOR UPDATE OF sb,sbs""", (segment["segment_id"],))
+        locks = cursor.fetchone()
+        if not locks or locks["block_locked"] or locks["segment_locked"]:
+            raise CompanionConflict("This activity has been removed or locked.")
+        cursor.execute("""SELECT * FROM study_segment_progress WHERE segment_id=%s AND user_id=%s FOR UPDATE""",
+            (segment["segment_id"],user_id))
+        old = cursor.fetchone() or {}
+        state = changes.get("state") or old.get("state") or effective_progress(segment, segment, now=now)["state_code"]
+        saved = effective_progress(segment,segment,old,now=now)
+        percent = changes.get("completion_percent")
+        if percent is None:
+            percent = 100 if state=="completed" else (saved["percent"] if old.get("state")==state else (50 if state=="partial" else 0))
+        seconds = changes.get("recorded_seconds")
+        if seconds is None:
+            seconds = saved["seconds"]
+            if state=="completed" and seconds==0:
+                seconds=(int(segment["end_minute"])-int(segment["start_minute"]))*60
+        active = now if state=="in_progress" else None
+        # Preserve a supplied running timer unless the state is intentionally changed.
+        if state=="in_progress" and old.get("state")=="in_progress" and old.get("active_since") and "recorded_seconds" not in changes:
+            # saved seconds already includes elapsed; reset anchor to now.
+            active = now
+        notes = changes.get("personal_notes",old.get("personal_notes"))
+        remarks = changes.get("remarks",old.get("remarks"))
+        cursor.execute("""INSERT INTO study_segment_progress
+            (segment_id,user_id,state,completion_percent,recorded_seconds,active_since,personal_notes,remarks,auto_partial)
+            VALUES (%s,%s,%s,%s,%s,%s,%s,%s,FALSE)
+            ON CONFLICT (segment_id,user_id) DO UPDATE SET state=EXCLUDED.state,
+              completion_percent=EXCLUDED.completion_percent,recorded_seconds=EXCLUDED.recorded_seconds,
+              active_since=EXCLUDED.active_since,personal_notes=EXCLUDED.personal_notes,remarks=EXCLUDED.remarks,
+              auto_partial=FALSE,updated_at=CURRENT_TIMESTAMP
+            RETURNING state,completion_percent,recorded_seconds,active_since,personal_notes,remarks,auto_partial""",
+            (segment["segment_id"],user_id,state,percent,seconds,active,notes,remarks))
+        return effective_progress(segment,segment,cursor.fetchone(),now=now)
+    finally:
+        cursor.close()
+
+
+def get_companion_preferences(conn, user_id):
+    cursor=conn.cursor(dictionary=True)
+    try:
+        cursor.execute("SELECT calendar_settings,calendar_filters,schema_version FROM study_user_preferences WHERE user_id=%s",(user_id,))
+        return cursor.fetchone() or {"calendar_settings":{},"calendar_filters":{},"schema_version":1}
+    finally:
+        cursor.close()
+
+
+def save_companion_preferences(conn,user_id,settings=None,filters=None):
+    cursor=conn.cursor(dictionary=True)
+    try:
+        cursor.execute("""INSERT INTO study_user_preferences(user_id,calendar_settings,calendar_filters)
+          VALUES(%s,%s::jsonb,%s::jsonb) ON CONFLICT(user_id) DO UPDATE SET
+          calendar_settings=study_user_preferences.calendar_settings || EXCLUDED.calendar_settings,
+          calendar_filters=study_user_preferences.calendar_filters || EXCLUDED.calendar_filters,
+          updated_at=CURRENT_TIMESTAMP RETURNING calendar_settings,calendar_filters,schema_version""",
+          (user_id,json.dumps(settings or {}),json.dumps(filters or {})))
+        return cursor.fetchone()
+    finally:
+        cursor.close()
+
+
+def save_member_preferences(conn,plan_id,user_id,pinned=None,show_in_global=None):
+    cursor=conn.cursor(dictionary=True)
+    try:
+        cursor.execute("""INSERT INTO study_plan_member_preferences(plan_id,user_id,pinned_at,show_in_global)
+            VALUES(%s,%s,CASE WHEN %s::boolean THEN CURRENT_TIMESTAMP ELSE NULL END,COALESCE(%s::boolean,TRUE))
+            ON CONFLICT(plan_id,user_id) DO UPDATE SET
+                pinned_at=CASE WHEN %s::boolean IS NULL THEN study_plan_member_preferences.pinned_at
+                    WHEN %s::boolean THEN COALESCE(study_plan_member_preferences.pinned_at,CURRENT_TIMESTAMP) ELSE NULL END,
+                show_in_global=COALESCE(%s::boolean,study_plan_member_preferences.show_in_global),
+                updated_at=CURRENT_TIMESTAMP
+            RETURNING plan_id,user_id,pinned_at,show_in_global""",
+            (plan_id,user_id,pinned,show_in_global,pinned,pinned,show_in_global))
+        return cursor.fetchone()
+    finally:
+        cursor.close()
+
+
+def set_block_lock(conn,block_id,user_id,locked):
+    cursor=conn.cursor(dictionary=True)
+    try:
+        cursor.execute("""UPDATE study_blocks SET locked=%s,locked_by=CASE WHEN %s::boolean THEN %s::integer ELSE NULL END,
+          locked_at=CASE WHEN %s::boolean THEN CURRENT_TIMESTAMP ELSE NULL END,version=version+1
+          WHERE block_id=%s AND archived_at IS NULL RETURNING block_id,locked,version""",
+          (locked,locked,user_id,locked,block_id))
+        return cursor.fetchone()
+    finally: cursor.close()
+
+
+def set_segment_lock(conn,segment_id,user_id,locked):
+    cursor=conn.cursor(dictionary=True)
+    try:
+        cursor.execute("""SELECT b.block_id,b.locked FROM study_blocks b JOIN study_block_segments s ON b.block_id=s.block_id
+          WHERE s.segment_id=%s AND b.archived_at IS NULL AND s.archived_at IS NULL FOR UPDATE OF b,s""",(segment_id,))
+        parent=cursor.fetchone()
+        if not parent or parent["locked"]:raise CompanionConflict("Unlock the parent block first.")
+        cursor.execute("""UPDATE study_block_segments SET locked=%s,locked_by=CASE WHEN %s::boolean THEN %s::integer ELSE NULL END,
+          locked_at=CASE WHEN %s::boolean THEN CURRENT_TIMESTAMP ELSE NULL END WHERE segment_id=%s
+          RETURNING segment_id,locked""",(locked,locked,user_id,locked,segment_id))
+        result=cursor.fetchone()
+        cursor.execute("UPDATE study_blocks SET version=version+1 WHERE block_id=%s",(parent["block_id"],))
+        return result
+    finally:cursor.close()
+
+
+def calendar_summary(blocks, now=None):
+    """Derive dashboard + week analytics from the same user-scoped rows."""
+    now = _aware(now) or datetime.now(timezone.utc)
+    stats = {"planned":0,"actual":0,"complete":0,"count":0,"due":0,"upcoming":0,"partial":0,"skipped":0,
+        "inprogress":0,"mocks":0,"scores":[],"days":{}}
+    for block in blocks:
+        for seg in block["segments"]:
+            if seg["mode"]=="break" or seg.get("activity_type")=="Breaks":continue
+            track=seg.get("track") or effective_progress(block,seg,now=now)
+            state=track["state_code"]
+            duration=seg["end_minute"]-seg["start_minute"]
+            actual=round(track.get("seconds",0)/60)
+            day=stats["days"].setdefault(block["block_date"],{"date":block["block_date"],"planned":0,"actual":0})
+            day["planned"]+=duration;day["actual"]+=actual
+            stats["count"]+=1;stats["planned"]+=duration;stats["actual"]+=actual
+            if state in ("scheduled","rescheduled") and plan_time(block,seg["start_minute"])>now:stats["upcoming"]+=1
+            else:stats["due"]+=1
+            if state=="completed":stats["complete"]+=1
+            if state=="partial":stats["partial"]+=1
+            if state=="skipped":stats["skipped"]+=1
+            if state=="in_progress":stats["inprogress"]+=1
+            result=(seg.get("mock_run") or {}).get("result")
+            if result:stats["mocks"]+=1;stats["scores"].append(result)
+    stats["percent"]=round(100*stats["complete"]/stats["due"]) if stats["due"] else 0
+    stats["days"]=[stats["days"][key] for key in sorted(stats["days"])]
+    return stats
