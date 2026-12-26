@@ -152,3 +152,4 @@
 .cp-home-now-badge{background:var(--c-accent-text);color:var(--c-surface);padding:2px 5px;border-radius:7px;font-size:9px;font-weight:800;white-space:nowrap}
 .cp-home-active-now{border-color:var(--c-accent-text)!important}
 .cp-home-current-block{border-left-color:var(--c-accent-text)}
+.comp-hub-main :is(button,input,select,textarea){font-family:inherit}

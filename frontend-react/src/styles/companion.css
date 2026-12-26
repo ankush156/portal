@@ -1,3 +1,11 @@
+@font-face {
+  font-family: CompanionInter;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/assets/companion/inter-v16.woff2') format('woff2');
+}
+
 .comp-theme-scope {
   --c-bg: #f8fafd;
   --c-surface: #ffffff;
@@ -23,7 +31,7 @@
   --c-rose-soft: #fef2f2;
   --c-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
   --c-shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.16);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'CompanionInter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   color: var(--c-text);
 }
 

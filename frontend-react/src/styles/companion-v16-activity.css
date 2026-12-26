@@ -1,5 +1,5 @@
 /* Scoped visual rules ported from the approved Companion v16 HTML. */
-.cp-v16-details.dn{flex:none;display:flex;flex-direction:column;background:var(--c-surface,#fff);color:var(--c-text);border-left:1px solid var(--c-border);font:500 13px/1.45 Inter,sans-serif;overflow-wrap:anywhere}
+.cp-v16-details.dn{flex:none;display:flex;flex-direction:column;background:var(--c-surface,#fff);color:var(--c-text);border-left:1px solid var(--c-border);font:500 13px/1.45 CompanionInter,sans-serif;overflow-wrap:anywhere}
 :is(.cp-v16-details.dn,.cp-home-inline-detail.dn) header,:is(.cp-v16-details.dn,.cp-home-inline-detail.dn) footer{padding:14px}
 :is(.cp-v16-details.dn,.cp-home-inline-detail.dn) footer{border-top:1px solid var(--c-border)}
 :is(.cp-v16-details.dn,.cp-home-inline-detail.dn) main{overflow:auto;padding:0 14px 16px;scrollbar-width:thin}
