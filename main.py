@@ -14,6 +14,7 @@ from fastapi.staticfiles import StaticFiles
 
 from auth import get_optional_user
 from database.models import create_tables, seed_guest_user
+from database.staging import validate_staging_environment, apply_staging_migration
 from routes.attempts import router as attempts_router
 from routes.auth import router as auth_router
 from routes.bookmarks import router as bookmarks_router
@@ -50,8 +51,10 @@ class CachedStaticFiles(StaticFiles):
 
 @app.on_event("startup")
 def startup():
+    validate_staging_environment()
     if os.getenv("SKIP_DB_INIT", "").strip() != "1":
         create_tables()
+        apply_staging_migration()
         seed_guest_user()
 
 
@@ -103,6 +106,8 @@ def serve_login(request: Request):
 @app.get("/previous-year")
 @app.get("/profile")
 @app.get("/companion")
+@app.get("/companion/global")
+@app.get("/companion/analytics")
 @app.get("/companion/plan/{plan_id}")
 @app.get("/companion/plan/{plan_id}/day")
 @app.get("/companion/join/{invite_code}")

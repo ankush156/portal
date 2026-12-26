@@ -12,6 +12,7 @@ from database.question_bank import get_random_questions
 from database.tests import create_test, insert_test_questions, get_test_questions
 from database.attempts import insert_attempt, insert_attempt_answers, get_attempt, update_question_scores
 from schemas import QuestionOut
+from database.companion_bulk import import_bulk
 
 MAX_QUESTIONS = 400
 KEYS = ("a", "b", "c", "d")
@@ -95,6 +96,19 @@ def authorize_config(conn, uid, mock_id, config, previous=None):
             if not b.get("mock_test_id"):
                 fail("Choose an existing mock.")
             b["source_owner_id"] = owner(b["mock_test_id"])
+        if b.get("kind")=="bulk":
+            prior=next((x for x in old.get("batches",[]) if x.get("kind")=="bulk" and x.get("id")==b.get("id")),None)
+            if b.get("raw_text"):
+                ids=import_bulk(conn,b["raw_text"])
+            elif prior and prior.get("question_ids"):
+                ids=prior["question_ids"]
+            else:
+                fail("Paste valid question JSON for this batch.")
+            count=_count(b.get("count"),len(ids))
+            if count>len(ids):
+                fail("Bulk batch contains fewer distinct questions than requested.")
+            b={k:v for k,v in b.items() if k in ("id","kind","label")}
+            b.update({"question_ids":ids,"count":count})
         clean.append(b)
     cfg["batches"] = clean
     return cfg
@@ -184,7 +198,11 @@ def compose(conn, uid, segment):
                 JOIN custom_mock_tests t ON t.custom_mock_test_id=a.custom_mock_test_id JOIN questions q ON q.question_id=a.question_id
                 WHERE t.user_id=%s AND t.custom_mock_test_id=%s AND q.is_active=TRUE""",(uid,b.get("custom_mock_test_id")))]
         elif kind == "bulk":
-            fail("Bulk question format is not configured yet. Remove this batch before starting.")
+            pool=b.get("question_ids") or []
+            if not pool:
+                fail("Save the bulk JSON batch before starting.")
+            slots=",".join(["%s"]*len(pool))
+            ids=[r["question_id"] for r in _rows(conn,f"SELECT question_id FROM questions WHERE question_id IN ({slots}) AND is_active=TRUE",pool)]
         else:
             fail("Unsupported question batch: " + str(kind))
         ids = list(dict.fromkeys(ids))

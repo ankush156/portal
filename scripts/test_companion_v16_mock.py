@@ -95,6 +95,24 @@ def run(raw,require_disposable_name=True):
     assert expired["companion"]["status"]=="submitted"
     assert cm.get_attempt(conn,expired["companion"]["attemptId"])["correct_count"]==1
     assert cp.get_plan_blocks(conn,plan["plan_id"],"2026-12-26","2026-12-26",101)[0]["segments"][1]["track"]["state_code"]=="completed"
+    # Bulk imports reuse existing hierarchy and ID; never retain raw answers in plan config.
+    from database.companion_bulk import import_bulk,parse_bulk
+    payload={"subject":"Math","sub_subject":"Math","topic":"Math","sub_topic":"Math","question_type":"standard",
+        "content_json":{"text":"Synthetic QA bulk test only"},"options_json":[{"id":k,"text":str(i+1)} for i,k in enumerate("abcd")],
+        "correct_answer":"a","explanation_json":[{"type":"text","content":"Synthetic fixture explanation"}],"asked_in":"QA","source":"QA"}
+    raw_json=json.dumps(payload)
+    cfg_bulk=cm.authorize_config(conn,101,None,{"batches":[{"id":"bulk1","kind":"bulk","label":"Bulk","raw_text":raw_json,"count":1}]})
+    raw.commit()
+    assert "raw_text" not in cfg_bulk["batches"][0] and len(cfg_bulk["batches"][0]["question_ids"])==1
+    assert import_bulk(conn,raw_json)==cfg_bulk["batches"][0]["question_ids"]
+    raw.commit()
+    assert cm.authorize_config(conn,101,None,cfg_bulk,{"question_config":cfg_bulk})==cfg_bulk
+    must_fail(lambda:cm.authorize_config(conn,101,None,cfg_bulk),400);raw.rollback()
+    must_fail(lambda:import_bulk(conn,json.dumps({**payload,"correct_answer":"b"})),409);raw.rollback()
+    must_fail(lambda:parse_bulk('bad JSON'),400)
+    bulk_segment={**cp.get_segment_with_plan(conn,sid),"question_config":cfg_bulk}
+    assert cm.compose(conn,101,bulk_segment)==[(cfg_bulk["batches"][0]["question_ids"][0],"Bulk")]
+    print("PASS: approved JSON validated, hierarchy reused, duplicate ID retained, conflicting keys rejected, saved batch IDs authorized, no answer keys in configuration.")
     print("PASS: parent-start boundary, shared source authorization, viewer isolation, exact deduped paper, private per-user runs, draft, immutable shuffled paper, authoritative marks, expiry, idempotent submit and reattempt after block end.")
 
 if __name__=="__main__":

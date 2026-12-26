@@ -409,7 +409,7 @@ export function CompanionDayEditorPage({embedded=null}={}) {
       }
       setSaveMsg('Saved to calendar plan!');
     } catch (err) {
-      if(err.status===409 && /conflict/i.test(err.message) && !allowOverlap && window.confirm(err.message+' Save overlapping blocks anyway?')){await handleSaveBlock(null,true);return;}
+      if(err.status===409 && /^time conflict|^conflict with/i.test(err.message) && !allowOverlap && window.confirm(err.message+' Save overlapping blocks anyway?')){await handleSaveBlock(null,true);return;}
       setSaveErr(err.message || 'Could not save block.');
     } finally {
       setSaving(false);
@@ -1337,7 +1337,7 @@ export function CompanionDayEditorPage({embedded=null}={}) {
                   {mockTab === 'bulk' && (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                       <div className="comp-field" style={{ marginBottom: 0 }}>
-                        <label>Paste Questions or Question IDs (one per line)</label>
+                        <label>Paste Question JSON (one object or array)</label>
                         <textarea
                           rows={4}
                           value={bulkText}
@@ -1351,7 +1351,7 @@ export function CompanionDayEditorPage({embedded=null}={}) {
                             padding: 10,
                             fontSize: 12.5,
                           }}
-                          placeholder="Paste format not yet configured"
+                          placeholder='{"subject":"GS","sub_subject":"Polity", ...}'
                         />
                       </div>
                       <div style={{ display: 'flex', alignItems: 'flex-end', gap: 10 }}>
@@ -1368,16 +1368,15 @@ export function CompanionDayEditorPage({embedded=null}={}) {
                         <button
                           type="button"
                           className="comp-btn-primary"
-                          disabled={true} title="Bulk format pending; this is not ready for importing questions."
+                          disabled={!editable||!bulkText.trim()}
                           onClick={() => {
-                            addBatchToFocusedMock({
-                              id: `b_${Date.now()}`,
-                              kind: 'bulk',
-                              label: `Bulk / Paste Batch`,
-                              raw_text: bulkText.trim(),
-                              count: Math.max(1, Number(bulkCount) || 10),
-                            });
-                            setBulkText('');
+                            try {
+                              const parsed=JSON.parse(bulkText);
+                              const items=Array.isArray(parsed)?parsed:[parsed];
+                              if(!items.length||items.length>400||items.some(q=>!q||typeof q!=='object'||!q.content_json?.text||!Array.isArray(q.options_json)||q.options_json.length!==4||!['a','b','c','d'].includes(q.correct_answer)))throw new Error('Use the approved standard question JSON with four options and a correct_answer.');
+                              addBatchToFocusedMock({id:`b_${Date.now()}`,kind:'bulk',label:`Bulk / Paste Batch (${items.length})`,raw_text:bulkText.trim(),count:Math.min(items.length,Math.max(1,Number(bulkCount)||items.length))});
+                              setBulkText('');setSaveErr('');
+                            }catch(e){setSaveErr(e.message||'Invalid question JSON.');}
                           }}
                         >
                           + Add Batch
