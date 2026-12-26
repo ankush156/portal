@@ -1,4 +1,3 @@
-/* Exact approved v16 prototype home presentation rules. */
 /* v13: approved hybrid homepage. Scoped to hub; calendar/editor untouched. */
 .comp-hub-main .comp-hub-shell{max-width:1500px;width:100%;box-sizing:border-box;padding:22px 24px 48px;gap:20px;min-width:0}
 .comp-hub-main .cp-home-header{border:0;box-shadow:none;background:transparent;padding:0;gap:13px}
@@ -152,4 +151,5 @@
 .cp-home-now-badge{background:var(--c-accent-text);color:var(--c-surface);padding:2px 5px;border-radius:7px;font-size:9px;font-weight:800;white-space:nowrap}
 .cp-home-active-now{border-color:var(--c-accent-text)!important}
 .cp-home-current-block{border-left-color:var(--c-accent-text)}
+
 .comp-hub-main :is(button,input,select,textarea){font-family:inherit}

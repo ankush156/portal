@@ -41,8 +41,8 @@ with sync_playwright() as p:
     staging_metrics=metrics(page)
     if reference.is_file():
         ref=browser.new_page(viewport={"width":1440,"height":900})
-        ref.route("http://reference.test/**",lambda r:r.fulfill(status=200,body=reference.read_bytes(),content_type="text/html"))
-        ref.goto("http://reference.test/#/companion/plan/sprint")
+        ref.route("https://reference.test/**",lambda r:r.fulfill(status=200,body=reference.read_bytes(),content_type="text/html"))
+        ref.goto("https://reference.test/#/companion/plan/sprint")
         ref.locator(".gcal-day-col").first.wait_for()
         expected_metrics=metrics(ref)
         print("Reference vs staging actual DOM:",expected_metrics,staging_metrics)
@@ -51,7 +51,31 @@ with sync_playwright() as p:
         if folder:=os.getenv("COMPANION_SCREENSHOTS"):
             for name,tab in [("approved",ref),("react",page)]:
                 tab.screenshot(path=str(Path(folder)/(name+".png")))
+        ref_slot=ref.locator(".gcal-day-col.today-col .gcal-hour-slot").nth(12)
+        ref_slot.evaluate("e=>e.scrollIntoView({block:'center'})")
+        ref.wait_for_timeout(450)
+        region=ref_slot.bounding_box()
+        rx,ry=region["x"]+region["width"]/2,region["y"]+8
+        ref.mouse.move(rx,ry);ref.mouse.down();ref.mouse.move(rx,ry+85,steps=8);ref.mouse.up()
+        ref.locator(".dock-scroll").wait_for(timeout=4000)
+        ref.wait_for_timeout(400)
+        def editor_boxes(tab):
+            return [tab.locator(k).first.bounding_box() for k in [".dock-scroll",".dock-field",".dock-colors",".dock-timeline",".ds4",".ds4-row",".gcal-center"]]
+        reference_boxes=editor_boxes(ref)
         ref.close()
+    view=page.get_by_label("Calendar view",exact=True)
+    view.select_option("agenda")
+    agenda=page.locator(".sd-agenda")
+    agenda.get_by_text("Grammar",exact=True).wait_for(timeout=4000)
+    assert agenda.locator(".bulk-row").count()==2
+    agenda.get_by_label("Select all").check()
+    agenda.locator("footer").get_by_text("Reschedule",exact=True).click()
+    assert agenda.get_by_text("Back to back · 45 min",exact=True).count()==1
+    agenda.get_by_text("Cancel",exact=True).click()
+    agenda.get_by_text("Mark completed",exact=True).click()
+    agenda.locator("footer").wait_for(state="detached",timeout=4000)
+    view.select_option("week")
+    page.wait_for_timeout(360)
     card=page.locator(".today-col .cp-v6-card").first
     card.scroll_into_view_if_needed()
     original=card.element_handle()
@@ -59,8 +83,11 @@ with sync_playwright() as p:
     card.hover()
     page.wait_for_timeout(300)
     expanded=original.bounding_box()
-    assert expanded["height"]>box["height"] and expanded["width"]==box["width"]
-    assert expanded["x"]==box["x"] and not page.locator(".cp-calendar-hover").count()
+    column=page.locator(".today-col.gcal-day-col").bounding_box()
+    assert expanded["height"]>box["height"],(box,expanded)
+    assert expanded["x"]>=column["x"] and expanded["x"]+expanded["width"]<=column["x"]+column["width"]
+    assert original.evaluate("e=>e.classList.contains('cp-v11-expanded')")
+    assert not page.locator(".cp-calendar-hover").count()
     page.mouse.move(10,10)
     page.wait_for_timeout(300)
     assert original.bounding_box()==box
@@ -78,9 +105,17 @@ with sync_playwright() as p:
         page.mouse.down()
         page.mouse.move(x,y+72,steps=8)
         page.mouse.up()
-        dialog=page.get_by_role("dialog",name=action+" block")
+        dialog=page.get_by_role("dialog",name="Move study block" if action=="Move" else "Resize block")
         dialog.wait_for(timeout=3000)
         assert dialog.evaluate("e=>getComputedStyle(e).backgroundColor")!="rgba(0, 0, 0, 0)"
+        if action=="Resize":
+            dialog.locator("select").first.select_option("manual")
+            assert dialog.get_by_text("New timeline",exact=True).is_visible()
+            assert page.locator(".rn-preview").is_visible()
+            dialog.get_by_title("Lock duration").first.click()
+            assert dialog.get_by_title("Unlock duration").count()
+        else:
+            assert dialog.get_by_text("Proposed",exact=True).is_visible()
         dialog.get_by_text("Cancel",exact=True).click()
         page.mouse.move(10,10)
         page.wait_for_timeout(350)
@@ -92,7 +127,18 @@ with sync_playwright() as p:
     page.mouse.up()
     page.get_by_role("heading",name="New Study Block").wait_for()
     ghost=page.locator(".cp-calendar-draft");ghost.wait_for()
+    page.wait_for_timeout(400)
+    if reference.is_file():
+        for reference_box,actual in zip(reference_boxes,editor_boxes(page)):
+            assert all(abs(actual[k]-v)<2 for k,v in reference_box.items()),(reference_box,actual)
     before=ghost.bounding_box();assert before and before["height"]>50
+    ghost.evaluate("e=>e.scrollIntoView({block:'center'})")
+    page.wait_for_timeout(300)
+    old=page.get_by_label("End time",exact=True).input_value()
+    edge=ghost.locator('[data-edge="end"]').bounding_box()
+    page.mouse.move(edge["x"]+20,edge["y"]+3)
+    page.mouse.down();page.mouse.move(edge["x"]+20,edge["y"]+33,steps=6);page.mouse.up()
+    assert int(page.get_by_label("End time",exact=True).input_value())==int(old)+30
     title=page.get_by_placeholder("Study block title");title.fill("Keep my drag")
     assert ghost.get_by_text("Keep my drag").count()
     page.get_by_title("Collapse panel").click()

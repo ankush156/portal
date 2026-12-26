@@ -61,6 +61,8 @@ with sync_playwright() as p:
     page.get_by_text("Today's Plan",exact=True).wait_for()
     page.get_by_text("Grammar",exact=True).click()
     page.get_by_role("button",name="Partially completed",exact=True).click()
+    page.get_by_role("button",name="Edit progress",exact=True).click()
+    assert any(x[1]=="/api/companion/segments/s1/progress" and x[2]["state"]=="partial" for x in calls)
     page.get_by_role("slider",name="Completion percentage").wait_for()
     page.get_by_role("button",name="Save changes").click()
     page.get_by_text("Sectional mock",exact=True).click()
@@ -95,6 +97,18 @@ with sync_playwright() as p:
     page.get_by_title("Collapse panel").click()
     page.get_by_title("Restore panel").click()
     assert title.input_value()=="Draft retained"
+    mock["mock_run"]={"status":"submitted","attempt_id":"a1","test_id":"t1","result":{"score":3,"max_score":3,"correct":1,"wrong":0,"skipped":0,"total":1,"accuracy":100}}
+    question["correctAnswer"]="a"
+    page.goto("http://portal.test/companion")
+    page.get_by_text("Sectional mock",exact=True).wait_for()
+    if not page.locator(".cp-result-actions").count():
+        page.get_by_text("Sectional mock",exact=True).click()
+    page.locator(".cp-result-actions").get_by_text("Solution",exact=True).click()
+    page.locator(".cp-result-analysis summary").first.click()
+    assert page.locator(".cp-result-option.correct").inner_text()=="A. 4 ✓"
+    page.locator(".cp-result-actions").get_by_text("Analysis",exact=True).click()
+    page.get_by_text("Question-wise analysis",exact=True).wait_for()
+    assert page.url=="http://portal.test/companion"
     page.goto("http://portal.test/companion/analytics?start="+day+"&end="+day)
     page.get_by_text("Activities",exact=True).last.wait_for()
     page.get_by_text("Planned vs. actual study time",exact=True).wait_for()

@@ -45,14 +45,33 @@ function MarkdownNotes({mode,text,set,disabled=false}){
   useEffect(()=>{if(disabled)setPreview(true)},[disabled]);
   return <section className="cp-v16-notes"><div className="act-row"><b>{({study:'Study',mock:'Mock',break:'Break',analysis:'Analysis'})[mode]||'Activity'} notes</b>{!disabled&&<div>{['Write','Preview'].map((label,i)=><button type="button" key={label} className={'de-tab-btn '+(preview===!!i?'active':'')} onClick={()=>setPreview(!!i)}>{label}</button>)}</div>}</div>{preview?<div className="act-md" dangerouslySetInnerHTML={{__html:DOMPurify.sanitize(marked.parse(text||'No notes yet.',{breaks:true}),{ALLOWED_TAGS:['p','strong','em','h1','h2','h3','h4','h5','h6','ul','ol','li','br','a','code','pre','blockquote','del','input'],ALLOWED_ATTR:['href','type','checked','disabled'],ALLOWED_URI_REGEXP:/^https?:\/\//i})}}/>:<><textarea aria-label="Study notes" rows={4} value={text} onChange={e=>set(e.target.value)} placeholder={'## Topics\n- [ ] Complete practice set'}/><small>Markdown · **bold** · *italic* · - [ ] task · [link](https://…)</small></>}</section>
 }
-function QuestionAnalysis({run}){
-  const {data:attempt,isLoading,isError}=useQuery({queryKey:['attempt-detail',run.attempt_id],queryFn:()=>apiFetch('/api/attempts/'+encodeURIComponent(run.attempt_id)),enabled:!!run.attempt_id});
-  const {data:test}=useQuery({queryKey:['test-detail',run.test_id],queryFn:()=>apiFetch('/api/tests/'+encodeURIComponent(run.test_id)),enabled:!!run.test_id});
-  const questions=new Map((test?.questions||[]).map(q=>[q.questionId,q]));
-  return <div className="cp-result-analysis"><b>Question-wise analysis</b>{isLoading?<small>Loading submitted answers…</small>:isError?<small>Unable to load submitted answers.</small>:<><small>Graded answers from this submitted attempt.</small>{(attempt?.answers||[]).map((a,i)=>{const q=questions.get(a.questionId),status=a.selectedAnswer==null||a.selectedAnswer===''?'Skipped':a.isCorrect?'Correct':'Wrong';return <details key={a.questionId||i}><summary><span>{i+1}. {[q?.questionText,q?.question,a.questionText].find(text=>typeof text==='string'&&text)||'Question'}</span><b data-status={status}>{status}</b></summary><small>Your answer: {a.selectedAnswer??'Not answered'}</small>{(a.correctAnswer??q?.correctAnswer)!=null&&<small>Correct answer: {a.correctAnswer??q?.correctAnswer}</small>}</details>})}</>}</div>
+function QuestionAnalysis({run,mode}){
+  const enabled=!!(run.result&&run.attempt_id&&run.test_id);
+  const attempt=useQuery({queryKey:['companion-attempt',run.attempt_id],queryFn:()=>apiFetch('/api/attempts/'+encodeURIComponent(run.attempt_id)),enabled});
+  const test=useQuery({queryKey:['companion-submitted-test',run.test_id,run.attempt_id],queryFn:()=>apiFetch('/api/tests/'+encodeURIComponent(run.test_id)),enabled});
+  if(!enabled)return null;
+  if(attempt.isLoading||test.isLoading)return <small>Loading submitted answers…</small>;
+  if(!attempt.data||!test.data||attempt.data.testId!==run.test_id)return <small>Unable to load submitted answers.</small>;
+  const answers=new Map(attempt.data.answers.map(answer=>[answer.questionId,answer]));
+  const solution=mode==='solution';
+  return <div className="cp-result-analysis"><b>{solution?'Solution':'Question-wise analysis'}</b>
+    <small>Graded answers from this submitted attempt.</small>
+    {test.data.questions.map((q,i)=>{
+      const answer=answers.get(q.questionId);
+      const options=['A','B','C','D'].map(key=>q['option'+key]);
+      const index=value=>value?(['a','b','c','d'].includes(String(value).toLowerCase())?String(value).toLowerCase().charCodeAt(0)-97:options.indexOf(value)):-1;
+      const selected=index(answer?.selectedAnswer),correct=index(q.correctAnswer);
+      const status=correct<0?'Ungraded':selected<0?'Skipped':answer.isCorrect?'Correct':'Wrong';
+      return <details key={q.questionId}><summary><span>{i+1}. {q.questionText||q.question}</span><b data-status={status}>{status}</b></summary>
+        <small>Your answer: {options[selected]||'Not answered'}</small>
+        {correct>=0&&<small>Correct answer: {options[correct]}</small>}
+        {solution&&options.map((text,j)=><span key={j} className={'cp-result-option '+(j===correct?'correct':j===selected?'wrong':'')}>{'ABCD'[j]}. {text}{j===correct?' ✓':j===selected?' · Your answer':''}</span>)}
+      </details>
+    })}
+  </div>
 }
 function MockResult({run,source,sourceBlock,editable,pending=false,onStart,error,now}){
-  const navigate=useNavigate(),[analysis,setAnalysis]=useState(false);
+  const [analysis,setAnalysis]=useState(null);
   const r=run?.result;
   if(!r)return pending?<div className="cp-mock-result"><div className="cp-result-head"><b>Mock Result</b><small>{run?.status==='in_progress'?'In progress':'Not attempted'}</small></div><small className="cp-result-pending">The result will appear after the linked mock is submitted.</small></div>:null;
   const attempted=r.attempted??((r.correct||0)+(r.wrong||0)),seconds=r.seconds||0;
@@ -64,8 +83,8 @@ function MockResult({run,source,sourceBlock,editable,pending=false,onStart,error
     <small>Attempted: {attempted} / {r.total}</small>
     <div className="cp-result-metrics"><span><b style={{color:'#009961'}}>{r.correct}</b> Correct</span><span><b style={{color:'#d6344b'}}>{r.wrong}</b> Wrong</span><span><b>{r.skipped}</b> Skipped</span></div>
     <small>Time taken: {Math.floor(seconds/60)}m {seconds%60}s</small>
-    <div className="cp-result-actions"><button type="button" className="de-detail-btn" disabled={!run.test_id||!run.attempt_id} onClick={()=>navigate('/tests/'+encodeURIComponent(run.test_id)+'?attemptId='+encodeURIComponent(run.attempt_id)+'&mode=analysis')}>Solution</button><button type="button" className="de-detail-btn" aria-pressed={analysis} disabled={!run.attempt_id} onClick={()=>setAnalysis(x=>!x)}>Analysis</button>{editable&&source&&<button type="button" className="de-detail-btn" disabled={!sourceBlock||!canStartMock(sourceBlock,source,now,false)} onClick={()=>onStart(source,true)}>Reattempt</button>}</div>
-    {analysis&&<QuestionAnalysis run={run}/>}
+    <div className="cp-result-actions"><button type="button" className="de-detail-btn" disabled={!run.test_id||!run.attempt_id} aria-pressed={analysis==='solution'} onClick={()=>setAnalysis(v=>v==='solution'?null:'solution')}>Solution</button><button type="button" className="de-detail-btn" aria-pressed={analysis==='analysis'} disabled={!run.attempt_id} onClick={()=>setAnalysis(v=>v==='analysis'?null:'analysis')}>Analysis</button>{editable&&source&&<button type="button" className="de-detail-btn" disabled={!sourceBlock||!canStartMock(sourceBlock,source,now,false)} onClick={()=>onStart(source,true)}>Reattempt</button>}</div>
+    {analysis&&<QuestionAnalysis run={run} mode={analysis}/>}
     {error&&<small role="alert">{error}</small>}
   </div>
 }
@@ -86,9 +105,20 @@ export function CompanionActivityDetails({block,seg,role,linkedResult=null,linke
   const run=mock?seg.mock_run:linkedResult||source?.mock_run;
   const k=preview??statusIndex(draft.state),batches=seg.question_config?.batches||[];
   const count=run?.result?.total??(batches.reduce((n,b)=>n+Math.max(0,Number(b.count)||0),0)+(seg.question_config?.revision?.enabled?Number(seg.question_config.revision.count)||0:0));
-  function choose(i){setPreview(null);if(!writable||pending)return;const state=STATUS[i][0];setEditing(true);setDraft(p=>({...p,state,percent:state==='completed'?100:state==='partial'?(p.state==='partial'?p.percent:50):state==='in_progress'?p.percent:0}));}
-  async function progress(e){e?.preventDefault();if(!writable||pending)return;if(client.getQueryData(['companion-preferences'])?.calendar_settings?.status&&draft.state!==(current.state_code||'scheduled')&&!window.confirm('Mark as '+STATUS[statusIndex(draft.state)][1]+'?'))return;setPending(true);setError('');
-    try{if(rescheduling){const [h,m]=resTime.split(':').map(Number);await apiFetch('/api/companion/segments/'+encodeURIComponent(seg.segment_id)+'/reschedule',{method:'POST',body:JSON.stringify({block_date:resDate,start_minute:h*60+m,allow_overlap:client.getQueryData(['companion-preferences'])?.calendar_settings?.conflict==='allow'})});setRescheduling(false);setEditing(false);invalidateCompanion(client);client.invalidateQueries({queryKey:['companion-backlog',block.plan_id]});return;}const data=await apiFetch('/api/companion/segments/'+encodeURIComponent(seg.segment_id)+'/progress',{method:'PATCH',body:JSON.stringify({state:draft.state,completion_percent:draft.percent,subject_label:draft.subject,activity_type:seg.mode==='study'?draft.kind:undefined,...(draft.notes!==(current.personal_notes||seg.notes||'')?{personal_notes:draft.notes}:{}),...(draft.remarks!==(current.remarks||'')?{remarks:draft.remarks}:{})})});
+  function choose(i){
+    setPreview(null);
+    if(!writable||pending)return;
+    const state=STATUS[i][0];
+    const next={...draft,state,percent:state==='completed'?100:state==='partial'?(draft.state==='partial'?draft.percent:50):state==='in_progress'?draft.percent:0};
+    if(editing)setDraft(next);
+    else progress(null,next);
+  }
+  async function progress(e,values=draft){
+    e?.preventDefault();
+    if(!writable||pending)return;
+    if(client.getQueryData(['companion-preferences'])?.calendar_settings?.status&&values.state!==(current.state_code||'scheduled')&&!window.confirm('Mark as '+STATUS[statusIndex(values.state)][1]+'?'))return;
+    setPending(true);setError('');
+    try{if(rescheduling){const [h,m]=resTime.split(':').map(Number);await apiFetch('/api/companion/segments/'+encodeURIComponent(seg.segment_id)+'/reschedule',{method:'POST',body:JSON.stringify({block_date:resDate,start_minute:h*60+m,allow_overlap:client.getQueryData(['companion-preferences'])?.calendar_settings?.conflict==='allow'})});setRescheduling(false);setEditing(false);invalidateCompanion(client);client.invalidateQueries({queryKey:['companion-backlog',block.plan_id]});return;}const data=await apiFetch('/api/companion/segments/'+encodeURIComponent(seg.segment_id)+'/progress',{method:'PATCH',body:JSON.stringify({state:values.state,completion_percent:values.percent,subject_label:values.subject,activity_type:seg.mode==='study'?values.kind:undefined,...(values.notes!==(current.personal_notes||seg.notes||'')?{personal_notes:values.notes}:{}),...(values.remarks!==(current.remarks||'')?{remarks:values.remarks}:{})})});
       const saved=data.track||{};setDraft(p=>({...p,state:saved.state_code||p.state,percent:saved.percent??p.percent,notes:saved.personal_notes??p.notes,remarks:saved.remarks??p.remarks,subject:saved.subject_label??p.subject,kind:saved.activity_type??p.kind}));setEditing(false);invalidateCompanion(client);
     }catch(e){setError(e.message)}finally{setPending(false)}
   }

@@ -1589,6 +1589,19 @@ def reverse_schedule_change(conn,plan_id,user_id,change_id,action):
                 actual_backlog.append(actual)
             before["backlog"]=actual_backlog
         target_by_id={b["block_id"]:b for b in target.get("blocks",[])}
+        # A split agenda block can move existing segments between the locked
+        # parents. Only restore links inside this exact versioned change.
+        if root_operation=="move":
+            current_parent={s["segment_id"]:b["block_id"] for b in before["blocks"] for s in b["segments"]}
+            for bid,block in target_by_id.items():
+                if bid not in ids:raise CompanionConflict("Invalid schedule history.")
+                for segment in block["segments"]:
+                    sid=segment["segment_id"]
+                    parent=current_parent.get(sid)
+                    if parent and parent!=bid:
+                        cursor.execute("""UPDATE study_block_segments SET block_id=%s,
+                            position=(SELECT COALESCE(MAX(position),0)+1 FROM study_block_segments WHERE block_id=%s)
+                            WHERE segment_id=%s AND block_id=%s AND NOT locked""",(bid,bid,sid,parent))
         # Restore by durable IDs, not by replacing child rows. Keep later-added rows archived.
         for bid in ids:
             desired=target_by_id.get(bid)
@@ -1720,3 +1733,67 @@ def bulk_schedule_blocks(conn,plan_id,uid,action,block_ids,expected_versions,des
                 update_study_block(conn,b['block_id'],b['title'],day,start,end,b['color'],rows,b['version'],notes=b.get('notes'));ids.append(b['block_id'])
     change=record_schedule_change(conn,plan_id,uid,action,before,snapshot_blocks(conn,ids))
     return {'block_ids':ids,'change_id':change}
+
+def move_agenda_segments(conn,plan_id,uid,sources,versions,day,start,allow_overlap):
+    """Split around selected segments without replacing their identities or private history."""
+    bids=sorted({s["block_id"] for s in sources})
+    selected={s["segment_id"] for s in sources}
+    for bid in bids:
+        series_scope_blocks(conn,bid,"one")
+    before=snapshot_blocks(conn,bids)
+    if len(before["blocks"])!=len(bids):
+        raise CompanionConflict("A block is no longer available.")
+    groups=[]
+    for block in before["blocks"]:
+        bid=block["block_id"]
+        if (block["plan_id"]!=plan_id or block["version"]!=versions.get(bid)
+                or block["archived_at"] or block["locked"]):
+            raise CompanionConflict("A block changed or is locked. Refresh the calendar.")
+        runs=[]
+        for row in block["segments"]:
+            if row["archived_at"]:continue
+            if row["locked"]:raise CompanionConflict("Unlock protected activities first.")
+            moving=row["segment_id"] in selected
+            if not runs or runs[-1][0]!=moving:runs.append((moving,[]))
+            runs[-1][1].append(row)
+        if not any(m for m,_ in runs):raise CompanionConflict("Selection changed.")
+        keep=next((i for i,(m,_) in enumerate(runs) if not m),0)
+        for i,(moving,rows) in enumerate(runs):
+            groups.append((block,rows,moving,i==keep))
+    groups.sort(key=lambda group:(group[0]["block_date"],group[1][0]["start_minute"],group[0]["block_id"]))
+    moved=[r for _,rows,m,_ in groups if m for r in rows]
+    if {r["segment_id"] for r in moved}!=selected:raise CompanionConflict("Selection changed.")
+    finish=start+sum(r["end_minute"]-r["start_minute"] for r in moved)
+    if finish>1440:raise CompanionConflict("These activities do not fit before midnight.")
+    if not allow_overlap:
+        conflicts=find_all_plan_conflicts(conn,uid,None,day,start,finish,bids)
+        if conflicts or any(not m and b["block_date"]==day and rows[0]["start_minute"]<finish
+                            and rows[-1]["end_minute"]>start for b,rows,m,_ in groups):
+            raise CompanionConflict("Time conflict with another activity.")
+    cursor=conn.cursor()
+    try:
+        cursor.execute("SELECT 1 FROM study_segment_mock_runs WHERE run_status='in_progress' AND segment_id IN ("+
+                       ",".join(["%s"]*len(selected))+") LIMIT 1",tuple(selected))
+        if cursor.fetchone():raise CompanionConflict("Cannot move an active mock.")
+        ids=[]
+        for b,rows,moving,keep in groups:
+            bid=b["block_id"] if keep else str(uuid.uuid4())
+            ids.append(bid)
+            target=day if moving else b["block_date"]
+            lo=start if moving else rows[0]["start_minute"]
+            hi=lo+sum(r["end_minute"]-r["start_minute"] for r in rows)
+            if moving:start=hi
+            if keep:
+                cursor.execute("""UPDATE study_blocks SET block_date=%s,start_minute=%s,end_minute=%s,
+                    version=version+1,updated_at=CURRENT_TIMESTAMP WHERE block_id=%s""",(target,lo,hi,bid))
+            else:
+                cursor.execute("""INSERT INTO study_blocks(block_id,plan_id,created_by,title,block_date,
+                    start_minute,end_minute,color,notes) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
+                    (bid,plan_id,uid,b["title"],target,lo,hi,b["color"],b.get("notes")))
+            for index,row in enumerate(rows,1):
+                end=lo+row["end_minute"]-row["start_minute"]
+                cursor.execute("""UPDATE study_block_segments SET block_id=%s,position=%s,start_minute=%s,
+                    end_minute=%s WHERE segment_id=%s""",(bid,row["position"] if keep else index,lo,end,row["segment_id"]))
+                lo=end
+        return {"change_id":record_schedule_change(conn,plan_id,uid,"move",before,snapshot_blocks(conn,ids))}
+    finally:cursor.close()

@@ -1,3 +1,7 @@
+import {CompanionAgenda} from '../components/CompanionV16Agenda'
+import {dragDraft} from '../components/companionDraft'
+import {MoveResizeDialog,adjustedSections} from '../components/CompanionV16Move'
+import {CalendarCardContents} from '../components/CompanionV16Card'
 import {jsx,jsxs} from 'react/jsx-runtime';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
@@ -118,23 +122,6 @@ function cpCardGeometry(block,other,lo,hi,h){
  const add=Math.min(44-height,down),above=Math.min(44-height-add,up);
  return {top:top-above,height:height+add+above,expanded:add+above>0};
 }
-function cpV9Visible(rows,height,hasSource=false){
- const header=hasSource?43:30,available=Math.max(0,height-header-5);
- if(available>=rows.length*29+Math.max(0,rows.length-1)*2)return rows.length;
- return Math.max(0,Math.min(rows.length,Math.floor((available-15)/31)));
-}
-
-function CalendarCardContents({block,height,draft,onSegment,onEdit,onMenu,source,format=12}){
- const segments=block.segments?.length?block.segments:[{mode:'study',title:block.title,start_minute:block.start_minute,end_minute:block.end_minute}];
- const MainIcon=cardIcons[segments[0]?.mode]||BookOpen;
- const limit=cpV9Visible(segments,height,!!source);
- const same=segments.length===1&&segments[0].title===block.title&&segments[0].start_minute===block.start_minute&&segments[0].end_minute===block.end_minute;
- return <>
-  <div className="gcal-event-head"><div className="gcal-event-head-row"><span className="gcal-event-title"><MainIcon size={14}/><span title={block.title}>{block.title||'New Study Block'}</span></span>{onEdit&&<div className="blocktools"><button type="button" title="Edit block" onClick={e=>{e.stopPropagation();onEdit();}}><Pencil size={14}/></button><button type="button" title="More actions" onClick={e=>{e.stopPropagation();onMenu?.(e);}}><MoreHorizontal size={14}/></button></div>}</div><span className="gcal-event-time" title={fmtMinute(block.start_minute,format)+' – '+fmtMinute(block.end_minute,format)}>{timeRange(block.start_minute,block.end_minute,format)}</span>{source&&<small className="cp-source-badge">{source}</small>}</div>
-  {(!same||draft)&&<><div className="gcal-seg-list">{segments.slice(0,limit).map((seg,i)=>{const Icon=cardIcons[seg.mode]||BookOpen;return <div key={seg.segment_id||seg.uid||i} className={'gcal-seg-chip mode-'+seg.mode} data-mood={seg.mode} style={{flex:Math.max(1,seg.end_minute-seg.start_minute)+' 1 0%'}} onClick={onSegment?e=>onSegment(e,seg):undefined} title={seg.title+' ('+fmtMinute(seg.start_minute,format)+' – '+fmtMinute(seg.end_minute,format)+')'}><Icon size={15}/><div className="cp-v6-activity-text"><div className="gcal-seg-chip-title">{seg.title||block.title}</div><span className="gcal-seg-chip-time">{timeRange(seg.start_minute,seg.end_minute,format)}</span></div></div>})}</div>{limit<segments.length&&height>=37&&<small className="cp-v9-more">+{segments.length-limit} more</small>}</>}
- </>;
-}
-
 const datePlus=(date,days)=>{const d=new Date(date+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+days);return d.toISOString().slice(0,10)};
 const rangeDates=(from,to)=>{const count=Math.round((Date.parse(to)-Date.parse(from))/86400000)+1;return count>0&&count<=366?Array.from({length:count},(_,i)=>datePlus(from,i)):[]};
 const snapAt=(element,y,slotHeight,start,end,snap)=>Math.max(start*60,Math.min(end*60-15,Math.round((start*60+(y-element.getBoundingClientRect().top)*60/slotHeight)/snap)*snap));
@@ -158,26 +145,6 @@ function CopyDatesPanel({block,anchor,settings,onClose,onCopy}){
   {isFetching&&<small>Checking conflicts…</small>}{busyError&&<small role="alert">Could not preview conflicts; the server will still validate before copying.</small>}{rows.map(r=><div className="cp-copy-row" key={r.date}><span>{r.date} · {timeRange(r.start,r.start+length)}</span><button aria-pressed={r.skip} onClick={()=>setSkipped(x=>x.includes(r.date)?x.filter(d=>d!==r.date):[...x,r.date])}>{r.skip?'Restore':'Skip'}</button>{!!r.conflicts.length&&!r.skip&&<small className="cp-copy-conflict">Overlaps {r.conflicts[0].title}<button onClick={()=>alternative(r)}>Find free time</button></small>}</div>)}{error&&<small role="alert">{error}</small>}</main><footer><small>{active.length} selected · {clashes.length} conflicts</small><button disabled={!active.length||!!bad.length||pending||isFetching} onClick={submit}>{pending?'Copying…':'Copy '+active.length}</button></footer></section>,document.body);
 }
 
-function adjustedSections(block,target,strategy='balance',locked=[],manual=[]){
- const rows=block.segments||[],original=rows.map(r=>r.end_minute-r.start_minute),total=target.end-target.start,free=original.map((x,i)=>i).filter(i=>!locked.includes(i)&&!rows[i].locked);
- if(target.mode==='Move')return rows.map((r,i)=>({...r,start_minute:r.start_minute+target.start-block.start_minute,end_minute:r.end_minute+target.start-block.start_minute}));
- let durations=[...original];
- if(strategy==='manual'){durations=manual.map(Number);if(durations.length!==rows.length||durations.some((d,i)=>!Number.isInteger(d)||d<15||!free.includes(i)&&d!==original[i])||durations.reduce((a,b)=>a+b,0)!==total)return null;}
- else if(strategy==='last'){const i=rows.length-1;durations[i]+=total-(block.end_minute-block.start_minute);if(!free.includes(i)||durations[i]<15)return null;}
- else{
-  let remainder=total-original.reduce((sum,x,i)=>sum+(free.includes(i)?0:x),0);
-  if(remainder<free.length*15||!free.length&&remainder!==0)return null;
-  let pool=[...free];
-  while(pool.length){let weight=pool.reduce((acc,i)=>acc+original[i],0),small=pool.find(i=>remainder*original[i]/weight<15),index=small??pool[0];pool=pool.filter(i=>i!==index);let size=small!==undefined?15:Math.min(remainder-pool.length*15,Math.round(remainder*original[index]/weight));durations[index]=Math.max(15,size);remainder-=durations[index];}
- }
- let pos=target.start;return rows.map((r,i)=>{const start=pos;pos+=durations[i];return {...r,start_minute:start,end_minute:pos}});
-}
-function MoveResizeDialog({pending,onClose,onSave}){
- const {block,target}=pending,[scope,setScope]=useState('one'),[strategy,setStrategy]=useState('balance'),[locked,setLocked]=useState([]),[manual,setManual]=useState(()=>adjustedSections(block,target)?.map(r=>r.end_minute-r.start_minute)||[]),[error,setError]=useState(''),[saving,setSaving]=useState(false);
- const rows=adjustedSections(block,target,strategy,locked,manual);
- async function save(){if(!rows)return;setSaving(true);try{await onSave(block,target,rows,scope);onClose()}catch(e){setError(e.message)}finally{setSaving(false)}}
- return createPortal(<div className="comp-theme-scope comp-modal-backdrop" onClick={onClose}><section className="comp-modal-card cp-repeat-calendar cp-move-resize" role="dialog" aria-label={target.mode+' block'} onClick={e=>e.stopPropagation()}><strong>{target.mode} block</strong><p>{block.title}</p><small>{block.block_date} · {timeRange(block.start_minute,block.end_minute)} → {target.date} · {timeRange(target.start,target.end)}</small>{target.mode==='Resize'&&<><label>Resize strategy<select value={strategy} onChange={e=>setStrategy(e.target.value)}><option value="balance">Balance sections</option><option value="last">Adjust last activity</option><option value="manual">Set durations manually</option></select></label>{block.segments.map((seg,i)=><div className="cp-move-row" key={seg.segment_id}><span>{seg.title}</span>{strategy==='manual'?<input aria-label={seg.title+' duration'} type="number" min="15" disabled={locked.includes(i)||seg.locked} value={manual[i]??''} onChange={e=>setManual(p=>p.map((v,j)=>i===j?+e.target.value:v))}/>:<b>{rows?rows[i].end_minute-rows[i].start_minute:'—'} min</b>}<button title={locked.includes(i)?'Unlock duration':'Lock duration'} aria-pressed={locked.includes(i)} disabled={seg.locked} onClick={()=>setLocked(v=>v.includes(i)?v.filter(x=>x!==i):[...v,i])}>{locked.includes(i)||seg.locked?<Lock size={14}/>:<Unlock size={14}/>}</button></div>)}</>}{block.series_id&&<label>Repeat scope<select value={scope} onChange={e=>setScope(e.target.value)}><option value="one">This event</option><option value="next">This and following events</option><option value="all">All events</option></select></label>}{!rows&&<small role="alert">Each section must retain at least 15 minutes and fit the selected range.</small>}{error&&<small role="alert">{error}</small>}<div className="comp-modal-actions"><button onClick={onClose}>Cancel</button><button className="comp-btn-primary" disabled={!rows||saving} onClick={save}>{saving?'Saving…':target.mode==='Move'?'Move block':'Resize block'}</button></div></section></div>,document.body);
-}
 function RepeatDialog({block,onClose,onSubmit}){
  const [rule,setRule]=useState({mode:'day',interval:1,unit:'day',end:'count',count:3,days:null,until:''}),[pending,setPending]=useState(false),[error,setError]=useState('');const patch=x=>setRule(r=>({...r,...x})),days=rule.days??[new Date(block.block_date+'T12:00:00').getDay()];
  async function save(){setPending(true);try{await onSubmit(rule);onClose()}catch(e){setError(e.message)}finally{setPending(false)}}
@@ -215,11 +182,14 @@ export function CompanionCalendarPage({globalMode=false}={}) {
   const [editorDraft,setEditorDraft]=useState(null);
   const [lastPanel,setLastPanel]=useState('activity');
   const [hoverBlock,setHoverBlock]=useState(null);
-  const [hoverPreview,setHoverPreview]=useState(null);
+
   const [cardMenu,setCardMenu]=useState(null),[copyPanel,setCopyPanel]=useState(null),[repeatBlock,setRepeatBlock]=useState(null),[deletePanel,setDeletePanel]=useState(null),[deleteScope,setDeleteScope]=useState('one');
   const [clipboard,setClipboard]=useState(null),[pasteSlot,setPasteSlot]=useState(null),[calendarToast,setCalendarToast]=useState(null),[selectedStatus,setSelectedStatus]=useState(null),[reschedulePanel,setReschedulePanel]=useState(null);
   const [rescheduleDate,setRescheduleDate]=useState(''),[rescheduleMinute,setRescheduleMinute]=useState(540);
   const pointerRef=useRef(null),focusedBlockRef=useRef(null),suppressClickRef=useRef(0),dragCleanupRef=useRef(null);
+  const gridDraftRef=useRef(null),draftCleanup=useRef(null);
+  useEffect(()=>()=>draftCleanup.current?.(),[editor?.key]);
+  const resizeAnchor=useRef(null);
   const [movePreview,setMovePreview]=useState(null),[pendingMove,setPendingMove]=useState(null);
   const [bulkSelection,setBulkSelection]=useState([]),[bulkAction,setBulkAction]=useState(null),[bulkDate,setBulkDate]=useState(''),[bulkMinute,setBulkMinute]=useState(540);
   const [tool,setTool]=useState(null);
@@ -561,7 +531,7 @@ export function CompanionCalendarPage({globalMode=false}={}) {
     if(activeRailTab===tab){setActiveRailTab(null);setLeftCollapsed(false);setRightCollapsed(true);}else openSide(tab);
   }
 
-  function openSide(tab){setLastPanel(tab);setActiveRailTab(tab);setRightCollapsed(false);setLeftCollapsed(tab==='editor'||tab==='activity');setHoverBlock(null);setHoverPreview(null);}
+  function openSide(tab){setLastPanel(tab);setActiveRailTab(tab);setRightCollapsed(false);setLeftCollapsed(tab==='editor'||tab==='activity');setHoverBlock(null);}
   function toggleRightRail() {
     if(activeRailTab){setLastPanel(activeRailTab);setActiveRailTab(null);setRightCollapsed(true);setLeftCollapsed(false);}
     else {openSide(lastPanel);}
@@ -814,7 +784,7 @@ export function CompanionCalendarPage({globalMode=false}={}) {
 
 
   function notifyCalendar(text,planId,changeId=null){setCalendarToast({text,planId,changeId});}
-  function openCardMenu(e,block,seg=null){e.preventDefault();e.stopPropagation();setHoverPreview(null);setCardMenu({block,seg,x:e.clientX||e.currentTarget.getBoundingClientRect().right,y:e.clientY||e.currentTarget.getBoundingClientRect().bottom});}
+  function openCardMenu(e,block,seg=null){e.preventDefault();e.stopPropagation();setCardMenu({block,seg,x:e.clientX||e.currentTarget.getBoundingClientRect().right,y:e.clientY||e.currentTarget.getBoundingClientRect().bottom});}
   async function copyToDestinations(block,destinations,allowOverlap=false,segmentId=null){
     const result=await apiFetch('/api/companion/blocks/'+encodeURIComponent(block.block_id)+'/copy',{method:'POST',body:JSON.stringify({destinations,allow_overlap:allowOverlap,segment_id:segmentId})});
     await invalidateCompanion(queryClient);notifyCalendar('Copied '+(result.block_ids?.length||destinations.length)+' block(s)',block.plan_id,result.change_id);return result;
@@ -846,11 +816,11 @@ export function CompanionCalendarPage({globalMode=false}={}) {
   }
   function chooseActivity(menu,action){const rows=menu.block.segments||[];if(menu.seg)return action(menu.block,menu.seg);if(rows.length===1)return action(menu.block,rows[0]);setCardMenu({...menu,choose:action});}
 
-  async function persistMove(block,target,rows,scope='one'){
+  async function persistMove(block,target,rows,scope='one',confirmed=false){
     const segments=rows.map(r=>({segment_id:r.segment_id,template_row_uid:r.template_row_uid||null,mode:r.mode,title:r.title,start_minute:r.start_minute,end_minute:r.end_minute,mock_test_id:r.mock_test_id||null,question_config:r.question_config||null,notes:r.notes||'',subject_id:r.subject_id??null,activity_type:r.activity_type??null,linked_mock_segment_id:r.linked_mock_segment_id||null,auto_link:r.auto_link!==false,assignee:r.assignee??r.assignee_user_id??null}));
     const payload={title:block.title,block_date:target.date,start_minute:target.start,end_minute:target.end,color:block.color||'green',notes:block.notes||'',template_id:block.template_id||null,segments,expected_version:block.version,series_scope:scope};
     const send=allow=>apiFetch('/api/companion/blocks/'+encodeURIComponent(block.block_id),{method:'PUT',body:JSON.stringify({...payload,allow_overlap:allow})});
-    let r;try{r=await send(calendarSettings.conflict==='allow')}catch(e){if(e.status===409&&/overlap|time conflict|conflict with/i.test(e.message)&&calendarSettings.conflict==='warn'&&window.confirm(e.message+' Continue?'))r=await send(true);else throw e}
+    let r;try{r=await send(confirmed||calendarSettings.conflict==='allow')}catch(e){if(e.status===409&&/overlap|time conflict|conflict with/i.test(e.message)&&calendarSettings.conflict==='warn'&&window.confirm(e.message+' Continue?'))r=await send(true);else throw e}
     invalidateCompanion(queryClient);notifyCalendar(target.mode==='Move'?'Block moved':'Block resized',block.plan_id,r.change_id);setMovePreview(null);
   }
   function startBlockDrag(e,block,resize=null){
@@ -864,7 +834,7 @@ export function CompanionCalendarPage({globalMode=false}={}) {
       if(resize==='start')start=Math.max(0,Math.min(start+delta,end-min));else if(resize==='end')end=Math.min(1440,Math.max(end+delta,start+min));else{start=Math.max(0,Math.min(1440-duration,start+delta));end=start+duration;}
       target={date:col.dataset.gridDate,start,end,mode:resize?'Resize':'Move'};setMovePreview({block,target,copy});
     };
-    function move(mv){if(!moved&&Math.hypot(mv.clientX-originX,mv.clientY-originY)<5)return;moved=true;lastPointer={clientX:mv.clientX,clientY:mv.clientY};setHoverPreview(null);compute(mv);}
+    function move(mv){if(!moved&&Math.hypot(mv.clientX-originX,mv.clientY-originY)<5)return;moved=true;lastPointer={clientX:mv.clientX,clientY:mv.clientY};compute(mv);}
     function tick(now){raf=requestAnimationFrame(tick);if(!moved||!lastPointer)return;const b=calBodyRef.current,r=b?.getBoundingClientRect();if(!r)return;const y=lastPointer.clientY,dir=y<r.top+75?-1:y>r.bottom-42?1:0;if(dir!==scrollDirection){scrollDirection=dir;edgeSince=now;}if(!dir||now-edgeSince<160)return;const before=b.scrollTop;b.scrollTop+=dir*12;if(b.scrollTop!==before)compute(lastPointer);}
     function cleanup(){cancelAnimationFrame(raf);document.removeEventListener('mousemove',move);document.removeEventListener('mouseup',up);window.removeEventListener('blur',cancel);window.removeEventListener('keydown',escape);dragCleanupRef.current=null;}
     function cancel(){cleanup();setMovePreview(null);if(moved)suppressClickRef.current=Date.now()+250;}
@@ -1125,7 +1095,7 @@ export function CompanionCalendarPage({globalMode=false}={}) {
               {tool==='filters'&&<div className="cp-v16-filters">{Object.entries(filterDefinitions).map(([k,d])=>{const selected=filtersDraft[k]||[];return <details key={k}><summary><span>{k}<small>{selected.length?selected.map(v=>d.choices.find(([id])=>String(id)===String(v))?.[1]||v).join(', '):({'Activity type':'All activities',Subject:'All subjects',Status:'All statuses',Member:'Everyone'})[k]}</small></span><ChevronDown size={15}/></summary>{d.choices.map(([id,label])=><label key={id}><input type="checkbox" checked={selected.map(String).includes(String(id))} onChange={()=>setFiltersDraft(p=>({...p,[k]:selected.includes(id)?selected.filter(v=>v!==id):[...selected,id]}))}/>{label}</label>)}</details>})}<div className="cp-actions"><button onClick={()=>{const reset={modes:[],'Activity type':[],Subject:[],Status:[],Member:[]};setCalendarFilters(reset);setFilterModes([]);updatePrefs(null,reset);setTool(null)}}>Reset</button><button onClick={()=>{const next={modes:[],...Object.fromEntries(Object.keys(filterDefinitions).map(k=>[k,filtersDraft[k]||[]]))};setCalendarFilters(next);setFilterModes([]);updatePrefs(null,next);setTool(null)}}>Apply</button></div></div>}
               {tool==='analysis'&&<><div className="cp-analytics-compact">{[['Planned',analytics?.summary?.planned+' min'],['Actual',analytics?.summary?.actual+' min'],['Completed',analytics?.summary?.complete],['Partial',analytics?.summary?.partial],['Skipped',analytics?.summary?.skipped],['Mocks',analytics?.summary?.mocks]].map(([k,v])=><div key={k}><small>{k}</small><strong>{analytics?v:'—'}</strong></div>)}</div><button className='cp-primary' onClick={()=>navigate('/companion/analytics?start='+queryStartDate+'&end='+queryEndDate+(globalMode?'':'&plan='+planId))}>Open Analysis</button></>}
               {tool==='history'&&<div className="cp-history-list">{(history?.changes||history?.history||[]).map(h=><div key={h.change_id}><span>{h.operation}</span><button onClick={()=>historyAction(h.change_id,'undo')}>Undo</button><button onClick={()=>historyAction(h.change_id,'redo')}>Redo</button></div>)}</div>}
-              {tool==='backlog'&&<div><label>New date <input type='date' value={backlogDate} onChange={e=>setBacklogDate(e.target.value)}/></label><label>Time <input type='time' value={backlogTime} onChange={e=>setBacklogTime(e.target.value)}/></label>{(backlog?.items||[]).filter(b=>b.backlog_status==='pending').map(b=><div className='cp-backlog-row' key={b.backlog_id}><span>{b.title} · {b.duration_minutes}m</span><button onClick={()=>scheduleItem(b)}>Schedule</button></div>)}{!(backlog?.items||[]).some(b=>b.backlog_status==='pending')&&<small>No unscheduled activities</small>}</div>}
+              {tool==='backlog'&&<div><label>New date <input type='date' value={backlogDate} onChange={e=>setBacklogDate(e.target.value)}/></label><label>Time <input type='time' value={backlogTime} onChange={e=>setBacklogTime(e.target.value)}/></label>{(backlog?.items||[]).filter(b=>b.backlog_status==='pending').map(b=><div className='cp-backlog-row' key={b.backlog_id}><span>{b.title} · {b.duration_minutes}m</span><button onClick={()=>scheduleItem(b)}>Schedule</button></div>)}{!(backlog?.items||[]).some(b=>b.backlog_status==='pending')&&<small>No unscheduled activities yet.</small>}</div>}
             </div>}
           </div>
           <label className="cn-box"><select aria-label="Calendar view" value={viewMode} onChange={e=>{setViewMode(e.target.value);if(e.target.value!=='month')requestAnimationFrame(()=>scrollToCurrentTime(false));}}>{['day','week','month','agenda'].map(v=><option key={v} value={v}>{v[0].toUpperCase()+v.slice(1)}</option>)}</select><ChevronDown size={14}/></label>
@@ -1134,7 +1104,7 @@ export function CompanionCalendarPage({globalMode=false}={}) {
 
       <div className={`gcal-body${activeRailTab?' dock-open':''}`}>
         {/* Left Panel (Google Calendar style, collapsible) */}
-        <aside className={`gcal-left${leftCollapsed ? ' collapsed' : ''}`} aria-hidden={leftCollapsed||undefined} inert={leftCollapsed||undefined}><div className="cp-v6-left-inner">
+        <aside className={`gcal-left${leftCollapsed ? ' collapsed' : ''}`} aria-hidden={leftCollapsed||undefined} inert={leftCollapsed||undefined}><div className={'cp-v6-left-inner'+(globalMode?'':' cp-v12-source-sidebar')}>
           <div className="gcal-create-wrap">
             <button
               type="button"
@@ -1299,6 +1269,7 @@ export function CompanionCalendarPage({globalMode=false}={}) {
                   >
                     {p.title}
                   </span>
+                  {globalMode&&<button className="cp-plan-open" type="button" title={'Open '+p.title} onClick={event=>{event.preventDefault();navigate('/companion/plan/'+encodeURIComponent(p.plan_id))}}>↗</button>}
                 </label>
               );
             })}
@@ -1332,12 +1303,14 @@ export function CompanionCalendarPage({globalMode=false}={}) {
                     >
                       {p.title}
                     </span>
+                  {globalMode&&<button className="cp-plan-open" type="button" title={'Open '+p.title} onClick={event=>{event.preventDefault();navigate('/companion/plan/'+encodeURIComponent(p.plan_id))}}>↗</button>}
                   </label>
                 );
               })}
             </div>
           )}
-          {!globalMode&&<section className="cp-backlog-panel"><div className="cp-backlog-head"><strong>Unscheduled activities</strong>{editable&&<button title="Add unscheduled activity" onClick={()=>{setBacklogForm({title:'',mode:'study',duration:calendarSettings.duration_study,notes:''});setBacklogError('')}}>+</button>}</div>
+          {globalMode?<div className="cp-global-note">Combined view · open a source plan to edit its activities.</div>:<section className="cp-backlog cp-backlog-panel"><div className="cp-backlog-head"><b>Unscheduled</b><span className="cp-backlog-count">{(backlog?.items||[]).filter(item=>item.backlog_status==='pending').length}</span>{editable&&<button title="Add unscheduled activity" onClick={()=>{setBacklogForm({title:'',mode:'study',duration:calendarSettings.duration_study,notes:''});setBacklogError('')}}>+</button>}</div>
+            <small>{editable?'Drag an activity onto Day or Week, or choose Schedule.':'View-only plan.'}</small>
             {backlogForm&&<form onSubmit={createBacklog} className="cp-backlog-form"><label>Title<input aria-label="Unscheduled activity title" value={backlogForm.title} onChange={e=>setBacklogForm(p=>({...p,title:e.target.value}))} required/></label><label>Type<select value={backlogForm.mode} onChange={e=>setBacklogForm(p=>({...p,mode:e.target.value,duration:calendarSettings['duration_'+e.target.value]||60}))}>{Object.keys(cardIcons).map(mode=><option key={mode} value={mode}>{mode[0].toUpperCase()+mode.slice(1)}</option>)}</select></label><label>Duration<input type="number" min="15" max="1440" value={backlogForm.duration} onChange={e=>setBacklogForm(p=>({...p,duration:+e.target.value}))}/></label><label>Notes<textarea value={backlogForm.notes} onChange={e=>setBacklogForm(p=>({...p,notes:e.target.value}))}/></label><div><button type="button" onClick={()=>setBacklogForm(null)}>Cancel</button><button type="submit">Add activity</button></div></form>}
             {(backlog?.items||[]).filter(item=>item.backlog_status==='pending').map(item=>{const Icon=cardIcons[item.mode]||BookOpen;return <article key={item.backlog_id} className="cp-backlog-card" draggable={editable} onDragStart={e=>{backlogDragRef.current=item;e.dataTransfer.setData('text/plain',String(item.backlog_id));e.dataTransfer.effectAllowed='move'}} onDragEnd={()=>{backlogDragRef.current=null;setDragPreview(null)}}><Icon size={15}/><div><b>{item.title}</b><small>{item.duration_minutes} min</small></div>{editable&&<><button title="Schedule" onClick={()=>{setBacklogItem(item);setBacklogDate(toIsoDate(selectedDate));setBacklogError('')}}>＋</button><button title="Delete unscheduled activity" onClick={()=>deleteBacklog(item)}><Trash2 size={13}/></button></>}</article>})}
             {!(backlog?.items||[]).some(item=>item.backlog_status==='pending')&&<small>No unscheduled activities</small>}
@@ -1347,8 +1320,8 @@ export function CompanionCalendarPage({globalMode=false}={}) {
 
         {/* Center Calendar Surface */}
         <section className={`gcal-center${rightCollapsed ? ' rail-collapsed' : ''}`}>
-          <div ref={calBodyRef} className="gcal-cal-body" onScroll={()=>setHoverPreview(null)}>
-            {viewMode === 'agenda' ? <div className="cp-v16-agenda">{blocks.map(b=><button key={b.block_id} onClick={e=>handleSegmentClick(e,b,null)}><strong>{b.title}</strong><small>{b.block_date} · {timeRange(b.start_minute,b.end_minute)}</small></button>)}</div> : viewMode === 'month' ? (
+          <div ref={calBodyRef} className="gcal-cal-body">
+            {viewMode === 'agenda' ? <CompanionAgenda key={planId+queryStartDate} plans={plans} settings={calendarSettings} fmtMinute={x=>fmtMinute(x,format)} blocks={blocks} plan={activePlan} people={membersData?.members||activePlan?.members||[]} show={handleSegmentClick} loading={blocksLoading}/> : viewMode === 'month' ? (
               <>
                 <div className="gcal-month-dow-row">
                   {[...DOW_NAMES.slice(firstDay),...DOW_NAMES.slice(0,firstDay)].map((d) => (
@@ -1470,30 +1443,18 @@ export function CompanionCalendarPage({globalMode=false}={}) {
                           </div>
                         )}
 
-                        {movePreview?.target.date===d.iso&&<div className="ghost714 move-preview" aria-hidden="true" style={{top:(Math.max(displayStart*60,movePreview.target.start)/60-displayStart)*SLOT_H,height:Math.max(9,(Math.min(displayEnd*60,movePreview.target.end)-Math.max(displayStart*60,movePreview.target.start))*SLOT_H/60)}}><b>{movePreview.copy?'Copy':movePreview.target.mode} · {movePreview.block.title}</b><div>{timeRange(movePreview.target.start,movePreview.target.end,format)}</div></div>}
-                        {dayDraft && <div className={'cp-calendar-draft gcal-event-block color-'+(dayDraft.color||'green')+(dayDraft.hasConflict?' draft-conflict':'')} style={{top:(Math.max(displayStart*60,dayDraft.start_minute)/60-displayStart)*SLOT_H+1,height:Math.max(9,(Math.min(displayEnd*60,dayDraft.end_minute)-Math.max(displayStart*60,dayDraft.start_minute))*SLOT_H/60-2)}} onMouseDown={e=>e.stopPropagation()}><CalendarCardContents format={format} block={dayDraft} height={(dayDraft.end_minute-dayDraft.start_minute)*SLOT_H/60} draft/></div>}
+                        {pendingMove?.target.mode!=="Resize"&&movePreview?.target.date===d.iso&&<div className="ghost714 move-preview" aria-hidden="true" style={{top:(Math.max(displayStart*60,movePreview.target.start)/60-displayStart)*SLOT_H,height:Math.max(9,(Math.min(displayEnd*60,movePreview.target.end)-Math.max(displayStart*60,movePreview.target.start))*SLOT_H/60)}}><b>{movePreview.copy?'Copy':movePreview.target.mode} · {movePreview.block.title}</b><div>{timeRange(movePreview.target.start,movePreview.target.end,format)}</div></div>}
+                        {dayDraft && <div className={'cp-calendar-draft dock-ghost cp-v9-draft cp-v9-card cp-v6-card gcal-event-block color-'+(dayDraft.color||'green')+(dayDraft.hasConflict?' draft-conflict':'')} style={{top:(Math.max(displayStart*60,dayDraft.start_minute)/60-displayStart)*SLOT_H+1,height:Math.max(9,(Math.min(displayEnd*60,dayDraft.end_minute)-Math.max(displayStart*60,dayDraft.start_minute))*SLOT_H/60-2)}} onContextMenu={e=>{e.preventDefault();e.stopPropagation()}} onMouseDown={e=>dragDraft(e,dayDraft,gridDraftRef.current,SLOT_H,displayStart,displayEnd,calendarSettings.snap||5,draftCleanup)}><CalendarCardContents fmt={minute=>fmtMinute(minute,format)} displayStart={displayStart} displayEnd={displayEnd} block={dayDraft} height={(dayDraft.end_minute-dayDraft.start_minute)*SLOT_H/60} draft/><i data-edge="start"/><i data-edge="end"/></div>}
                         {dayBlocks.map((block) => {
                           const occupied=[...dayBlocks,...dayOverlay];
                           const base=cpCardGeometry(block,occupied,displayStart,displayEnd,SLOT_H);
-                          let {top,height}=base;
-                          if(!activeRailTab && hoverPreview===block.block_id){
-                            const bounds=occupied.filter(x=>x.block_id!==block.block_id)
-                              .map(x=>cpCardGeometry(x,occupied,displayStart,displayEnd,SLOT_H));
-                            const above=Math.max(0,...bounds.filter(x=>x.top<top).map(x=>x.top+x.height+4));
-                            const below=Math.min((displayEnd-displayStart)*SLOT_H,...bounds.filter(x=>x.top>=top).map(x=>x.top-4));
-                            const needed=(globalMode?48:35)+31*(block.segments?.length||1);
-                            const extra=Math.max(0,needed-height);
-                            const down=Math.min(extra,Math.max(0,below-top-height));
-                            const up=Math.min(extra-down,Math.max(0,top-above));
-                            top-=up;
-                            height+=down+up;
-                          }
+                          const {top,height}=base;
                           const {lane,lanes}=laneMap.get(block.block_id)||{lane:0,lanes:1};
                           const sourceBlock=allBlocks.find(b=>b.block_id===block.block_id)||block;
-                          const canEdit=editable||globalMode&&['owner','admin','editor'].includes(sourceBlock.my_role);
-                          return <div key={block.block_id} tabIndex={0} data-cp-expanded={height>base.height||base.expanded||undefined} className={`gcal-event-block cp-v6-card color-${block.color||'green'}`} data-group-selected={bulkSelection.some(x=>x.block_id===block.block_id)||undefined} onClickCapture={e=>selectBulk(e,sourceBlock)} style={{top,height,left:lanes>1?'calc('+(100*lane/lanes)+'% + 1px)':4,right:lanes>1?'calc('+(100*(lanes-lane-1)/lanes)+'% + 1px)':4}} title={block.title+' · '+fmtMinute(block.start_minute)+' – '+fmtMinute(block.end_minute)} onClick={e=>{if(clipboard||Date.now()<suppressClickRef.current){e.stopPropagation();return;}handleSegmentClick(e,sourceBlock,null)}} onKeyDown={e=>{if(e.key==='Enter')handleSegmentClick(e,sourceBlock,null);}} onMouseDown={e=>{if(!clipboard){e.stopPropagation();if(canEdit)startBlockDrag(e,sourceBlock)}}} onContextMenu={canEdit?e=>openCardMenu(e,sourceBlock):undefined} onMouseEnter={e=>{focusedBlockRef.current=sourceBlock;if(!clipboard&&!activeRailTab)setHoverPreview(block.block_id)}} onMouseLeave={()=>{setHoverPreview(null);if(focusedBlockRef.current===sourceBlock)focusedBlockRef.current=null}} onFocus={e=>{focusedBlockRef.current=sourceBlock;if(!activeRailTab)setHoverPreview(block.block_id)}} onBlur={()=>{setHoverPreview(null);if(focusedBlockRef.current===sourceBlock)focusedBlockRef.current=null}}>
-                            {canEdit&&!block.locked&&!block.segments.some(s=>s.locked)&&<><span className="grid-resize upper" title="Resize start" onMouseDown={e=>startBlockDrag(e,sourceBlock,'start')} onClick={e=>e.stopPropagation()}/><span className="grid-resize lower" title="Resize end" onMouseDown={e=>startBlockDrag(e,sourceBlock,'end')} onClick={e=>e.stopPropagation()}/></>}
-                            <CalendarCardContents format={format} block={block} height={height} source={globalMode?block.plan_title:null} onSegment={(e,seg)=>{if(Date.now()<suppressClickRef.current||clipboard){e.stopPropagation();return;}handleSegmentClick(e,sourceBlock,seg)}} onEdit={canEdit?()=>openEditBlockModal(sourceBlock):null} onMenu={e=>openCardMenu(e,sourceBlock)}/>
+                          const canEdit=editable;
+                          return <div key={block.block_id} tabIndex={0} data-dense-card={height<37?'tiny':height<63?'short':'full'} data-cp-row-room={height>=34+(globalMode?12:0)+31*block.segments.length?'roomy':'tight'} data-cp-expanded={base.expanded||undefined} className={`gcal-event-block cp-v6-card cp-v9-card color-${block.color||'green'}`} data-group-selected={bulkSelection.some(x=>x.block_id===block.block_id)||undefined} onClickCapture={e=>selectBulk(e,sourceBlock)} style={{top,height,left:lanes>1?'calc('+(100*lane/lanes)+'% + 1px)':4,right:lanes>1?'calc('+(100*(lanes-lane-1)/lanes)+'% + 1px)':4}} title={block.title+' · '+fmtMinute(block.start_minute)+' – '+fmtMinute(block.end_minute)} onClick={e=>{if(clipboard||Date.now()<suppressClickRef.current){e.stopPropagation();return;}handleSegmentClick(e,sourceBlock,null)}} onKeyDown={e=>{if(e.target===e.currentTarget&&['Enter',' '].includes(e.key)){e.preventDefault();handleSegmentClick(e,sourceBlock,null)}}} onMouseDown={e=>{if(!clipboard){e.stopPropagation();if(canEdit)startBlockDrag(e,sourceBlock)}}} onContextMenu={canEdit?e=>openCardMenu(e,sourceBlock):undefined} onMouseEnter={e=>{focusedBlockRef.current=sourceBlock;}} onMouseLeave={()=>{if(focusedBlockRef.current===sourceBlock)focusedBlockRef.current=null}} onFocus={e=>{focusedBlockRef.current=sourceBlock;}} onBlur={()=>{if(focusedBlockRef.current===sourceBlock)focusedBlockRef.current=null}}>
+                            {pendingMove?.block.block_id===block.block_id&&<span hidden ref={resizeAnchor}/>}{canEdit&&!block.locked&&!block.segments.some(s=>s.locked)&&<><span className="grid-resize upper" title="Resize start" onMouseDown={e=>startBlockDrag(e,sourceBlock,'start')} onClick={e=>e.stopPropagation()}/><span className="grid-resize lower" title="Resize end" onMouseDown={e=>startBlockDrag(e,sourceBlock,'end')} onClick={e=>e.stopPropagation()}/></>}
+                            <CalendarCardContents fmt={minute=>fmtMinute(minute,format)} displayStart={displayStart} displayEnd={displayEnd} block={block} height={height} source={globalMode?block.plan_title:null} onSegment={(e,seg)=>{if(Date.now()<suppressClickRef.current||clipboard){e.stopPropagation();return;}handleSegmentClick(e,sourceBlock,seg)}} onEdit={canEdit?()=>openEditBlockModal(sourceBlock):null} onMenu={e=>openCardMenu(e,sourceBlock)}/>
                           </div>;
                         })}
 
@@ -1515,7 +1476,7 @@ export function CompanionCalendarPage({globalMode=false}={}) {
         {/* Right Slide-Out Tool Drawer */}
         <aside className={`gcal-rail-drawer${activeRailTab ? ' open' : ''}`}>
           <div className="gcal-rail-drawer-inner">
-            {editor&&<div style={{display:activeRailTab==='editor'?'flex':'none',flexDirection:'column',minHeight:0,flex:1}}><CompanionV16BlockEditor key={editor.key} planId={editor.planId} date={editor.date} start={editor.start} end={editor.end} blockId={editor.blockId} segmentId={editor.segmentId} globalMode={globalMode} onDraftChange={setEditorDraft} onClose={closeBlockEditor} onSaved={onBlockSaved}/></div>}
+            {editor&&<div style={{display:activeRailTab==='editor'?'flex':'none',flexDirection:'column',minHeight:0,flex:1}}><CompanionV16BlockEditor key={editor.key} planId={editor.planId} date={editor.date} start={editor.start} end={editor.end} blockId={editor.blockId} segmentId={editor.segmentId} globalMode={globalMode} gridDraftRef={gridDraftRef} onDraftChange={setEditorDraft} onClose={closeBlockEditor} onSaved={onBlockSaved}/></div>}
             {activeRailTab==='activity'&&selectedBlock&&<CompanionBlockDetails key={selectedBlockId+':'+selectedSegment+':'+selectedStatus} block={selectedBlock} initialStatus={selectedStatus} initialSegment={selectedSegment} role={selectedBlock.my_role||myRole} now={now} allBlocks={allBlocks} onClose={()=>{setActiveRailTab(null);setSelectedBlockId(null);setSelectedSegment(null);setRightCollapsed(true);setLeftCollapsed(false);}} onEdit={(b,id)=>openEditBlockModal(b,id)}/>}
             {activeRailTab === 'notes' && (
               <>
@@ -1788,7 +1749,7 @@ export function CompanionCalendarPage({globalMode=false}={}) {
       {clipboard&&createPortal(<div className="comp-theme-scope toast714 placement714" role="status"><span>{clipboard.segmentId?'Activity':'Block'} copied · Click a time slot to paste · Esc to cancel</span><button onClick={clearCopy}>Cancel</button></div>,document.body)}
       {!clipboard&&calendarToast&&createPortal(<div className="comp-theme-scope toast714" role="status"><span>{calendarToast.text}</span>{calendarToast.changeId&&<button onClick={async()=>{try{await apiFetch('/api/companion/plans/'+encodeURIComponent(calendarToast.planId)+'/history/'+encodeURIComponent(calendarToast.changeId)+'/undo',{method:'POST'});invalidateCompanion(queryClient);setCalendarToast(null);}catch(e){notifyCalendar(e.message)}}}>Undo</button>}</div>,document.body)}
       {copyPanel&&<CopyDatesPanel block={copyPanel.block} anchor={copyPanel} settings={calendarSettings} onClose={()=>setCopyPanel(null)} onCopy={copyToDestinations}/>}
-      {pendingMove&&<MoveResizeDialog pending={pendingMove} onClose={()=>{setPendingMove(null);setMovePreview(null)}} onSave={persistMove}/> }
+      {pendingMove&&<MoveResizeDialog settings={calendarSettings} blocks={[...allBlocks,...busyBlocks]} fmt={x=>fmtMinute(x,format)} hour={SLOT_H} start={displayStart} end={displayEnd} anchor={resizeAnchor} onPreview={setMovePreview} pending={pendingMove} onClose={()=>{setPendingMove(null);setMovePreview(null)}} onSave={persistMove}/> }
       {repeatBlock&&<RepeatDialog block={repeatBlock} onClose={()=>setRepeatBlock(null)} onSubmit={rule=>repeatExisting(repeatBlock,rule)}/>}
       {deletePanel&&createPortal(<div className="comp-theme-scope comp-modal-backdrop" onClick={()=>setDeletePanel(null)}><section className="comp-modal-card cp-repeat-calendar" role="dialog" aria-label="Delete repeating block" onClick={e=>e.stopPropagation()}><strong>Delete repeating block</strong><p>{deletePanel.title} · {deletePanel.block_date}</p><label>Repeat scope<select value={deleteScope} onChange={e=>setDeleteScope(e.target.value)}><option value="one">This event</option><option value="next">This and following events</option><option value="all">All events</option></select></label><div className="comp-modal-actions"><button onClick={()=>setDeletePanel(null)}>Cancel</button><button className="comp-btn-danger" onClick={()=>deleteBlockFromCalendar(deletePanel,deleteScope)}>Delete</button></div></section></div>,document.body)}
       {reschedulePanel&&createPortal(<div className="comp-theme-scope comp-modal-backdrop" onClick={()=>setReschedulePanel(null)}><section className="comp-modal-card cp-repeat-calendar" role="dialog" aria-label="Reschedule activity" onClick={e=>e.stopPropagation()}><strong>Reschedule activity</strong><p>{reschedulePanel.seg.title}</p><label>New date<input type="date" value={rescheduleDate} onChange={e=>setRescheduleDate(e.target.value)}/></label><label>New time<input type="time" value={String(Math.floor(rescheduleMinute/60)).padStart(2,'0')+':'+String(rescheduleMinute%60).padStart(2,'0')} onChange={e=>{const[h,m]=e.target.value.split(':').map(Number);setRescheduleMinute(h*60+m)}}/></label><div className="comp-modal-actions"><button onClick={()=>setReschedulePanel(null)}>Cancel</button><button className="comp-btn-primary" onClick={rescheduleActivity}>Reschedule</button></div></section></div>,document.body)}

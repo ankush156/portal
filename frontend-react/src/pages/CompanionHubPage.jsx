@@ -14,7 +14,13 @@ export function CompanionHubPage() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
 
-  const [day,setDay]=useState(dayIso());
+  const [day,setDay]=useState(()=>{
+    try {
+      const saved=sessionStorage.getItem('companion.home.day.v1')
+      if(saved && /^\d{4}-\d{2}-\d{2}$/.test(saved) && Number.isFinite(Date.parse(saved)))return saved
+    }catch{}
+    return dayIso()
+  });
   const [now,setNow]=useState(new Date());
   const [search, setSearch] = useState('');
   const [filterTab, setFilterTab] = useState('all');
@@ -269,7 +275,7 @@ export function CompanionHubPage() {
           </div>
         </section>
 
-        <div className="cp-home-workspace"><div className="cp-home-left"><V16GlobalCard plans={plans} loading={isLoading} onOpen={()=>navigate('/companion/global')}/><section className="cp-home-plans"><div className="cp-home-section-head"><h2>My Plans</h2><small>{filteredPlans.length} of {plans.length} plans</small></div>{dashboardError&&<div role="alert" className="comp-alert err">{dashboardError.message}</div>}{isLoading?<div className="comp-top-card">Loading your study plans...</div>:filteredPlans.length?<div className="comp-plans-grid">{filteredPlans.map(p=><V16PlanCard key={p.plan_id} plan={p} accent={TILE_COLORS[Math.max(0,plans.findIndex(x=>x.plan_id===p.plan_id))%TILE_COLORS.length]} open={()=>openPlan(p.plan_id)} edit={()=>navigate(`/companion/plan/${encodeURIComponent(p.plan_id)}/day`)} share={()=>{setShareMsg({text:'',type:''});setInviteIdent('');setSharePlan(p)}} rename={e=>handleRenamePlan(e,p)} remove={e=>handleDeletePlan(e,p)} pin={e=>togglePin(e,p)} analytics={()=>navigate(`/companion/analytics?plan=${encodeURIComponent(p.plan_id)}${p.week_start&&p.week_end?'&start='+p.week_start+'&end='+p.week_end:''}`)}/>)}</div>:<div className="cp-home-empty"><strong>{plans.length?'No matching study plans':'No study plans yet'}</strong><p>{plans.length?'Try another search or plan filter.':'Create a plan to start organizing your study time.'}</p>{!plans.length&&<button className="comp-add-btn" onClick={()=>{setNewPlanTitle('');setNewPlanInviteRole('viewer');setPlanErr('');setNewPlanOpen(true)}}>+ Create New Plan</button>}</div>}</section></div><V16HomeDay blocks={dayBlocks} plans={plans} date={day} loading={isLoading} now={now} changeDay={changeDay} pickToday={()=>setDay(dayIso())}/></div>
+        <div className="cp-home-workspace"><div className="cp-home-left"><V16GlobalCard plans={plans} loading={isLoading} onOpen={()=>navigate('/companion/global')}/><section className="cp-home-plans"><div className="cp-home-section-head"><h2>My Plans</h2><small>{filteredPlans.length} of {plans.length} plans</small></div>{dashboardError&&<div role="alert" className="comp-alert err">{dashboardError.message}</div>}{isLoading?<div className="comp-top-card">Loading your study plans...</div>:filteredPlans.length?<div className="comp-plans-grid">{filteredPlans.map(p=><V16PlanCard key={p.plan_id} plan={p} accent={TILE_COLORS[Math.max(0,plans.findIndex(x=>x.plan_id===p.plan_id))%TILE_COLORS.length]} open={()=>openPlan(p.plan_id)} edit={()=>navigate(`/companion/plan/${encodeURIComponent(p.plan_id)}/day`)} share={()=>{setShareMsg({text:'',type:''});setInviteIdent('');setSharePlan(p)}} rename={e=>handleRenamePlan(e,p)} remove={e=>handleDeletePlan(e,p)} pin={e=>togglePin(e,p)} analytics={()=>navigate(`/companion/analytics?plan=${encodeURIComponent(p.plan_id)}${p.week_start&&p.week_end?'&start='+p.week_start+'&end='+p.week_end:''}`)}/>)}</div>:<div className="cp-home-empty"><strong>{plans.length?'No matching study plans':'No study plans yet'}</strong><p>{plans.length?'Try another search or plan filter.':'Create a plan to start organizing your study time.'}</p>{!plans.length&&<button className="comp-add-btn" onClick={()=>{setNewPlanTitle('');setNewPlanInviteRole('viewer');setPlanErr('');setNewPlanOpen(true)}}>+ Create New Plan</button>}</div>}</section></div><V16HomeDay blocks={dayBlocks} plans={plans} date={day} loading={isLoading} now={now} setDate={setDay} format={plansData?.preferences?.calendar_settings?.format}/></div>
       </div>
 
       {/* Create New Plan Modal */}

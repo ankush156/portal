@@ -1,4 +1,6 @@
-import {useEffect,useMemo,useRef,useState} from 'react';
+import * as React from 'react'
+import * as runtime from 'react/jsx-runtime'
+import {useImperativeHandle,useEffect,useMemo,useRef,useState} from 'react';
 import {useQuery,useQueryClient} from '@tanstack/react-query';
 import {ArrowLeft,BookOpen,Check,ChevronDown,ClipboardList,Coffee,GripVertical,Layers,Plus,Save,Bookmark,TriangleAlert,Settings,Trash2,X,ChartColumn} from 'lucide-react';
 import {apiFetch} from '../lib/api';
@@ -34,8 +36,174 @@ function RepeatControl({date,rule,set,series,scope,setScope,editing=false}){
  return <div className="sr-wrap"><label>Repeat<select disabled={editing} value={rule.mode} onChange={e=>patch({mode:e.target.value,days:null})}><option value="none">Does not repeat</option><option value="day">Daily</option><option value="week">Weekly</option><option value="month">Monthly</option><option value="custom">Custom</option></select></label>{rule.mode==='custom'&&<label>Every<input type="number" min="1" max="99" value={rule.interval} onChange={e=>patch({interval:+e.target.value})}/><select value={rule.unit} onChange={e=>patch({unit:e.target.value})}><option value="day">days</option><option value="week">weeks</option><option value="month">months</option></select></label>}{(rule.mode==='week'||rule.mode==='custom'&&rule.unit==='week')&&<div className="sr-days">{['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map((d,i)=><button type="button" key={d} aria-pressed={days.includes(i)} onClick={()=>patch({days:days.includes(i)?days.filter(x=>x!==i):[...days,i]})}>{d}</button>)}</div>}{rule.mode!=='none'&&<label>Ends<select value={rule.end} onChange={e=>patch({end:e.target.value})}><option value="count">After</option><option value="until">On date</option></select>{rule.end==='count'?<><input type="number" min="2" max="366" value={rule.count} onChange={e=>patch({count:+e.target.value})}/>occurrences</>:<input type="date" min={date} value={rule.until} onChange={e=>patch({until:e.target.value})}/>}</label>}</div>
 }
 
+function CPExistingMockPicker({
+  draft,
+  onChange,
+  mocks: Uy
+}) {
+  const selected = Uy.find(m => m.mock_test_id === draft.mock_test_id);
+  const [subject, setSubject] = (0, React.useState)(selected?.subject_name || "all"),
+    [category, setCategory] = (0, React.useState)("all"),
+    [query, setQuery] = (0, React.useState)("");
+  (0, React.useEffect)(() => {
+    if (selected) {
+      setSubject(s => s === "all" || s === selected.subject_name ? s : selected.subject_name);
+      setCategory(c => c === "all" || c === selected.category ? c : "all");
+    }
+  }, [draft.mock_test_id]);
+  const source = Uy.filter(m => subject === "all" || m.subject_name === subject),
+    cats = [...new Set(source.map(m => m.category))].sort(),
+    matches = source.filter(m => (category === "all" || m.category === category) && m.mock_name.toLowerCase().includes(query.trim().toLowerCase()));
+  const clear = () => {
+    if (selected) onChange({
+      kind: "existing",
+      mock_test_id: "",
+      count: 1
+    });
+  };
+  const g = categoryValue => {
+    setCategory(categoryValue);
+    if (selected && categoryValue !== "all" && selected.category !== categoryValue) clear();
+  };
+  return (0, runtime.jsxs)("div", {
+    className: "cp-mock-picker",
+    children: [(0, runtime.jsx)("div", {
+      className: "comp-row-2 cp-v4-fields",
+      children: [["Subject", (0, runtime.jsx)("select", {
+        value: subject,
+        onChange: e => {
+          let v = e.target.value;
+          setSubject(v);
+          setCategory("all");
+          if (selected && v !== "all" && v !== selected.subject_name) clear();
+        },
+        children: ["all", ...new Set(Uy.map(m => m.subject_name))].map(v => (0, runtime.jsx)("option", {
+          value: v,
+          children: v === "all" ? "All subjects" : v
+        }, v))
+      })], ["Category", (0, runtime.jsx)("select", {
+        value: category,
+        onChange: e => g(e.target.value),
+        children: ["all", ...cats].map(v => (0, runtime.jsx)("option", {
+          value: v,
+          children: v === "all" ? "All categories" : v
+        }, v))
+      })]].map(([label, control]) => (0, runtime.jsx)("div", {
+        className: "comp-field",
+        children: (0, runtime.jsxs)("label", {
+          children: [label, control]
+        })
+      }, label))
+    }), (0, runtime.jsx)("div", {
+      className: "comp-field",
+      children: (0, runtime.jsxs)("label", {
+        children: ["Search mock by name", (0, runtime.jsx)("input", {
+          type: "search",
+          placeholder: "Search mock name…",
+          value: query,
+          onChange: e => setQuery(e.target.value)
+        })]
+      })
+    }), (0, runtime.jsx)("div", {
+      className: "cp-mock-catalog",
+      children: matches.length ? [...new Set(matches.map(m => m.category))].sort().map(cat => (0, runtime.jsxs)("section", {
+        children: [(0, runtime.jsx)("div", {
+          className: "cp-mock-category",
+          children: cat
+        }), ...matches.filter(m => m.category === cat).map(m => (0, runtime.jsxs)("button", {
+          type: "button",
+          className: "cp-mock-row " + (m.mock_test_id === draft.mock_test_id ? "active" : ""),
+          "aria-pressed": m.mock_test_id === draft.mock_test_id,
+          onClick: () => onChange({
+            mock_test_id: m.mock_test_id,
+            count: Math.min(Math.max(Number(draft.count) || 1, 1), m.total_questions)
+          }),
+          children: [(0, runtime.jsxs)("span", {
+            children: [(0, runtime.jsx)("strong", {
+              children: m.mock_name
+            }), subject === "all" && (0, runtime.jsx)("small", {
+              children: m.subject_name
+            })]
+          }), (0, runtime.jsxs)("b", {
+            children: [m.total_questions, " Q", m.mock_test_id === draft.mock_test_id ? " ✓" : ""]
+          })]
+        }, m.mock_test_id))]
+      }, cat)) : (0, runtime.jsx)("small", {
+        children: "No matching mocks."
+      })
+    }), selected && (0, runtime.jsxs)("small", {
+      className: "cp-mock-selection",
+      children: ["Selected: ", (0, runtime.jsx)("strong", {
+        children: selected.mock_name
+      }), " · ", selected.total_questions, " Q"]
+    })]
+  });
+}
+function CPConfigMockHeader({
+  index,
+  start,
+  end,
+  minutes,
+  back
+}) {
+  return (0, runtime.jsxs)("header", {
+    className: "cp-v8-config-head",
+    children: [(0, runtime.jsxs)("div", {
+      className: "cp-v8-config-top",
+      children: [(0, runtime.jsxs)("button", {
+        type: "button",
+        className: "cp-v8-back",
+        onClick: back,
+        children: [(0, runtime.jsx)(ArrowLeft, {
+          size: 15
+        }), " Full Block"]
+      }), (0, runtime.jsxs)("b", {
+        className: "cp-v8-duration",
+        children: [Math.floor(minutes / 60), "h ", String(minutes % 60).padStart(2, "0"), "m"]
+      })]
+    }), (0, runtime.jsxs)("div", {
+      className: "cp-v8-config-main",
+      children: [(0, runtime.jsxs)("svg", {
+        className: "cp-v8-config-icon",
+        width: 23,
+        height: 23,
+        viewBox: "0 0 24 24",
+        fill: "none",
+        stroke: "currentColor",
+        strokeWidth: 1.8,
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        "aria-hidden": true,
+        children: [(0, runtime.jsx)("rect", {
+          x: 4,
+          y: 4,
+          width: 16,
+          height: 18,
+          rx: 2
+        }), (0, runtime.jsx)("rect", {
+          x: 9,
+          y: 2,
+          width: 6,
+          height: 4,
+          rx: 1,
+          fill: "var(--c-surface,#fff)"
+        }), (0, runtime.jsx)("path", {
+          d: "M8 11h8M8 15h8"
+        })]
+      }), (0, runtime.jsxs)("div", {
+        className: "cp-v8-config-copy",
+        children: [(0, runtime.jsx)("strong", {
+          children: "Configure Mock"
+        }), (0, runtime.jsxs)("small", {
+          children: ["Sub-activity ", index, " · ", start, " – ", end]
+        })]
+      })]
+    })]
+  });
+}
+
 export function MockConfig({row,index,change,onBack,onSave,saving,editable,mocks,hierarchy,planId,templateId}){
- const cfg=cleanConfig(row),batches=cfg.batches||[],[source,setSource]=useState('4tier'),[subject,setSubject]=useState('all'),[category,setCategory]=useState('all'),[search,setSearch]=useState(''),[selected,setSelected]=useState(''),[count,setCount]=useState(5),[tier,setTier]=useState({}),[bulk,setBulk]=useState(''),[error,setError]=useState(''),[editing,setEditing]=useState(null),[otherId,setOtherId]=useState(''),[previewBatch,setPreviewBatch]=useState(null),[previewPaper,setPreviewPaper]=useState(null),[previewLoading,setPreviewLoading]=useState(false);
+ const cfg=cleanConfig(row),batches=cfg.batches||[],[source,setSource]=useState('4tier'),[selected,setSelected]=useState(''),[count,setCount]=useState(5),[tier,setTier]=useState({}),[bulk,setBulk]=useState(''),[error,setError]=useState(''),[editing,setEditing]=useState(null),[otherId,setOtherId]=useState(''),[previewBatch,setPreviewBatch]=useState(null),[previewPaper,setPreviewPaper]=useState(null),[previewLoading,setPreviewLoading]=useState(false);
  const {data:attemptData}=useQuery({queryKey:['user-attempts'],queryFn:()=>apiFetch('/api/user/attempts?offset=0&limit=100'),enabled:source==='attempt'});
  const {data:pickedData}=useQuery({queryKey:['hand-pick'],queryFn:()=>apiFetch('/api/hand-pick'),enabled:source==='picked'});
  const {data:wrongData}=useQuery({queryKey:['cp-editor-wrong',tier.subject_id],queryFn:()=>apiFetch('/api/companion/yesterday-wrong?subject_id='+encodeURIComponent(tier.subject_id||'all')+'&limit=200'),enabled:source==='revision'});
@@ -44,7 +212,7 @@ export function MockConfig({row,index,change,onBack,onSave,saving,editable,mocks
  const {data:matchingData,isLoading:matchingLoading}=useQuery({queryKey:['cp-matching',planId,filterParams.toString()],queryFn:()=>apiFetch(`/api/companion/plans/${encodeURIComponent(planId)}/matching-questions?${filterParams}`),enabled:!!planId&&source==='4tier'&&editable,staleTime:15000,retry:false});
  async function previewPaperNow(only=null){if(!planId)return;setPreviewLoading(true);setError('');try{const config=only?{...cfg,batches:[only],revision:{enabled:false}}:cfg;const result=await apiFetch(`/api/companion/plans/${encodeURIComponent(planId)}/mock-preview`,{method:'POST',body:JSON.stringify({segment_id:row.segment_id||null,template_id:templateId||null,template_row_uid:row.template_row_uid||null,mock_test_id:only?null:row.mock_test_id||null,question_config:config})});setPreviewPaper(result)}catch(e){setError(e.message)}finally{setPreviewLoading(false)}}
  const update=patch=>change({question_config:{...cfg,...patch},...(patch.batches?.length?{mock_test_id:null}:{})}),editTier=(key,value,trail=[])=>setTier(t=>({...t,...Object.fromEntries(trail.map(k=>[k,''])),[key]:value}));
- const visible=mocks.filter(m=>(subject==='all'||m.subject_name===subject)&&(category==='all'||m.category===category)&&m.mock_name?.toLowerCase().includes(search.toLowerCase())),chosen=mocks.find(m=>String(m.mock_test_id)===selected);
+ const chosen=mocks.find(m=>String(m.mock_test_id)===selected);
  const available=chosen?.total_questions||0;
  function add(){try{let batch={id:editing??uid(),kind:source,count:Number(count)};if(!Number.isInteger(batch.count)||batch.count<1||batch.count>400)throw Error('Choose a whole number of questions from 1–400.');
  if(source==='existing'){if(!chosen)throw Error('Select an existing mock.');if(batch.count>available)throw Error('Count exceeds the available questions.');Object.assign(batch,{mock_test_id:chosen.mock_test_id,label:chosen.mock_name});}
@@ -61,10 +229,10 @@ export function MockConfig({row,index,change,onBack,onSave,saving,editable,mocks
  const editBatch=b=>{setSource(b.kind);setEditing(b.id);setCount(b.count);setTier({...b,subject_id:String(b.subject_id||''),sub_subject_id:String(b.sub_subject_id||''),topic_id:String(b.topic_id||''),sub_topic_id:String(b.sub_topic_id||'')});setSelected(String(b.mock_test_id||''));setBulk(b.raw_text||'');setOtherId(String(b.attempt_id||b.custom_mock_test_id||''))};
  const timing=cfg.timing_mode||'per_question'; const direct=mocks.find(m=>m.mock_test_id===row.mock_test_id);
  const toggle=(k,label)=><label key={k}><input type="checkbox" checked={!!cfg[k]} onChange={e=>update({[k]:e.target.checked})}/>{label}</label>;
- return <div className="v16-mock"><header className="cp-v8-config-head"><div className="cp-v8-config-top"><button type="button" className="cp-v8-back" onClick={onBack}><ArrowLeft size={15}/> Full Block</button><strong className="cp-v8-duration">{Math.floor(duration(row)/60)}h {String(duration(row)%60).padStart(2,'0')}m</strong></div><div className="cp-v8-config-main"><ClipboardList className="cp-v8-config-icon" size={24}/><span className="cp-v8-config-copy"><strong>Configure Mock</strong><small>Sub-activity {index+1} · {time(row.start_minute)} – {time(row.end_minute)}</small></span></div></header><section>
+ return <div className="v16-mock"><CPConfigMockHeader index={index+1} minutes={duration(row)} start={time(row.start_minute)} end={time(row.end_minute)} back={onBack}/><section>
  <div className="v16-config-card cp-v8-title-card"><label>Mock Test Title<input value={row.title||''} maxLength={255} disabled={!editable} onChange={e=>change({title:e.target.value})}/></label></div>
  <fieldset disabled={!editable} className="v16-config-card"><strong>Question source</strong><div className="v16-tabs">{[['existing','Existing Mock'],['4tier','Four-Tier'],['bulk','Bulk / Paste']].map(([k,v])=><button type="button" key={k} className={source===k?'active':''} onClick={()=>{setSource(k);setEditing(null);setError('')}}>{v}</button>)}</div><select aria-label="Other sources" value={['existing','4tier','bulk'].includes(source)?'':source} onChange={e=>{setSource(e.target.value);setEditing(null);setError('');setOtherId('')}}><option value="" disabled>More sources</option><option value="revision">Yesterday’s mistakes</option><option value="attempt">Past attempt</option><option value="picked">Hand-picked sample</option></select>
- {source==='existing'&&<><div className="v16-grid"><label>Subject<select value={subject} onChange={e=>{setSubject(e.target.value);setCategory('all');setSelected('')}}><option value="all">All subjects</option>{[...new Set(mocks.map(m=>m.subject_name).filter(Boolean))].map(x=><option key={x}>{x}</option>)}</select></label><label>Category<select value={category} onChange={e=>{setCategory(e.target.value);setSelected('')}}><option value="all">All categories</option>{[...new Set(mocks.filter(m=>subject==='all'||m.subject_name===subject).map(m=>m.category).filter(Boolean))].map(x=><option key={x}>{x}</option>)}</select></label></div><label>Search mock by name<input type="search" placeholder="Search mock name…" value={search} onChange={e=>setSearch(e.target.value)}/></label><div className="v16-catalog">{[...new Set(visible.map(m=>m.category||'Uncategorized'))].map(cat=><div key={cat}><small>{cat}</small>{visible.filter(m=>(m.category||'Uncategorized')===cat).map(m=><button key={m.mock_test_id} className={selected===String(m.mock_test_id)?'active':''} type="button" onClick={()=>{setSelected(String(m.mock_test_id));setCount(Math.min(count||1,m.total_questions||1))}}><span>{m.mock_name}</span><b>{m.total_questions} Q</b></button>)}</div>)}{!visible.length&&<small>No matching mocks.</small>}</div>{chosen&&<small>Selected: {chosen.mock_name} · {available} Q</small>}</>}
+ {source==='existing'&&<CPExistingMockPicker mocks={mocks.map(m=>({...m,mock_test_id:String(m.mock_test_id),subject_name:m.subject_name||'Unassigned',category:m.category||'Uncategorized'}))} draft={{mock_test_id:selected,count}} onChange={d=>{setSelected(d.mock_test_id);setCount(d.count)}}/>}
  {source==='4tier'&&<><div className="v16-grid">{opts('Subject',hierarchy.subjects||[],'subject_id','subjectId',null,['sub_subject_id','topic_id','sub_topic_id'])}{opts('Sub-Subject',(hierarchy.subSubjects||[]).filter(x=>String(x.subjectId)===tier.subject_id),'sub_subject_id','subSubjectId','subject_id',['topic_id','sub_topic_id'])}{opts('Topic',(hierarchy.topics||[]).filter(x=>String(x.subSubjectId)===tier.sub_subject_id),'topic_id','topicId','sub_subject_id',['sub_topic_id'])}{opts('Sub-Topic',(hierarchy.subTopics||[]).filter(x=>String(x.topicId)===tier.topic_id),'sub_topic_id','subTopicId','topic_id')}</div><details><summary>More filters</summary><div className="v16-grid">{[['difficulty','Difficulty',['easy','medium','hard']],['history','My history',['mistakes','unattempted','watch_out']],['rating','Rating',['easy','medium','hard']],['popularity','Popularity',['most_attempted','least_attempted']]].map(([k,l,values])=><label key={k}>{l}<select value={tier[k]||'all'} onChange={e=>editTier(k,e.target.value)}><option value="all">All</option>{values.map(v=><option key={v} value={v}>{({mistakes:'Previously incorrect',watch_out:'Watch out',unattempted:'Unattempted',most_attempted:'Most attempted',least_attempted:'Least attempted'})[v]||v}</option>)}</select></label>)}</div></details></>}
  {source==='revision'&&<><label>Subject<select value={tier.subject_id||''} onChange={e=>editTier('subject_id',e.target.value)}><option value="">All subjects</option>{(hierarchy.subjects||[]).map(x=><option key={x.subjectId} value={x.subjectId}>{x.name}</option>)}</select></label><small>{wrongData?.available_count??'—'} available</small></>}
  {source==='attempt'&&<label>Past attempt<select value={otherId} onChange={e=>setOtherId(e.target.value)}><option value="">Select attempt</option>{attempts.map(x=><option key={x.attemptId} value={x.attemptId}>{x.testName||x.title||'Attempt'} · {x.totalQuestions} Q</option>)}</select></label>}
@@ -76,7 +244,7 @@ export function MockConfig({row,index,change,onBack,onSave,saving,editable,mocks
  {previewPaper&&<div className="v16-config-card v16-preview"><div className="v16-card-head"><strong>Preview mock · {previewPaper.total} questions</strong><button onClick={()=>setPreviewPaper(null)}><X size={16}/></button></div><small>Preview only; the actual paper is selected securely when you start.</small>{previewPaper.questions.map((q,i)=><article key={q.question_id}><b>{i+1}. {q.text}</b><small>{q.batch}</small>{q.options.map((v,j)=><p key={j}>{String.fromCharCode(65+j)}. {v}</p>)}</article>)}</div>} </section><footer><button className="primary" disabled={saving||!editable} onClick={onSave}>{saving?'Saving…':'Save Block'}</button></footer></div>
 }
 
-export function CompanionV16BlockEditor({planId,date,start,end,blockId,segmentId,globalMode,onClose,onSaved,onDraftChange,block:providedBlock}){
+export function CompanionV16BlockEditor({planId,date,start,end,blockId,segmentId,globalMode,onClose,onSaved,onDraftChange,gridDraftRef,block:providedBlock}){
  const qc=useQueryClient(),initialDate=isoDate(date||new Date());
  const [draft,setDraft]=useState(()=>makeDraft(planId,initialDate,start,end)),[focus,setFocus]=useState(null),[configure,setConfigure]=useState(null),[repeat,setRepeat]=useState(initialRepeat),[scope,setScope]=useState('one'),[saving,setSaving]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState(''),[conflict,setConflict]=useState(false),[template,setTemplate]=useState(null),[templateName,setTemplateName]=useState(''),[templateSearch,setTemplateSearch]=useState(''),[templateBusy,setTemplateBusy]=useState(false),[selectedTemplate,setSelectedTemplate]=useState(null),[fitTemplate,setFitTemplate]=useState(false),[includeNotes,setIncludeNotes]=useState(true),[includeConfig,setIncludeConfig]=useState(true);
  const initial=useRef(null),drag=useRef(null),loaded=useRef(false),draftCallback=useRef(onDraftChange);draftCallback.current=onDraftChange;
@@ -105,6 +273,7 @@ export function CompanionV16BlockEditor({planId,date,start,end,blockId,segmentId
  },[blockId,providedBlock,blocksData,plansData]);
  useEffect(()=>{if(loaded.current)draftCallback.current?.({...draft,hasConflict:!!overlap})},[draft,overlap?.block_id]);
  useEffect(()=>{setError('');setConflict(false)},[draft,repeat,scope]);
+ useImperativeHandle(gridDraftRef,()=>editable?setDraft:null,[editable]);
  const patch=p=>setDraft(d=>({...d,...p}));
  const patchRow=(id,p)=>setDraft(d=>({...d,segments:d.segments.map(r=>r.uid===id?{...r,...p}:r)}));
  function close(){if(initial.current&&initial.current!==JSON.stringify(draft)&&prefs?.calendar_settings?.discard!==false&&!window.confirm('Discard unsaved changes?'))return;onClose?.()}

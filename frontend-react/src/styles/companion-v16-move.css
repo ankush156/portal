@@ -1,0 +1,45 @@
+.grid-confirm.comp-modal-backdrop{z-index:7000;cursor:default}
+.grid-confirm .comp-modal-card{width:470px;padding:24px;display:grid;gap:13px;font-size:14px;color:var(--c-text);max-height:90vh;overflow:auto;overflow-wrap:anywhere}
+.grid-confirm h2{font-size:20px;margin:0}
+.grid-proposal{display:grid;grid-template-columns:100px 1fr;align-items:center;border:1px solid var(--c-border);padding:12px;border-radius:10px;font-size:13px;line-height:1.6}
+.grid-proposal.ok{background:var(--c-accent-soft);border-color:var(--c-accent)}
+.grid-proposal.bad{border-color:#da5050;background:#d2394112}
+.grid-confirm label,.grid-confirm footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.grid-confirm :is(button,select){cursor:pointer;border-radius:8px;border:1px solid var(--c-border);background:var(--c-surface);padding:10px 12px;color:inherit;font:600 13px CompanionInter}
+.grid-confirm button.ok{background:#008660;color:#fff}
+.grid-confirm button.bad{background:#bd3042;color:#fff}
+.grid-confirm button:disabled{opacity:.45;cursor:default}
+.grid-errors{color:var(--c-red,#c23845);font-size:13px;line-height:1.6;max-height:130px;overflow:auto}
+.grid-confirm.comp-modal-backdrop{position:fixed;inset:0;background:#0b152b6e;display:grid;place-items:center}
+.grid-confirm.comp-modal-backdrop .comp-modal-card{background:#fff;color:#14213a;border:1px solid #d9e2ed;border-radius:16px;box-shadow:0 18px 65px #08163335;box-sizing:border-box}
+.dark .grid-confirm.comp-modal-backdrop .comp-modal-card,[data-theme=dark] .grid-confirm.comp-modal-backdrop .comp-modal-card{background:#202839;color:#f2f5ff;border-color:#43506b}
+.dark .grid-errors,[data-theme=dark] .grid-errors{color:#ffa2a2}
+.rn-shield{position:fixed;inset:0;z-index:11000}
+.rn-pane{position:absolute;right:0;top:0;height:100%;width:max(360px,26vw);background:#fff;color:#151f37;display:flex;flex-direction:column;box-shadow:-3px 0 16px #11224413;font:13px CompanionInter,sans-serif;border-left:1px solid #dde4ef}
+.rn-pane header,.rn-pane footer,.rn-line,.rn-bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rn-pane header,.rn-pane footer,.rn-pane main{padding:16px}
+.rn-pane header{font-weight:700;font-size:18px;border-bottom:1px solid #dde4ef}
+.rn-pane button{background:none;border:0;cursor:pointer;color:inherit;font:inherit;padding:3px}
+.rn-pane button:hover{color:#00815a;text-decoration:underline}
+.rn-pane main{overflow:auto;flex:1}
+.rn-pane label,.rn-pane strong,.rn-pane b,.rn-pane small{display:block;margin:5px 0;font-weight:650}
+.rn-pane small{color:#576481;font-weight:450;font-size:12px}
+.rn-pane select,.rn-pane footer button{display:block;width:100%;margin-top:6px;background:#fff;color:#14213a;border:1px solid #c8d4e4;padding:9px 7px;border-radius:8px;font:13px CompanionInter,sans-serif}
+.rn-pane footer{border-top:1px solid #dde4ef}
+.rn-pane footer button:last-child{background:#009d65;color:#fff;font-weight:650;flex:0 0 60%}
+.rn-pane :disabled{opacity:.6;cursor:default}
+.rn-line label,.rn-time{flex:1}
+.rn-time,.rn-pane section{background:#f1f5fa;padding:9px;border-radius:9px;font-size:12px;margin-top:12px}
+.rn-time:last-child,.rn-pane section{background:#e5fbf1}
+.rn-pane center,.rn-pane p{background:#fff2d8;color:#894301;padding:7px 10px;width:fit-content;margin:12px auto;border-radius:9px}
+.rn-pane table{width:100%;border-spacing:0;margin:16px 0;font-size:12px}
+.rn-pane th,.rn-pane td{text-align:right;padding:7px 4px;white-space:nowrap;border-bottom:1px solid #dee6ef}
+.rn-pane th{background:#f4f6fb}
+.rn-pane tr>:first-child{text-align:left;white-space:normal;overflow-wrap:anywhere}
+.rn-bar{margin:10px 0 5px;gap:1px;border-radius:7px;overflow:hidden}
+.rn-bar button{height:32px;padding:0}
+.rn-bar button:is(:hover,[aria-pressed=true]){box-shadow:inset 0 0 0 2px #008657;border-radius:6px}
+.rn-preview{position:absolute;inset:0;z-index:20;background:#fff;color:#11213b;font-size:11px;display:flex;flex-direction:column;overflow:hidden}
+.rn-preview>*{overflow:hidden;padding-inline:4px;min-height:0}
+
+.rn-pane{max-width:100vw;box-sizing:border-box}

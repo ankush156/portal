@@ -163,3 +163,122 @@ html:not(.dark) .cp-v16-calendar .gcal-event-block.color-amber,html:not(.dark) .
 .dark .cp-v10-progress-footer small,.dark .cp-v10-progress-minor,[data-theme=dark] .cp-v10-progress-footer small,[data-theme=dark] .cp-v10-progress-minor{color:#a2c9b4}
 .dark .cp-v10-progress-track,[data-theme=dark] .cp-v10-progress-track{background:#33574a}
 .dark .cp-v10-progress-footer button,[data-theme=dark] .cp-v10-progress-footer button{color:#75e2a7}
+
+/* Calendar layout: real event dimensions untouched; only complete child rows fit. */
+.gcal-shell .gcal-day-col .cp-v9-card{container-type:inline-size}
+.gcal-shell .gcal-day-col .cp-v9-card .gcal-event-head{flex:0 0 auto}
+.gcal-shell .gcal-day-col .cp-v9-card .gcal-seg-list{flex:1 1 0;min-height:0;overflow:hidden}
+.gcal-shell .gcal-day-col .cp-v9-card .gcal-seg-chip[data-mood]{min-height:27px!important;flex-shrink:1}
+.gcal-shell .gcal-day-col .cp-v9-card .cp-v6-activity-text{max-height:none}
+.gcal-shell .gcal-day-col .cp-v9-card .gcal-seg-chip[data-mood] .gcal-seg-chip-title{line-height:12px}
+.gcal-shell .gcal-day-col .cp-v9-card .gcal-seg-chip[data-mood] .gcal-seg-chip-time{line-height:11px}
+.gcal-shell .gcal-day-col .cp-v9-card .cp-v9-more,.gcal-shell .gcal-day-col .cp-v9-card .cp-v9-narrow-more{font-size:10px;line-height:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:inherit;flex:0 0 auto}
+.cp-v9-narrow-more,.cp-v9-peek-marker{display:none!important}
+
+.cp-v9-card .cp-v9-time-compact,.cp-v9-peek .cp-v9-time-compact{display:none!important}
+.gcal-shell .gcal-day-col .cp-v9-card[data-dense-card=tiny] .cp-v9-more{display:none!important}
+@container (max-width:115px){
+ .gcal-shell .gcal-day-col .cp-v9-card .gcal-event-time{display:block;font-size:9px;line-height:11px;white-space:nowrap;overflow:hidden;text-overflow:clip}
+ .gcal-shell .gcal-day-col .cp-v9-card .gcal-event-title{font-size:10px;line-height:12px;gap:2px}
+ .gcal-shell .gcal-day-col .cp-v9-card .gcal-event-title .cardIcon{width:11px;height:11px;flex-basis:11px}
+ .gcal-shell .gcal-day-col .cp-v9-card .gcal-seg-chip[data-mood]{display:grid!important;grid-template-columns:11px minmax(0,1fr);grid-template-rows:12px 10px;align-content:center;align-items:center;column-gap:2px;row-gap:0;padding:1px 2px!important;min-height:27px!important}
+ .gcal-shell .gcal-day-col .cp-v9-card .gcal-seg-chip[data-mood]>.cardIcon{width:11px!important;height:11px!important;grid-row:1;grid-column:1;margin:0!important}
+ .gcal-shell .gcal-day-col .cp-v9-card .cp-v6-activity-text{display:contents!important}
+ .gcal-shell .gcal-day-col .cp-v9-card .gcal-seg-chip-title{grid-column:2;grid-row:1;font-size:9.5px;line-height:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .gcal-shell .gcal-day-col .cp-v9-card .gcal-seg-chip-time{grid-column:1/-1;grid-row:2;min-width:0;font-size:8.5px!important;line-height:10px!important;white-space:nowrap;overflow:hidden;text-overflow:clip!important}
+ .gcal-shell .gcal-day-col .cp-v9-card .cp-v9-time-full{display:none!important}
+ .gcal-shell .gcal-day-col .cp-v9-card .cp-v9-time-compact{display:inline!important;white-space:nowrap}
+ .gcal-shell .gcal-day-col .cp-v9-card .cp-v9-time-compact .cp-v9-meridiem{display:inline}
+}
+@container (max-width:62px){
+ .gcal-shell .gcal-day-col .cp-v9-card .gcal-event-title .cardIcon{display:none}
+ .gcal-shell .gcal-day-col .cp-v9-card .cp-v9-meridiem{display:none!important}
+ .gcal-shell .gcal-day-col .cp-v9-card .gcal-event-time,.gcal-shell .gcal-day-col .cp-v9-card .gcal-seg-chip-time{font-size:8.5px;letter-spacing:-.15px}
+}
+/* Draft retains the same grouped presentation and resize hit handles. */
+.gcal-shell .gcal-day-col .dock-ghost.cp-v9-draft{border:2px dashed #07925a!important;z-index:14;cursor:grab;user-select:none;box-sizing:border-box;left:2px;right:2px}
+.gcal-shell .gcal-day-col .dock-ghost.cp-v9-draft.conflict{border-color:#da4051!important}
+.gcal-shell .gcal-day-col .dock-ghost.cp-v9-draft .gcal-event-head,.gcal-shell .gcal-day-col .dock-ghost.cp-v9-draft .gcal-seg-list{gap:2px;align-items:stretch;min-height:0}.gcal-shell .gcal-day-col .dock-ghost.cp-v9-draft .gcal-event-head{flex:0 0 auto;padding:1px}.gcal-shell .gcal-day-col .dock-ghost.cp-v9-draft .gcal-seg-list{flex:1 1 0;padding:0}.gcal-shell .gcal-day-col .dock-ghost.cp-v9-draft .gcal-event-time,.gcal-shell .gcal-day-col .dock-ghost.cp-v9-draft .gcal-seg-chip-time{flex:none}
+.gcal-shell .gcal-day-col .dock-ghost.cp-v9-draft .gcal-seg-chip[data-mood]{align-items:center}
+.gcal-shell .gcal-day-col .dock-ghost.cp-v9-draft .gcal-event-title{display:flex;align-items:center;gap:4px}
+/* v11: same DOM card expands, without duplicate layer or blur */
+.gcal-shell .cp-v9-card:not(.cp-v11-expanded) [data-cp-hover-extra=true]{display:none!important}
+.gcal-shell .gcal-day-col .cp-v9-card.cp-v11-expanded{
+ top:var(--cp-v11-top)!important;left:var(--cp-v11-left)!important;
+ width:var(--cp-v11-width)!important;right:auto!important;height:var(--cp-v11-height)!important;
+ z-index:40!important;overflow:hidden!important;transform:none!important;
+ box-shadow:0 6px 16px #18263729;
+ transition:top .15s ease,left .15s ease,width .15s ease,height .15s ease;
+}
+.gcal-shell .gcal-day-col .cp-v9-card.cp-v11-returning{transition:top .15s ease,left .15s ease,width .15s ease,height .15s ease}
+.gcal-shell .cp-v9-card.cp-v11-expanded .cp-v9-more,.gcal-shell .cp-v9-card.cp-v11-expanded .cp-v9-narrow-more{display:none!important}
+.gcal-shell .gcal-day-col .cp-v9-card.cp-v11-expanded .gcal-event-head{padding:2px;gap:2px;flex:none;max-height:none}
+.gcal-shell .gcal-day-col .cp-v9-card.cp-v11-expanded .gcal-event-title{display:flex;align-items:center;gap:4px;min-width:0;line-height:1.2;font-size:11px}
+.gcal-shell .gcal-day-col .cp-v9-card.cp-v11-expanded .cp-v5-main-name{white-space:normal!important;max-width:100%;overflow-wrap:anywhere;text-overflow:unset}
+.gcal-shell .gcal-day-col .cp-v9-card.cp-v11-expanded .gcal-event-time{font-size:10px;line-height:1.3;white-space:normal!important;overflow:visible!important}
+.gcal-shell .gcal-day-col .cp-v9-card.cp-v11-expanded .gcal-seg-list{gap:3px;flex:1 1 auto;min-height:0;overflow:hidden}
+.gcal-shell .gcal-day-col .cp-v9-card.cp-v11-expanded .gcal-seg-list:not([style*="display: none"]) .gcal-seg-chip[data-mood]{display:flex!important;align-items:center;gap:4px;min-height:0!important;flex:1 1 auto!important;padding:3px 4px!important;border-radius:4px;overflow:hidden}
+.gcal-shell .gcal-day-col .cp-v9-card.cp-v11-expanded .cp-v6-activity-text{display:flex!important;flex-direction:column;min-width:0;flex:1;max-height:none}
+.gcal-shell .gcal-day-col .cp-v9-card.cp-v11-expanded .gcal-seg-chip-title{font-size:10.5px;line-height:1.2;white-space:normal!important;overflow-wrap:anywhere;text-overflow:unset}
+.gcal-shell .gcal-day-col .cp-v9-card.cp-v11-expanded .gcal-seg-chip-time{font-size:10px!important;line-height:1.2!important;white-space:normal!important;overflow:visible!important}
+.gcal-shell .gcal-day-col .cp-v9-card.cp-v11-expanded .cardIcon{display:block!important;width:13px;height:13px;flex-basis:13px}
+.gcal-shell .gcal-day-col .cp-v9-card.cp-v11-expanded .cp-v9-time-full{display:inline!important}
+.gcal-shell .gcal-day-col .cp-v9-card.cp-v11-expanded .cp-v9-time-compact{display:none!important}
+@media(prefers-reduced-motion:reduce){.gcal-shell .gcal-day-col .cp-v9-card.cp-v11-expanded,.gcal-shell .gcal-day-col .cp-v9-card.cp-v11-returning{transition:none}}
+
+
+
+.cp-v16-calendar .cp-v9-peek-marker{display:none}
+
+.dock-ghost i{position:absolute;left:0;right:0;cursor:ns-resize;height:min(8px,25%)}
+.dock-ghost i[data-edge=start]{top:0}
+.dock-ghost i[data-edge=end]{bottom:0}
+
+.cp-backlog{border:1px solid var(--c-border);background:var(--c-surface);border-radius:11px;padding:10px;margin:12px 0;font-size:12px}
+.cp-backlog-count{background:var(--c-surface-3);border-radius:20px;padding:1px 6px;font-size:11px;color:var(--c-muted)}
+.cp-global-note{padding:6px 8px;font-size:11px;color:var(--c-muted);line-height:1.45}
+.cp-plan-open{margin-left:auto;flex:none;border:0;background:transparent;color:var(--c-accent-text);font-size:12px;padding:0 3px;cursor:pointer}
+/* The global view already has the approved card. Source plans use that same
+   card without changing rail width, visibility or calendar layout. */
+.gcal-left .cp-v12-source-sidebar{gap:10px;padding:12px 12px 14px}
+.cp-v12-source-sidebar .gcal-create-wrap{margin:0 0 2px}
+.cp-v12-source-sidebar .gcal-create-btn{height:44px;gap:10px;padding:0 16px;border-radius:12px;font-size:13px}
+.cp-v12-source-sidebar .gcal-mini-cal{padding:3px 1px 9px;border-bottom:1px solid var(--c-border)}
+.cp-v12-source-sidebar .gcal-mini-head{margin-bottom:6px;padding:0 3px}
+.cp-v12-source-sidebar .gcal-mini-title{font-size:12.5px;font-weight:650}
+.cp-v12-source-sidebar .gcal-mini-grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.cp-v12-source-sidebar .gcal-mini-dow{font-size:10.5px}
+.cp-v12-source-sidebar .gcal-mini-day{width:25px;height:25px;font-size:11px}
+.cp-v12-source-sidebar .gcal-mini-nav{font-size:14px}
+.gcal-left .cp-v12-source-sidebar .cp-v10-global-progress{margin:0;padding:11px 12px}
+.cp-v12-source-sidebar .gcal-list-group{gap:3px;border-top:1px solid var(--c-border);padding-top:4px}
+.cp-v12-source-sidebar .gcal-group-head{padding:3px 2px;font-size:12.5px;font-weight:650;min-width:0}
+.cp-v12-source-sidebar .gcal-check-row{gap:7px;padding:4px 3px;min-width:0;min-height:24px;font-size:12px;line-height:1.35}
+.cp-v12-source-sidebar .gcal-check-row input[type=checkbox]{width:14px;height:14px;flex:none;margin:0}
+.cp-v12-source-sidebar .gcal-check-row>span{flex:1;min-width:0}
+.cp-v12-source-sidebar .gcal-check-row input:focus-visible,.cp-v12-source-sidebar .gcal-mini-day:focus-visible{outline:2px solid var(--c-accent);outline-offset:2px}
+.cp-v12-source-sidebar .gcal-people-search{height:33px;gap:6px;padding:0 8px;border-radius:7px;min-width:0}
+.cp-v12-source-sidebar .gcal-people-search input{font-size:11.5px;min-width:0;padding:0}
+.cp-v12-source-sidebar .gcal-people-search:focus-within{border-color:var(--c-accent)}
+.cp-v12-source-sidebar .cp-backlog{margin:0 0 4px;padding:8px 9px;border-radius:10px;font-size:11.5px;min-width:0}
+.cp-v12-source-sidebar .cp-backlog-head{gap:5px;margin-bottom:3px}
+.cp-v12-source-sidebar .cp-backlog-head b{font-size:12.5px}
+.cp-v12-source-sidebar .cp-backlog-head button{width:25px;height:25px;display:grid;place-items:center;border:1px solid var(--c-accent-text);background:var(--c-accent-soft);border-radius:6px;font-size:16px;padding:0;flex:none}
+.cp-v12-source-sidebar .cp-backlog-count{font-size:10.5px}
+.cp-v12-source-sidebar .cp-backlog>small{font-size:10.5px;line-height:1.35;margin-bottom:4px}
+.cp-v12-source-sidebar .cp-backlog-empty{margin:4px 0 0}
+.cp-v12-source-sidebar .cp-backlog-card{margin-top:5px;padding:6px 7px;border-radius:7px;min-width:0}
+.cp-v12-source-sidebar .cp-backlog-line{gap:5px}
+.cp-v12-source-sidebar .cp-backlog-line strong{font-size:11.5px;line-height:1.35}
+.cp-v12-source-sidebar .cp-backlog-meta{gap:5px;margin:4px 0 0 12px}
+.cp-v12-source-sidebar .cp-backlog-meta span{font-size:10px;padding:2px 5px}
+.cp-v12-source-sidebar .cp-backlog-meta small{font-size:10.5px}
+.cp-v12-source-sidebar .cp-backlog-actions{gap:4px;margin-top:5px;flex-wrap:wrap}
+.cp-v12-source-sidebar .cp-backlog-actions button{min-height:25px;font-size:10.5px;padding:3px 6px}
+.cp-v12-source-sidebar .cp-backlog-form{gap:5px;padding-top:5px}
+.cp-v12-source-sidebar .cp-backlog-form :is(input,select,textarea){padding:5px 6px;font-size:11.5px}
+.cp-v12-source-sidebar .cp-v9-backlog-fields{gap:6px;grid-template-columns:minmax(0,1fr) minmax(79px,.7fr)}
+.cp-v12-source-sidebar .cp-v9-backlog-fields label{font-size:10.5px;gap:3px}
+
+
+.cp-v12-source-sidebar .cp-backlog-head{justify-content:flex-start}.cp-v12-source-sidebar .cp-backlog-head button{margin-left:auto}

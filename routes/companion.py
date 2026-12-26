@@ -1140,3 +1140,42 @@ def preview_mock_config(plan_id:str,payload:MockPreviewRequest,current_user:dict
         finally:
             # A preview may validate a pasted batch in a transaction but must not persist it.
             conn.rollback()
+
+
+class AgendaRequest(BaseModel):
+    action: Literal["Completed","Skipped","Rescheduled"]
+    segment_ids: list[str]=Field(min_length=1,max_length=100)
+    versions: dict[str,int]
+    block_date: Optional[date]=None
+    start_minute: Optional[int]=Field(None,ge=0,lt=1440)
+    allow_overlap: bool=False
+
+
+@router.post("/plans/{plan_id}/agenda")
+def apply_agenda(plan_id:str,payload:AgendaRequest,current_user:dict=Depends(get_current_user)):
+    from database.companion import move_agenda_segments
+    uid=current_user["user_id"]
+    moving=payload.action=="Rescheduled"
+    with get_db_connection() as conn:
+        _require_pg(conn)
+        member=_membership(conn,plan_id,uid,edit=moving)
+        sources=[get_segment_with_plan(conn,sid) for sid in sorted(set(payload.segment_ids))]
+        if any(not s or s["plan_id"]!=plan_id for s in sources):
+            raise HTTPException(status_code=404,detail="Activity not found.")
+        try:
+            if moving:
+                if payload.block_date is None or payload.start_minute is None or plan_time(
+                    {"block_date":payload.block_date.isoformat(),"timezone":member["timezone"]},
+                    payload.start_minute)<=datetime.now(timezone.utc):
+                    raise HTTPException(status_code=400,detail="Choose a future start time.")
+                result=move_agenda_segments(conn,plan_id,uid,sources,payload.versions,
+                    payload.block_date.isoformat(),payload.start_minute,payload.allow_overlap)
+            else:
+                for source in sources:
+                    update_segment_progress(conn,source,uid,{"state":payload.action.lower()})
+                result={"updated":len(sources)}
+            conn.commit()
+            return result
+        except CompanionConflict as exc:
+            conn.rollback()
+            raise HTTPException(status_code=409,detail=str(exc)) from exc

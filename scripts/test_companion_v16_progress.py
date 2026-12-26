@@ -84,6 +84,26 @@ def run(raw, require_disposable_name=True):
     cp.set_segment_lock(conn,sid,101,False);raw.commit()
     assert cp.update_segment_progress(conn,seg,101,{"state":"skipped"},now=expired)["state_code"]=="skipped"
     raw.commit()
+    from datetime import timedelta
+    pid=plan["plan_id"]
+    day=(datetime.now(timezone.utc).date()+timedelta(days=5)).isoformat()
+    version=cp.get_block_by_id(conn,block)["version"]
+    move=api.AgendaRequest(action="Rescheduled",segment_ids=[sid],versions={block:version},block_date=day,start_minute=480)
+    with patch.object(api,"get_db_connection",side_effect=lambda:nullcontext(conn)):
+        try:
+            api.apply_agenda(pid,move,{"user_id":102})
+            raise AssertionError("Viewer moved a shared activity")
+        except HTTPException as exc:assert exc.status_code==403
+        api.apply_agenda(pid,api.AgendaRequest(action="Completed",segment_ids=[sid],versions={}),{"user_id":102})
+        assert reload_for(102)["state_code"]=="completed" and reload_for(101)["state_code"]=="skipped"
+        change=api.apply_agenda(pid,move,{"user_id":101})
+        moved=cp.get_plan_blocks(conn,pid,day,day,102)[0]["segments"][0]
+        assert moved["segment_id"]==sid and moved["track"]["personal_notes"]=="viewer only"
+        undo=cp.reverse_schedule_change(conn,pid,101,change["change_id"],"undo");raw.commit()
+        assert cp.get_segment_with_plan(conn,sid)["block_id"]==block
+        cp.reverse_schedule_change(conn,pid,101,undo["change_id"],"redo");raw.commit()
+        assert cp.get_segment_with_plan(conn,sid)["block_date"]==day
+    print("PASS: agenda progress, permission checks, split, stable identity, undo and redo")
     print("PASS: private per-user progress, expired partial vs explicit skip, independent pin/preferences, summary, locks, role visibility, activity type.")
 
 if __name__=="__main__":
