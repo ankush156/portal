@@ -111,6 +111,7 @@ export function CompanionCalendarPage() {
 
   const [eventModalOpen, setEventModalOpen] = useState(false);
   const [editingBlockId, setEditingBlockId] = useState(null);
+  const [editingVersion, setEditingVersion] = useState(null);
   const [evTitle, setEvTitle] = useState('');
   const [evDate, setEvDate] = useState('');
   const [evColor, setEvColor] = useState('green');
@@ -440,6 +441,7 @@ export function CompanionCalendarPage() {
         : safeStart + 15;
 
     setEditingBlockId(null);
+    setEditingVersion(null);
     setEvTitle('');
     setEvDate(dateIso);
     setEvColor('green');
@@ -467,8 +469,9 @@ export function CompanionCalendarPage() {
     const loadedSegs =
       segs.length > 0
         ? segs.map((s) => ({
+            segment_id: s.segment_id || null,
             mode: s.mode || 'study',
-            title: s.mode === 'study' ? s.title || '' : '',
+            title: s.title || '',
             mock_test_id: s.mock_test_id || defaultMock,
             start_minute: s.start_minute,
             end_minute: s.end_minute,
@@ -488,6 +491,7 @@ export function CompanionCalendarPage() {
           ];
 
     setEditingBlockId(block.block_id);
+    setEditingVersion(block.version ?? null);
     setEvTitle(block.title);
     setEvDate(block.block_date);
     setEvColor(block.color || 'green');
@@ -596,10 +600,11 @@ export function CompanionCalendarPage() {
   function buildSegmentsPayload(parentTitle) {
     const getMockName = (id) => mockTests.find((m) => m.mock_test_id === id)?.mock_name || 'Mock Test';
     return modalSegs.map((s, idx) => ({
+      segment_id: s.segment_id || null,
       mode: s.mode,
       title:
         s.mode === 'mock'
-          ? getMockName(s.mock_test_id)
+          ? s.title?.trim() || getMockName(s.mock_test_id)
           : (s.title || '').trim() || (modalSegs.length > 1 ? `${parentTitle} (Part ${idx + 1})` : parentTitle),
       start_minute: s.start_minute,
       end_minute: s.end_minute,
@@ -631,6 +636,7 @@ export function CompanionCalendarPage() {
         color: evColor,
         segments,
         allow_overlap: allowOverlap,
+        expected_version: editingBlockId ? editingVersion : null,
       });
 
       const url = editingBlockId

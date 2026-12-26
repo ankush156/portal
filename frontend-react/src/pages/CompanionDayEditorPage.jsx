@@ -66,6 +66,7 @@ export function CompanionDayEditorPage() {
   });
 
   const [editingId, setEditingId] = useState(initialBlockId);
+  const [editingVersion, setEditingVersion] = useState(null);
   const [detailOnly, setDetailOnly] = useState(false);
   const [focusedSegIdx, setFocusedSegIdx] = useState(0);
 
@@ -184,11 +185,13 @@ export function CompanionDayEditorPage() {
     if (!blk) return;
     const defaultMock = mockTests[0]?.mock_test_id || '';
     setEditingId(blk.block_id);
+    setEditingVersion(blk.version ?? null);
     setBlockTitle(blk.title || '');
     setBlockColor(blk.color || 'green');
     setStartMin(blk.start_minute);
     setEndMin(blk.end_minute);
     const segs = (blk.segments || []).map((s) => ({
+      segment_id: s.segment_id || null,
       mode: s.mode || 'study',
       title: s.title || '',
       mock_test_id: s.mock_test_id || defaultMock,
@@ -221,6 +224,7 @@ export function CompanionDayEditorPage() {
   function startNewBlock() {
     const defaultMock = mockTests[0]?.mock_test_id || '';
     setEditingId(null);
+    setEditingVersion(null);
     setDetailOnly(false);
     setFocusedSegIdx(0);
     setBlockTitle('Focused Study Block');
@@ -269,6 +273,7 @@ export function CompanionDayEditorPage() {
     const d = parseIsoDate(nextIso);
     setMiniMonthDate(new Date(d.getFullYear(), d.getMonth(), 1));
     setEditingId(null);
+    setEditingVersion(null);
     setSegments([]);
     setDetailOnly(false);
     setSearchParams({ date: nextIso });
@@ -382,6 +387,7 @@ export function CompanionDayEditorPage() {
       const cleanTitle = blockTitle.trim() || segments[0]?.title?.trim() || 'Study Block';
       const getMockName = (id) => mockTests.find((m) => m.mock_test_id === id)?.mock_name || 'Mock Test';
       const payloadSegs = segments.map((s, idx) => ({
+        segment_id: s.segment_id || null,
         mode: s.mode,
         title:
           s.mode === 'mock'
@@ -406,10 +412,17 @@ export function CompanionDayEditorPage() {
           color: blockColor,
           segments: payloadSegs,
           allow_overlap: true,
+          expected_version: editingId ? editingVersion : null,
         }),
       });
       await queryClient.invalidateQueries({ queryKey: ['companion-blocks', planId] });
       if (res?.block_id) setEditingId(res.block_id);
+      if (res?.version) setEditingVersion(res.version);
+      if (Array.isArray(res?.segment_ids)) {
+        setSegments((current) => current.map((segment, index) => ({
+          ...segment, segment_id: res.segment_ids[index] || segment.segment_id || null,
+        })));
+      }
       setSaveMsg('Saved to calendar plan!');
     } catch (err) {
       setSaveErr(err.message || 'Could not save block.');
@@ -425,6 +438,7 @@ export function CompanionDayEditorPage() {
       await apiFetch(`/api/companion/blocks/${editingId}`, { method: 'DELETE' });
       await queryClient.invalidateQueries({ queryKey: ['companion-blocks', planId] });
       setEditingId(null);
+    setEditingVersion(null);
       setSegments([]);
       setSaveMsg('Block deleted.');
     } catch (err) {

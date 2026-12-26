@@ -11,6 +11,8 @@ from pydantic import BaseModel, Field
 
 from auth import get_current_user
 from database.companion import (
+    CompanionConflict,
+    get_block_segment_ids,
     create_plan_task,
     create_study_block,
     create_study_plan,
@@ -78,6 +80,7 @@ class UpdatePlanRequest(BaseModel):
 
 
 class SegmentInput(BaseModel):
+    segment_id: Optional[str] = Field(None, max_length=36)
     mode: Literal["study", "mock"]
     title: str = Field(..., min_length=1, max_length=255)
     start_minute: int = Field(..., ge=0, lt=1440)
@@ -95,6 +98,7 @@ class SaveBlockRequest(BaseModel):
     color: Literal["green", "blue", "purple", "amber"] = "green"
     segments: list[SegmentInput] = Field(..., min_length=1, max_length=20)
     allow_overlap: bool = False
+    expected_version: Optional[int] = Field(None, ge=1)
 
 
 class InviteMemberRequest(BaseModel):
@@ -156,6 +160,7 @@ def _validate_block_payload(conn, payload: SaveBlockRequest) -> list[dict]:
                 q_cfg = None
             validated.append(
                 {
+                    **({"segment_id": seg.segment_id} if "segment_id" in seg.model_fields_set else {}),
                     "mode": seg.mode,
                     "title": seg_title,
                     "start_minute": seg.start_minute,
@@ -316,7 +321,8 @@ def add_block(plan_id: str, payload: SaveBlockRequest, current_user: dict = Depe
             segments=segments,
         )
         conn.commit()
-    return {"block_id": block_id}
+        segment_ids = get_block_segment_ids(conn, block_id)
+    return {"block_id": block_id, "segment_ids": segment_ids, "version": 1}
 
 
 @router.put("/blocks/{block_id}")
@@ -347,18 +353,23 @@ def edit_block(block_id: str, payload: SaveBlockRequest, current_user: dict = De
                     ),
                 )
 
-        update_study_block(
-            conn,
-            block_id=block_id,
-            title=payload.title.strip()[:255],
-            block_date=date_str,
-            start_minute=payload.start_minute,
-            end_minute=payload.end_minute,
-            color=payload.color,
-            segments=segments,
-        )
-        conn.commit()
-    return {"success": True}
+        try:
+            updated = update_study_block(
+                conn,
+                block_id=block_id,
+                title=payload.title.strip()[:255],
+                block_date=date_str,
+                start_minute=payload.start_minute,
+                end_minute=payload.end_minute,
+                color=payload.color,
+                segments=segments,
+                expected_version=payload.expected_version,
+            )
+            conn.commit()
+        except CompanionConflict as exc:
+            conn.rollback()
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
+    return {"success": True, "block_id": block_id, **updated}
 
 
 @router.delete("/blocks/{block_id}")
@@ -371,8 +382,12 @@ def remove_block(block_id: str, current_user: dict = Depends(get_current_user)):
         membership = get_plan_membership(conn, existing["plan_id"], uid)
         if not membership or membership["role"] not in ("owner", "editor"):
             raise HTTPException(status_code=403, detail="You do not have permission to delete this block.")
-        delete_study_block(conn, block_id)
-        conn.commit()
+        try:
+            delete_study_block(conn, block_id)
+            conn.commit()
+        except CompanionConflict as exc:
+            conn.rollback()
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
     return {"success": True}
 
 

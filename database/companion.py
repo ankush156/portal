@@ -11,6 +11,10 @@ from typing import Optional
 from database.database import bulk_execute_values, is_postgres
 
 
+class CompanionConflict(ValueError):
+    """A concurrent edit, stale activity identifier or protected block."""
+
+
 def _new_invite_code() -> str:
     return secrets.token_urlsafe(8)
 
@@ -79,7 +83,7 @@ def get_user_plans(conn, user_id: int) -> list[dict]:
             f"""
             SELECT plan_id, COUNT(*) AS cnt
             FROM study_blocks
-            WHERE plan_id IN ({placeholders})
+            WHERE plan_id IN ({placeholders}) {"AND archived_at IS NULL" if is_postgres(conn) else ""}
             GROUP BY plan_id
             """,
             tuple(plan_ids),
@@ -347,7 +351,7 @@ def get_plan_blocks(conn, plan_id: str, start_date: str, end_date: str) -> list[
     cursor = conn.cursor(dictionary=True)
     try:
         cursor.execute(
-            """
+            f"""
             SELECT
                 sb.block_id,
                 sb.plan_id,
@@ -358,11 +362,13 @@ def get_plan_blocks(conn, plan_id: str, start_date: str, end_date: str) -> list[
                 sb.end_minute,
                 sb.color,
                 sb.updated_at,
+                {"sb.version, sb.locked, sb.series_id, sb.series_occurrence_date," if is_postgres(conn) else "1 AS version, FALSE AS locked,"}
                 u.username AS creator_username,
                 u.name AS creator_name
             FROM study_blocks sb
             JOIN users u ON u.user_id = sb.created_by
             WHERE sb.plan_id = %s
+              {"AND sb.archived_at IS NULL" if is_postgres(conn) else ""}
               AND sb.block_date >= %s
               AND sb.block_date <= %s
             ORDER BY sb.block_date ASC, sb.start_minute ASC
@@ -388,10 +394,12 @@ def get_plan_blocks(conn, plan_id: str, start_date: str, end_date: str) -> list[
                 sbs.mock_test_id,
                 sbs.notes,
                 sbs.question_config,
+                {"sbs.locked, sbs.subject_id, sbs.activity_type, sbs.linked_mock_segment_id, sbs.auto_link," if is_postgres(conn) else "FALSE AS locked,"}
                 mt.mock_name
             FROM study_block_segments sbs
             LEFT JOIN mock_tests mt ON mt.mock_test_id = sbs.mock_test_id
             WHERE sbs.block_id IN ({placeholders})
+              {"AND sbs.archived_at IS NULL" if is_postgres(conn) else ""}
             ORDER BY sbs.position ASC
             """,
             tuple(block_ids),
@@ -419,6 +427,11 @@ def get_plan_blocks(conn, plan_id: str, start_date: str, end_date: str) -> list[
                     "mock_name": s.get("mock_name"),
                     "notes": s.get("notes") or "",
                     "question_config": parsed_cfg,
+                    "locked": bool(s.get("locked")),
+                    "subject_id": s.get("subject_id"),
+                    "activity_type": s.get("activity_type"),
+                    "linked_mock_segment_id": s.get("linked_mock_segment_id"),
+                    "auto_link": s.get("auto_link", True),
                 }
             )
 
@@ -428,6 +441,8 @@ def get_plan_blocks(conn, plan_id: str, start_date: str, end_date: str) -> list[
             b["end_minute"] = int(b["end_minute"])
             if b.get("updated_at"):
                 b["updated_at"] = b["updated_at"].isoformat()
+            if b.get("series_occurrence_date"):
+                b["series_occurrence_date"] = str(b["series_occurrence_date"])
             b["segments"] = segs_by_block.get(b["block_id"], [])
         return blocks
     finally:
@@ -448,7 +463,7 @@ def get_other_plans_busy_blocks(
     cursor = conn.cursor(dictionary=True)
     try:
         cursor.execute(
-            """
+            f"""
             SELECT
                 sb.block_id,
                 sb.plan_id,
@@ -462,6 +477,7 @@ def get_other_plans_busy_blocks(
             JOIN study_plan_members spm ON spm.plan_id = sp.plan_id
             WHERE spm.user_id = %s
               AND sb.plan_id != %s
+              {"AND sb.archived_at IS NULL" if is_postgres(conn) else ""}
               AND sb.block_date >= %s
               AND sb.block_date <= %s
             ORDER BY sb.block_date ASC, sb.start_minute ASC
@@ -490,7 +506,7 @@ def find_cross_plan_conflicts(
     cursor = conn.cursor(dictionary=True)
     try:
         cursor.execute(
-            """
+            f"""
             SELECT
                 sb.block_id,
                 sb.plan_id,
@@ -503,6 +519,7 @@ def find_cross_plan_conflicts(
             JOIN study_plan_members spm ON spm.plan_id = sp.plan_id
             WHERE spm.user_id = %s
               AND sb.plan_id != %s
+              {"AND sb.archived_at IS NULL" if is_postgres(conn) else ""}
               AND sb.block_date = %s
               AND sb.start_minute < %s
               AND sb.end_minute > %s
@@ -545,6 +562,44 @@ def create_study_block(
         cursor.close()
 
 
+def _segment_identity_plan(existing: list[dict], incoming: list[dict]) -> list[Optional[str]]:
+    """Existing IDs are immutable and scoped to this block. Explicit null is new.
+
+    Older clients that omit IDs may reuse an absolutely matching row only.
+    Ambiguous legacy edits are rejected rather than destroying or reassigning history.
+    """
+    by_id = {str(row["segment_id"]).strip(): row for row in existing}
+    used = set()
+    out = []
+    for seg in incoming:
+        if "segment_id" in seg:
+            sid = str(seg["segment_id"]).strip() if seg["segment_id"] else None
+        else:
+            matches = [
+                key for key, row in by_id.items()
+                if key not in used and all(row[field] == seg[field] for field in ("mode", "title", "start_minute", "end_minute"))
+            ]
+            if len(matches) != 1:
+                raise CompanionConflict("Refresh the block editor before saving this activity.")
+            sid = matches[0]
+        if sid and (sid not in by_id or sid in used):
+            raise CompanionConflict("Stale, duplicate, or unrelated activity ID. Reload the block.")
+        if sid:
+            used.add(sid)
+        out.append(sid)
+    return out
+
+
+def _config_text(value):
+    return json.dumps(value, sort_keys=True, ensure_ascii=False) if isinstance(value, (dict, list)) else (value if isinstance(value, str) else None)
+
+
+def _segment_fields(seg):
+    return (seg["mode"], seg["title"], seg["start_minute"], seg["end_minute"],
+            seg.get("mock_test_id") or None, seg.get("notes") or None,
+            _config_text(seg.get("question_config")))
+
+
 def update_study_block(
     conn,
     block_id: str,
@@ -554,70 +609,118 @@ def update_study_block(
     end_minute: int,
     color: str,
     segments: list[dict],
-) -> None:
-    cursor = conn.cursor()
+    expected_version: Optional[int] = None,
+) -> dict:
+    """Persist the same child IDs in one locked transaction; archive deliberate removals."""
+    pg = is_postgres(conn)
+    cursor = conn.cursor(dictionary=True)
     try:
         cursor.execute(
-            """
-            UPDATE study_blocks
-            SET title = %s,
-                block_date = %s,
-                start_minute = %s,
-                end_minute = %s,
-                color = %s,
-                updated_at = CURRENT_TIMESTAMP
-            WHERE block_id = %s
-            """,
+            f"SELECT block_id, title, block_date, start_minute, end_minute, color, "
+            f"{'version, locked' if pg else '1 AS version, FALSE AS locked'} "
+            f"FROM study_blocks WHERE block_id = %s {'AND archived_at IS NULL' if pg else ''} FOR UPDATE",
+            (block_id,),
+        )
+        parent = cursor.fetchone()
+        if not parent or parent["locked"]:
+            raise CompanionConflict("This block no longer exists or is locked.")
+        if expected_version is not None and int(parent["version"]) != expected_version:
+            raise CompanionConflict("This block changed since you opened it. Reload before saving.")
+        cursor.execute(
+            f"SELECT segment_id, position, mode, title, start_minute, end_minute, mock_test_id, notes, question_config, "
+            f"{'locked' if pg else 'FALSE AS locked'} FROM study_block_segments "
+            f"WHERE block_id = %s {'AND archived_at IS NULL' if pg else ''} ORDER BY position FOR UPDATE",
+            (block_id,),
+        )
+        existing = cursor.fetchall()
+        ids = _segment_identity_plan(existing, segments)
+        by_id = {str(row["segment_id"]).strip(): row for row in existing}
+        removed = set(by_id) - {sid for sid in ids if sid}
+        parent_time_changed = str(parent["block_date"]) != str(block_date) or int(parent["start_minute"]) != start_minute or int(parent["end_minute"]) != end_minute
+        for sid, row in by_id.items():
+            if row.get("locked"):
+                if sid in removed or parent_time_changed:
+                    raise CompanionConflict("Unlock the protected activity before altering this block.")
+                seg = segments[ids.index(sid)]
+                old = list(_segment_fields(row))
+                # Existing persisted JSON may differ only by object key ordering.
+                if old[-1]:
+                    try:
+                        old[-1] = _config_text(json.loads(old[-1]))
+                    except (ValueError, TypeError):
+                        pass
+                if tuple(old) != _segment_fields(seg) or int(row["position"]) != ids.index(sid) + 1:
+                    raise CompanionConflict("Unlock the protected activity before editing it.")
+        # Keep historical rows and identifiers. Move existing positions to a temporary,
+        # collision-free range before reordered/new children take positions 1..N.
+        cursor.execute("SELECT COALESCE(MAX(position), 0) AS max_pos FROM study_block_segments WHERE block_id = %s", (block_id,))
+        offset = int(cursor.fetchone()["max_pos"]) + len(segments) + 1
+        cursor.execute(
+            f"UPDATE study_block_segments SET position = position + %s WHERE block_id = %s {'AND archived_at IS NULL' if pg else ''}",
+            (offset, block_id),
+        )
+        for sid in removed:
+            if pg:
+                cursor.execute("UPDATE study_block_segments SET archived_at = CURRENT_TIMESTAMP WHERE segment_id = %s AND block_id = %s", (sid, block_id))
+            else:
+                cursor.execute("DELETE FROM study_block_segments WHERE segment_id = %s AND block_id = %s", (sid, block_id))
+        result_ids = []
+        for position, (sid, seg) in enumerate(zip(ids, segments), start=1):
+            fields = _segment_fields(seg)
+            if sid:
+                cursor.execute("""UPDATE study_block_segments SET position=%s, mode=%s, title=%s,
+                  start_minute=%s, end_minute=%s, mock_test_id=%s, notes=%s, question_config=%s
+                  WHERE segment_id=%s AND block_id=%s""", (position, *fields, sid, block_id))
+            else:
+                sid = str(uuid.uuid4())
+                cursor.execute("""INSERT INTO study_block_segments
+                  (segment_id,block_id,position,mode,title,start_minute,end_minute,mock_test_id,notes,question_config)
+                  VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""", (sid, block_id, position, *fields))
+            result_ids.append(sid)
+        cursor.execute(
+            f"""UPDATE study_blocks SET title=%s, block_date=%s,start_minute=%s,end_minute=%s,color=%s,
+                 updated_at=CURRENT_TIMESTAMP {' , version=version+1' if pg else ''}
+                 WHERE block_id=%s""",
             (title, block_date, start_minute, end_minute, color, block_id),
         )
-        cursor.execute("DELETE FROM study_block_segments WHERE block_id = %s", (block_id,))
-        _insert_segments(conn, cursor, block_id, segments)
+        return {"segment_ids": result_ids, "version": int(parent["version"])+(1 if pg else 0)}
     finally:
         cursor.close()
 
 
 def _insert_segments(conn, cursor, block_id: str, segments: list[dict]) -> None:
-    rows = []
-    for idx, seg in enumerate(segments, start=1):
-        cfg = seg.get("question_config")
-        cfg_json = json.dumps(cfg) if isinstance(cfg, (dict, list)) else (cfg if isinstance(cfg, str) else None)
-        rows.append(
-            (
-                str(uuid.uuid4()),
-                block_id,
-                idx,
-                seg["mode"],
-                seg["title"],
-                seg["start_minute"],
-                seg["end_minute"],
-                seg.get("mock_test_id"),
-                seg.get("notes") or None,
-                cfg_json,
-            )
-        )
+    rows = [
+        (str(uuid.uuid4()), block_id, idx, *_segment_fields(seg))
+        for idx, seg in enumerate(segments, start=1)
+    ]
     bulk_execute_values(
-        conn,
-        cursor,
-        pg_sql="""
-            INSERT INTO study_block_segments
-                (segment_id, block_id, position, mode, title, start_minute, end_minute, mock_test_id, notes, question_config)
-            VALUES %s
-        """,
-        mysql_sql="""
-            INSERT INTO study_block_segments
-                (segment_id, block_id, position, mode, title, start_minute, end_minute, mock_test_id, notes, question_config)
-            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
-        """,
+        conn, cursor,
+        pg_sql="""INSERT INTO study_block_segments
+          (segment_id,block_id,position,mode,title,start_minute,end_minute,mock_test_id,notes,question_config) VALUES %s""",
+        mysql_sql="""INSERT INTO study_block_segments
+          (segment_id,block_id,position,mode,title,start_minute,end_minute,mock_test_id,notes,question_config)
+          VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
         rows=rows,
     )
+
+
+def get_block_segment_ids(conn, block_id: str) -> list[str]:
+    cursor = conn.cursor()
+    try:
+        cursor.execute(f"SELECT segment_id FROM study_block_segments WHERE block_id=%s {'AND archived_at IS NULL' if is_postgres(conn) else ''} ORDER BY position", (block_id,))
+        return [str(r[0]).strip() for r in cursor.fetchall()]
+    finally:
+        cursor.close()
 
 
 def get_block_by_id(conn, block_id: str) -> Optional[dict]:
     cursor = conn.cursor(dictionary=True)
     try:
+        pg = is_postgres(conn)
         cursor.execute(
-            "SELECT block_id, plan_id, created_by, title, block_date, start_minute, end_minute, color FROM study_blocks WHERE block_id = %s",
-            (block_id,),
+            f"SELECT block_id, plan_id, created_by, title, block_date, start_minute, end_minute, color, "
+            f"{'version, locked' if pg else '1 AS version, FALSE AS locked'} FROM study_blocks WHERE block_id = %s "
+            f"{'AND archived_at IS NULL' if pg else ''}", (block_id,),
         )
         row = cursor.fetchone()
         if row:
@@ -630,9 +733,18 @@ def get_block_by_id(conn, block_id: str) -> Optional[dict]:
 
 
 def delete_study_block(conn, block_id: str) -> None:
-    cursor = conn.cursor()
+    cursor = conn.cursor(dictionary=True)
     try:
-        cursor.execute("DELETE FROM study_blocks WHERE block_id = %s", (block_id,))
+        pg = is_postgres(conn)
+        if pg:
+            cursor.execute("SELECT locked FROM study_blocks WHERE block_id=%s AND archived_at IS NULL FOR UPDATE", (block_id,))
+            block = cursor.fetchone()
+            cursor.execute("SELECT 1 FROM study_block_segments WHERE block_id=%s AND archived_at IS NULL AND locked=TRUE LIMIT 1", (block_id,))
+            if not block or block["locked"] or cursor.fetchone():
+                raise CompanionConflict("Unlock the block and its activities before deleting.")
+            cursor.execute("UPDATE study_blocks SET archived_at=CURRENT_TIMESTAMP, version=version+1 WHERE block_id=%s", (block_id,))
+        else:
+            cursor.execute("DELETE FROM study_blocks WHERE block_id=%s", (block_id,))
     finally:
         cursor.close()
 
@@ -641,7 +753,7 @@ def get_segment_with_plan(conn, segment_id: str) -> Optional[dict]:
     cursor = conn.cursor(dictionary=True)
     try:
         cursor.execute(
-            """
+            f"""
             SELECT
                 sbs.segment_id,
                 sbs.block_id,
@@ -654,11 +766,15 @@ def get_segment_with_plan(conn, segment_id: str) -> Optional[dict]:
                 sbs.question_config,
                 sb.plan_id,
                 sb.block_date,
+                sb.start_minute AS block_start_minute,
+                sb.end_minute AS block_end_minute,
+                {"sb.locked AS block_locked, sbs.locked AS segment_locked," if is_postgres(conn) else "FALSE AS block_locked, FALSE AS segment_locked,"}
                 sp.timezone
             FROM study_block_segments sbs
             JOIN study_blocks sb ON sb.block_id = sbs.block_id
             JOIN study_plans sp ON sp.plan_id = sb.plan_id
             WHERE sbs.segment_id = %s
+              {"AND sbs.archived_at IS NULL AND sb.archived_at IS NULL" if is_postgres(conn) else ""}
             """,
             (segment_id,),
         )
