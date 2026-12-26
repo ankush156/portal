@@ -22,6 +22,19 @@ from database.companion import (
     calendar_summary,
     effective_progress,
     plan_time,
+    get_backlog,
+    create_backlog,
+    schedule_backlog,
+    dismiss_backlog,
+    find_all_plan_conflicts,
+    expand_recurrence,
+    create_block_series,
+    edit_series_scope,
+    series_scope_blocks,
+    snapshot_blocks,
+    record_schedule_change,
+    get_schedule_history,
+    reverse_schedule_change,
     create_plan_task,
     create_study_block,
     create_study_plan,
@@ -112,6 +125,8 @@ class SaveBlockRequest(BaseModel):
     segments: list[SegmentInput] = Field(..., min_length=1, max_length=20)
     allow_overlap: bool = False
     expected_version: Optional[int] = Field(None, ge=1)
+    recurrence: Optional[dict[str, Any]] = None
+    series_scope: Literal["one","next","all"] = "one"
 
 
 class InviteMemberRequest(BaseModel):
@@ -309,10 +324,21 @@ def add_block(plan_id: str, payload: SaveBlockRequest, current_user: dict = Depe
         segments = _validate_block_payload(conn, payload, uid)
         date_str = payload.block_date.isoformat()
 
+        if payload.recurrence and payload.recurrence.get("mode","none")!="none":
+            _require_pg(conn)
+            try:
+                series=create_block_series(conn,plan_id,uid,payload.title.strip(),date_str,payload.start_minute,
+                    payload.end_minute,payload.color,segments,payload.recurrence,payload.allow_overlap)
+                first_id=series["block_ids"][0]
+                change_id=record_schedule_change(conn,plan_id,uid,"series",{"blocks":[]},snapshot_blocks(conn,series["block_ids"]))
+                conn.commit()
+                return {**series,"block_id":first_id,"segment_ids":get_block_segment_ids(conn,first_id),"version":1,"change_id":change_id}
+            except (CompanionConflict,ValueError,OverflowError,KeyError) as exc:
+                conn.rollback()
+                raise HTTPException(status_code=409 if isinstance(exc,CompanionConflict) else 400,detail=str(exc)) from exc
         if not payload.allow_overlap:
-            conflicts = find_cross_plan_conflicts(
-                conn, uid, plan_id, date_str, payload.start_minute, payload.end_minute
-            )
+            conflicts = (find_all_plan_conflicts(conn,uid,None,date_str,payload.start_minute,payload.end_minute)
+                if is_postgres(conn) else find_cross_plan_conflicts(conn,uid,plan_id,date_str,payload.start_minute,payload.end_minute))
             if conflicts:
                 c = conflicts[0]
                 raise HTTPException(
@@ -334,9 +360,10 @@ def add_block(plan_id: str, payload: SaveBlockRequest, current_user: dict = Depe
             color=payload.color,
             segments=segments,
         )
+        change_id=record_schedule_change(conn,plan_id,uid,"create",{"blocks":[]},snapshot_blocks(conn,[block_id])) if is_postgres(conn) else None
         conn.commit()
         segment_ids = get_block_segment_ids(conn, block_id)
-    return {"block_id": block_id, "segment_ids": segment_ids, "version": 1}
+    return {"block_id": block_id, "segment_ids": segment_ids, "version": 1, "change_id":change_id}
 
 
 @router.put("/blocks/{block_id}")
@@ -353,10 +380,22 @@ def edit_block(block_id: str, payload: SaveBlockRequest, current_user: dict = De
         segments = _validate_block_payload(conn, payload, uid)
         date_str = payload.block_date.isoformat()
 
+        if payload.series_scope!="one":
+            _require_pg(conn)
+            try:
+                targets=series_scope_blocks(conn,block_id,payload.series_scope)
+                ids=[t["block_id"] for t in targets]
+                before=snapshot_blocks(conn,ids)
+                result=edit_series_scope(conn,block_id,payload.series_scope,uid,payload.title.strip(),date_str,
+                    payload.start_minute,payload.end_minute,payload.color,segments,payload.expected_version,payload.allow_overlap)
+                change_id=record_schedule_change(conn,existing["plan_id"],uid,"series",before,snapshot_blocks(conn,ids))
+                conn.commit()
+                return {"success":True,"block_id":block_id,"change_id":change_id,**result}
+            except CompanionConflict as exc:
+                conn.rollback();raise HTTPException(status_code=409,detail=str(exc)) from exc
         if not payload.allow_overlap:
-            conflicts = find_cross_plan_conflicts(
-                conn, uid, existing["plan_id"], date_str, payload.start_minute, payload.end_minute
-            )
+            conflicts = (find_all_plan_conflicts(conn,uid,block_id,date_str,payload.start_minute,payload.end_minute)
+                if is_postgres(conn) else find_cross_plan_conflicts(conn,uid,existing["plan_id"],date_str,payload.start_minute,payload.end_minute))
             if conflicts:
                 c = conflicts[0]
                 raise HTTPException(
@@ -368,6 +407,9 @@ def edit_block(block_id: str, payload: SaveBlockRequest, current_user: dict = De
                 )
 
         try:
+            if is_postgres(conn):
+                targets=series_scope_blocks(conn,block_id,"one")  # take row lock before capturing before-image
+                before=snapshot_blocks(conn,[block_id])
             updated = update_study_block(
                 conn,
                 block_id=block_id,
@@ -379,15 +421,16 @@ def edit_block(block_id: str, payload: SaveBlockRequest, current_user: dict = De
                 segments=segments,
                 expected_version=payload.expected_version,
             )
+            change_id=record_schedule_change(conn,existing["plan_id"],uid,"update",before,snapshot_blocks(conn,[block_id])) if is_postgres(conn) else None
             conn.commit()
         except CompanionConflict as exc:
             conn.rollback()
             raise HTTPException(status_code=409, detail=str(exc)) from exc
-    return {"success": True, "block_id": block_id, **updated}
+    return {"success": True, "block_id": block_id, "change_id":change_id, **updated}
 
 
 @router.delete("/blocks/{block_id}")
-def remove_block(block_id: str, current_user: dict = Depends(get_current_user)):
+def remove_block(block_id: str, scope: Literal["one","next","all"]=Query("one"),current_user: dict = Depends(get_current_user)):
     uid = current_user["user_id"]
     with get_db_connection() as conn:
         existing = get_block_by_id(conn, block_id)
@@ -397,12 +440,17 @@ def remove_block(block_id: str, current_user: dict = Depends(get_current_user)):
         if not membership or membership["role"] not in ("owner", "admin", "editor"):
             raise HTTPException(status_code=403, detail="You do not have permission to delete this block.")
         try:
-            delete_study_block(conn, block_id)
+            ids=[block_id]
+            if is_postgres(conn):
+                ids=[b["block_id"] for b in series_scope_blocks(conn,block_id,scope)]
+                before=snapshot_blocks(conn,ids)
+            for bid in ids:delete_study_block(conn,bid)
+            change_id=record_schedule_change(conn,existing["plan_id"],uid,"delete",before,snapshot_blocks(conn,ids)) if is_postgres(conn) else None
             conn.commit()
         except CompanionConflict as exc:
             conn.rollback()
             raise HTTPException(status_code=409, detail=str(exc)) from exc
-    return {"success": True}
+    return {"success": True,"change_id":change_id}
 
 
 @router.get("/plans/{plan_id}/members")
@@ -778,8 +826,11 @@ def lock_block(block_id: str,payload: LockRequest,current_user: dict=Depends(get
         block=get_block_by_id(conn,block_id)
         if not block:raise HTTPException(status_code=404,detail="Study block not found.")
         _membership(conn,block["plan_id"],uid,edit=True)
+        series_scope_blocks(conn,block_id,"one")
+        before=snapshot_blocks(conn,[block_id])
         result=set_block_lock(conn,block_id,uid,payload.locked)
         if not result:raise HTTPException(status_code=404,detail="Study block not found.")
+        result["change_id"]=record_schedule_change(conn,block["plan_id"],uid,"lock" if payload.locked else "unlock",before,snapshot_blocks(conn,[block_id]))
         conn.commit()
     return result
 
@@ -793,7 +844,10 @@ def lock_segment(segment_id: str,payload: LockRequest,current_user: dict=Depends
         if not segment:raise HTTPException(status_code=404,detail="Activity not found.")
         _membership(conn,segment["plan_id"],uid,edit=True)
         try:
+            series_scope_blocks(conn,segment["block_id"],"one")
+            before=snapshot_blocks(conn,[segment["block_id"]])
             result=set_segment_lock(conn,segment_id,uid,payload.locked)
+            result["change_id"]=record_schedule_change(conn,segment["plan_id"],uid,"lock" if payload.locked else "unlock",before,snapshot_blocks(conn,[segment["block_id"]]))
             conn.commit()
         except CompanionConflict as exc:
             conn.rollback()
@@ -855,3 +909,92 @@ def companion_analytics(start_date: date=Query(...),end_date: date=Query(...),pl
         selected=[p for p in plans if (p["plan_id"]==plan_id if plan_id else p.get("show_in_global",True))]
         blocks=[b for p in selected for b in get_plan_blocks(conn,p["plan_id"],start_date.isoformat(),end_date.isoformat(),uid)]
         return {"summary":calendar_summary(blocks),"plan_ids":[p["plan_id"] for p in selected],"start_date":start_date.isoformat(),"end_date":end_date.isoformat()}
+
+class BacklogRequest(BaseModel):
+    title: Optional[str]=Field(None,min_length=1,max_length=255)
+    mode: Optional[Literal["study","mock","break","analysis","custom"]]=None
+    duration_minutes: Optional[int]=Field(None,ge=1,le=1440)
+    source_segment_id: Optional[str]=Field(None,max_length=36)
+
+
+class ScheduleBacklogRequest(BaseModel):
+    block_date: date
+    start_minute: int=Field(...,ge=0,lt=1440)
+    allow_overlap: bool=False
+
+
+@router.get("/plans/{plan_id}/backlog")
+def list_backlog(plan_id: str,current_user: dict=Depends(get_current_user)):
+    uid=current_user["user_id"]
+    with get_db_connection() as conn:
+        _require_pg(conn);_membership(conn,plan_id,uid)
+        return {"items":get_backlog(conn,plan_id,uid)}
+
+
+@router.post("/plans/{plan_id}/backlog")
+def add_backlog(plan_id: str,payload: BacklogRequest,current_user: dict=Depends(get_current_user)):
+    uid=current_user["user_id"]
+    with get_db_connection() as conn:
+        _require_pg(conn);_membership(conn,plan_id,uid,edit=True)
+        source=get_segment_with_plan(conn,payload.source_segment_id) if payload.source_segment_id else None
+        if payload.source_segment_id and (not source or source["plan_id"]!=plan_id):
+            raise HTTPException(status_code=404,detail="Activity not found in this plan.")
+        if not source and not (payload.title and payload.mode and payload.duration_minutes):
+            raise HTTPException(status_code=400,detail="Enter an activity title, type and duration.")
+        try:
+            if source:series_scope_blocks(conn,source["block_id"],"one")
+            item=create_backlog(conn,plan_id,uid,payload.title,payload.mode,payload.duration_minutes,source)
+            conn.commit()
+        except CompanionConflict as exc:
+            conn.rollback();raise HTTPException(status_code=409,detail=str(exc)) from exc
+        return {"item":item}
+
+
+@router.post("/plans/{plan_id}/backlog/{backlog_id}/schedule")
+def reschedule_backlog(plan_id: str,backlog_id: str,payload: ScheduleBacklogRequest,current_user: dict=Depends(get_current_user)):
+    uid=current_user["user_id"]
+    with get_db_connection() as conn:
+        _require_pg(conn);member=_membership(conn,plan_id,uid,edit=True)
+        if plan_time({"block_date":payload.block_date.isoformat(),"timezone":member["timezone"]},payload.start_minute)<=datetime.now(timezone.utc):
+            raise HTTPException(status_code=400,detail="Choose a future time.")
+        try:
+            result=schedule_backlog(conn,plan_id,uid,backlog_id,payload.block_date.isoformat(),payload.start_minute,payload.allow_overlap)
+            before={"blocks":[],"backlog":[{"backlog_id":backlog_id,"backlog_status":"pending","rescheduled_segment_id":None}]}
+            after=snapshot_blocks(conn,[result["block_id"]])
+            after["backlog"]=[{"backlog_id":backlog_id,"backlog_status":"rescheduled","rescheduled_segment_id":result["segment_id"]}]
+            result["change_id"]=record_schedule_change(conn,plan_id,uid,"reschedule",before,after)
+            conn.commit()
+        except CompanionConflict as exc:
+            conn.rollback();raise HTTPException(status_code=409,detail=str(exc)) from exc
+        return result
+
+
+@router.delete("/plans/{plan_id}/backlog/{backlog_id}")
+def delete_backlog(plan_id: str,backlog_id: str,current_user: dict=Depends(get_current_user)):
+    uid=current_user["user_id"]
+    with get_db_connection() as conn:
+        _require_pg(conn);_membership(conn,plan_id,uid,edit=True)
+        if not dismiss_backlog(conn,plan_id,uid,backlog_id):raise HTTPException(status_code=404,detail="Pending backlog item not found.")
+        conn.commit()
+    return {"success":True}
+
+
+@router.get("/plans/{plan_id}/history")
+def list_history(plan_id: str,current_user: dict=Depends(get_current_user)):
+    uid=current_user["user_id"]
+    with get_db_connection() as conn:
+        _require_pg(conn);_membership(conn,plan_id,uid)
+        return {"changes":get_schedule_history(conn,plan_id,uid)}
+
+
+@router.post("/plans/{plan_id}/history/{change_id}/{action}")
+def undo_redo(plan_id: str,change_id: str,action: Literal["undo","redo"],current_user: dict=Depends(get_current_user)):
+    uid=current_user["user_id"]
+    with get_db_connection() as conn:
+        _require_pg(conn);_membership(conn,plan_id,uid,edit=True)
+        try:
+            result=reverse_schedule_change(conn,plan_id,uid,change_id,action)
+            conn.commit()
+        except CompanionConflict as exc:
+            conn.rollback();raise HTTPException(status_code=409,detail=str(exc)) from exc
+        return result

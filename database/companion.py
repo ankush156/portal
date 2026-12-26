@@ -793,6 +793,7 @@ def get_segment_with_plan(conn, segment_id: str) -> Optional[dict]:
                 sbs.mock_test_id,
                 sbs.notes,
                 sbs.question_config,
+                {"sbs.subject_id, sbs.activity_type, sbs.linked_mock_segment_id, sbs.auto_link," if is_postgres(conn) else ""}
                 sb.plan_id,
                 sb.block_date,
                 sb.start_minute AS block_start_minute,
@@ -1269,3 +1270,333 @@ def calendar_summary(blocks, now=None):
     stats["percent"]=round(100*stats["complete"]/stats["due"]) if stats["due"] else 0
     stats["days"]=[stats["days"][key] for key in sorted(stats["days"])]
     return stats
+
+# ===== Backlog and recurring block lifecycle =====
+
+def get_backlog(conn, plan_id, user_id):
+    cursor=conn.cursor(dictionary=True)
+    try:
+        cursor.execute("""SELECT backlog_id,plan_id,user_id,source_segment_id,title,mode,duration_minutes,
+            origin_status,backlog_status,rescheduled_segment_id,created_at,updated_at
+            FROM study_plan_backlog WHERE plan_id=%s AND user_id=%s
+            ORDER BY created_at DESC""",(plan_id,user_id))
+        return cursor.fetchall()
+    finally:cursor.close()
+
+
+def create_backlog(conn, plan_id, user_id, title=None, mode=None, duration=None, source=None):
+    """Keep the old scheduled activity/result as history; queue a new occurrence."""
+    origin="manual"
+    if source:
+        if str(source["plan_id"]).strip()!=str(plan_id).strip():
+            raise CompanionConflict("Backlog must belong to the original activity's plan.")
+        if source["block_locked"] or source["segment_locked"]:
+            raise CompanionConflict("Unlock the block/activity before rescheduling.")
+        cursor=conn.cursor(dictionary=True)
+        try:
+            cursor.execute("SELECT * FROM study_segment_progress WHERE segment_id=%s AND user_id=%s",(source["segment_id"],user_id))
+            track=effective_progress(source,source,cursor.fetchone())
+            origin=track["state_code"]
+            if origin not in ("partial","skipped"):
+                raise CompanionConflict("Only partially completed or explicitly skipped activities can move to reschedule.")
+            cursor.execute("""SELECT 1 FROM study_segment_mock_runs WHERE segment_id=%s AND user_id=%s
+                AND run_status='in_progress' LIMIT 1""",(source["segment_id"],user_id))
+            if cursor.fetchone():raise CompanionConflict("Finish or cancel the ongoing mock before rescheduling.")
+            snapshot={k:source.get(k) for k in ("mode","title","mock_test_id","notes","question_config",
+                "subject_id","activity_type","linked_mock_segment_id","auto_link")}
+            snapshot["original_state"]=origin
+            title=source["title"];mode=source["mode"];duration=source["end_minute"]-source["start_minute"]
+        finally:cursor.close()
+    else:
+        snapshot={"title":title,"mode":mode,"notes":"","question_config":None}
+    cursor=conn.cursor(dictionary=True)
+    try:
+        cursor.execute("""INSERT INTO study_plan_backlog
+            (backlog_id,plan_id,user_id,source_segment_id,source_snapshot,title,mode,duration_minutes,origin_status)
+            VALUES(%s,%s,%s,%s,%s::jsonb,%s,%s,%s,%s)
+            ON CONFLICT (plan_id,user_id,source_segment_id)
+            WHERE source_segment_id IS NOT NULL AND backlog_status='pending' DO UPDATE SET updated_at=CURRENT_TIMESTAMP
+            RETURNING backlog_id,plan_id,title,mode,duration_minutes,origin_status,backlog_status""",
+            (str(uuid.uuid4()),plan_id,user_id,source["segment_id"] if source else None,json.dumps(snapshot),title,mode,duration,origin))
+        return cursor.fetchone()
+    finally:cursor.close()
+
+
+def schedule_backlog(conn, plan_id, user_id, backlog_id, day, start_minute, allow_overlap=False):
+    cursor=conn.cursor(dictionary=True)
+    try:
+        cursor.execute("""SELECT * FROM study_plan_backlog WHERE backlog_id=%s AND plan_id=%s AND user_id=%s
+            FOR UPDATE""",(backlog_id,plan_id,user_id))
+        item=cursor.fetchone()
+        if not item or item["backlog_status"]!="pending":raise CompanionConflict("Backlog item is no longer pending.")
+        end=int(start_minute)+int(item["duration_minutes"])
+        if end>1440 or start_minute<0:raise CompanionConflict("The activity must fit inside one day.")
+        snapshot=item["source_snapshot"] if isinstance(item["source_snapshot"],dict) else json.loads(item["source_snapshot"])
+        if not allow_overlap:
+            conflicts=find_all_plan_conflicts(conn,user_id,None,day,start_minute,end)
+            if conflicts:raise CompanionConflict("Scheduling conflict: "+conflicts[0]["title"]+". Choose another time or allow overlap.")
+        # Keep the original activity's history. A new scheduled occurrence gets its own stable ID.
+        newseg={"title":item["title"],"mode":item["mode"],"start_minute":start_minute,"end_minute":end,
+                **{k:v for k,v in snapshot.items() if k in ("mock_test_id","notes","question_config","subject_id","activity_type","linked_mock_segment_id","auto_link") and v is not None}}
+        bid=create_study_block(conn,plan_id,user_id,item["title"],day,start_minute,end,"green",[newseg])
+        sid=get_block_segment_ids(conn,bid)[0]
+        cursor.execute("""UPDATE study_plan_backlog SET backlog_status='rescheduled',rescheduled_segment_id=%s,
+            updated_at=CURRENT_TIMESTAMP WHERE backlog_id=%s""",(sid,backlog_id))
+        return {"block_id":bid,"segment_id":sid,"backlog_id":backlog_id}
+    finally:cursor.close()
+
+
+def dismiss_backlog(conn,plan_id,user_id,backlog_id):
+    cursor=conn.cursor(dictionary=True)
+    try:
+        cursor.execute("""UPDATE study_plan_backlog SET backlog_status='dismissed',updated_at=CURRENT_TIMESTAMP
+          WHERE backlog_id=%s AND plan_id=%s AND user_id=%s AND backlog_status='pending' RETURNING backlog_id""",
+          (backlog_id,plan_id,user_id))
+        return cursor.fetchone()
+    finally:cursor.close()
+
+
+def find_all_plan_conflicts(conn,user_id,exclude_block_id,day,start,end,exclude_ids=None):
+    cursor=conn.cursor(dictionary=True)
+    try:
+        params=[user_id,day,end,start]
+        ids=set(exclude_ids or [])
+        if exclude_block_id:ids.add(exclude_block_id)
+        exclusion=""
+        if ids:
+            exclusion=" AND b.block_id NOT IN ("+",".join(["%s"]*len(ids))+")"
+            params.extend(sorted(ids))
+        cursor.execute("""SELECT b.block_id,b.title,p.title AS plan_title,b.start_minute,b.end_minute
+            FROM study_blocks b JOIN study_plans p ON p.plan_id=b.plan_id
+            JOIN study_plan_members m ON m.plan_id=p.plan_id
+            WHERE m.user_id=%s AND b.block_date=%s AND b.start_minute<%s AND b.end_minute>%s
+            AND b.archived_at IS NULL"""+exclusion+" ORDER BY b.start_minute",tuple(params))
+        return cursor.fetchall()
+    finally:cursor.close()
+
+
+def expand_recurrence(first_day,rule):
+    """Mirror the approved Daily/Weekly/Monthly/custom pattern, inclusive first day."""
+    import calendar
+    first=date.fromisoformat(str(first_day))
+    mode=rule.get("mode")
+    unit=rule.get("unit") if mode=="custom" else mode
+    interval=int(rule.get("interval") or 1) if mode=="custom" else 1
+    if unit not in ("day","week","month") or not 1<=interval<=99:
+        raise ValueError("Choose a repeat interval from 1 to 99.")
+    count=int(rule.get("count") or 0) if rule.get("end")=="count" else None
+    until=date.fromisoformat(rule["until"]) if rule.get("end")=="until" else None
+    if count is None and until is None:raise ValueError("Choose an end date or occurrence count.")
+    if count is not None and not 2<=count<=366:raise ValueError("Choose 2–366 occurrences.")
+    if until is not None and until<=first:raise ValueError("End date must be after the start date.")
+    days=set(rule.get("days") if rule.get("days") is not None else [(first.weekday()+1)%7])
+    if unit=="week" and (not days or not days.issubset(set(range(7)))):raise ValueError("Choose weekdays.")
+    result=[first];step=1
+    while len(result)<(count or 367):
+        if unit=="day":candidate=first+timedelta(days=step*interval)
+        elif unit=="month":
+            month=first.month-1+step*interval;year=first.year+month//12;mo=month%12+1
+            if year>9999:raise ValueError("Choose a shorter repeat range.")
+            candidate=date(year,mo,min(first.day,calendar.monthrange(year,mo)[1]))
+        else:
+            candidate=first+timedelta(days=step)
+            if until and candidate>until:break
+            if ((step+(first.weekday()+1)%7)//7)%interval or (candidate.weekday()+1)%7 not in days:
+                step+=1;continue
+        if until and candidate>until:break
+        if len(result)>=366:raise ValueError("At most 366 occurrences are supported.")
+        result.append(candidate);step+=1
+    if len(result)<2:raise ValueError("No repeats in the selected range.")
+    return [d.isoformat() for d in result]
+
+
+def create_block_series(conn,plan_id,user_id,title,first_day,start,end,color,segments,rule,allow_overlap=False):
+    dates=expand_recurrence(first_day,rule)
+    if not allow_overlap:
+        for day in dates:
+            conflict=find_all_plan_conflicts(conn,user_id,None,day,start,end)
+            if conflict:raise CompanionConflict("Conflict with "+conflict[0]["title"]+" on "+day+".")
+    cursor=conn.cursor()
+    try:
+        series_id=str(uuid.uuid4())
+        template={"title":title,"start_minute":start,"end_minute":end,"color":color,"segments":[{k:v for k,v in s.items() if k!="segment_id"} for s in segments]}
+        cursor.execute("""INSERT INTO study_block_series(series_id,plan_id,created_by,recurrence_rule,block_template,starts_on,ends_on)
+            VALUES(%s,%s,%s,%s::jsonb,%s::jsonb,%s,%s)""",
+            (series_id,plan_id,user_id,json.dumps(rule),json.dumps(template),dates[0],dates[-1]))
+        blocks=[]
+        for day in dates:
+            bid=create_study_block(conn,plan_id,user_id,title,day,start,end,color,template["segments"])
+            cursor.execute("UPDATE study_blocks SET series_id=%s,series_occurrence_date=%s WHERE block_id=%s",(series_id,day,bid))
+            blocks.append(bid)
+        return {"series_id":series_id,"block_ids":blocks,"dates":dates}
+    finally:cursor.close()
+
+
+def series_scope_blocks(conn, block_id, scope):
+    cursor=conn.cursor(dictionary=True)
+    try:
+        cursor.execute("SELECT block_id,series_id,block_date,plan_id FROM study_blocks WHERE block_id=%s AND archived_at IS NULL FOR UPDATE",(block_id,))
+        b=cursor.fetchone()
+        if not b:raise CompanionConflict("Block no longer exists.")
+        if scope=="one" or not b["series_id"]:return [b]
+        cursor.execute("""SELECT block_id,series_id,block_date,plan_id FROM study_blocks
+           WHERE series_id=%s AND archived_at IS NULL AND (%s='all' OR block_date>=%s)
+           ORDER BY block_date,block_id FOR UPDATE""",(b["series_id"],scope,b["block_date"]))
+        return cursor.fetchall()
+    finally:cursor.close()
+
+
+def edit_series_scope(conn,block_id,scope,user_id,title,day,start,end,color,segments,expected_version,allow_overlap=False):
+    targets=series_scope_blocks(conn,block_id,scope)
+    source=get_block_by_id(conn,block_id)
+    if expected_version is not None and int(source["version"])!=expected_version:raise CompanionConflict("The repeat series changed; reload.")
+    source_ids=get_block_segment_ids(conn,block_id)
+    delta=date.fromisoformat(day)-date.fromisoformat(source["block_date"])
+    exclude=[b["block_id"] for b in targets]
+    planned=[]
+    for target in targets:
+        shifted=(date.fromisoformat(str(target["block_date"])[:10])+delta).isoformat()
+        if not allow_overlap:
+            clashes=find_all_plan_conflicts(conn,user_id,None,shifted,start,end,exclude)
+            if clashes:raise CompanionConflict("Conflict with "+clashes[0]["title"]+" on "+shifted+".")
+        target_ids=get_block_segment_ids(conn,target["block_id"])
+        if target["block_id"]!=block_id and len(target_ids)!=len(source_ids):
+            raise CompanionConflict("A repeated occurrence has a different structure. Edit that occurrence separately.")
+        mapped=[]
+        for row in segments:
+            new=dict(row)
+            sid=new.get("segment_id")
+            if sid:
+                if sid not in source_ids:raise CompanionConflict("Stale activity in repeat scope.")
+                new["segment_id"]=target_ids[source_ids.index(sid)] if target["block_id"]!=block_id else sid
+            else:new["segment_id"]=None
+            linked=new.get("linked_mock_segment_id")
+            if linked in source_ids and target["block_id"]!=block_id:
+                new["linked_mock_segment_id"]=target_ids[source_ids.index(linked)]
+            mapped.append(new)
+        planned.append((target,shifted,mapped))
+    result=None
+    for target,shifted,mapped in planned:
+        response=update_study_block(conn,target["block_id"],title,shifted,start,end,color,mapped,expected_version if target["block_id"]==block_id else None)
+        if target["block_id"]==block_id:result=response
+    return {"block_ids":exclude,**(result or {})}
+
+# ===== Reversible schedule history: IDs + versions, never overwrite a colleague's later edit =====
+
+def snapshot_blocks(conn, block_ids):
+    if not block_ids:return {"blocks":[]}
+    cursor=conn.cursor(dictionary=True);ids=tuple(block_ids);placeholders=",".join(["%s"]*len(ids))
+    try:
+        cursor.execute(f"SELECT * FROM study_blocks WHERE block_id IN ({placeholders}) ORDER BY block_id",ids)
+        blocks=cursor.fetchall()
+        cursor.execute(f"SELECT * FROM study_block_segments WHERE block_id IN ({placeholders}) ORDER BY block_id,position",ids)
+        by_block={}
+        for row in cursor.fetchall():by_block.setdefault(row["block_id"],[]).append(row)
+        for b in blocks:b["segments"]=by_block.get(b["block_id"],[])
+        # Safe JSON representation of dates; question content/config is not exposed by history listing.
+        return json.loads(json.dumps({"blocks":blocks},default=str,ensure_ascii=False))
+    finally:cursor.close()
+
+
+def record_schedule_change(conn,plan_id,actor_user_id,op,before,after,reverses=None):
+    assert op in ("create","update","delete","move","resize","copy","reschedule","series","lock","unlock","undo","redo")
+    versions={b["block_id"]:b["version"] for b in after.get("blocks",[])}
+    cursor=conn.cursor()
+    try:
+        cid=str(uuid.uuid4())
+        cursor.execute("""INSERT INTO study_plan_change_log(change_id,plan_id,actor_user_id,operation,before_snapshot,after_snapshot,expected_versions,reverses_change_id)
+          VALUES(%s,%s,%s,%s,%s::jsonb,%s::jsonb,%s::jsonb,%s)""",
+          (cid,plan_id,actor_user_id,op,json.dumps(before),json.dumps(after),json.dumps(versions),reverses))
+        return cid
+    finally:cursor.close()
+
+
+def get_schedule_history(conn,plan_id,user_id):
+    cursor=conn.cursor(dictionary=True)
+    try:
+        cursor.execute("""SELECT change_id,operation,created_at,reverses_change_id,expected_versions
+           FROM study_plan_change_log WHERE plan_id=%s AND actor_user_id=%s ORDER BY created_at DESC,change_id DESC LIMIT 60""",(plan_id,user_id))
+        return cursor.fetchall()
+    finally:cursor.close()
+
+
+def reverse_schedule_change(conn,plan_id,user_id,change_id,action):
+    """Only undo a caller's eligible exact operation; reject stale version snapshots."""
+    if action not in ("undo","redo"):raise ValueError("Unknown history action")
+    cursor=conn.cursor(dictionary=True)
+    try:
+        cursor.execute("""SELECT * FROM study_plan_change_log WHERE change_id=%s AND plan_id=%s AND actor_user_id=%s FOR UPDATE""",(change_id,plan_id,user_id))
+        change=cursor.fetchone()
+        if not change or action=="redo" and change["operation"]!="undo" or action=="undo" and change["operation"]=="undo":
+            raise CompanionConflict("History item cannot be reversed.")
+        root_operation=change["operation"]
+        root_link=change.get("reverses_change_id")
+        while root_link and root_operation in ("undo","redo"):
+            cursor.execute("SELECT operation,reverses_change_id FROM study_plan_change_log WHERE change_id=%s AND plan_id=%s AND actor_user_id=%s",(root_link,plan_id,user_id))
+            root=cursor.fetchone()
+            if not root:raise CompanionConflict("Original history item unavailable.")
+            root_operation=root["operation"];root_link=root.get("reverses_change_id")
+        def decode(v):return v if isinstance(v,dict) else json.loads(v or "{}")
+        versions=decode(change["expected_versions"])
+        if not versions:raise CompanionConflict("No versioned blocks to restore.")
+        ids=list(versions);slots=",".join(["%s"]*len(ids))
+        cursor.execute(f"SELECT block_id,version,locked FROM study_blocks WHERE plan_id=%s AND block_id IN ({slots}) FOR UPDATE",(plan_id,*ids))
+        current=cursor.fetchall()
+        if {str(row["block_id"]):row["version"] for row in current}!={str(k):v for k,v in versions.items()}:
+            raise CompanionConflict("A newer schedule change exists. Reload the calendar before undo/redo.")
+        if root_operation not in ("lock","unlock") and any(r["locked"] for r in current):
+            raise CompanionConflict("Unlock the affected block before undo/redo.")
+        before=snapshot_blocks(conn,ids)
+        target=decode(change["before_snapshot"])
+        expected_after=decode(change["after_snapshot"])
+        desired_backlog=target.get("backlog",[])
+        expected_backlog={x["backlog_id"]:x for x in expected_after.get("backlog",[])}
+        if desired_backlog:
+            actual_backlog=[]
+            for item in desired_backlog:
+                cursor.execute("SELECT backlog_id,backlog_status,rescheduled_segment_id FROM study_plan_backlog WHERE backlog_id=%s AND plan_id=%s AND user_id=%s FOR UPDATE",(item["backlog_id"],plan_id,user_id))
+                actual=cursor.fetchone()
+                expected=expected_backlog.get(item["backlog_id"])
+                if not actual or not expected or any(actual[k]!=expected[k] for k in ("backlog_status","rescheduled_segment_id")):
+                    raise CompanionConflict("A newer backlog change exists; reload before undo/redo.")
+                actual_backlog.append(actual)
+            before["backlog"]=actual_backlog
+        target_by_id={b["block_id"]:b for b in target.get("blocks",[])}
+        # Restore by durable IDs, not by replacing child rows. Keep later-added rows archived.
+        for bid in ids:
+            desired=target_by_id.get(bid)
+            if not desired:
+                cursor.execute("UPDATE study_blocks SET archived_at=CURRENT_TIMESTAMP,version=version+1 WHERE block_id=%s",(bid,))
+                continue
+            # All actual historical rows should still exist due to archive-not-delete.
+            cursor.execute("SELECT segment_id,position,locked FROM study_block_segments WHERE block_id=%s FOR UPDATE",(bid,))
+            rows=cursor.fetchall()
+            if root_operation not in ("lock","unlock") and any(r["locked"] for r in rows):
+                raise CompanionConflict("Unlock protected activities before undo/redo.")
+            current_sids={r["segment_id"] for r in rows};desired_sids={r["segment_id"] for r in desired["segments"]}
+            if not desired_sids.issubset(current_sids):raise CompanionConflict("A historical activity is no longer available.")
+            offset=max([int(r["position"]) for r in rows]+[0])+max([int(r["position"]) for r in desired["segments"]]+[0])+1
+            cursor.execute("UPDATE study_block_segments SET position=position+%s WHERE block_id=%s",(offset,bid))
+            for s in desired["segments"]:
+                cursor.execute("""UPDATE study_block_segments SET position=%s,mode=%s,title=%s,start_minute=%s,end_minute=%s,
+                    mock_test_id=%s,notes=%s,question_config=%s,locked=%s,locked_by=%s,locked_at=%s,
+                    subject_id=%s,activity_type=%s,linked_mock_segment_id=%s,auto_link=%s,archived_at=%s
+                    WHERE block_id=%s AND segment_id=%s""",
+                    (s["position"],s["mode"],s["title"],s["start_minute"],s["end_minute"],s.get("mock_test_id"),s.get("notes"),
+                     s.get("question_config"),s["locked"],s.get("locked_by"),s.get("locked_at"),s.get("subject_id"),
+                     s.get("activity_type"),s.get("linked_mock_segment_id"),s.get("auto_link",True),s.get("archived_at"),bid,s["segment_id"]))
+            for sid in current_sids-desired_sids:
+                cursor.execute("UPDATE study_block_segments SET archived_at=CURRENT_TIMESTAMP WHERE block_id=%s AND segment_id=%s",(bid,sid))
+            cursor.execute("""UPDATE study_blocks SET title=%s,block_date=%s,start_minute=%s,end_minute=%s,color=%s,
+                locked=%s,locked_by=%s,locked_at=%s,series_id=%s,series_occurrence_date=%s,archived_at=%s,
+                version=version+1,updated_at=CURRENT_TIMESTAMP WHERE plan_id=%s AND block_id=%s""",
+                (desired["title"],desired["block_date"],desired["start_minute"],desired["end_minute"],desired["color"],desired["locked"],
+                 desired.get("locked_by"),desired.get("locked_at"),desired.get("series_id"),desired.get("series_occurrence_date"),
+                 desired.get("archived_at"),plan_id,bid))
+        for item in desired_backlog:
+            cursor.execute("UPDATE study_plan_backlog SET backlog_status=%s,rescheduled_segment_id=%s,updated_at=CURRENT_TIMESTAMP WHERE backlog_id=%s AND plan_id=%s AND user_id=%s",
+                (item["backlog_status"],item["rescheduled_segment_id"],item["backlog_id"],plan_id,user_id))
+        after=snapshot_blocks(conn,ids)
+        if desired_backlog:after["backlog"]=desired_backlog
+        return {"change_id":record_schedule_change(conn,plan_id,user_id,action,before,after,change_id),"block_ids":ids}
+    finally:cursor.close()
