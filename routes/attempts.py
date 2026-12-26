@@ -18,7 +18,8 @@ PATCH /api/attempts/{attempt_id}/answers/{question_id}/watch-out
 from fastapi import APIRouter, Depends, HTTPException
 
 from auth import get_current_user
-from database.database import bulk_execute_values, get_db_connection
+from database.database import bulk_execute_values, get_db_connection, is_postgres
+from database.companion_mock import get_run, finalize_run, public_run
 from database.ttl_cache import invalidate_user_dashboard
 from database.attempts import (
     insert_attempt,
@@ -53,6 +54,13 @@ def submit_attempt(payload: SubmitAttemptRequest, current_user: dict = Depends(g
     answers = [a.model_dump() for a in payload.answers]
 
     with get_db_connection() as conn:
+        if is_postgres(conn):
+            run = get_run(conn,uid,test_id=payload.test_id,lock=True)
+            if run:
+                result = finalize_run(conn,run,answers)
+                conn.commit()
+                invalidate_user_dashboard(uid)
+                return SubmitAttemptResponse(**result)
         cursor = conn.cursor(dictionary=True)
         cursor.execute("SELECT test_id FROM pyq_tests WHERE test_id = %s", (payload.test_id,))
         is_pyq = cursor.fetchone() is not None
@@ -217,7 +225,7 @@ def submit_attempt(payload: SubmitAttemptRequest, current_user: dict = Depends(g
 
 
 @router.get("/attempts/{attempt_id}", response_model=GetAttemptResponse)
-def get_attempt_detail(attempt_id: str):
+def get_attempt_detail(attempt_id: str, current_user: dict = Depends(get_current_user)):
     """
     Returns full attempt detail for the analysis page and the test
     page (when entering Analysis Mode). Supports both standard and PYQ attempts.
@@ -225,6 +233,14 @@ def get_attempt_detail(attempt_id: str):
 
     with get_db_connection() as conn:
         attempt = get_attempt(conn, attempt_id)
+        companion = None
+        if attempt:
+            if attempt["user_id"] != current_user["user_id"]:
+                raise HTTPException(status_code=404,detail="Attempt not found.")
+            if is_postgres(conn):
+                run = get_run(conn,current_user["user_id"],test_id=attempt["test_id"])
+                if run:
+                    companion = public_run(run)
 
         if not attempt:
             # Check pyq_test_attempts
@@ -239,6 +255,9 @@ def get_attempt_detail(attempt_id: str):
             """, (attempt_id,))
             pyq_att = cursor.fetchone()
             if pyq_att:
+                if pyq_att["user_id"] != current_user["user_id"]:
+                    cursor.close()
+                    raise HTTPException(status_code=404,detail="Attempt not found.")
                 if pyq_att["started_at"]:
                     pyq_att["started_at"] = pyq_att["started_at"].isoformat()
 
@@ -279,6 +298,7 @@ def get_attempt_detail(attempt_id: str):
         )
 
     return GetAttemptResponse(
+        companion=companion,
         attempt_id=attempt["attempt_id"],
         test_id=attempt["test_id"],
         user_id=attempt["user_id"],
@@ -298,13 +318,16 @@ def get_attempt_detail(attempt_id: str):
 
 
 @router.patch("/attempts/{attempt_id}/answers/{question_id}/watch-out")
-def patch_watch_out(attempt_id: str, question_id: str, payload: WatchOutUpdate):
+def patch_watch_out(attempt_id: str, question_id: str, payload: WatchOutUpdate, current_user: dict = Depends(get_current_user)):
     """
     Updates is_watch_out on a single answer row after submission.
     Called during Analysis Mode when the user toggles Watch Out.
     """
 
     with get_db_connection() as conn:
+        existing = get_attempt(conn,attempt_id)
+        if not existing or existing["user_id"] != current_user["user_id"]:
+            raise HTTPException(status_code=404,detail="Attempt not found.")
         updated = update_watch_out(
             conn,
             attempt_id=attempt_id,

@@ -95,6 +95,7 @@ class GetAttemptResponse(CamelModel):
     accuracy: float
     completion_rate: float
     section_name: str | None = None
+    companion: dict | None = None
     answers: list[AttemptAnswerOut]
 
 

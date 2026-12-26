@@ -1,0 +1,102 @@
+"""Run only against an empty disposable PostgreSQL database."""
+import os, sys, json
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+import psycopg2
+from fastapi import HTTPException
+from database.database import PgConnectionWrapper
+from database.models import _create_tables_postgres
+from database import companion as cp, companion_mock as cm
+from schemas.tests import GetTestResponse
+from schemas.attempts import SubmitAttemptResponse
+
+def must_fail(fn,status):
+    try:
+        fn()
+    except HTTPException as exc:
+        assert exc.status_code==status, exc
+    else:
+        raise AssertionError("Expected denial")
+
+def run(raw,require_disposable_name=True):
+    conn=PgConnectionWrapper(raw);c=conn.cursor()
+    c.execute("SELECT current_database()")
+    if require_disposable_name: assert c.fetchone()[0].startswith("companion_test")
+    c.execute("SELECT count(*) FROM information_schema.tables WHERE table_schema='public'");assert c.fetchone()[0]==0
+    _create_tables_postgres(c);raw.commit()
+    c.execute((Path(__file__).resolve().parents[1]/"database/migrations/001_companion_v16.sql").read_text());raw.commit()
+    c.execute("INSERT INTO users(user_id,username,name) VALUES (101,'qa1','QA1'),(102,'qa2','QA2'),(103,'qa3','QA3')")
+    c.execute("INSERT INTO subjects(subject_id,name) VALUES(1,'Math')")
+    c.execute("INSERT INTO sub_subjects(sub_subject_id,subject_id,name) VALUES(1,1,'Math')")
+    c.execute("INSERT INTO topics(topic_id,sub_subject_id,name) VALUES(1,1,'Math')")
+    c.execute("INSERT INTO sub_topics(sub_topic_id,topic_id,name) VALUES(1,1,'Math')")
+    qids=[f"00000000-0000-0000-0000-{i:012}" for i in range(1,5)]
+    for i,qid in enumerate(qids):
+        c.execute("""INSERT INTO questions(question_id,subject_id,sub_subject_id,topic_id,sub_topic_id,
+          question,question_hash,option_a,option_b,option_c,option_d,correct_answer,explanation)
+          VALUES(%s,1,1,1,1,%s,%s,'One','Two','Three','Four','a','Secret explanation')""",(qid,f"Question {i}",str(i)*64))
+    mid="00000000-0000-0000-0001-000000000001";private="00000000-0000-0000-0001-000000000002"
+    c.execute("INSERT INTO mock_tests(mock_test_id,user_id,mock_name,category,subject_id,total_questions) VALUES(%s,101,'Paper','Batch',1,2),(%s,102,'Private','Batch',1,1)",(mid,private))
+    for i,qid in enumerate(qids[:2]):
+        c.execute("INSERT INTO mock_test_questions VALUES(%s,%s,%s)",(mid,qid,i+1))
+    c.execute("INSERT INTO mock_test_questions VALUES(%s,%s,1)",(private,qids[3]))
+    plan=cp.create_study_plan(conn,101,"QA",timezone="UTC")
+    cp.upsert_plan_member(conn,plan["plan_id"],102,"editor")
+    cp.upsert_plan_member(conn,plan["plan_id"],103,"viewer")
+    raw.commit()
+    must_fail(lambda:cm.authorize_config(conn,101,private,{}),403)
+    cfg=cm.authorize_config(conn,101,None,{"batches":[{"kind":"existing","mock_test_id":mid,"count":2},{"kind":"4tier","subject_id":1,"count":2}],
+        "positive":3,"negative":1,"group":True,"options":True,"timing_mode":"total","total_minutes":2})
+    assert cfg["batches"][0]["source_owner_id"]==101
+    block=cp.create_study_block(conn,plan["plan_id"],101,"QA block","2026-12-26",900,1020,"green",[
+        {"mode":"study","title":"Study","start_minute":900,"end_minute":960},
+        {"mode":"mock","title":"Exam","start_minute":960,"end_minute":1020,"question_config":cfg}])
+    sid=cp.get_block_segment_ids(conn,block)[1];raw.commit()
+    before=datetime(2026,12,26,14,59,tzinfo=timezone.utc); start=before+timedelta(minutes=1)
+    must_fail(lambda:cm.start_run(conn,101,sid,now=before),403);raw.rollback()
+    must_fail(lambda:cm.start_run(conn,103,sid,now=start),403);raw.rollback()
+    result=cm.start_run(conn,101,sid,now=start);raw.commit()
+    test_id=result["test_id"]; rid=result["companion"]["runId"]
+    assert cm.start_run(conn,101,sid,now=start)["test_id"]==test_id
+    run=cm.get_run(conn,101,test_id=test_id)
+    paper=run["paper_snapshot"]
+    assert len(paper)==4 and len(set(q["question_id"] for q in paper))==4
+    assert run["duration_seconds"]==120
+    hidden=GetTestResponse(**cm.fetch_run_test(conn,101,test_id,now=start))
+    assert all(q.correct_answer=="" and q.explanation is None for q in hidden.questions)
+    must_fail(lambda:cm.fetch_run_test(conn,102,test_id,now=start),404);raw.rollback()
+    # Another editor has separate paper/run and cannot read the first student's run.
+    other=cm.start_run(conn,102,sid,now=start);raw.commit()
+    assert other["test_id"]!=test_id
+    answer=[{"question_id":paper[0]["question_id"],"selected_answer":paper[0]["correct_answer"],"is_correct":False,
+             "time_spent_seconds":10,"was_marked_review":False,"is_watch_out":False},
+            {"question_id":paper[1]["question_id"],"selected_answer":next(k for k in "abcd" if k!=paper[1]["correct_answer"]),
+             "is_correct":True,"time_spent_seconds":5,"was_marked_review":True,"is_watch_out":False}]
+    saved=cm.save_draft(conn,101,rid,answer,1,now=start+timedelta(seconds=20));raw.commit()
+    assert saved["currentIndex"]==1 and len(saved["answersDraft"])==2
+    must_fail(lambda:cm.save_draft(conn,101,rid,[{"question_id":"alien","selected_answer":"a"}],0,now=start+timedelta(seconds=30)),400);raw.rollback()
+    # Bank edits must not affect existing paper or scoring.
+    c.execute("UPDATE questions SET correct_answer='d',question='Changed' WHERE question_id=%s",(paper[0]["question_id"],));raw.commit()
+    run=cm.get_run(conn,101,test_id=test_id,lock=True)
+    att=cm.finalize_run(conn,run,answer,now=start+timedelta(seconds=40));raw.commit()
+    assert float(att["score"])==2 and att["correct_count"]==1 and att["incorrect_count"]==1 and att["unanswered_count"]==2
+    assert SubmitAttemptResponse(**att).time_taken==40
+    assert cm.fetch_run_test(conn,101,test_id,now=start+timedelta(seconds=41))["questions"][0]["question"]!="Changed"
+    assert cm.finalize_run(conn,cm.get_run(conn,101,test_id=test_id,lock=True))["attempt_id"]==att["attempt_id"]
+    assert cm.start_run(conn,101,sid,now=start+timedelta(hours=3))["test_id"]==test_id
+    again=cm.start_run(conn,101,sid,reattempt=True,now=start+timedelta(hours=3));raw.commit()
+    assert again["test_id"]!=test_id and cm.get_run(conn,101,test_id=again["test_id"])["paper_snapshot"]==paper
+    # Expiry uses persisted draft only and is idempotent.
+    ar=cm.get_run(conn,101,test_id=again["test_id"])
+    at=start+timedelta(hours=3)
+    cm.save_draft(conn,101,ar["run_id"],answer,1,now=at+timedelta(seconds=30));raw.commit()
+    expired=cm.fetch_run_test(conn,101,again["test_id"],now=at+timedelta(seconds=121));raw.commit()
+    assert expired["companion"]["status"]=="submitted"
+    assert cm.get_attempt(conn,expired["companion"]["attemptId"])["correct_count"]==1
+    assert cp.get_plan_blocks(conn,plan["plan_id"],"2026-12-26","2026-12-26",101)[0]["segments"][1]["track"]["state_code"]=="completed"
+    print("PASS: parent-start boundary, shared source authorization, viewer isolation, exact deduped paper, private per-user runs, draft, immutable shuffled paper, authoritative marks, expiry, idempotent submit and reattempt after block end.")
+
+if __name__=="__main__":
+    if not os.getenv("COMPANION_TEST_DSN"):raise SystemExit("Set COMPANION_TEST_DSN to fresh companion_test database")
+    with psycopg2.connect(os.environ["COMPANION_TEST_DSN"]) as raw:run(raw)

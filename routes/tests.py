@@ -15,7 +15,8 @@ from fastapi import APIRouter, Depends, HTTPException, Response
 from typing import Optional
 
 from auth import get_current_user
-from database.database import get_db_connection
+from database.database import get_db_connection, is_postgres
+from database.companion_mock import fetch_run_test, get_run
 from database.ttl_cache import get_or_set
 from database.question_bank import get_random_questions
 from database.tests import (
@@ -96,6 +97,11 @@ def get_test(test_id: str, section: Optional[str] = None, current_user: dict = D
     """
 
     with get_db_connection() as conn:
+        if is_postgres(conn):
+            scheduled = fetch_run_test(conn,current_user["user_id"],test_id)
+            if scheduled:
+                conn.commit()
+                return GetTestResponse(**scheduled)
         questions = get_test_questions(conn, test_id, user_id=current_user["user_id"])
 
         if not questions:
@@ -221,6 +227,8 @@ def get_test_attempt_history(test_id: str, current_user: dict = Depends(get_curr
     """
 
     with get_db_connection() as conn:
+        if is_postgres(conn):
+            get_run(conn,current_user["user_id"],test_id=test_id)
         rows = get_test_attempts_history(conn, test_id, user_id=current_user["user_id"])
 
     if not rows:

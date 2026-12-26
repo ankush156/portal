@@ -40,4 +40,5 @@ class GetTestResponse(CamelModel):
     test_name: Optional[str] = None
     next_attempt_no: int
     is_mock_test: bool = False
+    companion: dict | None = None
     questions: list[QuestionOut]

@@ -64,7 +64,8 @@ from database.companion import (
 )
 from database.database import get_db_connection, is_postgres
 from database.mock_tests import get_mock_test_question_ids
-from database.tests import create_test, insert_test_questions
+from database.companion_mock import authorize_config, start_run, save_draft
+from schemas.attempts import AttemptAnswerIn
 
 router = APIRouter(prefix="/api/companion", tags=["companion"])
 
@@ -138,7 +139,7 @@ class UpdateMemberRoleRequest(BaseModel):
     role: Literal["admin", "editor", "viewer"]
 
 
-def _validate_block_payload(conn, payload: SaveBlockRequest, user_id: int) -> list[dict]:
+def _validate_block_payload(conn, payload: SaveBlockRequest, user_id: int, block_id=None) -> list[dict]:
     if payload.start_minute >= payload.end_minute:
         raise HTTPException(status_code=400, detail="End time must be after start time.")
     if len(payload.segments) > 20:
@@ -168,16 +169,10 @@ def _validate_block_payload(conn, payload: SaveBlockRequest, user_id: int) -> li
             seg_title = seg.title.strip()[:255]
             q_cfg = seg.question_config if isinstance(seg.question_config, dict) else None
             if seg.mode == "mock":
-                if mock_id:
-                    cursor.execute(
-                        "SELECT mock_name FROM mock_tests WHERE mock_test_id = %s AND is_active = TRUE",
-                        (mock_id,),
-                    )
-                    row = cursor.fetchone()
-                    if not row:
-                        raise HTTPException(status_code=404, detail="Selected Mock Test was not found.")
-                    if not seg_title:
-                        seg_title = row[0]
+                previous = get_segment_with_plan(conn,seg.segment_id) if seg.segment_id and block_id else None
+                if previous and previous["block_id"] != block_id:
+                    previous = None
+                q_cfg = authorize_config(conn,user_id,mock_id,q_cfg,previous)
             else:
                 mock_id = None
                 q_cfg = None
@@ -377,7 +372,7 @@ def edit_block(block_id: str, payload: SaveBlockRequest, current_user: dict = De
         if not membership or membership["role"] not in ("owner", "admin", "editor"):
             raise HTTPException(status_code=403, detail="You do not have permission to edit this block.")
 
-        segments = _validate_block_payload(conn, payload, uid)
+        segments = _validate_block_payload(conn, payload, uid, block_id)
         date_str = payload.block_date.isoformat()
 
         if payload.series_scope!="one":
@@ -558,83 +553,26 @@ def join_by_code(invite_code: str, current_user: dict = Depends(get_current_user
 
 
 @router.post("/segments/{segment_id}/start-mock")
-def start_scheduled_mock(segment_id: str, current_user: dict = Depends(get_current_user)):
-    """
-    Starts a scheduled Mock Test segment ONLY during its exact scheduled time window.
-    """
-    uid = current_user["user_id"]
+def start_scheduled_mock(segment_id: str, reattempt: bool = Query(False), current_user: dict = Depends(get_current_user)):
     with get_db_connection() as conn:
-        seg = get_segment_with_plan(conn, segment_id)
-        if not seg:
-            raise HTTPException(status_code=404, detail="Study segment not found.")
+        _require_pg(conn)
+        result = start_run(conn,current_user["user_id"],segment_id,reattempt)
+        conn.commit()
+        return result
 
-        membership = get_plan_membership(conn, seg["plan_id"], uid)
-        if not membership:
-            raise HTTPException(status_code=403, detail="You do not have access to this study plan.")
 
-        if seg["mode"] != "mock" or (not seg.get("mock_test_id") and not seg.get("question_config")):
-            raise HTTPException(status_code=400, detail="This segment is not linked to a Mock Test.")
+class MockDraftRequest(BaseModel):
+    answers: list[AttemptAnswerIn] = Field(default_factory=list,max_length=400)
+    current_index: int = Field(0,ge=0)
 
-        now_local = _now_in_tz(seg.get("timezone") or "Asia/Kolkata")
-        today_str = now_local.date().isoformat()
-        now_minute = now_local.hour * 60 + now_local.minute
-        sched_date = seg["block_date"]
 
-        if today_str < sched_date or (today_str == sched_date and now_minute < seg["start_minute"]):
-            raise HTTPException(
-                status_code=403,
-                detail=(
-                    f"Mock Test is locked until {sched_date} at {_fmt_minute(seg['start_minute'])}. "
-                    "It can only be attempted during its scheduled time window."
-                ),
-            )
-        if today_str > sched_date or (today_str == sched_date and now_minute >= seg["end_minute"]):
-            raise HTTPException(
-                status_code=403,
-                detail=(
-                    f"The scheduled Mock Test window ({_fmt_minute(seg['start_minute'])} – "
-                    f"{_fmt_minute(seg['end_minute'])}) has ended."
-                ),
-            )
-
-        try:
-            mock_test_id = seg.get("mock_test_id")
-            q_cfg = seg.get("question_config")
-            question_ids = resolve_composed_questions(conn, uid, q_cfg) if isinstance(q_cfg, dict) else []
-            if not question_ids and mock_test_id:
-                question_ids = get_mock_test_question_ids(conn, mock_test_id, user_id=None)
-            if not question_ids:
-                raise HTTPException(status_code=404, detail="Linked Mock Test has no questions.")
-
-            cursor = conn.cursor()
-            subject_id = None
-            if mock_test_id:
-                cursor.execute("SELECT subject_id FROM mock_tests WHERE mock_test_id = %s", (mock_test_id,))
-                row = cursor.fetchone()
-                if row:
-                    subject_id = row[0]
-            if subject_id is None:
-                cursor.execute("SELECT subject_id FROM questions WHERE question_id = %s", (question_ids[0],))
-                qrow = cursor.fetchone()
-                subject_id = qrow[0] if qrow else 1
-            cursor.close()
-            test_id = create_test(
-                conn,
-                subject_id=subject_id,
-                sub_subject_id=None,
-                topic_id=None,
-                sub_topic_id=None,
-                question_count=len(question_ids),
-                mock_test_id=mock_test_id,
-            )
-            insert_test_questions(conn, test_id=test_id, question_ids=question_ids)
-            conn.commit()
-        except HTTPException:
-            raise
-        except Exception as exc:
-            raise HTTPException(status_code=500, detail=f"Failed to start mock test: {exc}")
-
-    return {"test_id": test_id, "next_attempt_no": 1}
+@router.patch("/runs/{run_id}/draft")
+def patch_mock_draft(run_id: str, payload: MockDraftRequest, current_user: dict = Depends(get_current_user)):
+    with get_db_connection() as conn:
+        _require_pg(conn)
+        result = save_draft(conn,current_user["user_id"],run_id,[a.model_dump() for a in payload.answers],payload.current_index)
+        conn.commit()
+        return result
 
 
 class NotesUpdateRequest(BaseModel):

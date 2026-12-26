@@ -29,7 +29,7 @@ def _parse_iso(iso_str):
     return datetime.fromisoformat(iso_str.replace("Z", "+00:00")).replace(tzinfo=None)
 
 
-def insert_attempt(conn, test_id, user_id, started_at, time_taken, answers, total_questions):
+def insert_attempt(conn, test_id, user_id, started_at, time_taken, answers, total_questions, marks_correct=MARKS_CORRECT, marks_incorrect=MARKS_INCORRECT):
     """
     Computes aggregate stats from the answers list, persists the
     test_attempts row, and returns a tuple of computed values so the
@@ -46,7 +46,7 @@ def insert_attempt(conn, test_id, user_id, started_at, time_taken, answers, tota
     unanswered_count = sum(1 for a in answers if a["selected_answer"] is None)
 
     score = round(
-        (correct_count * MARKS_CORRECT) + (incorrect_count * MARKS_INCORRECT),
+        (correct_count * marks_correct) + (incorrect_count * marks_incorrect),
         2,
     )
 
