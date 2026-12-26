@@ -131,3 +131,35 @@ html:not(.dark) .cp-v16-calendar .gcal-event-block.color-amber,html:not(.dark) .
 
 /* Preserve the approved 16px collapsed right rail. */
 .cp-v16-calendar .gcal-right-rail.collapsed{width:16px;padding:0;overflow:visible}
+
+.gcal-left .cp-v10-global-progress{
+ display:flex;flex-direction:column;gap:8px;padding:11px 12px;margin:11px 0 13px;
+ border:1px solid #cce7d9;border-radius:12px;background:#f0faf5;color:#17352b;
+ box-shadow:0 1px 2px #163e2810;font-size:12px;min-width:0
+}
+.cp-v10-progress-title,.cp-v10-progress-hours,.cp-v10-progress-metrics,.cp-v10-progress-minor,.cp-v10-progress-footer{display:flex;align-items:center;gap:6px;min-width:0}
+.cp-v10-progress-title{gap:7px;font-size:12.5px;color:#132b23}
+.cp-v10-progress-title .cp-v10-progress-icon{color:#079855;width:17px;height:17px}
+.cp-v10-progress-hours{justify-content:space-between;gap:5px;margin-top:3px}
+.cp-v10-progress-hours>strong{font-size:16px;font-weight:750;letter-spacing:-.2px;line-height:1.3;white-space:nowrap;color:#102a20}
+.cp-v10-progress-pct{flex:none;font-size:11px;font-weight:750;padding:3px 6px;border-radius:18px;background:#d2f1dd;color:#087642;line-height:1.2}
+.cp-v10-progress-track{height:9px;background:#d7e7df;border-radius:9px;overflow:hidden}
+.cp-v10-progress-track>i{display:block;height:100%;background:#0abb65;border-radius:9px;transition:width .18s ease}
+.cp-v10-progress-metrics{justify-content:flex-start;gap:8px;margin-top:4px}
+.cp-v10-progress-metrics>span,.cp-v10-progress-minor>span{display:flex;align-items:center;gap:4px;white-space:nowrap;font-size:11px}
+.cp-v10-progress-metrics>b,.cp-v10-progress-metrics b{font-weight:650}
+.cp-v10-progress-metrics>span+span{border-left:1px solid #d1e3d8;padding-left:8px}
+.cp-v10-progress-icon{flex:none;width:14px;height:14px}
+.cp-v10-progress-minor{gap:10px;color:#547266}
+.cp-v10-progress-minor>span{font-size:10.5px}.cp-v10-progress-minor svg{width:12px;height:12px}
+.cp-v10-progress-footer{justify-content:space-between;flex-wrap:wrap;margin-top:1px;gap:3px}
+.cp-v10-progress-footer small{font-size:10.5px;color:#587367}
+.cp-v10-progress-footer button{display:inline-flex;align-items:center;gap:2px;font-size:10px;font-weight:650;color:#087a47;padding:0;border:0;background:none;cursor:pointer}
+.cp-v10-progress-footer button .cp-v10-progress-icon{width:11px;height:11px}
+.cp-v10-progress-footer button:hover{text-decoration:underline}
+.cp-v10-progress-footer button:focus-visible{outline:2px solid #087a47;outline-offset:2px}
+.dark .gcal-left .cp-v10-global-progress,[data-theme=dark] .gcal-left .cp-v10-global-progress{background:#15352a;border-color:#285c45;color:#cce8d8}
+.dark .cp-v10-progress-title,.dark .cp-v10-progress-hours>strong,[data-theme=dark] .cp-v10-progress-title,[data-theme=dark] .cp-v10-progress-hours>strong{color:#e0f6e8}
+.dark .cp-v10-progress-footer small,.dark .cp-v10-progress-minor,[data-theme=dark] .cp-v10-progress-footer small,[data-theme=dark] .cp-v10-progress-minor{color:#a2c9b4}
+.dark .cp-v10-progress-track,[data-theme=dark] .cp-v10-progress-track{background:#33574a}
+.dark .cp-v10-progress-footer button,[data-theme=dark] .cp-v10-progress-footer button{color:#75e2a7}

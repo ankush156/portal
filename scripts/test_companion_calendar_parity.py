@@ -11,8 +11,8 @@ build=Path(os.environ["COMPANION_REACT_BUILD"])
 reference=Path(os.environ.get("COMPANION_V16_REFERENCE",str(Path(__file__).resolve().parents[2]/"portal-frontend-review/updated/companion-demo-v16.html")))
 day=datetime.now().strftime("%Y-%m-%d")
 plan={"plan_id":"p1","title":"SSC Study","my_role":"owner","timezone":"Asia/Kolkata","members":[],"block_count":1,"show_in_global":True}
-block={"block_id":"b1","plan_id":"p1","plan_title":"SSC Study","my_role":"owner","title":"Study Maths","block_date":day,"start_minute":0,"end_minute":120,"color":"green","version":1,
-       "segments":[{"segment_id":"s1","mode":"study","title":"Grammar","start_minute":0,"end_minute":60,"track":{}},{"segment_id":"s2","mode":"break","title":"Break","start_minute":60,"end_minute":120,"track":{}}]}
+block={"block_id":"b1","plan_id":"p1","plan_title":"SSC Study","my_role":"owner","title":"Study Maths","block_date":day,"start_minute":0,"end_minute":45,"color":"green","version":1,
+       "segments":[{"segment_id":"s1","mode":"study","title":"Grammar","start_minute":0,"end_minute":25,"track":{}},{"segment_id":"s2","mode":"break","title":"Break","start_minute":25,"end_minute":45,"track":{}}]}
 def route_api(route):
     path=route.request.url.split("portal.test",1)[-1].split("?")[0]
     if not path.startswith("/api/"):
@@ -48,7 +48,42 @@ with sync_playwright() as p:
         print("Reference vs staging actual DOM:",expected_metrics,staging_metrics)
         for selector,axis in [(".cn","height"),(".gcal-left","width"),(".gcal-time-gutter","width"),(".gcal-hour-slot","height")]:
             assert abs(expected_metrics[selector][axis]-staging_metrics[selector][axis])<=2,(selector,expected_metrics,staging_metrics)
+        if folder:=os.getenv("COMPANION_SCREENSHOTS"):
+            for name,tab in [("approved",ref),("react",page)]:
+                tab.screenshot(path=str(Path(folder)/(name+".png")))
         ref.close()
+    card=page.locator(".today-col .cp-v6-card").first
+    card.scroll_into_view_if_needed()
+    original=card.element_handle()
+    box=card.bounding_box()
+    card.hover()
+    page.wait_for_timeout(300)
+    expanded=original.bounding_box()
+    assert expanded["height"]>box["height"] and expanded["width"]==box["width"]
+    assert expanded["x"]==box["x"] and not page.locator(".cp-calendar-hover").count()
+    page.mouse.move(10,10)
+    page.wait_for_timeout(300)
+    assert original.bounding_box()==box
+    card.click()
+    page.locator(".gcal-left.collapsed").wait_for(state="attached",timeout=3000)
+    page.get_by_title("Collapse panel").click()
+    page.locator(".gcal-left:not(.collapsed)").wait_for(state="attached")
+    page.wait_for_timeout(350)
+    for action in ("Move","Resize"):
+        card.scroll_into_view_if_needed()
+        r=card.bounding_box()
+        x=r["x"]+r["width"]/2
+        y=r["y"]+(12 if action=="Move" else r["height"]-3)
+        page.mouse.move(x,y)
+        page.mouse.down()
+        page.mouse.move(x,y+72,steps=8)
+        page.mouse.up()
+        dialog=page.get_by_role("dialog",name=action+" block")
+        dialog.wait_for(timeout=3000)
+        assert dialog.evaluate("e=>getComputedStyle(e).backgroundColor")!="rgba(0, 0, 0, 0)"
+        dialog.get_by_text("Cancel",exact=True).click()
+        page.mouse.move(10,10)
+        page.wait_for_timeout(350)
     slot=page.locator(".gcal-day-col.today-col .gcal-hour-slot").nth(12)
     slot.scroll_into_view_if_needed();r=slot.bounding_box();assert r
     x=r["x"]+r["width"]/2;y=r["y"]+8
