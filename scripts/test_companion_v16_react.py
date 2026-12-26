@@ -11,12 +11,12 @@ now=datetime.now(timezone.utc)
 day=now.strftime("%Y-%m-%d")
 local=datetime.now()
 day=local.strftime("%Y-%m-%d")
-plan={"plan_id":"p1","title":"SSC Study","my_role":"owner","timezone":"Asia/Kolkata","members":[],"block_count":2,"show_in_global":True,"pinned_at":None,
+plan={"plan_id":"p1","title":"SSC Study","my_role":"viewer","timezone":"Asia/Kolkata","members":[],"block_count":2,"show_in_global":True,"pinned_at":None,
       "week_summary":{"complete":1,"due":2,"percent":50,"actual":30,"planned":120}}
 study={"segment_id":"s1","mode":"study","title":"Grammar","start_minute":0,"end_minute":60,"track":{"state":"Partial","state_code":"partial","percent":25},"notes":"Revise notes"}
 mock={"segment_id":"s2","mode":"mock","title":"Sectional mock","start_minute":60,"end_minute":120,"track":{"state":"Scheduled","state_code":"scheduled","percent":0},
       "mock_test_id":"m1","question_config":{"batches":[{"id":"b1","kind":"existing","mock_test_id":"m1","count":1,"label":"Batch 1"}],"positive":3,"negative":1}}
-block={"block_id":"block1","plan_id":"p1","plan_title":"SSC Study","my_role":"owner","title":"Morning Block","block_date":day,"start_minute":0,"end_minute":120,
+block={"block_id":"block1","plan_id":"p1","plan_title":"SSC Study","my_role":"viewer","title":"Morning Block","block_date":day,"start_minute":0,"end_minute":120,
        "timezone":"Asia/Kolkata","color":"green","version":1,"segments":[study,mock]}
 question={"questionId":"q1","question":"2 + 2?","optionA":"4","optionB":"3","optionC":"2","optionD":"5","correctAnswer":"","questionType":"standard"}
 run={"runId":"r1","status":"in_progress","attemptId":None,"startedAt":now.isoformat(),"expiresAt":(now+timedelta(minutes=10)).isoformat(),"serverNow":now.isoformat(),"durationSeconds":600,"currentIndex":0,"answersDraft":{},"positive":3,"negative":1,"maxScore":3,"segmentId":"s2","planId":"p1","returnPath":"/companion"}
@@ -32,7 +32,7 @@ def response(route):
     calls.append((req.method,path,payload))
     if path=="/api/companion/dashboard":data={"plans":[plan],"blocks":[block],"day":day,"preferences":{}}
     elif path=="/api/companion/plans":data={"plans":[plan],"mock_tests":[{"mock_test_id":"m1","mock_name":"Paper","subject_name":"Math","category":"Mocks","total_questions":1}]}
-    elif path=="/api/companion/global" or path=="/api/companion/plans/p1/blocks":data={"blocks":[block],"plans":[plan],"role":"owner","timezone":"Asia/Kolkata","busy_blocks":[],"tasks":[]}
+    elif path=="/api/companion/global" or path=="/api/companion/plans/p1/blocks":data={"blocks":[block],"plans":[plan],"role":plan["my_role"],"timezone":"Asia/Kolkata","busy_blocks":[],"tasks":[]}
     elif path=="/api/companion/preferences":data={"calendar_settings":{"density":60},"calendar_filters":{}}
     elif path=="/api/companion/blocks/block1":data={"block":block}
     elif path=="/api/companion/plans/p1/templates":data={"templates":[]}
@@ -83,6 +83,11 @@ with sync_playwright() as p:
     page.locator(".gcal-event-block").first.wait_for()
     page.locator(".gcal-event-block").first.click()
     page.get_by_text("Block overview",exact=True).wait_for()
+    assert not page.get_by_role("button",name="Edit",exact=True).count()
+    assert not page.locator(".grid-resize").count()
+    plan["my_role"]=block["my_role"]="owner"
+    page.reload()
+    page.locator(".gcal-event-block").first.click()
     page.get_by_role("button",name="Edit",exact=True).last.click()
     page.get_by_text("Edit Study Block",exact=True).last.wait_for()
     title=page.get_by_placeholder("Study block title")

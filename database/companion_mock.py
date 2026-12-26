@@ -306,7 +306,7 @@ def start_run(conn, uid, segment_id, reattempt=False, now=None):
         fail("Activity not found.",404)
     seg = get_segment_with_plan(conn,segment_id)
     member = get_plan_membership(conn,seg["plan_id"],uid)
-    if not member or member["role"] not in ("owner","admin","editor"):
+    if not member or member["role"] not in ("owner","admin","editor","viewer"):
         fail("You do not have permission to start this mock.",403)
     if seg["mode"]!="mock":
         fail("This activity is not a mock test.")

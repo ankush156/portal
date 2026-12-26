@@ -20,7 +20,12 @@ def run(raw, require_disposable_name=True):
     raw.commit()
     c.execute("INSERT INTO users(user_id,username,name) VALUES (101,'qa1','QA1'),(102,'qa2','QA2')")
     plan=cp.create_study_plan(conn,101,"QA Plan",invite_role="admin")
-    cp.upsert_plan_member(conn,plan["plan_id"],102,"viewer");raw.commit()
+    from contextlib import nullcontext
+    from unittest.mock import patch
+    from routes import companion as api
+    from fastapi import HTTPException
+    with patch.object(api,"get_db_connection",side_effect=lambda:nullcontext(conn)):
+        api.invite_member(plan["plan_id"],api.InviteMemberRequest(identifier="qa2",role="viewer"),{"user_id":101})
     p1=cp.get_user_plans(conn,101)[0];p2=cp.get_user_plans(conn,102)[0]
     assert p1["invite_code"] and p2["invite_code"] is None
     assert p2["my_role"]=="viewer"
@@ -50,6 +55,27 @@ def run(raw, require_disposable_name=True):
     assert other[0]["segments"][0]["track"]["state_code"]!="completed"
     assert rows[0]["segments"][0]["activity_type"]=="Revision"
     stats=cp.calendar_summary(rows,now=expired);assert stats["planned"]==30 and stats["complete"]==1
+    with patch.object(api,"get_db_connection",side_effect=lambda:nullcontext(conn)):
+        payload=api.SegmentProgressRequest(state="partial",completion_percent=35,personal_notes="viewer only")
+        api.patch_segment_progress(sid,payload,{"user_id":102})
+        addition=api.SaveBlockRequest(title="Extra",block_date="2026-12-27",start_minute=600,end_minute=630,
+            segments=[dict(mode="study",title="Review",start_minute=600,end_minute=630)])
+        for uid,expected in [(102,403),(999,404)]:
+            try:
+                api.add_block(plan["plan_id"],addition,{"user_id":uid})
+                raise AssertionError("Schedule access granted")
+            except HTTPException as exc:assert exc.status_code==expected
+        try:
+            api.patch_segment_progress(sid,payload,{"user_id":999})
+            raise AssertionError("Non-member progress write")
+        except HTTPException as exc:assert exc.status_code==404
+        api.update_member_role(plan["plan_id"],102,api.UpdateMemberRoleRequest(role="editor"),{"user_id":101})
+        api.add_block(plan["plan_id"],addition,{"user_id":102})
+        api.update_member_role(plan["plan_id"],102,api.UpdateMemberRoleRequest(role="viewer"),{"user_id":101})
+    def reload_for(uid):
+        return cp.get_plan_blocks(conn,plan["plan_id"],"2026-12-26","2026-12-26",uid)[0]["segments"][0]["track"]
+    assert reload_for(102)["personal_notes"]=="viewer only"
+    assert not reload_for(101)["personal_notes"] and reload_for(101)["state_code"]=="completed"
     cp.set_segment_lock(conn,sid,101,True);raw.commit()
     try:
         cp.update_segment_progress(conn,seg,101,{"state":"skipped"},now=expired)

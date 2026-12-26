@@ -714,7 +714,7 @@ def patch_segment_progress(segment_id: str,payload: SegmentProgressRequest,curre
         _require_pg(conn)
         segment=get_segment_with_plan(conn,segment_id)
         if not segment:raise HTTPException(status_code=404,detail="Activity not found.")
-        _membership(conn,segment["plan_id"],uid,edit=True)
+        _membership(conn,segment["plan_id"],uid)
         if payload.state=="rescheduled":
             raise HTTPException(status_code=400,detail="Use the reschedule action and choose a new time.")
         changes=payload.model_dump(exclude_none=True)

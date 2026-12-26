@@ -63,7 +63,11 @@ def run(raw,require_disposable_name=True):
     sid=cp.get_block_segment_ids(conn,block)[1];raw.commit()
     before=datetime(2026,12,26,14,59,tzinfo=timezone.utc); start=before+timedelta(minutes=1)
     must_fail(lambda:cm.start_run(conn,101,sid,now=before),403);raw.rollback()
-    must_fail(lambda:cm.start_run(conn,103,sid,now=start),403);raw.rollback()
+    must_fail(lambda:cm.start_run(conn,999,sid,now=start),403);raw.rollback()
+    viewer=cm.start_run(conn,103,sid,now=start);raw.commit()
+    viewer_id=viewer["test_id"]
+    assert cm.start_run(conn,103,sid,now=start)["test_id"]==viewer_id
+    must_fail(lambda:cm.fetch_run_test(conn,101,viewer_id,now=start),404);raw.rollback()
     result=cm.start_run(conn,101,sid,now=start);raw.commit()
     test_id=result["test_id"]; rid=result["companion"]["runId"]
     assert cm.start_run(conn,101,sid,now=start)["test_id"]==test_id
@@ -84,11 +88,25 @@ def run(raw,require_disposable_name=True):
     saved=cm.save_draft(conn,101,rid,answer,1,now=start+timedelta(seconds=20));raw.commit()
     assert saved["currentIndex"]==1 and len(saved["answersDraft"])==2
     must_fail(lambda:cm.save_draft(conn,101,rid,[{"question_id":"alien","selected_answer":"a"}],0,now=start+timedelta(seconds=30)),400);raw.rollback()
+    assert viewer_id not in (test_id,other["test_id"])
+    viewer_run=cm.get_run(conn,103,test_id=viewer_id,lock=True)
+    viewer_answers=[{"question_id":q["question_id"],"selected_answer":q["correct_answer"],
+                     "time_spent_seconds":5,"was_marked_review":False,"is_watch_out":False}
+                    for q in viewer_run["paper_snapshot"]]
+    viewer_result=cm.finalize_run(conn,viewer_run,viewer_answers,now=start+timedelta(seconds=30));raw.commit()
+    assert viewer_result["correct_count"]==4
+    assert cm.get_run(conn,101,test_id=test_id)["run_status"]=="in_progress"
     # Bank edits must not affect existing paper or scoring.
     c.execute("UPDATE questions SET correct_answer='d',question='Changed' WHERE question_id=%s",(paper[0]["question_id"],));raw.commit()
     run=cm.get_run(conn,101,test_id=test_id,lock=True)
     att=cm.finalize_run(conn,run,answer,now=start+timedelta(seconds=40));raw.commit()
     assert float(att["score"])==2 and att["correct_count"]==1 and att["incorrect_count"]==1 and att["unanswered_count"]==2
+    def member_summary(uid):
+        blocks=cp.get_plan_blocks(conn,plan["plan_id"],"2026-12-26","2026-12-26",uid)
+        return cp.calendar_summary(blocks,now=start+timedelta(seconds=41))
+    assert float(member_summary(101)["scores"][0]["score"])==2
+    assert float(member_summary(103)["scores"][0]["score"])==float(viewer_result["score"])!=2
+    assert not member_summary(102)["scores"]
     assert SubmitAttemptResponse(**att).time_taken==40
     assert cm.fetch_run_test(conn,101,test_id,now=start+timedelta(seconds=41))["questions"][0]["question"]!="Changed"
     assert cm.finalize_run(conn,cm.get_run(conn,101,test_id=test_id,lock=True))["attempt_id"]==att["attempt_id"]

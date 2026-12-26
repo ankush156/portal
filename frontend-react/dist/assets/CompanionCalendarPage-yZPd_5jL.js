@@ -1,4 +1,4 @@
-import{c as wl,a as l,u as qe,j as e}from"./query-vendor-COEGVaOQ.js";import{d as Cl,u as Sl,f as ze}from"./react-vendor-CuCZV3ph.js";import{a as E}from"./index-aJZHO-RZ.js";import{a as Nl,B as yn,b as pn,c as Ml,e as Dl,P as ka,i as xe}from"./CompanionActivityDetails-Bjv1Z3pe.js";import{C as Tl,a as ga,b as Pl,c as El,S as Rl,T as ya,d as $l}from"./companion-v16-calendar-CxNcwho-.js";import{c as fe}from"./createLucideIcon-NP27frBc.js";import{L as _a}from"./lock-DunVKANN.js";import"./purify.es-B1DMc66D.js";/**
+import{c as wl,a as l,u as qe,j as e}from"./query-vendor-COEGVaOQ.js";import{d as Cl,u as Sl,f as ze}from"./react-vendor-CuCZV3ph.js";import{a as E}from"./index-BE9ANnbf.js";import{a as Nl,B as yn,b as pn,c as Ml,e as Dl,P as ka,i as xe}from"./CompanionActivityDetails-C0A42dUd.js";import{C as Tl,a as ga,b as Pl,c as El,S as Rl,T as ya,d as $l}from"./companion-v16-calendar-un92CI3u.js";import{c as fe}from"./createLucideIcon-NP27frBc.js";import{L as _a}from"./lock-DunVKANN.js";import"./purify.es-B1DMc66D.js";/**
  * @license lucide-react v0.475.0 - ISC
  *
  * This source code is licensed under the ISC license.
