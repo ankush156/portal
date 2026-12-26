@@ -370,7 +370,7 @@ def get_plan_blocks(conn, plan_id: str, start_date: str, end_date: str, user_id:
                 sb.end_minute,
                 sb.color,
                 sb.updated_at,
-                {"sb.version, sb.locked, sb.series_id, sb.series_occurrence_date," if is_postgres(conn) else "1 AS version, FALSE AS locked,"}
+                {"sb.version, sb.locked, sb.series_id, sb.series_occurrence_date, sb.notes," if is_postgres(conn) else "1 AS version, FALSE AS locked,"}
                 u.username AS creator_username,
                 u.name AS creator_name,
                 sp.timezone
@@ -404,10 +404,11 @@ def get_plan_blocks(conn, plan_id: str, start_date: str, end_date: str, user_id:
                 sbs.mock_test_id,
                 sbs.notes,
                 sbs.question_config,
-                {"sbs.locked, sbs.subject_id, sbs.activity_type, sbs.linked_mock_segment_id, sbs.auto_link," if is_postgres(conn) else "FALSE AS locked,"}
+                {"sbs.locked, sbs.subject_id, sbs.activity_type, sbs.linked_mock_segment_id, sbs.auto_link, sbs.assignee_user_id, sub.name AS subject_name," if is_postgres(conn) else "FALSE AS locked,"}
                 mt.mock_name
             FROM study_block_segments sbs
             LEFT JOIN mock_tests mt ON mt.mock_test_id = sbs.mock_test_id
+            {"LEFT JOIN subjects sub ON sub.subject_id=sbs.subject_id" if is_postgres(conn) else ""}
             WHERE sbs.block_id IN ({placeholders})
               {"AND sbs.archived_at IS NULL" if is_postgres(conn) else ""}
             ORDER BY sbs.position ASC
@@ -439,6 +440,8 @@ def get_plan_blocks(conn, plan_id: str, start_date: str, end_date: str, user_id:
                     "question_config": parsed_cfg,
                     "locked": bool(s.get("locked")),
                     "subject_id": s.get("subject_id"),
+                    "subject_name":s.get("subject_name"),
+                    "assignee":s.get("assignee_user_id"),"assignee_user_id":s.get("assignee_user_id"),
                     "activity_type": s.get("activity_type"),
                     "linked_mock_segment_id": s.get("linked_mock_segment_id"),
                     "auto_link": s.get("auto_link", True),
@@ -557,6 +560,7 @@ def create_study_block(
     end_minute: int,
     color: str,
     segments: list[dict],
+    notes: Optional[str] = None,
 ) -> str:
     block_id = str(uuid.uuid4())
     cursor = conn.cursor()
@@ -568,6 +572,8 @@ def create_study_block(
             """,
             (block_id, plan_id, created_by, title, block_date, start_minute, end_minute, color),
         )
+        if is_postgres(conn) and notes is not None:
+            cursor.execute("UPDATE study_blocks SET notes=%s WHERE block_id=%s", (notes, block_id))
         _insert_segments(conn, cursor, block_id, segments)
         return block_id
     finally:
@@ -622,6 +628,7 @@ def update_study_block(
     color: str,
     segments: list[dict],
     expected_version: Optional[int] = None,
+    notes: Optional[str] = None,
 ) -> dict:
     """Persist the same child IDs in one locked transaction; archive deliberate removals."""
     pg = is_postgres(conn)
@@ -697,13 +704,15 @@ def update_study_block(
                  WHERE block_id=%s""",
             (title, block_date, start_minute, end_minute, color, block_id),
         )
+        if pg and notes is not None:
+            cursor.execute("UPDATE study_blocks SET notes=%s WHERE block_id=%s",(notes,block_id))
         return {"segment_ids": result_ids, "version": int(parent["version"])+(1 if pg else 0)}
     finally:
         cursor.close()
 
 
 def _write_segment_metadata(cursor, sid, seg):
-    columns = ("subject_id","activity_type","linked_mock_segment_id","auto_link")
+    columns = ("subject_id","activity_type","linked_mock_segment_id","auto_link","assignee_user_id")
     fields = [(key,seg[key]) for key in columns if key in seg]
     if seg["mode"] != "analysis":
         # Prevent stale links when the user changes mode.
@@ -748,7 +757,7 @@ def get_block_by_id(conn, block_id: str) -> Optional[dict]:
         pg = is_postgres(conn)
         cursor.execute(
             f"SELECT block_id, plan_id, created_by, title, block_date, start_minute, end_minute, color, "
-            f"{'version, locked' if pg else '1 AS version, FALSE AS locked'} FROM study_blocks WHERE block_id = %s "
+            f"{'version, locked, notes' if pg else '1 AS version, FALSE AS locked'} FROM study_blocks WHERE block_id = %s "
             f"{'AND archived_at IS NULL' if pg else ''}", (block_id,),
         )
         row = cursor.fetchone()
@@ -793,7 +802,7 @@ def get_segment_with_plan(conn, segment_id: str) -> Optional[dict]:
                 sbs.mock_test_id,
                 sbs.notes,
                 sbs.question_config,
-                {"sbs.subject_id, sbs.activity_type, sbs.linked_mock_segment_id, sbs.auto_link," if is_postgres(conn) else ""}
+                {"sbs.subject_id, sbs.activity_type, sbs.linked_mock_segment_id, sbs.auto_link,sbs.assignee_user_id," if is_postgres(conn) else ""}
                 sb.plan_id,
                 sb.block_date,
                 sb.start_minute AS block_start_minute,
@@ -1083,6 +1092,7 @@ def effective_progress(block, segment, progress=None, now=None):
         "percent": 100 if state == "completed" else percent,
         "seconds": recorded, "started": active_since.isoformat() if active_since else None,
         "personal_notes": item.get("personal_notes") or "", "remarks": item.get("remarks") or "",
+        "subject_label":item.get("subject_label") or segment.get("subject_name"),"activity_type":item.get("activity_type") or segment.get("activity_type"),
         "auto_partial": bool(expired or item.get("auto_partial")),
     }
 
@@ -1096,7 +1106,7 @@ def attach_member_progress(conn, blocks, user_id):
     cursor = conn.cursor(dictionary=True)
     try:
         cursor.execute(f"""SELECT segment_id,state,completion_percent,recorded_seconds,active_since,
-              personal_notes,remarks,auto_partial
+              personal_notes,remarks,subject_label,activity_type,auto_partial
             FROM study_segment_progress WHERE user_id=%s AND segment_id IN ({marks})""",
             (user_id, *ids))
         progress = {r["segment_id"]: r for r in cursor.fetchall()}
@@ -1165,15 +1175,16 @@ def update_segment_progress(conn, segment, user_id, changes, now=None):
             active = now
         notes = changes.get("personal_notes",old.get("personal_notes"))
         remarks = changes.get("remarks",old.get("remarks"))
+        subject=changes.get("subject_label",old.get("subject_label"));kind=changes.get("activity_type",old.get("activity_type"))
         cursor.execute("""INSERT INTO study_segment_progress
-            (segment_id,user_id,state,completion_percent,recorded_seconds,active_since,personal_notes,remarks,auto_partial)
-            VALUES (%s,%s,%s,%s,%s,%s,%s,%s,FALSE)
+            (segment_id,user_id,state,completion_percent,recorded_seconds,active_since,personal_notes,remarks,subject_label,activity_type,auto_partial)
+            VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,FALSE)
             ON CONFLICT (segment_id,user_id) DO UPDATE SET state=EXCLUDED.state,
               completion_percent=EXCLUDED.completion_percent,recorded_seconds=EXCLUDED.recorded_seconds,
-              active_since=EXCLUDED.active_since,personal_notes=EXCLUDED.personal_notes,remarks=EXCLUDED.remarks,
+              active_since=EXCLUDED.active_since,personal_notes=EXCLUDED.personal_notes,remarks=EXCLUDED.remarks,subject_label=EXCLUDED.subject_label,activity_type=EXCLUDED.activity_type,
               auto_partial=FALSE,updated_at=CURRENT_TIMESTAMP
-            RETURNING state,completion_percent,recorded_seconds,active_since,personal_notes,remarks,auto_partial""",
-            (segment["segment_id"],user_id,state,percent,seconds,active,notes,remarks))
+            RETURNING state,completion_percent,recorded_seconds,active_since,personal_notes,remarks,subject_label,activity_type,auto_partial""",
+            (segment["segment_id"],user_id,state,percent,seconds,active,notes,remarks,subject,kind))
         return effective_progress(segment,segment,cursor.fetchone(),now=now)
     finally:
         cursor.close()
@@ -1250,11 +1261,12 @@ def calendar_summary(blocks, now=None):
     """Derive dashboard + week analytics from the same user-scoped rows."""
     now = _aware(now) or datetime.now(timezone.utc)
     stats = {"planned":0,"actual":0,"complete":0,"count":0,"due":0,"upcoming":0,"partial":0,"skipped":0,
-        "inprogress":0,"mocks":0,"scores":[],"days":{},"modes":{}}
+        "inprogress":0,"mocks":0,"scores":[],"days":{},"modes":{},"subjects":{},"upcomingMinutes":0,"miss":0,"answered":0,"correct":0,"graded":0,"active_days":[]}
     for block in blocks:
         for seg in block["segments"]:
             if seg["mode"]=="break" or seg.get("activity_type")=="Breaks":continue
             track=seg.get("track") or effective_progress(block,seg,now=now)
+            if track.get("activity_type")=="Breaks":continue
             state=track["state_code"]
             duration=seg["end_minute"]-seg["start_minute"]
             actual=round(track.get("seconds",0)/60)
@@ -1264,17 +1276,26 @@ def calendar_summary(blocks, now=None):
             mode=stats["modes"].setdefault(seg["mode"],{"mode":seg["mode"],"planned":0,"actual":0,"activities":0,"complete":0})
             mode["planned"]+=duration;mode["actual"]+=actual;mode["activities"]+=1
             if state=="completed":mode["complete"]+=1
-            if state in ("scheduled","rescheduled") and plan_time(block,seg["start_minute"])>now:stats["upcoming"]+=1
+            if state in ("scheduled","rescheduled") and plan_time(block,seg["start_minute"])>now:
+                stats["upcoming"]+=1;stats["upcomingMinutes"]+=duration
             else:stats["due"]+=1
             if state=="completed":stats["complete"]+=1
             if state=="partial":stats["partial"]+=1
             if state=="skipped":stats["skipped"]+=1
             if state=="in_progress":stats["inprogress"]+=1
             result=(seg.get("mock_run") or {}).get("result")
-            if result:stats["mocks"]+=1;stats["scores"].append(result)
+            if actual:
+                subject=track.get("subject_label") or seg.get("subject_name") or "Unassigned"
+                stats["subjects"][subject]=stats["subjects"].get(subject,0)+actual
+            if actual or state=="completed":stats["active_days"].append(block["block_date"])
+            if result:
+                stats["mocks"]+=1;stats["scores"].append(result)
+                stats["answered"]+=result.get("attempted",result.get("correct",0)+result.get("wrong",0))
+                stats["correct"]+=result.get("correct",0);stats["graded"]+=result.get("total",0)
     stats["percent"]=round(100*stats["complete"]/stats["due"]) if stats["due"] else 0
     stats["days"]=[stats["days"][key] for key in sorted(stats["days"])]
     stats["modes"]=list(stats["modes"].values())
+    stats["active_days"]=sorted(set(stats["active_days"]))
     return stats
 
 # ===== Backlog and recurring block lifecycle =====
@@ -1283,14 +1304,14 @@ def get_backlog(conn, plan_id, user_id):
     cursor=conn.cursor(dictionary=True)
     try:
         cursor.execute("""SELECT backlog_id,plan_id,user_id,source_segment_id,title,mode,duration_minutes,
-            origin_status,backlog_status,rescheduled_segment_id,created_at,updated_at
+            origin_status,backlog_status,rescheduled_segment_id,created_at,updated_at,source_snapshot->>'notes' AS notes
             FROM study_plan_backlog WHERE plan_id=%s AND user_id=%s
             ORDER BY created_at DESC""",(plan_id,user_id))
         return cursor.fetchall()
     finally:cursor.close()
 
 
-def create_backlog(conn, plan_id, user_id, title=None, mode=None, duration=None, source=None):
+def create_backlog(conn, plan_id, user_id, title=None, mode=None, duration=None, source=None,notes=None):
     """Keep the old scheduled activity/result as history; queue a new occurrence."""
     origin="manual"
     if source:
@@ -1314,7 +1335,7 @@ def create_backlog(conn, plan_id, user_id, title=None, mode=None, duration=None,
             title=source["title"];mode=source["mode"];duration=source["end_minute"]-source["start_minute"]
         finally:cursor.close()
     else:
-        snapshot={"title":title,"mode":mode,"notes":"","question_config":None}
+        snapshot={"title":title,"mode":mode,"notes":notes or "","question_config":None}
     cursor=conn.cursor(dictionary=True)
     try:
         cursor.execute("""INSERT INTO study_plan_backlog
@@ -1416,7 +1437,7 @@ def expand_recurrence(first_day,rule):
     return [d.isoformat() for d in result]
 
 
-def create_block_series(conn,plan_id,user_id,title,first_day,start,end,color,segments,rule,allow_overlap=False):
+def create_block_series(conn,plan_id,user_id,title,first_day,start,end,color,segments,rule,allow_overlap=False,notes=None):
     dates=expand_recurrence(first_day,rule)
     if not allow_overlap:
         for day in dates:
@@ -1425,13 +1446,13 @@ def create_block_series(conn,plan_id,user_id,title,first_day,start,end,color,seg
     cursor=conn.cursor()
     try:
         series_id=str(uuid.uuid4())
-        template={"title":title,"start_minute":start,"end_minute":end,"color":color,"segments":[{k:v for k,v in s.items() if k!="segment_id"} for s in segments]}
+        template={"title":title,"start_minute":start,"end_minute":end,"color":color,"notes":notes,"segments":[{k:v for k,v in s.items() if k!="segment_id"} for s in segments]}
         cursor.execute("""INSERT INTO study_block_series(series_id,plan_id,created_by,recurrence_rule,block_template,starts_on,ends_on)
             VALUES(%s,%s,%s,%s::jsonb,%s::jsonb,%s,%s)""",
             (series_id,plan_id,user_id,json.dumps(rule),json.dumps(template),dates[0],dates[-1]))
         blocks=[]
         for day in dates:
-            bid=create_study_block(conn,plan_id,user_id,title,day,start,end,color,template["segments"])
+            bid=create_study_block(conn,plan_id,user_id,title,day,start,end,color,template["segments"],notes=notes)
             cursor.execute("UPDATE study_blocks SET series_id=%s,series_occurrence_date=%s WHERE block_id=%s",(series_id,day,bid))
             blocks.append(bid)
         return {"series_id":series_id,"block_ids":blocks,"dates":dates}
@@ -1452,7 +1473,7 @@ def series_scope_blocks(conn, block_id, scope):
     finally:cursor.close()
 
 
-def edit_series_scope(conn,block_id,scope,user_id,title,day,start,end,color,segments,expected_version,allow_overlap=False):
+def edit_series_scope(conn,block_id,scope,user_id,title,day,start,end,color,segments,expected_version,allow_overlap=False,notes=None):
     targets=series_scope_blocks(conn,block_id,scope)
     source=get_block_by_id(conn,block_id)
     if expected_version is not None and int(source["version"])!=expected_version:raise CompanionConflict("The repeat series changed; reload.")
@@ -1483,7 +1504,7 @@ def edit_series_scope(conn,block_id,scope,user_id,title,day,start,end,color,segm
         planned.append((target,shifted,mapped))
     result=None
     for target,shifted,mapped in planned:
-        response=update_study_block(conn,target["block_id"],title,shifted,start,end,color,mapped,expected_version if target["block_id"]==block_id else None)
+        response=update_study_block(conn,target["block_id"],title,shifted,start,end,color,mapped,expected_version if target["block_id"]==block_id else None,notes=notes)
         if target["block_id"]==block_id:result=response
     return {"block_ids":exclude,**(result or {})}
 
@@ -1586,17 +1607,17 @@ def reverse_schedule_change(conn,plan_id,user_id,change_id,action):
             for s in desired["segments"]:
                 cursor.execute("""UPDATE study_block_segments SET position=%s,mode=%s,title=%s,start_minute=%s,end_minute=%s,
                     mock_test_id=%s,notes=%s,question_config=%s,locked=%s,locked_by=%s,locked_at=%s,
-                    subject_id=%s,activity_type=%s,linked_mock_segment_id=%s,auto_link=%s,archived_at=%s
+                    subject_id=%s,activity_type=%s,linked_mock_segment_id=%s,auto_link=%s,assignee_user_id=%s,archived_at=%s
                     WHERE block_id=%s AND segment_id=%s""",
                     (s["position"],s["mode"],s["title"],s["start_minute"],s["end_minute"],s.get("mock_test_id"),s.get("notes"),
                      s.get("question_config"),s["locked"],s.get("locked_by"),s.get("locked_at"),s.get("subject_id"),
-                     s.get("activity_type"),s.get("linked_mock_segment_id"),s.get("auto_link",True),s.get("archived_at"),bid,s["segment_id"]))
+                     s.get("activity_type"),s.get("linked_mock_segment_id"),s.get("auto_link",True),s.get("assignee_user_id"),s.get("archived_at"),bid,s["segment_id"]))
             for sid in current_sids-desired_sids:
                 cursor.execute("UPDATE study_block_segments SET archived_at=CURRENT_TIMESTAMP WHERE block_id=%s AND segment_id=%s",(bid,sid))
-            cursor.execute("""UPDATE study_blocks SET title=%s,block_date=%s,start_minute=%s,end_minute=%s,color=%s,
+            cursor.execute("""UPDATE study_blocks SET title=%s,block_date=%s,start_minute=%s,end_minute=%s,color=%s,notes=%s,
                 locked=%s,locked_by=%s,locked_at=%s,series_id=%s,series_occurrence_date=%s,archived_at=%s,
                 version=version+1,updated_at=CURRENT_TIMESTAMP WHERE plan_id=%s AND block_id=%s""",
-                (desired["title"],desired["block_date"],desired["start_minute"],desired["end_minute"],desired["color"],desired["locked"],
+                (desired["title"],desired["block_date"],desired["start_minute"],desired["end_minute"],desired["color"],desired.get("notes"),desired["locked"],
                  desired.get("locked_by"),desired.get("locked_at"),desired.get("series_id"),desired.get("series_occurrence_date"),
                  desired.get("archived_at"),plan_id,bid))
         for item in desired_backlog:
@@ -1606,3 +1627,96 @@ def reverse_schedule_change(conn,plan_id,user_id,change_id,action):
         if desired_backlog:after["backlog"]=desired_backlog
         return {"change_id":record_schedule_change(conn,plan_id,user_id,action,before,after,change_id),"block_ids":ids}
     finally:cursor.close()
+
+# ===== v16 exact calendar copy/repeat operations =====
+def _copy_block_rows(conn,source,rows,day,start,uid,allow_overlap=False):
+    if not rows:raise CompanionConflict('No activity to copy.')
+    source_start=rows[0]['start_minute'];duration=rows[-1]['end_minute']-source_start;end=start+duration
+    if start<0 or end>1440:raise CompanionConflict('The copied activity must fit within a single day.')
+    if not allow_overlap:
+        clashes=find_all_plan_conflicts(conn,uid,None,day,start,end)
+        if clashes:raise CompanionConflict('Conflict with '+clashes[0]['title']+' on '+day+'.')
+    fields=('mode','title','mock_test_id','notes','question_config','subject_id','activity_type','linked_mock_segment_id','auto_link','assignee_user_id')
+    mapped=[{**{k:r.get(k) for k in fields if k in r},'start_minute':start+r['start_minute']-source_start,'end_minute':start+r['end_minute']-source_start} for r in rows]
+    single=len(rows)==1 and len(source['segments'])!=1
+    bid=create_study_block(conn,source['plan_id'],uid,rows[0]['title'] if single else source['title'],day,start,end,source['color'],mapped,notes=None if single else source.get('notes'))
+    ids=get_block_segment_ids(conn,bid);id_map={r['segment_id']:sid for r,sid in zip(rows,ids)}
+    c=conn.cursor()
+    try:
+        for i,r in enumerate(rows):
+            link=r.get('linked_mock_segment_id')
+            if link in id_map:c.execute('UPDATE study_block_segments SET linked_mock_segment_id=%s WHERE segment_id=%s',(id_map[link],ids[i]))
+    finally:c.close()
+    return bid
+
+def copy_study_block(conn,block_id,uid,destinations,segment_id=None,allow_overlap=False):
+    locked=series_scope_blocks(conn,block_id,'one')
+    parent=get_block_by_id(conn,block_id)
+    if not parent or parent['locked']:raise CompanionConflict('Unlock the block before copying.')
+    source=next((x for x in get_plan_blocks(conn,parent['plan_id'],parent['block_date'],parent['block_date']) if x['block_id']==block_id),None)
+    if not source:raise CompanionConflict('Block not found.')
+    rows=[r for r in source['segments'] if not segment_id or r['segment_id']==segment_id]
+    if not rows:raise CompanionConflict('Activity not found in this block.')
+    if any(r.get('locked') for r in rows):raise CompanionConflict('Unlock the activities before copying.')
+    if len({(d['block_date'],d['start_minute']) for d in destinations})!=len(destinations):raise CompanionConflict('Duplicate copy destinations.')
+    ids=[]
+    for d in destinations:ids.append(_copy_block_rows(conn,source,rows,d['block_date'],d['start_minute'],uid,allow_overlap))
+    change=record_schedule_change(conn,parent['plan_id'],uid,'copy',{'blocks':[]},snapshot_blocks(conn,ids))
+    return {'block_ids':ids,'change_id':change}
+
+def repeat_existing_block(conn,block_id,uid,rule,expected_version=None,allow_overlap=False):
+    series_scope_blocks(conn,block_id,'one');parent=get_block_by_id(conn,block_id)
+    if not parent or parent['locked']:raise CompanionConflict('Unlock the block before repeating.')
+    if expected_version is not None and parent['version']!=expected_version:raise CompanionConflict('Block changed; reopen the calendar.')
+    source=next((x for x in get_plan_blocks(conn,parent['plan_id'],parent['block_date'],parent['block_date']) if x['block_id']==block_id),None)
+    if not source or source.get('series_id'):raise CompanionConflict('This block already belongs to a series.')
+    if any(r.get('locked') for r in source['segments']):raise CompanionConflict('Unlock activities before repeating.')
+    dates=expand_recurrence(parent['block_date'],rule);before=snapshot_blocks(conn,[block_id]);series_id=str(uuid.uuid4())
+    fields=('mode','title','start_minute','end_minute','mock_test_id','notes','question_config','subject_id','activity_type','linked_mock_segment_id','auto_link','assignee_user_id')
+    template={'title':source['title'],'start_minute':source['start_minute'],'end_minute':source['end_minute'],'color':source['color'],'notes':source.get('notes'),'segments':[{k:r[k] for k in fields if k in r} for r in source['segments']]}
+    c=conn.cursor();ids=[block_id]
+    try:
+        c.execute('INSERT INTO study_block_series(series_id,plan_id,created_by,recurrence_rule,block_template,starts_on,ends_on) VALUES(%s,%s,%s,%s::jsonb,%s::jsonb,%s,%s)',(series_id,parent['plan_id'],uid,json.dumps(rule),json.dumps(template),dates[0],dates[-1]))
+        c.execute('UPDATE study_blocks SET series_id=%s,series_occurrence_date=%s,version=version+1,updated_at=CURRENT_TIMESTAMP WHERE block_id=%s',(series_id,dates[0],block_id))
+        for day in dates[1:]:
+            bid=_copy_block_rows(conn,source,source['segments'],day,source['start_minute'],uid,allow_overlap);ids.append(bid)
+            c.execute('UPDATE study_blocks SET series_id=%s,series_occurrence_date=%s WHERE block_id=%s',(series_id,day,bid))
+    finally:c.close()
+    change=record_schedule_change(conn,parent['plan_id'],uid,'series',before,snapshot_blocks(conn,ids))
+    return {'series_id':series_id,'block_ids':ids,'dates':dates,'change_id':change}
+
+def bulk_schedule_blocks(conn,plan_id,uid,action,block_ids,expected_versions,destination_date=None,start_minute=None,allow_overlap=False):
+    """Scope all selected blocks to the same plan and perform one atomic history operation."""
+    if len(set(block_ids))!=len(block_ids):raise CompanionConflict('Duplicate block IDs.')
+    source=[]
+    for bid in sorted(block_ids):
+        series_scope_blocks(conn,bid,'one');b=get_block_by_id(conn,bid)
+        if not b or str(b['plan_id']).strip()!=str(plan_id).strip():raise CompanionConflict('Each selected block must belong to this plan.')
+        if b['locked'] or b['version']!=expected_versions.get(bid):raise CompanionConflict('A selected block is locked or changed; reload.')
+        actual=next((x for x in get_plan_blocks(conn,plan_id,b['block_date'],b['block_date']) if x['block_id']==bid),None)
+        if not actual or any(s.get('locked') for s in actual['segments']):raise CompanionConflict('Unlock selected activities first.')
+        source.append(actual)
+    source.sort(key=lambda b:(b['block_date'],b['start_minute'],b['block_id']))
+    before=snapshot_blocks(conn,block_ids) if action!='copy' else {'blocks':[]}
+    if action=='delete':
+        for bid in block_ids:delete_study_block(conn,bid)
+        ids=block_ids
+    else:
+        if destination_date is None or start_minute is None:raise CompanionConflict('Choose a destination date and time.')
+        base=date.fromisoformat(source[0]['block_date']);target=date.fromisoformat(destination_date);delta=start_minute-source[0]['start_minute'];placements=[]
+        for b in source:
+            offset=(date.fromisoformat(b['block_date'])-base).days*1440+b['start_minute']+delta
+            day=(target+timedelta(days=offset//1440)).isoformat();start=offset%1440;end=start+b['end_minute']-b['start_minute']
+            if end>1440:raise CompanionConflict('A selected block would cross midnight.')
+            if not allow_overlap and action=='move':
+                collision=find_all_plan_conflicts(conn,uid,None,day,start,end,block_ids)
+                if collision:raise CompanionConflict('Conflict with '+collision[0]['title']+' on '+day+'.')
+            placements.append((b,day,start,end))
+        ids=[]
+        for b,day,start,end in placements:
+            if action=='copy':ids.append(_copy_block_rows(conn,b,b['segments'],day,start,uid,allow_overlap))
+            else:
+                diff=start-b['start_minute'];rows=[{**s,'start_minute':s['start_minute']+diff,'end_minute':s['end_minute']+diff} for s in b['segments']]
+                update_study_block(conn,b['block_id'],b['title'],day,start,end,b['color'],rows,b['version'],notes=b.get('notes'));ids.append(b['block_id'])
+    change=record_schedule_change(conn,plan_id,uid,action,before,snapshot_blocks(conn,ids))
+    return {'block_ids':ids,'change_id':change}

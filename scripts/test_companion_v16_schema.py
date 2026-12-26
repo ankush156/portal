@@ -34,7 +34,7 @@ def run(raw, *, require_disposable_name=True):
     cur.execute("INSERT INTO study_plans(plan_id,title,owner_id,invite_code) VALUES('plan1','QA',101,'qa-code')")
     cur.execute("INSERT INTO study_plan_members(plan_id,user_id,role) VALUES('plan1',101,'owner')")
     raw.commit()
-    migration = (Path(__file__).resolve().parents[1] / "database/migrations/001_companion_v16.sql").read_text()
+    migration = "\n".join(p.read_text() for p in sorted((Path(__file__).resolve().parents[1] / "database/migrations").glob("[0-9][0-9][0-9]_*.sql")))
     for _ in range(2):
         cur.execute(migration)
         raw.commit()

@@ -11,13 +11,13 @@ now=datetime.now(timezone.utc)
 day=now.strftime("%Y-%m-%d")
 local=datetime.now()
 day=local.strftime("%Y-%m-%d")
-plan={"plan_id":"p1","title":"SSC Study","my_role":"owner","timezone":"UTC","members":[],"block_count":2,"show_in_global":True,"pinned_at":None,
+plan={"plan_id":"p1","title":"SSC Study","my_role":"owner","timezone":"Asia/Kolkata","members":[],"block_count":2,"show_in_global":True,"pinned_at":None,
       "week_summary":{"complete":1,"due":2,"percent":50,"actual":30,"planned":120}}
 study={"segment_id":"s1","mode":"study","title":"Grammar","start_minute":0,"end_minute":60,"track":{"state":"Partial","state_code":"partial","percent":25},"notes":"Revise notes"}
 mock={"segment_id":"s2","mode":"mock","title":"Sectional mock","start_minute":60,"end_minute":120,"track":{"state":"Scheduled","state_code":"scheduled","percent":0},
       "mock_test_id":"m1","question_config":{"batches":[{"id":"b1","kind":"existing","mock_test_id":"m1","count":1,"label":"Batch 1"}],"positive":3,"negative":1}}
 block={"block_id":"block1","plan_id":"p1","plan_title":"SSC Study","my_role":"owner","title":"Morning Block","block_date":day,"start_minute":0,"end_minute":120,
-       "timezone":"UTC","color":"green","version":1,"segments":[study,mock]}
+       "timezone":"Asia/Kolkata","color":"green","version":1,"segments":[study,mock]}
 question={"questionId":"q1","question":"2 + 2?","optionA":"4","optionB":"3","optionC":"2","optionD":"5","correctAnswer":"","questionType":"standard"}
 run={"runId":"r1","status":"in_progress","attemptId":None,"startedAt":now.isoformat(),"expiresAt":(now+timedelta(minutes=10)).isoformat(),"serverNow":now.isoformat(),"durationSeconds":600,"currentIndex":0,"answersDraft":{},"positive":3,"negative":1,"maxScore":3,"segmentId":"s2","planId":"p1","returnPath":"/companion"}
 calls=[]
@@ -32,8 +32,11 @@ def response(route):
     calls.append((req.method,path,payload))
     if path=="/api/companion/dashboard":data={"plans":[plan],"blocks":[block],"day":day,"preferences":{}}
     elif path=="/api/companion/plans":data={"plans":[plan],"mock_tests":[{"mock_test_id":"m1","mock_name":"Paper","subject_name":"Math","category":"Mocks","total_questions":1}]}
-    elif path=="/api/companion/global" or path=="/api/companion/plans/p1/blocks":data={"blocks":[block],"plans":[plan],"role":"owner","timezone":"UTC","busy_blocks":[],"tasks":[]}
-    elif path=="/api/companion/preferences":data={"calendar_settings":{"density":52},"calendar_filters":{}}
+    elif path=="/api/companion/global" or path=="/api/companion/plans/p1/blocks":data={"blocks":[block],"plans":[plan],"role":"owner","timezone":"Asia/Kolkata","busy_blocks":[],"tasks":[]}
+    elif path=="/api/companion/preferences":data={"calendar_settings":{"density":60},"calendar_filters":{}}
+    elif path=="/api/companion/blocks/block1":data={"block":block}
+    elif path=="/api/companion/plans/p1/templates":data={"templates":[]}
+    elif path=="/api/companion/segments/s1/progress":data={"track":study["track"]}
     elif path=="/api/auth/me":data={"user":{"user_id":101,"name":"QA","username":"qa"}}
     elif path=="/api/hierarchy":data={"subjects":[],"subSubjects":[],"topics":[],"subTopics":[]}
     elif path=="/api/companion/segments/s2/start-mock":data={"test_id":"t1","companion":run}
@@ -44,19 +47,24 @@ def response(route):
     elif path=="/api/companion/analytics":data={"summary":{"planned":120,"actual":30,"complete":1,"due":2,"percent":50,"partial":1,"skipped":0,"inprogress":0,"mocks":0,"days":[{"date":day,"planned":120,"actual":30}],"modes":[{"mode":"study","planned":60,"actual":30,"activities":1,"complete":0}],"scores":[]}}
     elif path=="/api/attempts/a1":data={"attemptId":"a1","testId":"t1","userId":101,"startedAt":now.isoformat(),"timeTaken":20,"score":3,"correctCount":1,"incorrectCount":0,"unansweredCount":0,"totalQuestions":1,"accuracy":100,"completionRate":100,"answers":[{"questionId":"q1","selectedAnswer":"a","isCorrect":True,"wasMarkedReview":False,"isWatchOut":False,"timeSpentSeconds":20}],"companion":{**run,"status":"submitted","attemptId":"a1"}}
     elif path=="/api/tests/t1/attempts":data={"testId":"t1","attempts":[]}
+    elif path=="/api/tests/std1":data={"testId":"std1","testName":"Standard test","nextAttemptNo":1,"isMockTest":True,"questions":[{**question,"correctAnswer":"a"}]}
+    elif path=="/api/tests/std1/attempts":data={"testId":"std1","attempts":[]}
+    elif path=="/api/attempts/std-a":data={"attemptId":"std-a","testId":"std1","userId":101,"startedAt":now.isoformat(),"timeTaken":20,"score":2,"correctCount":1,"incorrectCount":0,"unansweredCount":0,"totalQuestions":1,"accuracy":100,"completionRate":100,"answers":[{"questionId":"q1","selectedAnswer":"a","isCorrect":True,"wasMarkedReview":False,"isWatchOut":False,"timeSpentSeconds":20}]}
     route.fulfill(status=200,json=data)
 
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=os.getenv("COMPANION_CHROMIUM","/usr/bin/chromium"),headless=True,args=["--no-sandbox"])
-    page=browser.new_page(viewport={"width":1440,"height":900})
+    page=browser.new_page(viewport={"width":1440,"height":900},timezone_id="Asia/Kolkata")
     errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
     page.route("http://portal.test/**",response)
     page.goto("http://portal.test/companion")
     page.get_by_text("Today's Plan",exact=True).wait_for()
     page.get_by_text("Grammar",exact=True).click()
+    page.get_by_role("button",name="Partially completed",exact=True).click()
     page.get_by_role("slider",name="Completion percentage").wait_for()
+    page.get_by_role("button",name="Save changes").click()
     page.get_by_text("Sectional mock",exact=True).click()
-    page.get_by_role("button",name="Start Mock").click()
+    page.get_by_role("button",name="Start mock",exact=True).click()
     page.wait_for_url("**/tests/t1**")
     page.get_by_text("TIME LEFT",exact=True).wait_for()
     assert page.get_by_text("Quiz",exact=True).count()==0
@@ -65,29 +73,36 @@ with sync_playwright() as p:
     assert any(x[1]=="/api/companion/runs/r1/draft" and x[2] and x[2]["answers"][0]["selected_answer"]=="a" for x in calls),calls
     page.get_by_text("Save & return to Companion").click()
     page.wait_for_url("**/companion")
-    page.get_by_role("button",name="Open Calendar →").click()
+    page.get_by_role("button",name="Open calendar →",exact=True).first.click()
     page.wait_for_url("**/global")
     page.get_by_text("Global Calendar",exact=True).first.wait_for()
     page.get_by_role("button",name="Calendar Settings").click()
-    page.get_by_text("Calendar density").wait_for()
+    page.get_by_text("Display density",exact=True).wait_for()
     page.get_by_role("button",name="Apply",exact=True).click()
     page.goto("http://portal.test/companion/plan/p1")
     page.locator(".gcal-event-block").first.wait_for()
     page.locator(".gcal-event-block").first.click()
-    page.get_by_text("Activity Details",exact=True).wait_for()
+    page.get_by_text("Block overview",exact=True).wait_for()
     page.get_by_role("button",name="Edit",exact=True).last.click()
     page.get_by_text("Edit Study Block",exact=True).last.wait_for()
-    title=page.locator(".cp-embedded-editor input[type=text]").first
+    title=page.get_by_placeholder("Study block title")
     title.fill("Draft retained")
     page.get_by_title("Collapse panel").click()
     page.get_by_title("Restore panel").click()
     assert title.input_value()=="Draft retained"
     page.goto("http://portal.test/companion/analytics?start="+day+"&end="+day)
-    page.get_by_text("Activity breakdown",exact=True).wait_for()
-    page.get_by_text("Daily progress",exact=True).wait_for()
+    page.get_by_text("Activities",exact=True).last.wait_for()
+    page.get_by_text("Planned vs. actual study time",exact=True).wait_for()
     page.goto("http://portal.test/analysis/a1")
     page.get_by_text("Performance Analysis",exact=True).last.wait_for()
     page.get_by_text("Correct Answers (+3 each)",exact=True).wait_for()
+    page.goto("http://portal.test/tests/std1")
+    page.get_by_text("Quiz",exact=True).wait_for()
+    assert page.get_by_text("Save & return to Companion",exact=True).count()==0
+    assert page.get_by_text("TIME LEFT",exact=True).count()==0
+    page.goto("http://portal.test/analysis/std-a")
+    page.get_by_text("Performance Analysis",exact=True).last.wait_for()
+    page.get_by_text("Correct Answers (+2 each)",exact=True).wait_for()
     assert not errors,errors
-    print("PASS: React homepage, nested progress, real mock launch route, countdown, persisted draft, global calendar, toolbar settings and draft-safe editor collapse.")
+    print("PASS: React homepage, nested progress, mock launch/countdown/draft, calendar settings, draft-safe editor collapse, regular non-Companion test and result routes.")
     browser.close()

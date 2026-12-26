@@ -14,7 +14,10 @@ def run(raw, require_disposable_name=True):
     if require_disposable_name:assert name.startswith("companion_test")
     c.execute("SELECT count(*) FROM information_schema.tables WHERE table_schema='public'");assert c.fetchone()[0]==0
     _create_tables_postgres(c);raw.commit()
-    c.execute((Path(__file__).resolve().parents[1]/"database/migrations/001_companion_v16.sql").read_text());raw.commit()
+
+    for migration in sorted((Path(__file__).resolve().parents[1]/"database/migrations").glob("[0-9][0-9][0-9]_*.sql")):
+        c.execute(migration.read_text())
+    raw.commit()
     c.execute("INSERT INTO users(user_id,username,name) VALUES (101,'qa1','QA1'),(102,'qa2','QA2')")
     plan=cp.create_study_plan(conn,101,"QA Plan",invite_role="admin")
     cp.upsert_plan_member(conn,plan["plan_id"],102,"viewer");raw.commit()

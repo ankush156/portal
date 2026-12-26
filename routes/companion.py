@@ -65,6 +65,7 @@ from database.companion import (
 from database.database import get_db_connection, is_postgres
 from database.mock_tests import get_mock_test_question_ids
 from database.companion_mock import authorize_config, start_run, save_draft, finalize_due_runs
+from database.companion_templates import list_templates,get_template,save_template,delete_template
 from schemas.attempts import AttemptAnswerIn
 
 router = APIRouter(prefix="/api/companion", tags=["companion"])
@@ -115,6 +116,8 @@ class SegmentInput(BaseModel):
     activity_type: Optional[str] = Field(None,max_length=32)
     linked_mock_segment_id: Optional[str] = Field(None,max_length=36)
     auto_link: bool = True
+    template_row_uid: Optional[str] = Field(None,max_length=80)
+    assignee: Optional[int] = Field(None,ge=1)
 
 
 class SaveBlockRequest(BaseModel):
@@ -122,7 +125,9 @@ class SaveBlockRequest(BaseModel):
     block_date: date
     start_minute: int = Field(..., ge=0, lt=1440)
     end_minute: int = Field(..., gt=0, le=1440)
-    color: Literal["green", "blue", "purple", "amber"] = "green"
+    color: Literal["green", "blue", "purple", "amber", "rose", "yellow"] = "green"
+    notes: Optional[str] = Field(None,max_length=5000)
+    template_id: Optional[str] = Field(None,max_length=36)
     segments: list[SegmentInput] = Field(..., min_length=1, max_length=20)
     allow_overlap: bool = False
     expected_version: Optional[int] = Field(None, ge=1)
@@ -139,7 +144,12 @@ class UpdateMemberRoleRequest(BaseModel):
     role: Literal["admin", "editor", "viewer"]
 
 
-def _validate_block_payload(conn, payload: SaveBlockRequest, user_id: int, block_id=None) -> list[dict]:
+def _validate_block_payload(conn, payload: SaveBlockRequest, user_id: int, block_id=None, plan_id=None) -> list[dict]:
+    template_rows={}
+    if payload.template_id:
+        _require_pg(conn)
+        if not plan_id: raise HTTPException(status_code=400,detail="Template requires a study plan.")
+        template_rows={r["uid"]:r for r in get_template(conn,plan_id,user_id,payload.template_id)["rows"]}
     if payload.start_minute >= payload.end_minute:
         raise HTTPException(status_code=400, detail="End time must be after start time.")
     if len(payload.segments) > 20:
@@ -172,6 +182,7 @@ def _validate_block_payload(conn, payload: SaveBlockRequest, user_id: int, block
                 previous = get_segment_with_plan(conn,seg.segment_id) if seg.segment_id and block_id else None
                 if previous and previous["block_id"] != block_id:
                     previous = None
+                if not previous and seg.template_row_uid: previous=template_rows.get(seg.template_row_uid)
                 q_cfg = authorize_config(conn,user_id,mock_id,q_cfg,previous)
             else:
                 mock_id = None
@@ -180,9 +191,12 @@ def _validate_block_payload(conn, payload: SaveBlockRequest, user_id: int, block
                 linked = get_segment_with_plan(conn, seg.linked_mock_segment_id)
                 if seg.mode != "analysis" or not linked or linked["mode"] != "mock" or not get_plan_membership(conn,linked["plan_id"],user_id):
                     raise HTTPException(status_code=403,detail="Linked mock is not available to this account.")
+            if seg.assignee and (not plan_id or not get_plan_membership(conn,plan_id,seg.assignee)):
+                raise HTTPException(status_code=400,detail="Assigned member is not part of this plan.")
             validated.append(
                 {
                     **{k:getattr(seg,k) for k in ("segment_id","subject_id","activity_type","linked_mock_segment_id","auto_link") if k in seg.model_fields_set},
+                    **({"assignee_user_id":seg.assignee} if "assignee" in seg.model_fields_set else {}),
                     "mode": seg.mode,
                     "title": seg_title,
                     "start_minute": seg.start_minute,
@@ -317,14 +331,14 @@ def add_block(plan_id: str, payload: SaveBlockRequest, current_user: dict = Depe
         if membership["role"] not in ("owner", "admin", "editor"):
             raise HTTPException(status_code=403, detail="View-only members cannot add blocks.")
 
-        segments = _validate_block_payload(conn, payload, uid)
+        segments = _validate_block_payload(conn, payload, uid, plan_id=plan_id)
         date_str = payload.block_date.isoformat()
 
         if payload.recurrence and payload.recurrence.get("mode","none")!="none":
             _require_pg(conn)
             try:
                 series=create_block_series(conn,plan_id,uid,payload.title.strip(),date_str,payload.start_minute,
-                    payload.end_minute,payload.color,segments,payload.recurrence,payload.allow_overlap)
+                    payload.end_minute,payload.color,segments,payload.recurrence,payload.allow_overlap,notes=payload.notes)
                 first_id=series["block_ids"][0]
                 change_id=record_schedule_change(conn,plan_id,uid,"series",{"blocks":[]},snapshot_blocks(conn,series["block_ids"]))
                 conn.commit()
@@ -355,6 +369,7 @@ def add_block(plan_id: str, payload: SaveBlockRequest, current_user: dict = Depe
             end_minute=payload.end_minute,
             color=payload.color,
             segments=segments,
+            notes=payload.notes,
         )
         change_id=record_schedule_change(conn,plan_id,uid,"create",{"blocks":[]},snapshot_blocks(conn,[block_id])) if is_postgres(conn) else None
         conn.commit()
@@ -373,7 +388,7 @@ def edit_block(block_id: str, payload: SaveBlockRequest, current_user: dict = De
         if not membership or membership["role"] not in ("owner", "admin", "editor"):
             raise HTTPException(status_code=403, detail="You do not have permission to edit this block.")
 
-        segments = _validate_block_payload(conn, payload, uid, block_id)
+        segments = _validate_block_payload(conn, payload, uid, block_id, plan_id=existing["plan_id"])
         date_str = payload.block_date.isoformat()
 
         if payload.series_scope!="one":
@@ -383,7 +398,7 @@ def edit_block(block_id: str, payload: SaveBlockRequest, current_user: dict = De
                 ids=[t["block_id"] for t in targets]
                 before=snapshot_blocks(conn,ids)
                 result=edit_series_scope(conn,block_id,payload.series_scope,uid,payload.title.strip(),date_str,
-                    payload.start_minute,payload.end_minute,payload.color,segments,payload.expected_version,payload.allow_overlap)
+                    payload.start_minute,payload.end_minute,payload.color,segments,payload.expected_version,payload.allow_overlap,notes=payload.notes)
                 change_id=record_schedule_change(conn,existing["plan_id"],uid,"series",before,snapshot_blocks(conn,ids))
                 conn.commit()
                 return {"success":True,"block_id":block_id,"change_id":change_id,**result}
@@ -416,6 +431,7 @@ def edit_block(block_id: str, payload: SaveBlockRequest, current_user: dict = De
                 color=payload.color,
                 segments=segments,
                 expected_version=payload.expected_version,
+                notes=payload.notes,
             )
             change_id=record_schedule_change(conn,existing["plan_id"],uid,"update",before,snapshot_blocks(conn,[block_id])) if is_postgres(conn) else None
             conn.commit()
@@ -672,6 +688,8 @@ class SegmentProgressRequest(BaseModel):
     recorded_seconds: Optional[int] = Field(None,ge=0,le=604800)
     personal_notes: Optional[str] = Field(None,max_length=5000)
     remarks: Optional[str] = Field(None,max_length=2000)
+    subject_label: Optional[str] = Field(None,max_length=64)
+    activity_type: Optional[Literal["Study","Revision","Breaks","Custom activities"]] = None
 
 
 class MemberPreferencesRequest(BaseModel):
@@ -857,6 +875,7 @@ class BacklogRequest(BaseModel):
     mode: Optional[Literal["study","mock","break","analysis","custom"]]=None
     duration_minutes: Optional[int]=Field(None,ge=1,le=1440)
     source_segment_id: Optional[str]=Field(None,max_length=36)
+    notes: Optional[str]=Field(None,max_length=5000)
 
 
 class ScheduleBacklogRequest(BaseModel):
@@ -885,7 +904,7 @@ def add_backlog(plan_id: str,payload: BacklogRequest,current_user: dict=Depends(
             raise HTTPException(status_code=400,detail="Enter an activity title, type and duration.")
         try:
             if source:series_scope_blocks(conn,source["block_id"],"one")
-            item=create_backlog(conn,plan_id,uid,payload.title,payload.mode,payload.duration_minutes,source)
+            item=create_backlog(conn,plan_id,uid,payload.title,payload.mode,payload.duration_minutes,source,notes=payload.notes)
             conn.commit()
         except CompanionConflict as exc:
             conn.rollback();raise HTTPException(status_code=409,detail=str(exc)) from exc
@@ -940,3 +959,184 @@ def undo_redo(plan_id: str,change_id: str,action: Literal["undo","redo"],current
         except CompanionConflict as exc:
             conn.rollback();raise HTTPException(status_code=409,detail=str(exc)) from exc
         return result
+
+
+class TemplateRow(BaseModel):
+    source_segment_id: Optional[str] = Field(None,max_length=36)
+    source_template_row_uid: Optional[str] = Field(None,max_length=80)
+    uid: str = Field(...,min_length=1,max_length=80)
+    mode: Literal["study","mock","break","analysis","custom"]
+    title: str = Field(...,min_length=1,max_length=255)
+    len: int = Field(...,ge=1,le=1440)
+    notes: Optional[str] = Field(None,max_length=5000)
+    mock_test_id: Optional[str] = None
+    question_config: Optional[dict[str,Any]] = None
+    subject_id: Optional[int] = Field(None,ge=1)
+    activity_type: Optional[str] = Field(None,max_length=32)
+    linked_uid: Optional[str] = Field(None,max_length=80)
+    auto_link: bool = True
+
+class TemplateRequest(BaseModel):
+    source_template_id: Optional[str] = Field(None,max_length=36)
+    title: str = Field(...,min_length=1,max_length=255)
+    color: Literal["green","blue","purple","amber","rose","yellow"] = "green"
+    notes: Optional[str] = Field(None,max_length=5000)
+    rows: list[TemplateRow] = Field(...,min_length=1,max_length=20)
+
+@router.get("/plans/{plan_id}/templates")
+def templates_list(plan_id:str,current_user:dict=Depends(get_current_user)):
+    uid=current_user["user_id"]
+    with get_db_connection() as conn:
+        _require_pg(conn);_membership(conn,plan_id,uid)
+        return {"templates":list_templates(conn,plan_id,uid)}
+
+@router.post("/plans/{plan_id}/templates")
+def templates_create(plan_id:str,payload:TemplateRequest,current_user:dict=Depends(get_current_user)):
+    uid=current_user["user_id"]
+    with get_db_connection() as conn:
+        _require_pg(conn);_membership(conn,plan_id,uid,edit=True)
+        template=save_template(conn,plan_id,uid,payload.model_dump());conn.commit()
+        return {"template":template}
+
+@router.put("/plans/{plan_id}/templates/{template_id}")
+def templates_update(plan_id:str,template_id:str,payload:TemplateRequest,current_user:dict=Depends(get_current_user)):
+    uid=current_user["user_id"]
+    with get_db_connection() as conn:
+        _require_pg(conn);_membership(conn,plan_id,uid,edit=True)
+        template=save_template(conn,plan_id,uid,payload.model_dump(),template_id);conn.commit()
+        return {"template":template}
+
+@router.delete("/plans/{plan_id}/templates/{template_id}")
+def templates_delete(plan_id:str,template_id:str,current_user:dict=Depends(get_current_user)):
+    uid=current_user["user_id"]
+    with get_db_connection() as conn:
+        _require_pg(conn);_membership(conn,plan_id,uid,edit=True)
+        delete_template(conn,plan_id,uid,template_id);conn.commit()
+        return {"success":True}
+
+class BlockCopyDestination(BaseModel):
+    block_date: date
+    start_minute: int = Field(...,ge=0,lt=1440)
+
+class BlockCopyRequest(BaseModel):
+    destinations: list[BlockCopyDestination] = Field(...,min_length=1,max_length=366)
+    segment_id: Optional[str] = Field(None,max_length=36)
+    allow_overlap: bool = False
+
+class BlockRepeatRequest(BaseModel):
+    recurrence: dict[str,Any]
+    expected_version: Optional[int] = Field(None,ge=1)
+    allow_overlap: bool=False
+
+@router.post('/blocks/{block_id}/copy')
+def copy_block(block_id:str,payload:BlockCopyRequest,current_user:dict=Depends(get_current_user)):
+    from database.companion import copy_study_block
+    uid=current_user['user_id']
+    with get_db_connection() as conn:
+        _require_pg(conn);existing=get_block_by_id(conn,block_id)
+        if not existing:raise HTTPException(status_code=404,detail='Study block not found.')
+        _membership(conn,existing['plan_id'],uid,edit=True)
+        try:
+            result=copy_study_block(conn,block_id,uid,[x.model_dump(mode='json') for x in payload.destinations],payload.segment_id,payload.allow_overlap);conn.commit();return result
+        except (CompanionConflict,ValueError) as e:
+            conn.rollback();raise HTTPException(status_code=409,detail=str(e)) from e
+
+@router.post('/blocks/{block_id}/repeat')
+def repeat_block(block_id:str,payload:BlockRepeatRequest,current_user:dict=Depends(get_current_user)):
+    from database.companion import repeat_existing_block
+    uid=current_user['user_id']
+    with get_db_connection() as conn:
+        _require_pg(conn);existing=get_block_by_id(conn,block_id)
+        if not existing:raise HTTPException(status_code=404,detail='Study block not found.')
+        _membership(conn,existing['plan_id'],uid,edit=True)
+        try:
+            result=repeat_existing_block(conn,block_id,uid,payload.recurrence,payload.expected_version,payload.allow_overlap);conn.commit();return result
+        except (CompanionConflict,ValueError,OverflowError,KeyError) as e:
+            conn.rollback();raise HTTPException(status_code=409 if isinstance(e,CompanionConflict) else 400,detail=str(e)) from e
+
+
+@router.post('/segments/{segment_id}/reschedule')
+def reschedule_activity(segment_id:str,payload:ScheduleBacklogRequest,current_user:dict=Depends(get_current_user)):
+    uid=current_user['user_id']
+    with get_db_connection() as conn:
+        _require_pg(conn);source=get_segment_with_plan(conn,segment_id)
+        if not source:raise HTTPException(status_code=404,detail='Activity not found.')
+        member=_membership(conn,source['plan_id'],uid,edit=True)
+        if plan_time({'block_date':payload.block_date.isoformat(),'timezone':member['timezone']},payload.start_minute)<=datetime.now(timezone.utc):
+            raise HTTPException(status_code=400,detail='Choose a future time.')
+        try:
+            series_scope_blocks(conn,source['block_id'],'one')
+            item=create_backlog(conn,source['plan_id'],uid,source=source)
+            result=schedule_backlog(conn,source['plan_id'],uid,item['backlog_id'],payload.block_date.isoformat(),payload.start_minute,payload.allow_overlap)
+            before={'blocks':[],'backlog':[{'backlog_id':item['backlog_id'],'backlog_status':'pending','rescheduled_segment_id':None}]}
+            after=snapshot_blocks(conn,[result['block_id']]);after['backlog']=[{'backlog_id':item['backlog_id'],'backlog_status':'rescheduled','rescheduled_segment_id':result['segment_id']}]
+            result['change_id']=record_schedule_change(conn,source['plan_id'],uid,'reschedule',before,after)
+            conn.commit();return result
+        except CompanionConflict as e:
+            conn.rollback();raise HTTPException(status_code=409,detail=str(e)) from e
+
+class BulkBlockRequest(BaseModel):
+    action: Literal['move','copy','delete']
+    block_ids: list[str] = Field(...,min_length=1,max_length=100)
+    expected_versions: dict[str,int]
+    destination_date: Optional[date] = None
+    start_minute: Optional[int] = Field(None,ge=0,lt=1440)
+    allow_overlap: bool=False
+
+@router.post('/plans/{plan_id}/bulk')
+def bulk_blocks(plan_id:str,payload:BulkBlockRequest,current_user:dict=Depends(get_current_user)):
+    from database.companion import bulk_schedule_blocks
+    uid=current_user['user_id']
+    with get_db_connection() as conn:
+        _require_pg(conn);_membership(conn,plan_id,uid,edit=True)
+        try:
+            result=bulk_schedule_blocks(conn,plan_id,uid,payload.action,payload.block_ids,payload.expected_versions,payload.destination_date.isoformat() if payload.destination_date else None,payload.start_minute,payload.allow_overlap);conn.commit();return result
+        except (CompanionConflict,ValueError,OverflowError) as e:
+            conn.rollback();raise HTTPException(status_code=409,detail=str(e)) from e
+
+
+@router.get('/plans/{plan_id}/matching-questions')
+def matching_questions(plan_id:str,subject_id:Optional[int]=None,sub_subject_id:Optional[int]=None,topic_id:Optional[int]=None,sub_topic_id:Optional[int]=None,difficulty:Optional[str]=None,rating:Optional[str]=None,history:Optional[str]=None,source:Optional[str]=None,asked_in:Optional[str]=None,current_user:dict=Depends(get_current_user)):
+    from database.question_bank import get_random_questions
+    uid=current_user['user_id']
+    with get_db_connection() as conn:
+        _require_pg(conn);_membership(conn,plan_id,uid,edit=True)
+        total=get_random_questions(conn,subject_id=subject_id,sub_subject_id=sub_subject_id,topic_id=topic_id,sub_topic_id=sub_topic_id,difficulty=difficulty,rating=rating,history=history,source=source,asked_in=asked_in,user_id=uid,allow_all=True,count_only=True)
+        return {'matching_count':total}
+
+class MockPreviewRequest(BaseModel):
+    segment_id: Optional[str]=Field(None,max_length=36)
+    template_id: Optional[str]=Field(None,max_length=36)
+    template_row_uid: Optional[str]=Field(None,max_length=80)
+    mock_test_id: Optional[str]=None
+    question_config: dict[str,Any]=Field(default_factory=dict)
+
+@router.post('/plans/{plan_id}/mock-preview')
+def preview_mock_config(plan_id:str,payload:MockPreviewRequest,current_user:dict=Depends(get_current_user)):
+    from database.companion_mock import compose
+    import json
+    uid=current_user['user_id']
+    with get_db_connection() as conn:
+        _require_pg(conn);_membership(conn,plan_id,uid,edit=True)
+        previous=get_segment_with_plan(conn,payload.segment_id) if payload.segment_id else None
+        if payload.segment_id and (not previous or str(previous['plan_id']).strip()!=plan_id):raise HTTPException(status_code=404,detail='Activity not found in this plan.')
+        if not previous and payload.template_id and payload.template_row_uid:
+            template=get_template(conn,plan_id,uid,payload.template_id)
+            previous=next((x for x in template['rows'] if x['uid']==payload.template_row_uid),None)
+        try:
+            cfg=authorize_config(conn,uid,payload.mock_test_id,payload.question_config,previous)
+            selected=compose(conn,uid,{**(previous or {}),'block_id':(previous or {}).get('block_id'),'block_date':(previous or {}).get('block_date',date.today().isoformat()),'question_config':cfg,'mock_test_id':payload.mock_test_id})
+            ids=[x[0] for x in selected];c=conn.cursor(dictionary=True)
+            try:
+                c.execute('SELECT question_id,question,content_json,option_a,option_b,option_c,option_d,options_json FROM questions WHERE question_id IN ('+','.join(['%s']*len(ids))+')',tuple(ids))
+                byid={x['question_id']:x for x in c.fetchall()};result=[]
+                for qid,label in selected:
+                    q=byid.get(qid,{})
+                    content=q.get('content_json');content=json.loads(content) if isinstance(content,str) else content
+                    opts=q.get('options_json');opts=json.loads(opts) if isinstance(opts,str) else opts
+                    result.append({'question_id':qid,'batch':label,'text':q.get('question') or (content.get('text','') if isinstance(content,dict) else ''),'options':[str(x.get('text','')) for x in opts if isinstance(x,dict)] if isinstance(opts,list) else [q.get('option_'+k) or '' for k in 'abcd']})
+                return {'questions':result,'total':len(result)}
+            finally:c.close()
+        finally:
+            # A preview may validate a pasted batch in a transaction but must not persist it.
+            conn.rollback()

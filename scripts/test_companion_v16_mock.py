@@ -25,7 +25,10 @@ def run(raw,require_disposable_name=True):
     if require_disposable_name: assert c.fetchone()[0].startswith("companion_test")
     c.execute("SELECT count(*) FROM information_schema.tables WHERE table_schema='public'");assert c.fetchone()[0]==0
     _create_tables_postgres(c);raw.commit()
-    c.execute((Path(__file__).resolve().parents[1]/"database/migrations/001_companion_v16.sql").read_text());raw.commit()
+
+    for migration in sorted((Path(__file__).resolve().parents[1]/"database/migrations").glob("[0-9][0-9][0-9]_*.sql")):
+        c.execute(migration.read_text())
+    raw.commit()
     c.execute("INSERT INTO users(user_id,username,name) VALUES (101,'qa1','QA1'),(102,'qa2','QA2'),(103,'qa3','QA3')")
     c.execute("INSERT INTO subjects(subject_id,name) VALUES(1,'Math')")
     c.execute("INSERT INTO sub_subjects(sub_subject_id,subject_id,name) VALUES(1,1,'Math')")
@@ -45,6 +48,11 @@ def run(raw,require_disposable_name=True):
     cp.upsert_plan_member(conn,plan["plan_id"],102,"editor")
     cp.upsert_plan_member(conn,plan["plan_id"],103,"viewer")
     raw.commit()
+    from database.question_bank import get_random_questions
+    assert get_random_questions(conn,user_id=101,allow_all=True,count_only=True)==4
+    assert len(cm.compose(conn,101,{"block_id":None,"question_config":{"batches":[{"kind":"4tier","count":2,"label":"All"}]}}))==2
+    try:get_random_questions(conn,user_id=101);raise AssertionError('Legacy no-filter request should be rejected')
+    except ValueError:pass
     must_fail(lambda:cm.authorize_config(conn,101,private,{}),403)
     cfg=cm.authorize_config(conn,101,None,{"batches":[{"kind":"existing","mock_test_id":mid,"count":2},{"kind":"4tier","subject_id":1,"count":2}],
         "positive":3,"negative":1,"group":True,"options":True,"timing_mode":"total","total_minutes":2})

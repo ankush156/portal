@@ -167,7 +167,7 @@ def _allocate(pools):
 def compose(conn, uid, segment):
     cfg = segment.get("question_config") or {}
     block = _one(conn,"SELECT created_by FROM study_blocks WHERE block_id=%s",(segment["block_id"],))
-    fallback = block["created_by"]
+    fallback = block["created_by"] if block else uid
     batches = cfg.get("batches") or []
     revision = cfg.get("revision") or {}
     requested = sum(_count(b.get("count")) for b in batches) + (_count(revision.get("count")) if revision.get("enabled") else 0)
@@ -182,13 +182,11 @@ def compose(conn, uid, segment):
             ids = _source_pool(conn, b.get("mock_test_id"), b.get("source_owner_id"), fallback)
         elif kind == "4tier":
             filters = {k:int(b[k]) for k in ("subject_id","sub_subject_id","topic_id","sub_topic_id") if b.get(k) not in (None,"","all")}
-            if not filters:
-                fail("Select a subject or topic for " + label)
             # Existing bank filters and history are scoped to the authenticated student.
             filters.update({k:b[k] for k in ("history","difficulty","rating","source","asked_in","popularity") if b.get(k) not in (None,"","all")})
             if cfg.get("fresh") and "history" not in filters:
                 filters["history"] = "unattempted"
-            ids = [r["question_id"] for r in get_random_questions(conn, user_id=uid, limit=max(requested, count), **filters)]
+            ids = [r["question_id"] for r in get_random_questions(conn, user_id=uid, limit=max(requested, count), allow_all=True, **filters)]
         elif kind == "attempt":
             ids = [r["question_id"] for r in _rows(conn, """SELECT a.question_id FROM test_attempt_answers a
                 JOIN test_attempts t ON t.attempt_id=a.attempt_id JOIN questions q ON q.question_id=a.question_id

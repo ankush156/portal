@@ -36,15 +36,16 @@ def validate_staging_environment(environ=None):
 def apply_staging_migration():
     if not validate_staging_environment():
         return
-    path = Path(__file__).resolve().parent / "migrations" / "001_companion_v16.sql"
+    paths = sorted((Path(__file__).resolve().parent / "migrations").glob("[0-9][0-9][0-9]_*.sql"))
     with get_db_connection() as conn:
         if not is_postgres(conn):
             raise RuntimeError("Staging migration requires PostgreSQL.")
         cursor = conn.cursor()
         try:
-            cursor.execute(path.read_text(encoding="utf-8"))
-            cursor.execute("SELECT to_regclass('public.study_segment_mock_runs')")
-            if not cursor.fetchone()[0]:
+            for path in paths:
+                cursor.execute(path.read_text(encoding="utf-8"))
+            cursor.execute("SELECT to_regclass('public.study_segment_mock_runs'),to_regclass('public.study_block_templates')")
+            if not all(cursor.fetchone()):
                 raise RuntimeError("Staging migration did not produce the required tables.")
             conn.commit()
         finally:

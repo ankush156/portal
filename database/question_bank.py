@@ -39,6 +39,8 @@ def get_random_questions(
     history=None,
     popularity=None,
     user_id=1,
+    allow_all=False,
+    count_only=False,
 ):
     """
     Returns up to `limit` random questions matching the most
@@ -61,15 +63,17 @@ def get_random_questions(
             filter_value = provided[column]
             break
 
-    if filter_column is None:
+    if filter_column is None and not allow_all:
         raise ValueError(
             "At least one of subject_id, sub_subject_id, topic_id, "
             "or sub_topic_id must be provided."
         )
 
     # Dynamic query building
-    where_clauses = [f"{filter_column} = %s", "is_active = TRUE"]
-    params = [filter_value]
+    where_clauses = ["is_active = TRUE"]
+    params = []
+    if filter_column:
+        where_clauses.append(f"{filter_column} = %s"); params.append(filter_value)
 
     if difficulty == "easy":
         where_clauses.append("score > 85")
@@ -117,10 +121,13 @@ def get_random_questions(
         order_clause = f"attempt_count ASC, {rand_fn}"
 
     where_sql = " AND ".join(where_clauses)
-    params.append(limit)
+    if not count_only: params.append(limit)
 
     cursor = conn.cursor(dictionary=True)
     try:
+        if count_only:
+            cursor.execute(f"SELECT COUNT(*) AS count FROM questions WHERE {where_sql}",tuple(params))
+            return int(cursor.fetchone()["count"])
         query = f"""
             SELECT
                 question_id,

@@ -12,3 +12,5 @@
 The test script `scripts/test_companion_v16_schema.py` requires a fresh disposable test DB named `companion_test*` plus `COMPANION_TEST_DSN`. Never run it against actual production data.
 
 Stable segment identity: existing React editors now send `segment_id` on each retained activity, null for newly added activities, and `expected_version` for concurrency. Existing results stay associated after reordering or editing; omitted child rows are archived on PostgreSQL rather than deleted.
+
+`002_companion_v16_parity.sql` adds separate block notes, member assignment, per-member subject/activity classification and private reusable block templates. It is additive; run after 001 on the correct database. The staging guard applies both numbered SQL files in order. No user question/attempt records are copied across environments. New copy/repeat/bulk/reschedule operations are transactional, authorization-checked and preserve stable source IDs/history; mock preview does not persist imported drafts or disclose answer keys.
