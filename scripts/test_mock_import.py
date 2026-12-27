@@ -39,6 +39,14 @@ def run_import(raw):
                  JOIN mock_tests mt ON mt.mock_test_id=l.mock_test_id
                  JOIN subjects m ON m.subject_id=mt.subject_id GROUP BY 1,2""")
     assert set(c.fetchall()) == {(key,"Series",1,2) for key in ("General Awareness","Math","Series")}
+    from database.hierarchy import get_all_subjects
+    data.update(subject="Parmar SSC 5.0",questions=[dict(q,subject="gs"),dict(q,subject="Englsih")])
+    with patch.object(api,"get_db_connection",lambda:nullcontext(PgConnectionWrapper(raw))):
+        result = api.ingest_mock_test(api.IngestMockTestRequest(json_data=data),{"user_id":101})
+        assert result["total_questions"] == 2
+    assert {s["name"] for s in get_all_subjects(PgConnectionWrapper(raw))} == {"English","Math","General Awareness","Series"}
+    c.execute("SELECT name FROM subjects JOIN mock_tests USING(subject_id) WHERE mock_test_id=%s",(result["mock_test_id"],))
+    assert c.fetchone()[0]=="Parmar SSC 5.0"
     print("PASS mixed subjects, nested hierarchy, legacy fallback, duplicate reuse, series preserved")
 
 

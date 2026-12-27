@@ -1041,6 +1041,9 @@ def get_or_create_subject(conn, name):
     Returns subject_id for a subject, creating it if needed.
     """
 
+    name = name.strip()
+    name = {"gs": "General Awareness", "englsih": "English", "english": "English",
+            "general awareness": "General Awareness"}.get(name.casefold(), name)
     cursor = conn.cursor()
 
     try:

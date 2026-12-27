@@ -19,7 +19,7 @@ should stay a 1:1 mirror of the tables.
 
 def get_all_subjects(conn):
     """
-    Returns every subject as a list of dicts:
+    Returns question-bank subjects, excluding labels used only by mock collections:
     [{ "subject_id": 1, "name": "Indian polity" }, ...]
     """
 
@@ -27,7 +27,11 @@ def get_all_subjects(conn):
 
     try:
         cursor.execute(
-            "SELECT subject_id, name FROM subjects ORDER BY name"
+            """
+            SELECT s.subject_id, s.name FROM subjects s
+            WHERE EXISTS (SELECT 1 FROM questions q WHERE q.subject_id = s.subject_id)
+            ORDER BY s.name
+            """
         )
         return cursor.fetchall()
 
