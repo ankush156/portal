@@ -1,3 +1,4 @@
+import {MemberMenu,Votes} from '../components/PlanComparison';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
@@ -166,9 +167,10 @@ export default function TestRunnerPage() {
           attemptData = await queryClient.fetchQuery({
             queryKey: ['attempt-detail', attemptParam],
             queryFn: () => apiFetch(`/api/attempts/${encodeURIComponent(attemptParam)}`),
-            staleTime: 5 * 60_000,
+            staleTime: cp ? 0 : 5 * 60_000,
           });
           if (cancelled) return;
+          if (cp) setCompanion(attemptData.companion || cp);
           if (attemptData.testId !== testId) throw new Error('Attempt does not match this test.');
           if (cp && !cp.attemptId) throw new Error('Submit this mock before viewing the solution.');
 
@@ -416,6 +418,7 @@ export default function TestRunnerPage() {
     return { sectionNames: Object.keys(map), sectionMap: map };
   }, [questions]);
 
+  const comparisonMembers = isAnalysisRoute && !isReattemptActive && companion?.members;
   const currentQuestion = questions[currentIdx] || null;
 
   const questionHtml = useMemo(
@@ -1150,6 +1153,7 @@ export default function TestRunnerPage() {
                 {currentQuestion.askedIn && (
                   <span className="q-asked-in-tag">Asked In: {currentQuestion.askedIn}</span>
                 )}
+                {comparisonMembers && <MemberMenu members={comparisonMembers}/>}
               </div>
 
               <div className="question-header">
@@ -1271,11 +1275,13 @@ export default function TestRunnerPage() {
                     >
                       <span className="opt-label">{opt.id}) </span>
                       <RichOptionLabel opt={opt} />
+                      {comparisonMembers && <Votes members={comparisonMembers} qid={currentQuestion.questionId} option={opt.id}/>}
                     </button>
                   );
                 })}
               </div>
 
+              {comparisonMembers && <Votes members={comparisonMembers} qid={currentQuestion.questionId} option={null}/>}
               <div className="time-spent-tag">
                 Time spent on this question: {questionTimeSpent[currentIdx] || 0}s
               </div>

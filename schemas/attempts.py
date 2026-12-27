@@ -122,6 +122,10 @@ class GetAttemptHistoryResponse(CamelModel):
 
 
 class UserAttemptItemOut(CamelModel):
+    companion_segment_id: str | None = None
+    companion_attempt_no: int | None = None
+    plan_title: str | None = None
+    max_marks: float | None = None
     """Row representing a user's attempted test with subject names."""
     attempt_id: str
     test_id: str

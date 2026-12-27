@@ -54,6 +54,12 @@ def response(route):
     elif path=="/api/tests/std1":data={"testId":"std1","testName":"Standard test","nextAttemptNo":1,"isMockTest":True,"questions":[{**question,"correctAnswer":"a"}]}
     elif path=="/api/tests/std1/attempts":data={"testId":"std1","attempts":[]}
     elif path=="/api/attempts/std-a":data={"attemptId":"std-a","testId":"std1","userId":101,"startedAt":now.isoformat(),"timeTaken":20,"score":2,"correctCount":1,"incorrectCount":0,"unansweredCount":0,"totalQuestions":1,"accuracy":100,"completionRate":100,"answers":[{"questionId":"q1","selectedAnswer":"a","isCorrect":True,"wasMarkedReview":False,"isWatchOut":False,"timeSpentSeconds":20}]}
+    if path=="/api/user/attempts":
+        data={"attempts":[dict(attemptId="a1",testId="t1",startedAt=now.isoformat(),totalQuestions=1,timeTaken=20,score=3,accuracy=100,correctCount=1,incorrectCount=0,unansweredCount=0,mockName="Shared mock",companionAttemptNo=1,companionSegmentId="s2",planTitle="SSC Study",maxMarks=3)]}
+    if path=="/api/attempts/a1":
+        data["companion"]["members"]=[
+            dict(name="Ankush",mine=True,answers={"q1":"a"},correct=1,wrong=0,skipped=0,score=3,max=3,total=1,accuracy=100,seconds=20),
+            dict(name="Priya",mine=False,answers={"q1":None},correct=0,wrong=0,skipped=1,score=0,max=3,total=1,accuracy=0,seconds=21)]
     route.fulfill(status=200,json=data)
 
 with sync_playwright() as p:
@@ -101,6 +107,7 @@ with sync_playwright() as p:
     page.get_by_title("Collapse panel").click()
     page.get_by_title("Restore panel").click()
     assert title.input_value()=="Draft retained"
+    run.update(status="submitted", attemptId="a1")
     mock["mock_run"]={"status":"submitted","attempt_id":"a1","test_id":"t1","result":{"score":3,"max_score":3,"correct":1,"wrong":0,"skipped":0,"total":1,"accuracy":100}}
     question["correctAnswer"]="a"
     page.goto("http://portal.test/companion")
@@ -126,6 +133,20 @@ with sync_playwright() as p:
     page.goto("http://portal.test/analysis/std-a")
     page.get_by_text("Performance Analysis",exact=True).last.wait_for()
     page.get_by_text("Correct Answers (+2 each)",exact=True).wait_for()
+    assert not page.locator(".plan-person").count()
+    page.goto("http://portal.test/attempted")
+    page.get_by_text("Shared mock · Attempt 1",exact=True).wait_for(timeout=6000)
+    page.get_by_text("Solution",exact=True).first.click()
+    menu=page.get_by_role("button",name="Plan Members (2)")
+    menu.click(timeout=6000)
+    page.get_by_text("Question",exact=True).first.click()
+    assert menu.get_attribute("aria-expanded")=="false"
+    assert page.locator(".plan-skipped [title=Priya]").count()==1
+    assert page.locator(".option-btn.correct-show .plan-face").count()==1
+    page.goto("http://portal.test/analysis/a1")
+    page.get_by_text("Plan comparison",exact=True).wait_for(timeout=6000)
+    assert page.locator(".plan-person").count()==2
+    assert not page.get_by_text("By question",exact=True).count()
     plan['members']=[dict(user_id=102,role='editor',name='Tester',username='tester')]
     for role in ['owner','admin']:
         plan['my_role']=role

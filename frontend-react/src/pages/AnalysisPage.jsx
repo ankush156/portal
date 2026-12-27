@@ -1,3 +1,4 @@
+import {PlanComparison} from '../components/PlanComparison';
 import { useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -41,7 +42,7 @@ export function AnalysisPage() {
     queryKey: ['attempt-detail', attemptId],
     queryFn: () => apiFetch(`/api/attempts/${encodeURIComponent(attemptId)}`),
     enabled: Boolean(attemptId),
-    staleTime: 5 * 60_000,
+    staleTime: query => query.state.data?.companion ? 0 : 5 * 60_000,
   });
 
   const testId = attemptData?.testId;
@@ -349,7 +350,7 @@ export function AnalysisPage() {
             <div>
               <h1>Performance Analysis</h1>
               <p>
-                {currAttempt ? `Attempt #${currAttempt.attemptNo} • ` : ''}
+                {currAttempt ? `Attempt #${attemptData.companion?.attemptNo ?? currAttempt.attemptNo} • ` : ''}
                 Submitted {fmtDate(startedAt)}
                 {sectionName ? ` • ${sectionName}` : ''}
               </p>
@@ -459,6 +460,7 @@ export function AnalysisPage() {
             )}
           </div>
 
+          {attemptData.companion?.members && <PlanComparison members={attemptData.companion.members}/>}
           {sectionScorecard.length > 0 && (
             <div className="card">
               <div className="card-title">

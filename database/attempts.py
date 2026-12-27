@@ -291,8 +291,23 @@ def get_all_user_attempts(conn, user_id=1, limit=15, offset=0):
     cursor = conn.cursor(dictionary=True)
 
     try:
+        fields = "mt.mock_name"
+        joins = ""
+        if is_postgres(conn):
+            fields = """COALESCE(r.config_snapshot->>'title',mt.mock_name) AS mock_name,
+                r.source_segment_id AS companion_segment_id, sp.title AS plan_title,
+                r.attempt_no AS companion_attempt_no,
+                (r.config_snapshot->>'positive')::float * ta.total_questions AS max_marks"""
+            joins = """LEFT JOIN (
+                SELECT attempt_id,source_segment_id,config_snapshot,
+                    row_number() OVER (PARTITION BY source_segment_id ORDER BY started_at,run_id) AS attempt_no
+                FROM study_segment_mock_runs WHERE user_id=%s AND run_status='submitted'
+            ) r ON r.attempt_id=ta.attempt_id
+            LEFT JOIN study_plans sp ON sp.plan_id=r.config_snapshot->>'plan_id'
+                AND EXISTS (SELECT 1 FROM study_plan_members m WHERE m.plan_id=sp.plan_id AND m.user_id=ta.user_id)"""
+        params = (user_id,user_id,limit,offset) if joins else (user_id,limit,offset)
         cursor.execute(
-            """
+            f"""
             SELECT
                 ta.attempt_id,
                 ta.test_id,
@@ -305,21 +320,22 @@ def get_all_user_attempts(conn, user_id=1, limit=15, offset=0):
                 ta.total_questions,
                 ta.accuracy,
                 ta.completion_rate,
-                s.name as subject_name,
+                COALESCE(s.name,'Mock / Full Paper') as subject_name,
                 ss.name as sub_subject_name,
                 t.name as topic_name,
-                mt.mock_name
+                {fields}
             FROM test_attempts ta
             JOIN tests ts ON ta.test_id = ts.test_id
-            JOIN subjects s ON ts.subject_id = s.subject_id
+            LEFT JOIN subjects s ON ts.subject_id = s.subject_id
             LEFT JOIN sub_subjects ss ON ts.sub_subject_id = ss.sub_subject_id
             LEFT JOIN topics t ON ts.topic_id = t.topic_id
             LEFT JOIN mock_tests mt ON ts.mock_test_id = mt.mock_test_id
+            {joins}
             WHERE ta.user_id = %s
-            ORDER BY ta.started_at DESC
+            ORDER BY ta.started_at DESC,ta.attempt_id DESC
             LIMIT %s OFFSET %s
             """,
-            (user_id, limit, offset)
+            params
         )
 
         rows = cursor.fetchall()

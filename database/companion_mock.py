@@ -455,3 +455,68 @@ def finalize_due_runs(conn, uid):
     if due:
         conn.commit()
     return len(due)
+
+
+def _option_texts(question):
+    options = question.get("options_json")
+    if options:
+        return {item["id"]: json.dumps({k:v for k,v in item.items() if k!="id"},sort_keys=True)
+                for item in options}
+    return {key:question["option_"+key] for key in KEYS if question.get("option_"+key)}
+
+
+def comparison(conn, run):
+    """Compare submitted rounds only, using the viewer's option order."""
+    if run["run_status"] != "submitted":
+        return {}
+    plan_id = _json(run["config_snapshot"])["plan_id"]
+    uid = run["user_id"]
+    if not get_plan_membership(conn,plan_id,uid):
+        return {}
+    rows = _rows(conn, """
+        WITH rounds AS (
+          SELECT r.*,row_number() OVER (PARTITION BY r.user_id ORDER BY r.started_at,r.run_id) AS round_no
+          FROM study_segment_mock_runs r
+          JOIN study_plan_members m ON m.user_id=r.user_id AND m.plan_id=%s
+          WHERE r.source_segment_id=%s AND r.config_snapshot->>'plan_id'=%s AND r.run_status='submitted'
+        )
+        SELECT r.user_id,r.round_no,r.paper_snapshot,r.config_snapshot,COALESCE(NULLIF(u.name,''),u.username) AS name,
+               a.score,a.total_questions,a.correct_count,a.incorrect_count,a.unanswered_count,a.accuracy,a.time_taken,
+               (SELECT json_object_agg(x.question_id,x.selected_answer) FROM test_attempt_answers x
+                WHERE x.attempt_id=a.attempt_id) AS choices
+        FROM rounds r JOIN users u ON u.user_id=r.user_id
+        JOIN test_attempts a ON a.attempt_id=r.attempt_id AND a.user_id=r.user_id
+        WHERE r.round_no=(SELECT round_no FROM rounds WHERE run_id=%s AND user_id=%s)
+        ORDER BY (r.user_id=%s) DESC,r.user_id
+    """,(plan_id,run["source_segment_id"],plan_id,run["run_id"],uid,uid))
+    if not rows:
+        return {}
+    result = {"attemptNo":rows[0]["round_no"]}
+    if len(rows)<2:
+        return result
+    paper = {q["question_id"]:q for q in _json(run["paper_snapshot"])}
+    members = []
+    for row in rows:
+        mine = row["user_id"]==uid
+        choices = _json(row["choices"]) or {}
+        mapped = {}
+        for question in _json(row["paper_snapshot"]):
+            qid = question["question_id"]
+            ref = paper.get(qid)
+            if not ref or qid not in choices:
+                continue
+            selected = choices[qid]
+            if mine or not selected:
+                mapped[qid] = selected
+                continue
+            source = _option_texts(question)
+            target = _option_texts(ref)
+            matches = [key for key,value in target.items() if value==source.get(selected)]
+            if len(matches)==1:
+                mapped[qid] = matches[0]
+        members.append({"name":row["name"],"mine":mine,"answers":mapped,
+            "correct":row["correct_count"],"wrong":row["incorrect_count"],"skipped":row["unanswered_count"],
+            "score":row["score"],"max":row["total_questions"]*_json(row["config_snapshot"])["positive"],
+            "total":row["total_questions"],"accuracy":row["accuracy"],"seconds":row["time_taken"]})
+    result["members"] = members
+    return result

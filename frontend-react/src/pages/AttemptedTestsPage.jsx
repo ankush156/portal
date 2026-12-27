@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { apiFetch } from '../lib/api';
 import '../styles/attempted.css';
 
 function getTitle(a) {
+  if (a.companionSegmentId) return a.mockName+' · Attempt '+a.companionAttemptNo;
   if (a.mockName) return a.mockName;
   const parts = [];
   if (a.subjectName) parts.push(a.subjectName);
@@ -52,10 +53,22 @@ export function AttemptedTestsPage() {
   const [perfFilter, setPerfFilter] = useState([]);
   const [subjFilter, setSubjFilter] = useState([]);
 
+  const navigate = useNavigate();
+  const [limit,setLimit] = useState(100);
+  const [starting,setStarting] = useState(false);
+  async function restart(segmentId) {
+    if(starting || !window.confirm('Start another attempt for this Companion mock?')) return;
+    setStarting(true);
+    try {
+      const result=await apiFetch('/api/companion/segments/'+encodeURIComponent(segmentId)+'/start-mock?reattempt=true',{method:'POST'});
+      navigate(result.companion?.attemptId?'/analysis/'+result.companion.attemptId:'/tests/'+result.test_id);
+    } catch(error){window.alert(error.message)}
+    finally{setStarting(false)}
+  }
   const { data, isLoading } = useQuery({
-    queryKey: ['user-attempts'],
-    queryFn: () => apiFetch('/api/user/attempts?offset=0&limit=100'),
-    staleTime: 5 * 60_000,
+    queryKey: ['user-attempts',limit],
+    queryFn: () => apiFetch('/api/user/attempts?offset=0&limit='+limit),
+    staleTime: 0,
   });
 
   const allAttempts = data?.attempts || [];
@@ -72,8 +85,8 @@ export function AttemptedTestsPage() {
   const snapAvgPct = snapItems.length
     ? `${(
         snapItems.reduce((s, a) => {
-          const maxM = Math.max(1, (Number(a.totalQuestions) || 1) * 2);
-          return s + ((Number(a.score) || 0) / maxM) * 100;
+          const maxM = a.maxMarks ?? Math.max(1, (Number(a.totalQuestions) || 1) * 2);
+          return s + ((Number(a.score) || 0) / (maxM||1)) * 100;
         }, 0) / snapItems.length
       ).toFixed(1)}%`
     : '--';
@@ -201,8 +214,8 @@ export function AttemptedTestsPage() {
                     <div className="cards-stack">
                       {items.map((attempt) => {
                         const tier = getTier(attempt.accuracy);
-                        const maxMarks = Math.max(1, (Number(attempt.totalQuestions) || 1) * 2);
-                        const fillPct = Math.min(100, Math.max(0, ((Number(attempt.score) || 0) / maxMarks) * 100)).toFixed(1);
+                        const maxMarks = attempt.maxMarks ?? Math.max(1, (Number(attempt.totalQuestions) || 1) * 2);
+                        const fillPct = Math.min(100, Math.max(0, ((Number(attempt.score) || 0) / (maxMarks||1)) * 100)).toFixed(1);
                         const dateStr = new Date(attempt.startedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
                         const isMock = Boolean(attempt.mockName);
 
@@ -211,14 +224,15 @@ export function AttemptedTestsPage() {
                             <div className="card-top">
                               <div className="title-block">
                                 <div className="badges-row">
-                                  <span className={`type-pill ${isMock ? 'pyq' : 'topic'}`}>
-                                    {isMock ? 'Mock / Full' : 'Topic Practice'}
+                                  <span className={`type-pill ${attempt.companionSegmentId ? 'topic' : isMock ? 'pyq' : 'topic'}`}>
+                                    {attempt.companionSegmentId ? 'Companion' : isMock ? 'Mock / Full' : 'Topic Practice'}
                                   </span>
                                   <span className="date-text">
                                     {dateStr} • ⏱ {fmtDuration(attempt.timeTaken)}
                                   </span>
                                 </div>
                                 <div className="card-title">{getTitle(attempt)}</div>
+                                {attempt.planTitle&&<div className="date-text">{attempt.planTitle}</div>}
                               </div>
                               <div className="score-box">
                                 <div className="score-num">
@@ -251,6 +265,9 @@ export function AttemptedTestsPage() {
                                 <Link className="btn" to={`/analysis/${attempt.attemptId}`}>
                                   Analysis
                                 </Link>
+                                {attempt.companionSegmentId ?
+                                  <button type="button" className="btn btn-primary" disabled={starting}
+                                    onClick={()=>restart(attempt.companionSegmentId)}>Reattempt →</button> :
                                 <Link
                                   className="btn btn-primary"
                                   to={`/tests/${attempt.testId}`}
@@ -261,7 +278,7 @@ export function AttemptedTestsPage() {
                                   }}
                                 >
                                   Reattempt →
-                                </Link>
+                                </Link>}
                               </div>
                             </div>
                           </article>
@@ -271,6 +288,7 @@ export function AttemptedTestsPage() {
                   </div>
                 ))
               )}
+              {allAttempts.length===limit&&<button className="btn" onClick={()=>setLimit(limit+100)}>Load older attempts</button>}
             </div>
           </div>
 

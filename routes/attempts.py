@@ -241,6 +241,9 @@ def get_attempt_detail(attempt_id: str, current_user: dict = Depends(get_current
                 run = get_run(conn,current_user["user_id"],test_id=attempt["test_id"])
                 if run:
                     companion = public_run(run)
+                    if run["run_status"] == "submitted" and run["attempt_id"] == attempt_id:
+                        from database.companion_mock import comparison
+                        companion.update(comparison(conn, run))
 
         if not attempt:
             # Check pyq_test_attempts

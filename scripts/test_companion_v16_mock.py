@@ -95,6 +95,7 @@ def run(raw,require_disposable_name=True):
                     for q in viewer_run["paper_snapshot"]]
     viewer_result=cm.finalize_run(conn,viewer_run,viewer_answers,now=start+timedelta(seconds=30));raw.commit()
     assert viewer_result["correct_count"]==4
+    assert "members" not in cm.comparison(conn,cm.get_run(conn,103,test_id=viewer_id))
     assert cm.get_run(conn,101,test_id=test_id)["run_status"]=="in_progress"
     # Bank edits must not affect existing paper or scoring.
     c.execute("UPDATE questions SET correct_answer='d',question='Changed' WHERE question_id=%s",(paper[0]["question_id"],));raw.commit()
@@ -108,6 +109,13 @@ def run(raw,require_disposable_name=True):
     assert float(member_summary(103)["scores"][0]["score"])==float(viewer_result["score"])!=2
     assert not member_summary(102)["scores"]
     assert SubmitAttemptResponse(**att).time_taken==40
+    from database.attempts import get_all_user_attempts
+    from schemas.attempts import UserAttemptItemOut
+    assert UserAttemptItemOut(**get_all_user_attempts(conn,101)[0]).companion_attempt_no==1
+    group=cm.comparison(conn,cm.get_run(conn,101,test_id=test_id))["members"]
+    assert len(group)==2 and group[0]["mine"] and not group[1]["mine"]
+    assert None in group[0]["answers"].values()
+    assert all(group[1]["answers"][q["question_id"]]==q["correct_answer"] for q in paper if q["question_id"] in group[1]["answers"])
     assert cm.fetch_run_test(conn,101,test_id,now=start+timedelta(seconds=41))["questions"][0]["question"]!="Changed"
     assert cm.finalize_run(conn,cm.get_run(conn,101,test_id=test_id,lock=True))["attempt_id"]==att["attempt_id"]
     assert cm.start_run(conn,101,sid,now=start+timedelta(hours=3))["test_id"]==test_id

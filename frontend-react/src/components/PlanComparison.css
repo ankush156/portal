@@ -1,0 +1,11 @@
+.plan-face{display:inline-grid;place-items:center;flex:none;height:27px;width:27px;border-radius:50%;font:700 13px Arial;color:white;box-shadow:0 0 0 1px white}
+.plan-person,.plan-menu>div>div{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600}
+.plan-menu{position:relative;margin-left:auto}
+.plan-menu>button{display:flex;align-items:center;gap:5px;font:600 12px Inter,Arial;color:#086ab8;background:#eff7ff;border:1px solid #b6dafa;padding:0 8px;height:23px;border-radius:5px;cursor:pointer;white-space:nowrap}
+.plan-menu>div{position:absolute;right:0;top:30px;width:220px;max-height:250px;overflow:auto;background:white;border:1px solid #d8e2ef;border-radius:10px;padding:6px 15px;color:#203049;box-shadow:0 8px 24px #132a4926;z-index:99}
+.plan-menu>div>div{padding:9px 0;overflow-wrap:anywhere}
+.questions-card .card-header-title:has(.plan-menu){display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.questions-card .option-btn:has(.plan-votes){display:flex;align-items:center;gap:5px}
+.plan-votes,.plan-skipped{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-left:auto;justify-content:flex-end}
+.plan-skipped{padding:7px 15px;border:1px dashed #b7c7d9;margin-top:9px;border-radius:6px}
+.plan-skipped>span:first-child{margin-right:auto}
