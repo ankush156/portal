@@ -30,7 +30,11 @@ def response(route):
     data={}
     payload=req.post_data_json if req.post_data else None
     calls.append((req.method,path,payload))
-    if path=="/api/companion/dashboard":data={"plans":[plan],"blocks":[block],"day":day,"preferences":{}}
+    if path.endswith('/members/102') and req.method=='PATCH':
+        plan['members'][0]['role']=payload['role']
+        data={'members':plan['members']}
+    elif path.endswith('/members'):data={'members':plan['members']}
+    elif path=="/api/companion/dashboard":data={"plans":[plan],"blocks":[block],"day":day,"preferences":{}}
     elif path=="/api/companion/plans":data={"plans":[plan],"mock_tests":[{"mock_test_id":"m1","mock_name":"Paper","subject_name":"Math","category":"Mocks","total_questions":1}]}
     elif path=="/api/companion/global" or path=="/api/companion/plans/p1/blocks":data={"blocks":[block],"plans":[plan],"role":plan["my_role"],"timezone":"Asia/Kolkata","busy_blocks":[],"tasks":[]}
     elif path=="/api/companion/preferences":data={"calendar_settings":{"density":60},"calendar_filters":{}}
@@ -122,6 +126,38 @@ with sync_playwright() as p:
     page.goto("http://portal.test/analysis/std-a")
     page.get_by_text("Performance Analysis",exact=True).last.wait_for()
     page.get_by_text("Correct Answers (+2 each)",exact=True).wait_for()
+    plan['members']=[dict(user_id=102,role='editor',name='Tester',username='tester')]
+    for role in ['owner','admin']:
+        plan['my_role']=role
+        page.goto("http://portal.test/companion")
+        page.get_by_title("Share & Permissions").first.click()
+        invite=page.get_by_label("Invite role")
+        invite.wait_for()
+        assert ('Admin' in invite.inner_text())==(role=='owner')
+        picker=page.get_by_label("Role for Tester")
+        if role=='owner':
+            picker.select_option("admin")
+            page.wait_for_function("""()=>document.querySelector('[aria-label="Role for Tester"]').value==='admin'""")
+            assert ('PATCH','/api/companion/plans/p1/members/102',{'role':'admin'}) in calls
+        else:assert not picker.count()
+        page.goto("http://portal.test/companion/plan/p1")
+        page.get_by_title("Calendar Settings").click()
+        page.get_by_text("Sharing settings",exact=True).click()
+        invite.wait_for()
+        assert ('Admin' in invite.inner_text())==(role=='owner')
+        if role=='owner':
+            picker.wait_for()
+            assert picker.input_value()=='admin'
+        else:assert not picker.count()
+    page.goto("http://portal.test/companion")
+    page.locator(".cp-home-edit").first.click()
+    page.locator(".de-shell .sd-entry").first.wait_for()
+    page.set_viewport_size({"width":390,"height":844})
+    page.locator(".de-shell .gcal-left").wait_for(state="hidden")
+    page.locator(".cp-v9-day-row").first.click()
+    notes=page.locator(".de-card textarea")
+    notes.wait_for()
+    assert notes.evaluate("e=>e.offsetWidth>=e.parentElement.clientWidth-2")
     assert not errors,errors
     print("PASS: React homepage, nested progress, mock launch/countdown/draft, calendar settings, draft-safe editor collapse, regular non-Companion test and result routes.")
     browser.close()

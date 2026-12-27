@@ -576,8 +576,8 @@ export function CompanionCalendarPage({globalMode=false}={}) {
     e.preventDefault();
     setPeopleMsg({ text: '', type: '' });
     if (!peopleSearch.trim()) return;
-    if (myRole !== 'owner') {
-      setPeopleMsg({ text: 'Only the plan owner can invite friends.', type: 'err' });
+    if (!['owner','admin'].includes(myRole)) {
+      setPeopleMsg({ text: 'Only the plan owner or an admin can invite friends.', type: 'err' });
       return;
     }
     try {
@@ -1655,7 +1655,7 @@ export function CompanionCalendarPage({globalMode=false}={}) {
 
                 {shareMsg.text && <div className={`comp-alert ${shareMsg.type}`}>{shareMsg.text}</div>}
 
-                {myRole === 'owner' && (
+                {['owner','admin'].includes(myRole) && (
                   <form className="comp-field" onSubmit={handleInviteMember}>
                     <label>Invite friend</label>
                     <input
@@ -1667,10 +1667,11 @@ export function CompanionCalendarPage({globalMode=false}={}) {
                     />
                     <div style={{ display: 'flex', gap: 8 }}>
                       <select
-                        value={inviteRole}
+                        aria-label="Invite role" value={inviteRole}
                         onChange={(e) => setInviteRole(e.target.value)}
                         style={{ flex: 1 }}
                       >
+                        {myRole === 'owner' && <option value="admin">Admin</option>}
                         <option value="editor">Can Edit</option>
                         <option value="viewer">View Only</option>
                       </select>
@@ -1688,16 +1689,17 @@ export function CompanionCalendarPage({globalMode=false}={}) {
                         <div style={{ fontWeight: 700, fontSize: 13 }}>{m.name || m.username}</div>
                         <div style={{ fontSize: 11.5, color: 'var(--c-muted)' }}>@{m.username}</div>
                       </div>
-                      {m.role === 'owner' || myRole !== 'owner' ? (
+                      {m.role === 'owner' || !['owner','admin'].includes(myRole) || (m.role === 'admin' && myRole !== 'owner') ? (
                         <span className={`comp-role-badge ${m.role === 'owner' ? '' : m.role}`}>
-                          {m.role === 'owner' ? 'Owner' : m.role === 'editor' ? 'Can Edit' : 'View Only'}
+                          {m.role === 'owner' ? 'Owner' : m.role === 'admin' ? 'Admin' : m.role === 'editor' ? 'Can Edit' : 'View Only'}
                         </span>
                       ) : (
                         <select
                           className="comp-collab-select"
-                          value={m.role}
+                          aria-label={`Role for ${m.name || m.username}`} value={m.role}
                           onChange={(e) => handleMemberRoleChange(m.user_id, e.target.value)}
                         >
+                          {myRole === 'owner' && <option value="admin">Admin</option>}
                           <option value="editor">Can Edit</option>
                           <option value="viewer">View Only</option>
                           <option value="remove">Remove</option>
@@ -1707,7 +1709,7 @@ export function CompanionCalendarPage({globalMode=false}={}) {
                   ))}
                 </div>
 
-                {myRole === 'owner' && (
+                {['owner','admin'].includes(myRole) && (
                   <div
                     style={{
                       display: 'flex',

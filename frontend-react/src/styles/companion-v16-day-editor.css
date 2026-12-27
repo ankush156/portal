@@ -77,3 +77,22 @@ body .cp-v8-title-card .comp-field input{width:100%;min-width:0}
 .dark .de-shell .cp-v9-day-group>div .cp-v9-day-row.selected{filter:none}
 
 .de-shell .cp-day-config.companion-v16-editor{height:100%;width:100%;border:0;min-width:0;max-width:none;position:relative}.de-shell .cp-day-config .v16-mock-head{flex-direction:row;align-items:center;justify-content:space-between}.de-shell .cp-day-config .v16-mock-head>button{order:2}.de-shell .cp-v10-day-block-title .act-badge,.de-shell .cp-v9-day-row .act-badge{display:inline-flex;align-items:center;gap:2px}.de-shell>.cn{min-height:62px;height:62px;box-sizing:border-box}
+
+.de-shell .sd-actions>button:first-child{margin-right:auto}
+@media(max-width:1024px){
+ .de-shell .gcal-plan-chip,.de-shell .de-avatar-ring{display:none}.de-shell .gcal-date-label{font-size:15px;white-space:nowrap}.de-shell .gcal-left{display:none}.de-shell .day-editor-grid{padding:10px;gap:12px}.de-shell .de-pane-body{padding:10px}.de-shell .de-card .comp-row-2{grid-template-columns:minmax(0,1fr);gap:10px}.de-shell .gcal-pill-btn{white-space:nowrap;padding:7px 10px}.de-shell .de-pane-title{font-size:13px}
+ .de-shell .de-workspace{flex-direction:column;overflow-y:auto}
+ .de-shell .day-editor-grid{grid-template-columns:minmax(0,1fr);overflow:visible;width:100%}
+ .de-shell .de-pane{min-width:0}
+ .de-shell .de-pane-body{overflow:visible}
+ .de-shell .cn.act-nav{height:auto;flex-shrink:0}
+}
+
+.de-shell .de-card-head>.de-card-title+span{font-size:12px;color:var(--c-muted)}
+.de-shell .de-card .comp-field textarea{
+ width:100%;box-sizing:border-box;border-radius:10px;border:1px solid var(--c-border-strong);
+ background:var(--c-surface);color:var(--c-text);padding:10px;font:inherit;font-size:13px;resize:vertical;
+}
+.de-shell .de-pane-body>.comp-row-2 .comp-field input{min-height:38px}
+.de-shell .de-pane-body>.comp-row-2 .comp-field select{min-height:40px}
+.de-shell .de-pane-body .comp-modal-actions>.comp-btn-primary{min-height:38px}

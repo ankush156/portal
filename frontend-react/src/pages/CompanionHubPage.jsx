@@ -347,9 +347,10 @@ export function CompanionHubPage() {
                 />
                 <select
                   style={{ width: 120, flexShrink: 0 }}
-                  value={inviteRole}
+                  aria-label="Invite role" value={inviteRole}
                   onChange={(e) => setInviteRole(e.target.value)}
                 >
+                  {sharePlan.my_role === 'owner' && <option value="admin">Admin</option>}
                   <option value="editor">Can Edit</option>
                   <option value="viewer">View Only</option>
                 </select>
@@ -378,14 +379,15 @@ export function CompanionHubPage() {
                       <div style={{ fontSize: 12, color: 'var(--c-muted)' }}>@{m.username}</div>
                     </div>
                   </div>
-                  {m.role === 'owner' ? (
-                    <span className="comp-role-badge">Owner</span>
+                  {m.role === 'owner' || (m.role === 'admin' && sharePlan.my_role !== 'owner') ? (
+                    <span className="comp-role-badge">{m.role === 'admin' ? 'Admin' : 'Owner'}</span>
                   ) : (
                     <select
                       className="comp-collab-select"
-                      value={m.role}
+                      aria-label={`Role for ${m.name || m.username}`} value={m.role}
                       onChange={(e) => handleRoleChange(m.user_id, e.target.value)}
                     >
+                      {sharePlan.my_role === 'owner' && <option value="admin">Admin</option>}
                       <option value="editor">Can Edit</option>
                       <option value="viewer">View Only</option>
                       <option value="remove">Remove</option>
