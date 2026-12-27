@@ -78,7 +78,7 @@ def ingest_mock_test(payload: IngestMockTestRequest, current_user: dict = Depend
     """
     Ingests a mock test from a JSON payload (pasted from textarea).
     1. Uses the top-level subject for the mock and each question's own subject for its hierarchy.
-       Older questions without a subject inherit the mock subject.
+       Question subject GS maps to General Awareness. Older questions without a subject inherit the mock subject.
     2. Inserts questions into the questions table (skips duplicates).
     3. Creates a mock_test record.
     4. Links questions to the mock test in order.
@@ -117,6 +117,8 @@ def ingest_mock_test(payload: IngestMockTestRequest, current_user: dict = Depend
             if not isinstance(name, str) or not name.strip():
                 raise HTTPException(status_code=400, detail=f"Question #{idx + 1} has an invalid subject.")
             name = name.strip()
+            if "subject" in q and name == "GS":
+                name = "General Awareness"
             if name not in subjects:
                 subjects[name] = get_or_create_subject(conn, name)
             subject_id = subjects[name]

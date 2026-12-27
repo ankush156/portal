@@ -25,7 +25,7 @@ def run_import(raw):
              content_json={"text":"Sample question"}, correct_answer="a",
              options_json=[{"id":k,"text":k.upper()} for k in "abcd"])
     data = dict(subject="Series", category="Mock", mock_name="QA",
-                questions=[dict(q,subject=" GS "),dict(q,subject="Math"),q,dict(q,subject="GS")])
+                questions=[dict(q,subject=" GS "),dict(q,subject="Math"),q,dict(q,subject="GS"),dict(q,subject="General Awareness")])
     with patch.object(api,"get_db_connection",lambda:nullcontext(PgConnectionWrapper(raw))):
         for _ in range(2):
             result = api.ingest_mock_test(api.IngestMockTestRequest(json_data=data),{"user_id":101})
@@ -38,7 +38,7 @@ def run_import(raw):
                  JOIN mock_test_questions l ON l.question_id=q.question_id
                  JOIN mock_tests mt ON mt.mock_test_id=l.mock_test_id
                  JOIN subjects m ON m.subject_id=mt.subject_id GROUP BY 1,2""")
-    assert set(c.fetchall()) == {(key,"Series",1,2) for key in ("GS","Math","Series")}
+    assert set(c.fetchall()) == {(key,"Series",1,2) for key in ("General Awareness","Math","Series")}
     print("PASS mixed subjects, nested hierarchy, legacy fallback, duplicate reuse, series preserved")
 
 
