@@ -91,12 +91,17 @@ def ingest_mock_test(payload: IngestMockTestRequest, current_user: dict = Depend
             raise HTTPException(status_code=400, detail=f"Missing field: '{field}'")
 
     questions = data["questions"]
-    if not questions:
+    if not isinstance(questions, list) or not questions:
         raise HTTPException(status_code=400, detail="'questions' array is empty.")
 
     with get_db_connection() as conn:
         # 1. Resolve hierarchy IDs (get or create)
-        subject_id = get_or_create_subject(conn, data["subject"])
+        mock_subject = data["subject"]
+        if not isinstance(mock_subject, str) or not mock_subject.strip():
+            raise HTTPException(status_code=400, detail="A mock subject is required.")
+        mock_subject = mock_subject.strip()
+        mock_subject_id = get_or_create_subject(conn, mock_subject)
+        subjects = {mock_subject: mock_subject_id}
         question_ids = []
         seen_ids = set()
         sub_subject_cache: dict[tuple[int, str], int] = {}
@@ -104,6 +109,16 @@ def ingest_mock_test(payload: IngestMockTestRequest, current_user: dict = Depend
         sub_topic_cache: dict[tuple[int, str], int] = {}
 
         for idx, q in enumerate(questions):
+            if not isinstance(q, dict):
+                raise HTTPException(status_code=400, detail=f"Question #{idx + 1} must be an object.")
+            # Older exports omit the question subject. Explicit values are authoritative.
+            name = q.get("subject", mock_subject)
+            if not isinstance(name, str) or not name.strip():
+                raise HTTPException(status_code=400, detail=f"Question #{idx + 1} has an invalid subject.")
+            name = name.strip()
+            if name not in subjects:
+                subjects[name] = get_or_create_subject(conn, name)
+            subject_id = subjects[name]
             ss_name = q.get("sub_subject", "General")
             if (subject_id, ss_name) not in sub_subject_cache:
                 sub_subject_cache[(subject_id, ss_name)] = get_or_create_sub_subject(conn, subject_id, ss_name)
@@ -186,7 +201,7 @@ def ingest_mock_test(payload: IngestMockTestRequest, current_user: dict = Depend
             conn,
             mock_name=data["mock_name"],
             category=data["category"],
-            subject_id=subject_id,
+            subject_id=mock_subject_id,
             total_questions=len(question_ids),
             user_id=current_user["user_id"],
         )
