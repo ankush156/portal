@@ -20,6 +20,12 @@ def run(raw):
     for _ in range(2):
         for p in sorted((Path(__file__).resolve().parents[1]/'database/migrations').glob('[0-9][0-9][0-9]_*.sql')):c.execute(p.read_text())
         raw.commit()
+    cp.save_companion_preferences(conn,101,{"creation_locked":True},None)
+    cp.save_companion_preferences(conn,102,{"creation_locked":False},None)
+    cp.save_companion_preferences(conn,101,{"density":60},None)
+    raw.commit()
+    assert cp.get_companion_preferences(conn,101)["calendar_settings"]["creation_locked"] is True
+    assert cp.get_companion_preferences(conn,102)["calendar_settings"]["creation_locked"] is False
     rows=[{'mode':'mock','title':'Mock','start_minute':900,'end_minute':960,'question_config':{'batches':[]}},{'mode':'analysis','title':'Analysis','start_minute':960,'end_minute':990}]
     bid=cp.create_study_block(conn,'plan1',101,'QA','2026-12-27',900,990,'rose',rows,notes='block notes');raw.commit()
     sid,analysis=cp.get_block_segment_ids(conn,bid)

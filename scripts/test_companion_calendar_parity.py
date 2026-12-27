@@ -13,6 +13,7 @@ day=datetime.now().strftime("%Y-%m-%d")
 plan={"plan_id":"p1","title":"SSC Study","my_role":"owner","timezone":"Asia/Kolkata","members":[],"block_count":1,"show_in_global":True}
 block={"block_id":"b1","plan_id":"p1","plan_title":"SSC Study","my_role":"owner","title":"Study Maths","block_date":day,"start_minute":0,"end_minute":45,"color":"green","version":1,
        "segments":[{"segment_id":"s1","mode":"study","title":"Grammar","start_minute":0,"end_minute":25,"track":{}},{"segment_id":"s2","mode":"break","title":"Break","start_minute":25,"end_minute":45,"track":{}}]}
+settings={"density":60,"snap":5,"duration_study":60}
 def route_api(route):
     path=route.request.url.split("portal.test",1)[-1].split("?")[0]
     if not path.startswith("/api/"):
@@ -22,7 +23,9 @@ def route_api(route):
     if path=="/api/auth/me":data={"user":{"user_id":101,"name":"QA","username":"qa"}}
     elif path=="/api/companion/plans":data={"plans":[plan],"mock_tests":[]}
     elif path in ("/api/companion/global","/api/companion/plans/p1/blocks"):data={"blocks":[block],"plans":[plan],"role":"owner","timezone":"Asia/Kolkata","busy_blocks":[],"tasks":[],"notes":""}
-    elif path=="/api/companion/preferences":data={"calendar_settings":{"density":60,"snap":5,"duration_study":60},"calendar_filters":{}}
+    elif path=="/api/companion/preferences":
+        if route.request.method=="PATCH":settings.update(route.request.post_data_json["calendar_settings"])
+        data={"calendar_settings":settings,"calendar_filters":{}}
     elif path=="/api/companion/blocks/b1":data={"block":block}
     elif path=="/api/hierarchy":data={"subjects":[],"subSubjects":[],"topics":[],"subTopics":[]}
     else:data={}
@@ -91,8 +94,29 @@ with sync_playwright() as p:
     page.mouse.move(10,10)
     page.wait_for_timeout(300)
     assert original.bounding_box()==box
+    page.get_by_title("Lock session creation").click()
+    page.get_by_title("Unlock session creation").wait_for()
+    page.reload()
+    page.get_by_title("Unlock session creation").wait_for(timeout=6000)
+    empty=page.locator(".gcal-day-col.today-col .gcal-hour-slot").nth(12)
+    empty.scroll_into_view_if_needed()
+    empty.click()
+    r=empty.bounding_box()
+    page.mouse.move(r["x"]+15,r["y"]+5)
+    page.mouse.down()
+    page.mouse.move(r["x"]+15,r["y"]+70,steps=6)
+    assert not page.locator(".gcal-drag-preview").count()
+    page.mouse.up()
+    assert not page.locator(".cp-calendar-draft").count()
     card.click()
     page.locator(".gcal-left.collapsed").wait_for(state="attached",timeout=3000)
+    page.get_by_role("button",name="Edit",exact=True).first.click(timeout=3000)
+    repeat=page.locator(".sr-wrap select").first
+    repeat.select_option("day",timeout=3000)
+    assert repeat.input_value()=="day"
+    repeat.select_option("none")
+    page.get_by_title("Close editor").click()
+    card.click()
     page.get_by_title("Collapse panel").click()
     page.locator(".gcal-left:not(.collapsed)").wait_for(state="attached")
     page.wait_for_timeout(350)
@@ -119,6 +143,8 @@ with sync_playwright() as p:
         dialog.get_by_text("Cancel",exact=True).click()
         page.mouse.move(10,10)
         page.wait_for_timeout(350)
+    page.get_by_title("Unlock session creation").click()
+    page.get_by_title("Lock session creation").wait_for()
     slot=page.locator(".gcal-day-col.today-col .gcal-hour-slot").nth(12)
     slot.scroll_into_view_if_needed();r=slot.bounding_box();assert r
     x=r["x"]+r["width"]/2;y=r["y"]+8
@@ -140,6 +166,11 @@ with sync_playwright() as p:
     page.mouse.down();page.mouse.move(edge["x"]+20,edge["y"]+33,steps=6);page.mouse.up()
     assert int(page.get_by_label("End time",exact=True).input_value())==int(old)+30
     title=page.get_by_placeholder("Study block title");title.fill("Keep my drag")
+    page.get_by_role("button",name="Use template").click()
+    panel=page.get_by_role("dialog",name="Use template")
+    panel.wait_for(timeout=2500)
+    page.get_by_role('heading',name='New Study Block').click(timeout=2500)
+    panel.wait_for(state="hidden",timeout=2500)
     assert ghost.get_by_text("Keep my drag").count()
     page.get_by_title("Collapse panel").click()
     assert ghost.count()==1

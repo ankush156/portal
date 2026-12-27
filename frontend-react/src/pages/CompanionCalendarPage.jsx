@@ -193,6 +193,19 @@ export function CompanionCalendarPage({globalMode=false}={}) {
   const [movePreview,setMovePreview]=useState(null),[pendingMove,setPendingMove]=useState(null);
   const [bulkSelection,setBulkSelection]=useState([]),[bulkAction,setBulkAction]=useState(null),[bulkDate,setBulkDate]=useState(''),[bulkMinute,setBulkMinute]=useState(540);
   const [tool,setTool]=useState(null);
+  const toolbarRef=useRef(null);
+  useEffect(()=>{
+    if(!tool)return;
+    function dismiss(event){
+      if(event.type==='keydown'?event.key==='Escape':!toolbarRef.current?.contains(event.target))setTool(null);
+    }
+    document.addEventListener('pointerdown',dismiss);
+    document.addEventListener('keydown',dismiss);
+    return ()=>{
+      document.removeEventListener('pointerdown',dismiss);
+      document.removeEventListener('keydown',dismiss);
+    };
+  },[tool]);
   const [searchTerm,setSearchTerm]=useState('');
   const [backlogDate,setBacklogDate]=useState(toIsoDate(new Date()));
   const [backlogTime,setBacklogTime]=useState('09:00');
@@ -410,12 +423,34 @@ export function CompanionCalendarPage({globalMode=false}={}) {
   const summary=todayReport?.summary;
 
   const {data:prefs}=useQuery({queryKey:['companion-preferences'],queryFn:()=>apiFetch('/api/companion/preferences')});
-  useEffect(()=>{if(prefs){setFilterModes(prefs.calendar_filters?.modes||[]);setCalendarFilters(prefs.calendar_filters||{});setDensity(prefs.calendar_settings?.density||60);setCalendarSettings({...DEFAULT_CALENDAR,...prefs.calendar_settings});}},[prefs]);
+  const [savingLock,setSavingLock]=useState(false);
+  const creationLocked=prefs?.calendar_settings?.creation_locked===true;
+  const preventCreation=!prefs||savingLock||creationLocked;
+  async function toggleCreationLock(){
+    if(!prefs||savingLock)return;
+    setSavingLock(true);
+    setCreateMenuOpen(false);
+    clearCopy();
+    setTool(null);
+    try{
+      const settings={creation_locked:!creationLocked};
+      await apiFetch('/api/companion/preferences',{method:'PATCH',body:JSON.stringify({calendar_settings:settings})});
+      await queryClient.cancelQueries({queryKey:['companion-preferences']});
+      queryClient.setQueryData(['companion-preferences'],old=>old&&({...old,calendar_settings:{...old.calendar_settings,...settings}}));
+    }catch(error){alert(error.message)}
+    finally{setSavingLock(false)}
+  }
+  useEffect(()=>{if(prefs){setFilterModes(prefs.calendar_filters?.modes||[]);setCalendarFilters(prefs.calendar_filters||{});setDensity(prefs.calendar_settings?.density||60);const {creation_locked,...displaySettings}=prefs.calendar_settings||{};setCalendarSettings({...DEFAULT_CALENDAR,...displaySettings});}},[prefs]);
   async function updatePrefs(settings,filters){try{await apiFetch('/api/companion/preferences',{method:'PATCH',body:JSON.stringify({calendar_settings:settings,calendar_filters:filters})});queryClient.invalidateQueries({queryKey:['companion-preferences']});}catch(e){alert(e.message);}}
   const {data:analytics}=useQuery({queryKey:['companion-analytics',planId,queryStartDate,queryEndDate],queryFn:()=>apiFetch(`/api/companion/analytics?start_date=${queryStartDate}&end_date=${queryEndDate}${globalMode?'':'&plan_id='+planId}`),enabled:tool==='analysis'});
+  const stats=analytics?.summary||{};
+  const matches=tool==='search'?allBlocks.filter(b=>[b.title,b.notes,...b.segments.flatMap(x=>[x.title,x.notes])]
+    .some(text=>String(text??'').toLowerCase().includes(searchTerm.trim().toLowerCase()))):[];
+
   const {data:backlog}=useQuery({queryKey:['companion-backlog',planId],queryFn:()=>apiFetch(`/api/companion/plans/${planId}/backlog`),enabled:!globalMode&&!!planId});
   const {data:history}=useQuery({queryKey:['companion-history',planId],queryFn:()=>apiFetch(`/api/companion/plans/${planId}/history`),enabled:!globalMode&&tool==='history'});
   async function scheduleItem(item,date=backlogDate,minute=null){
+    if(preventCreation)return notifyCalendar('Unlock session creation to schedule this activity.');
     const [h,m]=backlogTime.split(':').map(Number);const start=minute??h*60+m;const send=allow=>apiFetch(`/api/companion/plans/${planId}/backlog/${item.backlog_id}/schedule`,{method:'POST',body:JSON.stringify({block_date:date,start_minute:start,allow_overlap:allow})});
     try{let r;try{r=await send(calendarSettings.conflict==='allow')}catch(e){if(e.status===409&&/overlap|time conflict|conflict with/i.test(e.message)&&calendarSettings.conflict==='warn'&&window.confirm(e.message+' Continue?'))r=await send(true);else throw e;}invalidateCompanion(queryClient);queryClient.invalidateQueries({queryKey:['companion-backlog',planId]});setBacklogItem(null);setBacklogError('');notifyCalendar('Scheduled '+item.title,planId,r.change_id);}
     catch(e){setBacklogError(e.message);notifyCalendar(e.message);}
@@ -587,7 +622,7 @@ export function CompanionCalendarPage({globalMode=false}={}) {
   }
 
   function openNewBlockModal(dateIso,startMin,endMin) {
-    if(!editable)return;
+    if(!editable||preventCreation)return;
     if(editor&&calendarSettings.discard&&!window.confirm('Discard the current draft and start another block?')){setDragPreview(null);openSide('editor');return;}
     setEditorDraft({block_date:dateIso,start_minute:startMin,end_minute:endMin,title:'New Study Block',color:'green',segments:[{mode:'study',title:'Study',start_minute:startMin,end_minute:endMin}]});
     setDragPreview(null);
@@ -786,6 +821,7 @@ export function CompanionCalendarPage({globalMode=false}={}) {
   function notifyCalendar(text,planId,changeId=null){setCalendarToast({text,planId,changeId});}
   function openCardMenu(e,block,seg=null){e.preventDefault();e.stopPropagation();setCardMenu({block,seg,x:e.clientX||e.currentTarget.getBoundingClientRect().right,y:e.clientY||e.currentTarget.getBoundingClientRect().bottom});}
   async function copyToDestinations(block,destinations,allowOverlap=false,segmentId=null){
+    if(preventCreation)throw Error('Unlock session creation to copy a study block.');
     const result=await apiFetch('/api/companion/blocks/'+encodeURIComponent(block.block_id)+'/copy',{method:'POST',body:JSON.stringify({destinations,allow_overlap:allowOverlap,segment_id:segmentId})});
     await invalidateCompanion(queryClient);notifyCalendar('Copied '+(result.block_ids?.length||destinations.length)+' block(s)',block.plan_id,result.change_id);return result;
   }
@@ -874,7 +910,7 @@ export function CompanionCalendarPage({globalMode=false}={}) {
   function handleColumnMouseDown(e, dayIso) {
     if (e.button !== 0) return;
     if(clipboard){e.preventDefault();e.stopPropagation();pasteAt({date:dayIso,start:snapAt(e.currentTarget,e.clientY,SLOT_H,displayStart,displayEnd,calendarSettings.snap||5)});return;}
-    if(!editable||e.target.closest('.gcal-event-block, .cp-calendar-draft, .gcal-busy-block,button')) return;
+    if(!editable||preventCreation||e.target.closest('.gcal-event-block, .cp-calendar-draft, .gcal-busy-block,button')) return;
     const col = e.currentTarget;
     const startY = e.clientY;
     const snapMin = (clientY) => {
@@ -1078,11 +1114,25 @@ export function CompanionCalendarPage({globalMode=false}={}) {
         <div className="cn-date"><button type="button" className="cn-box" onClick={jumpToToday}>Today</button><button type="button" title="Previous" aria-label="Previous" onClick={()=>navigateDate(-1)}><ChevronLeft size={18}/></button><button type="button" title="Next" aria-label="Next" onClick={()=>navigateDate(1)}><ChevronRight size={18}/></button><strong>{headerTitle}</strong></div>
         <label className="cn-plan"><select aria-label="Switch plan" value={globalMode?'global':planId} onChange={e=>{if(editor&&!window.confirm('Discard the current draft?'))return;navigate(e.target.value==='global'?'/companion/global':'/companion/plan/'+encodeURIComponent(e.target.value));closeBlockEditor();}}><option value="global">Global Calendar</option>{plans.map(p=><option key={p.plan_id} value={p.plan_id}>{p.title}</option>)}</select><ChevronDown size={14}/></label>
         <div className="cn-right">
-          <div className="cp-toolbar">
-            {[['search',Search,'Search calendar'],['filters',ListFilter,'Calendar Filters'],['analysis',ChartNoAxesCombined,'Progress & analytics'],...(!globalMode?[['history',History,'Recent changes']]:[]),['settings',Settings,'Calendar Settings']].map(([id,Icon,label])=><button title={label} aria-label={label} aria-expanded={tool===id} key={id} onClick={e=>{e.stopPropagation();if(id==='settings')setSettingsDraft(calendarSettings);if(id==='filters')setFiltersDraft(effectiveFilters);setTool(tool===id?null:id);}}><Icon size={18}/></button>)}
-            {tool&&<div className="cp-toolbar-popup" onClick={e=>e.stopPropagation()}>
-              <header><strong>{{search:'Search calendar',settings:'Calendar Settings',filters:'Calendar Filters',analysis:'Progress & analytics',history:'Recent changes',backlog:'Unscheduled'}[tool]}</strong><button onClick={()=>setTool(null)}>×</button></header>
-              {tool==='search'&&<><input aria-label="Search blocks and activities" placeholder="Search blocks, activities or notes" value={searchTerm} onChange={e=>setSearchTerm(e.target.value)}/>{allBlocks.filter(b=>searchTerm.trim()&&[b.title,...b.segments.map(x=>x.title)].some(t=>String(t).toLowerCase().includes(searchTerm.toLowerCase()))).map(b=><button key={b.block_id} onClick={()=>{setSelectedDate(new Date(b.block_date+'T12:00'));handleSegmentClick({stopPropagation(){}},b,null);setTool(null);}}>{b.title}</button>)}</>}
+          <div className="cp-toolbar" ref={toolbarRef}>
+            {[['search',Search,'Search calendar'],['filters',ListFilter,'Calendar Filters'],['analysis',ChartNoAxesCombined,'Progress & analytics'],['lock',creationLocked?Lock:Unlock,creationLocked?'Unlock session creation':'Lock session creation'],...(!globalMode?[['history',History,'Recent changes']]:[]),['settings',Settings,'Calendar Settings']].map(([id,Icon,label])=>id==='lock'?
+              <button key={id} type="button" title={label} aria-label={label} aria-pressed={creationLocked}
+                disabled={!prefs||savingLock} onClick={toggleCreationLock}><Icon size={18}/></button>
+              :<button title={label} aria-label={label} aria-expanded={tool===id} key={id} onClick={e=>{e.stopPropagation();if(id==='settings')setSettingsDraft(calendarSettings);if(id==='filters')setFiltersDraft(effectiveFilters);setTool(tool===id?null:id);}}><Icon size={18}/></button>)}
+            {tool&&<div className="cp-toolbar-popup" data-tool={tool} onClick={e=>e.stopPropagation()}>
+              <header><strong>{{search:'Search calendar',settings:'Calendar settings',filters:'Calendar filters',analysis:'Progress & analytics',history:'Recent changes',backlog:'Unscheduled'}[tool]}</strong><button onClick={()=>setTool(null)}>×</button></header>
+              {tool==='search'&&<>
+                <input autoFocus aria-label="Search blocks and activities" placeholder="Search blocks, activities or notes" value={searchTerm} onChange={e=>setSearchTerm(e.target.value)}/>
+                <div className="cp-search-list">
+                  {matches.map(b=><button key={b.block_id} onClick={()=>{
+                    setSelectedDate(new Date(b.block_date+'T12:00'));
+                    handleSegmentClick({stopPropagation(){}},b,null);
+                    setTool(null);
+                  }}><strong>{b.title}</strong><small>{b.block_date} · {fmtMinute(b.start_minute,format)} – {fmtMinute(b.end_minute,format)}</small></button>)}
+                  {!matches.length&&<small>No matching blocks in this view.</small>}
+                </div>
+                {!globalMode&&<button className="cp-tool-link" onClick={()=>{setTool(null);setLeftCollapsed(false);requestAnimationFrame(()=>peopleInputRef.current?.focus())}}>Search or invite people →</button>}
+              </>}
               {tool==='settings'&&<div className="cp-v16-settings">
                 {['Display & time','Confirmations','Scheduling conflicts','Default activity durations'].map(title=><section key={title}><button className="pref-head" type="button" aria-expanded={settingsSection===title} onClick={()=>setSettingsSection(settingsSection===title?'':title)}>{title}<ChevronDown size={15}/></button>{settingsSection===title&&<>
                 {title==='Display & time'&&<><strong>Display density</strong><div className="cf-scale">{[[40,'Compact'],[60,'Regular'],[90,'Spacious']].map(([v,label])=><button key={v} type="button" aria-pressed={settingsDraft.density===v} onClick={()=>setSettingsDraft(p=>({...p,density:v}))}>{label}</button>)}</div><label className="cf-toggle">Show busy times<input type="checkbox" checked={settingsDraft.busy} onChange={e=>setSettingsDraft(p=>({...p,busy:e.target.checked}))}/></label><small>Shade time reserved in other plans in Day and Week.</small><div className="cf-pair"><label>Start of week<select value={settingsDraft.first} onChange={e=>setSettingsDraft(p=>({...p,first:+e.target.value}))}><option value="0">Sunday</option><option value="1">Monday</option><option value="6">Saturday</option></select></label><label>Time format<select value={settingsDraft.format} onChange={e=>setSettingsDraft(p=>({...p,format:+e.target.value}))}><option value="12">12 hour</option><option value="24">24 hour</option></select></label></div><strong>Day & week hours</strong><div className="cf-pair"><label>From<select value={settingsDraft.start} onChange={e=>setSettingsDraft(p=>({...p,start:+e.target.value}))}>{Array.from({length:settingsDraft.end},(_,i)=><option key={i} value={i}>{fmtMinute(i*60,settingsDraft.format)}</option>)}</select></label><label>Until<select value={settingsDraft.end} onChange={e=>setSettingsDraft(p=>({...p,end:+e.target.value}))}>{Array.from({length:24-settingsDraft.start},(_,i)=>i+settingsDraft.start+1).map(i=><option key={i} value={i}>{i===24?'Midnight':fmtMinute(i*60,settingsDraft.format)}</option>)}</select></label></div><strong>Snap time</strong><div className="cf-scale">{[5,10,15,30,60].map(v=><button key={v} aria-pressed={settingsDraft.snap===v} onClick={()=>setSettingsDraft(p=>({...p,snap:v}))}>{v} min</button>)}</div></>}
@@ -1093,8 +1143,18 @@ export function CompanionCalendarPage({globalMode=false}={}) {
                 {!globalMode&&<button className="cf-share" onClick={()=>{setTool(null);toggleRailDrawer('friends');}}>Sharing settings</button>}
                 <div className="cp-actions"><button onClick={()=>{setCalendarSettings(DEFAULT_CALENDAR);setDensity(DEFAULT_CALENDAR.density);updatePrefs(DEFAULT_CALENDAR,null);setTool(null);}}>Reset</button><button onClick={()=>{setCalendarSettings(settingsDraft);setDensity(settingsDraft.density);updatePrefs(settingsDraft,null);setTool(null);}}>Apply</button></div></div>}
               {tool==='filters'&&<div className="cp-v16-filters">{Object.entries(filterDefinitions).map(([k,d])=>{const selected=filtersDraft[k]||[];return <details key={k}><summary><span>{k}<small>{selected.length?selected.map(v=>d.choices.find(([id])=>String(id)===String(v))?.[1]||v).join(', '):({'Activity type':'All activities',Subject:'All subjects',Status:'All statuses',Member:'Everyone'})[k]}</small></span><ChevronDown size={15}/></summary>{d.choices.map(([id,label])=><label key={id}><input type="checkbox" checked={selected.map(String).includes(String(id))} onChange={()=>setFiltersDraft(p=>({...p,[k]:selected.includes(id)?selected.filter(v=>v!==id):[...selected,id]}))}/>{label}</label>)}</details>})}<div className="cp-actions"><button onClick={()=>{const reset={modes:[],'Activity type':[],Subject:[],Status:[],Member:[]};setCalendarFilters(reset);setFilterModes([]);updatePrefs(null,reset);setTool(null)}}>Reset</button><button onClick={()=>{const next={modes:[],...Object.fromEntries(Object.keys(filterDefinitions).map(k=>[k,filtersDraft[k]||[]]))};setCalendarFilters(next);setFilterModes([]);updatePrefs(null,next);setTool(null)}}>Apply</button></div></div>}
-              {tool==='analysis'&&<><div className="cp-analytics-compact">{[['Planned',analytics?.summary?.planned+' min'],['Actual',analytics?.summary?.actual+' min'],['Completed',analytics?.summary?.complete],['Partial',analytics?.summary?.partial],['Skipped',analytics?.summary?.skipped],['Mocks',analytics?.summary?.mocks]].map(([k,v])=><div key={k}><small>{k}</small><strong>{analytics?v:'—'}</strong></div>)}</div><button className='cp-primary' onClick={()=>navigate('/companion/analytics?start='+queryStartDate+'&end='+queryEndDate+(globalMode?'':'&plan='+planId))}>Open Analysis</button></>}
-              {tool==='history'&&<div className="cp-history-list">{(history?.changes||history?.history||[]).map(h=><div key={h.change_id}><span>{h.operation}</span><button onClick={()=>historyAction(h.change_id,'undo')}>Undo</button><button onClick={()=>historyAction(h.change_id,'redo')}>Redo</button></div>)}</div>}
+              {tool==='analysis'&&<>
+                <small>{queryStartDate} – {queryEndDate}</small>
+                <strong>{stats.complete||0} of {stats.due||0} due completed</strong>
+                <progress max={stats.due||1} value={stats.complete||0}/>
+                <div className="cp-summary-lines">
+                  {[['Planned time',cpHumanMinutes(stats.planned)],['Recorded time',cpHumanMinutes(stats.actual)],
+                    ['Upcoming',stats.upcoming],['All activities',stats.count],['Partially completed',stats.partial],
+                    ['Skipped',stats.skipped],['Missed',stats.miss],['Mocks completed',stats.mocks]].map(([k,v])=>
+                    <div key={k}><span>{k}</span><strong>{v??0}</strong></div>)}
+                </div>
+                <button className="cp-tool-link" onClick={()=>navigate('/companion/analytics?start='+queryStartDate+'&end='+queryEndDate+(globalMode?'':'&plan='+planId))}>View full analytics →</button></>}
+              {tool==='history'&&<div className="cp-history-list">{history&&!(history.changes||history.history||[]).length&&<small>No recent changes.</small>}{(history?.changes||history?.history||[]).map(h=><div key={h.change_id}><span>{h.operation}</span><button onClick={()=>historyAction(h.change_id,'undo')}>Undo</button><button onClick={()=>historyAction(h.change_id,'redo')}>Redo</button></div>)}</div>}
               {tool==='backlog'&&<div><label>New date <input type='date' value={backlogDate} onChange={e=>setBacklogDate(e.target.value)}/></label><label>Time <input type='time' value={backlogTime} onChange={e=>setBacklogTime(e.target.value)}/></label>{(backlog?.items||[]).filter(b=>b.backlog_status==='pending').map(b=><div className='cp-backlog-row' key={b.backlog_id}><span>{b.title} · {b.duration_minutes}m</span><button onClick={()=>scheduleItem(b)}>Schedule</button></div>)}{!(backlog?.items||[]).some(b=>b.backlog_status==='pending')&&<small>No unscheduled activities yet.</small>}</div>}
             </div>}
           </div>
@@ -1126,7 +1186,7 @@ export function CompanionCalendarPage({globalMode=false}={}) {
                 style={{ left: 0, right: 'auto', minWidth: 195 }}
                 onClick={(e) => e.stopPropagation()}
               >
-                {editable && (
+                {editable && !preventCreation && (
                   <button
                     type="button"
                     className="gcal-dropdown-item"
@@ -1710,7 +1770,7 @@ export function CompanionCalendarPage({globalMode=false}={}) {
             <button
               type="button"
               className="gcal-rail-btn gcal-rail-tool"
-              title="Add Study Block"
+              disabled={preventCreation} title="Add Study Block"
               onClick={() => {
                 const duration=Math.max(15,Number(prefs?.calendar_settings?.duration_study)||60);const startM=Math.min(1440-duration,now.getHours()*60);
                 openNewBlockModal(toIsoDate(selectedDate), startM, startM+duration);

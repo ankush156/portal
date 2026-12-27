@@ -1677,14 +1677,14 @@ def copy_study_block(conn,block_id,uid,destinations,segment_id=None,allow_overla
     change=record_schedule_change(conn,parent['plan_id'],uid,'copy',{'blocks':[]},snapshot_blocks(conn,ids))
     return {'block_ids':ids,'change_id':change}
 
-def repeat_existing_block(conn,block_id,uid,rule,expected_version=None,allow_overlap=False):
+def repeat_existing_block(conn,block_id,uid,rule,expected_version=None,allow_overlap=False, *, original_snapshot=None):
     series_scope_blocks(conn,block_id,'one');parent=get_block_by_id(conn,block_id)
     if not parent or parent['locked']:raise CompanionConflict('Unlock the block before repeating.')
     if expected_version is not None and parent['version']!=expected_version:raise CompanionConflict('Block changed; reopen the calendar.')
     source=next((x for x in get_plan_blocks(conn,parent['plan_id'],parent['block_date'],parent['block_date']) if x['block_id']==block_id),None)
     if not source or source.get('series_id'):raise CompanionConflict('This block already belongs to a series.')
     if any(r.get('locked') for r in source['segments']):raise CompanionConflict('Unlock activities before repeating.')
-    dates=expand_recurrence(parent['block_date'],rule);before=snapshot_blocks(conn,[block_id]);series_id=str(uuid.uuid4())
+    dates=expand_recurrence(parent['block_date'],rule);before=original_snapshot if original_snapshot is not None else snapshot_blocks(conn,[block_id]);series_id=str(uuid.uuid4())
     fields=('mode','title','start_minute','end_minute','mock_test_id','notes','question_config','subject_id','activity_type','linked_mock_segment_id','auto_link','assignee_user_id')
     template={'title':source['title'],'start_minute':source['start_minute'],'end_minute':source['end_minute'],'color':source['color'],'notes':source.get('notes'),'segments':[{k:r[k] for k in fields if k in r} for r in source['segments']]}
     c=conn.cursor();ids=[block_id]

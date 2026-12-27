@@ -433,6 +433,19 @@ def edit_block(block_id: str, payload: SaveBlockRequest, current_user: dict = De
                 expected_version=payload.expected_version,
                 notes=payload.notes,
             )
+            if payload.recurrence and payload.recurrence.get("mode","none")!="none":
+                from database.companion import repeat_existing_block
+                _require_pg(conn)
+                try:
+                    result = repeat_existing_block(
+                        conn, block_id, uid, payload.recurrence,
+                        allow_overlap=payload.allow_overlap, original_snapshot=before,
+                    )
+                except (ValueError, OverflowError, KeyError) as exc:
+                    conn.rollback()
+                    raise HTTPException(status_code=400, detail=str(exc)) from exc
+                conn.commit()
+                return {"success": True, "block_id": block_id, **result}
             change_id=record_schedule_change(conn,existing["plan_id"],uid,"update",before,snapshot_blocks(conn,[block_id])) if is_postgres(conn) else None
             conn.commit()
         except CompanionConflict as exc:
@@ -742,10 +755,12 @@ def patch_preferences(payload: CalendarPreferencesRequest,current_user: dict=Dep
         raise HTTPException(status_code=400,detail="Calendar preferences are too large.")
     settings=payload.calendar_settings or {}
     # Keep only known visible options; do not let arbitrary keys become application settings.
-    keys={"snap","move","resize","delete","duplicate","paste","status","series","discard","bulk","conflict","density",
+    keys={"creation_locked","snap","move","resize","delete","duplicate","paste","status","series","discard","bulk","conflict","density",
           "busy","first","start","end","format","duration_study","duration_mock","duration_break","duration_analysis","view"}
     if any(k not in keys for k in settings):
         raise HTTPException(status_code=400,detail="Unknown calendar preference.")
+    if "creation_locked" in settings and type(settings["creation_locked"]) is not bool:
+        raise HTTPException(status_code=400,detail="Invalid calendar lock.")
     bounds={"snap":(1,60),"density":(25,200),"first":(0,6),"start":(0,23),"end":(1,24),"duration_study":(1,1440),
             "duration_mock":(1,1440),"duration_break":(1,1440),"duration_analysis":(1,1440)}
     for key,(lo,hi) in bounds.items():
