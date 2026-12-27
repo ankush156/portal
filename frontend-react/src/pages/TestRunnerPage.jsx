@@ -85,6 +85,11 @@ export default function TestRunnerPage() {
   const autoSubmitRef = useRef(false);
   const deadlineRef = useRef(0);
   const latestDraft = useRef(null);
+  const [leaving,setLeaving]=useState(false);
+  const draftKey=runId=>'portal.pending.'+runId;
+  function forgetDraft(runId) {
+    try {sessionStorage.removeItem(draftKey(runId))} catch {}
+  }
 
   // Modals & Popovers
   const [submitStats, setSubmitStats] = useState(null);
@@ -216,8 +221,12 @@ export default function TestRunnerPage() {
         }
 
         if (cp && !isAnalysisRoute) {
+          let pending;
+          try { pending=JSON.parse(sessionStorage.getItem(draftKey(cp.runId))) } catch {}
+          const restored=new Map((pending?.answers||[]).map(a=>[a.question_id,a]));
+          if(pending) cp.currentIndex=pending.current_index;
           loadedQuestions.forEach((q, i) => {
-            const a = cp.answersDraft?.[q.questionId];
+            const a = restored.get(q.questionId) || cp.answersDraft?.[q.questionId];
             if (!a) return;
             initUserAnswers[i] = a.selected_answer ?? null;
             initReview[i] = Boolean(a.was_marked_review);
@@ -356,28 +365,44 @@ export default function TestRunnerPage() {
     time_spent_seconds:questionTimeSpent[i]||0
   }));
   latestDraft.current = {answers:makeAnswers(),current_index:currentIdx};
-  function queueDraft() {
-    if (!companion?.runId || submitted || activeMode==='analysis') return draftQueue.current;
-    const payload = latestDraft.current;
-    const runId = companion.runId;
-    draftQueue.current = draftQueue.current.catch(()=>{}).then(async()=>{
-      const res = await apiFetch(`/api/companion/runs/${runId}/draft`,{method:'PATCH',body:JSON.stringify(payload)});
+  function cacheDraft(runId,payload) {
+    try { sessionStorage.setItem(draftKey(runId),JSON.stringify(payload)); } catch {}
+  }
+  function queueDraft(release=false) {
+    if(!companion?.runId || submitted || activeMode==='analysis' || loadError || leaving) return draftQueue.current;
+    const payload=latestDraft.current;
+    const runId=companion.runId;
+    cacheDraft(runId,payload);
+    draftQueue.current=draftQueue.current.catch(()=>{}).then(async()=>{
+      const res=await apiFetch('/api/companion/runs/'+runId+'/draft',{
+        method:'PATCH',body:JSON.stringify({...payload,release}),signal:AbortSignal.timeout(12000)
+      });
       setDraftError('');
-      if(res.attemptId) navigate(`/analysis/${res.attemptId}`,{replace:true});
+      try {
+        if(sessionStorage.getItem(draftKey(runId))===JSON.stringify(payload)) forgetDraft(runId);
+      } catch {}
+      if(res.attemptId) navigate('/analysis/'+res.attemptId,{replace:true});
       return res;
-    }).catch(err=>{setDraftError(err.message||'Draft not synced. Retry before leaving.');return null;});
+    }).catch(err=>{
+      if(err.status===409) { forgetDraft(runId);setLoadError(err.message); }
+      else setDraftError('Answers not synced. Keep this tab open. Retrying automatically.');
+      return null;
+    });
     return draftQueue.current;
   }
   useEffect(()=>{
-    if(!companion?.runId || loading || submitted || activeMode==='analysis') return;
-    const t=setTimeout(queueDraft,150);
+    if(!companion?.runId || loading || submitted || activeMode==='analysis' || leaving || loadError)return;
+    cacheDraft(companion.runId,latestDraft.current);
+    const t=setTimeout(()=>queueDraft(),150);
     return ()=>clearTimeout(t);
-  },[companion?.runId,loading,submitted,activeMode,userAnswers,everMarked,isWatchOut,currentIdx]);
+  },[companion?.runId,loading,submitted,activeMode,userAnswers,everMarked,isWatchOut,currentIdx,leaving,loadError]);
   useEffect(()=>{
-    if(!companion?.runId || loading || submitted || activeMode==='analysis') return;
-    const t=setInterval(queueDraft,5000);
-    return ()=>clearInterval(t);
-  },[companion?.runId,loading,submitted,activeMode]);
+    if(!companion?.runId || loading || submitted || activeMode==='analysis' || leaving || loadError)return;
+    const sync=()=>queueDraft();
+    const t=setInterval(sync,5000);
+    window.addEventListener('online',sync);
+    return ()=>{clearInterval(t);window.removeEventListener('online',sync)};
+  },[companion?.runId,loading,submitted,activeMode,leaving,loadError]);
   useEffect(()=>{
     if(!companion?.runId || loading || submitted || activeMode==='analysis' || remaining>0 || autoSubmitRef.current) return;
     autoSubmitRef.current=true;
@@ -784,6 +809,7 @@ export default function TestRunnerPage() {
       });
       const savedAttemptId = data?.attemptId;
       if (savedAttemptId) {
+        if(companion)forgetDraft(companion.runId);
         queryClient.invalidateQueries({ queryKey: ['dashboard-stats'] });
         queryClient.invalidateQueries({ queryKey: ['dashboard-insights'] });
         queryClient.invalidateQueries({ queryKey: ['dashboard-recent'] });
@@ -1076,7 +1102,7 @@ export default function TestRunnerPage() {
       </header>
 
       {draftError && <div role="alert" style={{padding:8,color:"#b45309",textAlign:"center"}}>{draftError}</div>}
-      {companion && !isInAnalysisOrReview && <div style={{display:"flex",justifyContent:"flex-end",padding:"4px 12px"}}><button type="button" className="action-btn" onClick={async()=>{const saved=await queueDraft();if(saved && !saved.attemptId)navigate(companion.returnPath||"/companion");}}>Save & return to Companion</button></div>}
+
       {sectionNames.length > 1 && (
         <div className="test-section-bar">
           <div className="section-bar-left">
@@ -1472,12 +1498,22 @@ export default function TestRunnerPage() {
           </div>
 
           <div className="tr-sidebar-footer">
+            {companion && !isInAnalysisOrReview && (
+              <button type="button" className="action-btn" disabled={submitting || leaving}
+                style={{width:'100%',padding:'8px 12px',fontSize:'0.88rem'}}
+                onClick={async()=>{
+                  setLeaving(true);
+                  const saved=await queueDraft(true);
+                  if(saved && !saved.attemptId) navigate(companion.returnPath||'/companion');
+                  else setLeaving(false);
+                }}>{leaving?'Saving…':'Save & return to Companion'}</button>
+            )}
             {!isInAnalysisOrReview && (
               <button
                 type="button"
                 className="action-btn submit-btn"
                 style={{ width: '100%', padding: '8px 12px', fontSize: '0.88rem' }}
-                disabled={submitting}
+                disabled={submitting || leaving}
                 onClick={openConfirmSubmit}
               >
                 {submitting ? 'Submitting…' : 'Submit Test'}

@@ -1,4 +1,4 @@
-import{c as z}from"./createLucideIcon-NP27frBc.js";import{c as Tt,a as _,u as W,j as e}from"./query-vendor-COEGVaOQ.js";import{a as O}from"./index-VcidnXh8.js";import{X as De,b as Et}from"./CompanionActivityDetails-CLzc1S_i.js";import{C as ct}from"./chevron-down-C3otGUWK.js";/**
+import{c as z}from"./createLucideIcon-NP27frBc.js";import{c as Tt,a as _,u as W,j as e}from"./query-vendor-COEGVaOQ.js";import{a as O}from"./index-D-iBm-Kp.js";import{X as De,b as Et}from"./CompanionActivityDetails-CWS0rO-z.js";import{C as ct}from"./chevron-down-C3otGUWK.js";/**
  * @license lucide-react v0.475.0 - ISC
  *
  * This source code is licensed under the ISC license.

@@ -80,11 +80,20 @@ with sync_playwright() as p:
     page.wait_for_url("**/tests/t1**")
     page.get_by_text("TIME LEFT",exact=True).wait_for()
     assert page.get_by_text("Quiz",exact=True).count()==0
+    save=page.get_by_text("Save & return to Companion",exact=True)
+    submit=page.get_by_text("Submit Test",exact=True)
+    assert save.bounding_box()["y"]<submit.bounding_box()["y"]
+    assert abs(save.bounding_box()["width"]-submit.bounding_box()["width"])<1
+    page.route("**/api/companion/runs/r1/draft",lambda r:r.abort())
     page.get_by_text("4",exact=True).first.click()
+    page.get_by_text("Answers not synced.",exact=False).wait_for(timeout=5000)
+    page.unroute("**/api/companion/runs/r1/draft")
+    page.evaluate("window.dispatchEvent(new Event('online'))")
     page.wait_for_timeout(350)
     assert any(x[1]=="/api/companion/runs/r1/draft" and x[2] and x[2]["answers"][0]["selected_answer"]=="a" for x in calls),calls
     page.get_by_text("Save & return to Companion").click()
     page.wait_for_url("**/companion")
+    assert any(path.endswith("/draft") and data.get("release") for _,path,data in calls)
     page.get_by_role("button",name="Open calendar →",exact=True).first.click()
     page.wait_for_url("**/global")
     page.get_by_text("Global Calendar",exact=True).first.wait_for()
@@ -115,11 +124,15 @@ with sync_playwright() as p:
     if not page.locator(".cp-result-actions").count():
         page.get_by_text("Sectional mock",exact=True).click()
     page.locator(".cp-result-actions").get_by_text("Solution",exact=True).click()
-    page.locator(".cp-result-analysis summary").first.click()
-    assert page.locator(".cp-result-option.correct").inner_text()=="A. 4 ✓"
+    page.wait_for_url("**/tests/t1?mode=analysis&attemptId=a1")
+    page.locator(".option-btn.correct-show .plan-face").wait_for()
+    page.goto("http://portal.test/companion")
+    page.get_by_text("Sectional mock",exact=True).wait_for()
+    if not page.locator(".cp-result-actions").count():
+        page.get_by_text("Sectional mock",exact=True).click()
     page.locator(".cp-result-actions").get_by_text("Analysis",exact=True).click()
-    page.get_by_text("Question-wise analysis",exact=True).wait_for()
-    assert page.url=="http://portal.test/companion"
+    page.wait_for_url("**/analysis/a1")
+    page.get_by_text("Plan comparison",exact=True).wait_for()
     page.goto("http://portal.test/companion/analytics?start="+day+"&end="+day)
     page.get_by_text("Activities",exact=True).last.wait_for()
     page.get_by_text("Planned vs. actual study time",exact=True).wait_for()

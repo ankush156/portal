@@ -45,33 +45,8 @@ function MarkdownNotes({mode,text,set,disabled=false}){
   useEffect(()=>{if(disabled)setPreview(true)},[disabled]);
   return <section className="cp-v16-notes"><div className="act-row"><b>{({study:'Study',mock:'Mock',break:'Break',analysis:'Analysis'})[mode]||'Activity'} notes</b>{!disabled&&<div>{['Write','Preview'].map((label,i)=><button type="button" key={label} className={'de-tab-btn '+(preview===!!i?'active':'')} onClick={()=>setPreview(!!i)}>{label}</button>)}</div>}</div>{preview?<div className="act-md" dangerouslySetInnerHTML={{__html:DOMPurify.sanitize(marked.parse(text||'No notes yet.',{breaks:true}),{ALLOWED_TAGS:['p','strong','em','h1','h2','h3','h4','h5','h6','ul','ol','li','br','a','code','pre','blockquote','del','input'],ALLOWED_ATTR:['href','type','checked','disabled'],ALLOWED_URI_REGEXP:/^https?:\/\//i})}}/>:<><textarea aria-label="Study notes" rows={4} value={text} onChange={e=>set(e.target.value)} placeholder={'## Topics\n- [ ] Complete practice set'}/><small>Markdown · **bold** · *italic* · - [ ] task · [link](https://…)</small></>}</section>
 }
-function QuestionAnalysis({run,mode}){
-  const enabled=!!(run.result&&run.attempt_id&&run.test_id);
-  const attempt=useQuery({queryKey:['companion-attempt',run.attempt_id],queryFn:()=>apiFetch('/api/attempts/'+encodeURIComponent(run.attempt_id)),enabled});
-  const test=useQuery({queryKey:['companion-submitted-test',run.test_id,run.attempt_id],queryFn:()=>apiFetch('/api/tests/'+encodeURIComponent(run.test_id)),enabled});
-  if(!enabled)return null;
-  if(attempt.isLoading||test.isLoading)return <small>Loading submitted answers…</small>;
-  if(!attempt.data||!test.data||attempt.data.testId!==run.test_id)return <small>Unable to load submitted answers.</small>;
-  const answers=new Map(attempt.data.answers.map(answer=>[answer.questionId,answer]));
-  const solution=mode==='solution';
-  return <div className="cp-result-analysis"><b>{solution?'Solution':'Question-wise analysis'}</b>
-    <small>Graded answers from this submitted attempt.</small>
-    {test.data.questions.map((q,i)=>{
-      const answer=answers.get(q.questionId);
-      const options=['A','B','C','D'].map(key=>q['option'+key]);
-      const index=value=>value?(['a','b','c','d'].includes(String(value).toLowerCase())?String(value).toLowerCase().charCodeAt(0)-97:options.indexOf(value)):-1;
-      const selected=index(answer?.selectedAnswer),correct=index(q.correctAnswer);
-      const status=correct<0?'Ungraded':selected<0?'Skipped':answer.isCorrect?'Correct':'Wrong';
-      return <details key={q.questionId}><summary><span>{i+1}. {q.questionText||q.question}</span><b data-status={status}>{status}</b></summary>
-        <small>Your answer: {options[selected]||'Not answered'}</small>
-        {correct>=0&&<small>Correct answer: {options[correct]}</small>}
-        {solution&&options.map((text,j)=><span key={j} className={'cp-result-option '+(j===correct?'correct':j===selected?'wrong':'')}>{'ABCD'[j]}. {text}{j===correct?' ✓':j===selected?' · Your answer':''}</span>)}
-      </details>
-    })}
-  </div>
-}
 function MockResult({run,source,sourceBlock,editable,pending=false,onStart,error,now}){
-  const [analysis,setAnalysis]=useState(null);
+  const navigate=useNavigate();
   const r=run?.result;
   if(!r)return pending?<div className="cp-mock-result"><div className="cp-result-head"><b>Mock Result</b><small>{run?.status==='in_progress'?'In progress':'Not attempted'}</small></div><small className="cp-result-pending">The result will appear after the linked mock is submitted.</small></div>:null;
   const attempted=r.attempted??((r.correct||0)+(r.wrong||0)),seconds=r.seconds||0;
@@ -83,8 +58,10 @@ function MockResult({run,source,sourceBlock,editable,pending=false,onStart,error
     <small>Attempted: {attempted} / {r.total}</small>
     <div className="cp-result-metrics"><span><b style={{color:'#009961'}}>{r.correct}</b> Correct</span><span><b style={{color:'#d6344b'}}>{r.wrong}</b> Wrong</span><span><b>{r.skipped}</b> Skipped</span></div>
     <small>Time taken: {Math.floor(seconds/60)}m {seconds%60}s</small>
-    <div className="cp-result-actions"><button type="button" className="de-detail-btn" disabled={!run.test_id||!run.attempt_id} aria-pressed={analysis==='solution'} onClick={()=>setAnalysis(v=>v==='solution'?null:'solution')}>Solution</button><button type="button" className="de-detail-btn" aria-pressed={analysis==='analysis'} disabled={!run.attempt_id} onClick={()=>setAnalysis(v=>v==='analysis'?null:'analysis')}>Analysis</button>{editable&&source&&<button type="button" className="de-detail-btn" disabled={!sourceBlock||!canStartMock(sourceBlock,source,now,false)} onClick={()=>onStart(source,true)}>Reattempt</button>}</div>
-    {analysis&&<QuestionAnalysis run={run} mode={analysis}/>}
+    <div className="cp-result-actions"><button type="button" className="de-detail-btn" disabled={!run.test_id||!run.attempt_id} onClick={()=>navigate('/tests/'+encodeURIComponent(run.test_id)+'?mode=analysis&attemptId='+encodeURIComponent(run.attempt_id))}>Solution</button>
+      <button type="button" className="de-detail-btn" disabled={!run.attempt_id} onClick={()=>navigate('/analysis/'+encodeURIComponent(run.attempt_id))}>Analysis</button>
+      {editable&&source&&<button type="button" className="de-detail-btn" disabled={!sourceBlock||!canStartMock(sourceBlock,source,now,false)} onClick={()=>onStart(source,true)}>Reattempt</button>}</div>
+
     {error&&<small role="alert">{error}</small>}
   </div>
 }

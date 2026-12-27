@@ -11,12 +11,12 @@ GET /api/tests/{test_id} — returns the question set for an existing
     reading from sessionStorage.
 """
 
-from fastapi import APIRouter, Depends, HTTPException, Response
+from fastapi import APIRouter, Header, Depends, HTTPException, Response
 from typing import Optional
 
 from auth import get_current_user
 from database.database import get_db_connection, is_postgres
-from database.companion_mock import fetch_run_test, get_run
+from database.companion_mock import claim_device, fetch_run_test, get_run
 from database.ttl_cache import get_or_set
 from database.question_bank import get_random_questions
 from database.tests import (
@@ -87,7 +87,7 @@ def generate_test(payload: GenerateTestRequest, current_user: dict = Depends(get
 
 
 @router.get("/tests/{test_id}", response_model=GetTestResponse)
-def get_test(test_id: str, section: Optional[str] = None, current_user: dict = Depends(get_current_user)):
+def get_test(test_id: str, section: Optional[str] = None, current_user: dict = Depends(get_current_user), x_mock_device: str = Header(default="")):
     """
     Returns the question set for an existing test plus next_attempt_no.
 
@@ -100,6 +100,7 @@ def get_test(test_id: str, section: Optional[str] = None, current_user: dict = D
         if is_postgres(conn):
             scheduled = fetch_run_test(conn,current_user["user_id"],test_id)
             if scheduled:
+                claim_device(conn,{"run_status":scheduled["companion"]["status"],"run_id":scheduled["companion"]["runId"]},x_mock_device)
                 conn.commit()
                 return GetTestResponse(**scheduled)
         questions = get_test_questions(conn, test_id, user_id=current_user["user_id"])

@@ -78,9 +78,16 @@ def run(raw,require_disposable_name=True):
     hidden=GetTestResponse(**cm.fetch_run_test(conn,101,test_id,now=start))
     assert all(q.correct_answer=="" and q.explanation is None for q in hidden.questions)
     must_fail(lambda:cm.fetch_run_test(conn,102,test_id,now=start),404);raw.rollback()
-    # Another editor has separate paper/run and cannot read the first student's run.
+    # Each member gets a private run of the same immutable paper.
     other=cm.start_run(conn,102,sid,now=start);raw.commit()
     assert other["test_id"]!=test_id
+    assert cm.get_run(conn,102,test_id=other["test_id"])["paper_snapshot"]==paper
+    assert cm.get_run(conn,103,test_id=viewer_id)["paper_snapshot"]==paper
+    device1,device2=str(cm.uuid.uuid4()),str(cm.uuid.uuid4())
+    cm.claim_device(conn,run,device1);raw.commit()
+    must_fail(lambda: cm.claim_device(conn,run,device2),409);raw.rollback()
+    cm.claim_device(conn,run,device1,release=True)
+    cm.claim_device(conn,run,device2);raw.commit()
     answer=[{"question_id":paper[0]["question_id"],"selected_answer":paper[0]["correct_answer"],"is_correct":False,
              "time_spent_seconds":10,"was_marked_review":False,"is_watch_out":False},
             {"question_id":paper[1]["question_id"],"selected_answer":next(k for k in "abcd" if k!=paper[1]["correct_answer"]),
@@ -129,6 +136,20 @@ def run(raw,require_disposable_name=True):
     assert expired["companion"]["status"]=="submitted"
     assert cm.get_attempt(conn,expired["companion"]["attemptId"])["correct_count"]==1
     assert cp.get_plan_blocks(conn,plan["plan_id"],"2026-12-26","2026-12-26",101)[0]["segments"][1]["track"]["state_code"]=="completed"
+    prior=cm.get_run(conn,101,test_id=test_id)
+    changed={**cfg,"timing_mode":"total","total_minutes":5,"positive":7}
+    c.execute("UPDATE study_block_segments SET question_config=%s WHERE segment_id=%s",(json.dumps(changed),sid))
+    updated=cm.start_run(conn,101,sid,reattempt=True,now=at+timedelta(hours=1))
+    assert updated["companion"]["positive"]==7 and updated["companion"]["durationSeconds"]==300
+    assert cm.get_run(conn,101,test_id=test_id)["paper_snapshot"]==prior["paper_snapshot"]
+    assert "members" not in cm.comparison(conn,prior)
+    raw.rollback()
+    print("PASS shared paper, device exclusion, lease release, updated rules, immutable submitted history")
+    cp.delete_study_block(conn,block)
+    assert any(a["attempt_id"]==att["attempt_id"] for a in get_all_user_attempts(conn,101))
+    assert cm.fetch_run_test(conn,101,test_id)["questions"]==paper
+    raw.rollback()
+    print("PASS deleted schedule retains submitted history and solutions")
     # Bulk imports reuse existing hierarchy and ID; never retain raw answers in plan config.
     from database.companion_bulk import import_bulk,parse_bulk
     payload={"subject":"Math","sub_subject":"Math","topic":"Math","sub_topic":"Math","question_type":"standard",

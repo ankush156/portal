@@ -1,10 +1,22 @@
 // Restores the API helper already present in the checked-in production bundle.
 // Same-origin session cookie, JSON request/response, and existing 401 redirect.
 export async function apiFetch(url, options = {}) {
+  const deviceHeader = {};
+  if (typeof url==='string' && /^\/api\/(tests\/|attempts$|companion\/(segments|runs)\/)/.test(url)) {
+    try {
+      let id=localStorage.getItem('portal.mock.device');
+      if (!id) {
+        id=crypto.randomUUID?.() || '10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>
+          (+c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> (+c/4)).toString(16));
+        localStorage.setItem('portal.mock.device',id);
+      }
+      deviceHeader['X-Mock-Device']=id;
+    } catch { /* The server refuses a mock start without a device ID. */ }
+  }
   const response = await fetch(url, {
     credentials: 'include',
     ...options,
-    headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+    headers: { 'Content-Type': 'application/json', ...deviceHeader, ...(options.headers || {}) },
   });
   if (response.status === 401) {
     try { sessionStorage.removeItem('portal_rq_cache_v1'); } catch (_) {}

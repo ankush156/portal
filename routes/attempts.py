@@ -15,11 +15,11 @@ PATCH /api/attempts/{attempt_id}/answers/{question_id}/watch-out
       during the post-submit review/analysis screen.
 """
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Header, Depends, HTTPException
 
 from auth import get_current_user
 from database.database import bulk_execute_values, get_db_connection, is_postgres
-from database.companion_mock import get_run, finalize_run, public_run
+from database.companion_mock import claim_device, get_run, finalize_run, public_run
 from database.ttl_cache import invalidate_user_dashboard
 from database.attempts import (
     insert_attempt,
@@ -44,7 +44,7 @@ router = APIRouter(prefix="/api", tags=["attempts"])
 
 
 @router.post("/attempts", response_model=SubmitAttemptResponse)
-def submit_attempt(payload: SubmitAttemptRequest, current_user: dict = Depends(get_current_user)):
+def submit_attempt(payload: SubmitAttemptRequest, current_user: dict = Depends(get_current_user), x_mock_device: str = Header(default="")):
     """
     Persists a test attempt and all per-question answers.
     Automatically detects PYQ tests and grades against pyq_solutions.
@@ -57,6 +57,7 @@ def submit_attempt(payload: SubmitAttemptRequest, current_user: dict = Depends(g
         if is_postgres(conn):
             run = get_run(conn,uid,test_id=payload.test_id,lock=True)
             if run:
+                claim_device(conn,run,x_mock_device)
                 result = finalize_run(conn,run,answers)
                 conn.commit()
                 invalidate_user_dashboard(uid)

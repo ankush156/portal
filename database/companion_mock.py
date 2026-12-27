@@ -1,6 +1,7 @@
 """Scheduled mocks use existing test/attempt tables and a private immutable run snapshot."""
 from datetime import datetime, timedelta, timezone
 import json
+import hashlib
 import math
 import random
 import uuid
@@ -266,6 +267,10 @@ def _paper_question(row, shuffle_options=False):
         if options:
             by_id = {o["id"]:o for o in options}
             q["options_json"] = [{**by_id[old],"id":new} for old,new in mapping.items()]
+        if q.get("options_json_hi"):
+            translated = {str(o.get("id","")).lower():o for o in q["options_json_hi"]}
+            q["options_json_hi"] = ([{**translated[old],"id":new} for old,new in mapping.items()]
+                                    if all(k in translated for k in mapping) else None)
         previous = {key:q.get("option_"+key) for key in KEYS}
         for old,new in mapping.items():
             q["option_"+new] = previous[old]
@@ -298,6 +303,31 @@ def public_run(run):
             "segmentId":run["source_segment_id"],"planId":cfg["plan_id"],"returnPath":"/companion"}
 
 
+def claim_device(conn,run,device,release=False):
+    """One active browser per attempt. A closed tab stops renewing its lease."""
+    if not run or run["run_status"]!="in_progress":
+        return
+    try:
+        device=str(uuid.UUID(str(device)))
+    except ValueError:
+        fail("Refresh this page to continue the mock.",409)
+    claimed=_one(conn,"""INSERT INTO study_mock_devices AS d(run_id,device_id)
+        VALUES (%s,%s) ON CONFLICT (run_id) DO UPDATE
+        SET device_id=excluded.device_id,refreshed_at=clock_timestamp()
+        WHERE d.device_id=excluded.device_id OR d.refreshed_at<clock_timestamp()-interval '60 seconds'
+        RETURNING run_id""",(run["run_id"],device))
+    if not claimed:
+        fail("This attempt is active on another device. Save and return there, or close it and wait one minute.",409)
+    if release:
+        _write(conn,"DELETE FROM study_mock_devices WHERE run_id=%s",(run["run_id"],))
+
+
+def shared_question(q):
+    private={"user_added_explanation","user_added_explanation_updated_at","user_given_rating",
+             "user_given_rating_updated_at","test_id","latest_attempt_id","is_reported"}
+    return {k:v for k,v in q.items() if k not in private}
+
+
 def start_run(conn, uid, segment_id, reattempt=False, now=None):
     now = _aware(now) or datetime.now(timezone.utc)
     row = _one(conn, """SELECT s.segment_id FROM study_block_segments s JOIN study_blocks b ON b.block_id=s.block_id
@@ -324,10 +354,17 @@ def start_run(conn, uid, segment_id, reattempt=False, now=None):
         fail("This activity is locked.",409)
     if now < plan_time(seg,seg["block_start_minute"]):
         fail("Mock Test unlocks when the Study Block begins.",403)
-    if reattempt and latest and latest["attempt_id"]:
-        paper = _json(latest["paper_snapshot"])
-        cfg = _json(latest["config_snapshot"])
-        duration = latest["duration_seconds"]
+    # The block/segment row lock above serializes first starts and configuration edits.
+    config = [seg.get("mock_test_id"),seg.get("question_config") or {}]
+    revision = hashlib.sha256(json.dumps(config,sort_keys=True,default=str).encode()).hexdigest()
+    shared = _one(conn, """SELECT paper_snapshot,config_snapshot,duration_seconds
+        FROM study_segment_mock_runs WHERE source_segment_id=%s
+          AND config_snapshot->>'plan_id'=%s AND config_snapshot->>'revision'=%s
+        ORDER BY started_at,run_id LIMIT 1""",(segment_id,seg["plan_id"],revision))
+    if shared:
+        paper = [shared_question(q) for q in _json(shared["paper_snapshot"])]
+        cfg = {**_json(shared["config_snapshot"]),"title":seg["title"]}
+        duration = shared["duration_seconds"]
         test_id = create_test(conn,None,None,None,None,len(paper))
         insert_test_questions(conn,test_id,[q["question_id"] for q in paper])
     else:
@@ -337,7 +374,7 @@ def start_run(conn, uid, segment_id, reattempt=False, now=None):
                         else _number(qcfg.get("minutes_per_question"),1,1/60,120)*len(selected)))
         if duration > 86400:
             fail("Mock duration cannot exceed one day.")
-        cfg = {"title":seg["title"],"plan_id":seg["plan_id"],
+        cfg = {"title":seg["title"],"plan_id":seg["plan_id"],"revision":revision,
                "positive":_number(qcfg.get("positive"),2,0,1000),
                "negative":abs(_number(qcfg.get("negative"),0.5,-1000,1000))}
         test_id = create_test(conn,None,None,None,None,len(selected))
@@ -345,7 +382,7 @@ def start_run(conn, uid, segment_id, reattempt=False, now=None):
         paper = []
         for row, (_,label) in zip(get_test_questions(conn,test_id,uid), selected, strict=True):
             row["section_name"] = label if qcfg.get("group") else None
-            paper.append(_paper_question(row,bool(qcfg.get("options"))))
+            paper.append(shared_question(_paper_question(row,bool(qcfg.get("options")))))
     run_id = str(uuid.uuid4())
     _write(conn,"""INSERT INTO study_segment_mock_runs
         (run_id,segment_id,source_segment_id,user_id,test_id,started_at,expires_at,duration_seconds,config_snapshot,paper_snapshot)
@@ -441,7 +478,7 @@ def fetch_run_test(conn, uid, test_id, now=None):
         run=get_run(conn,uid,test_id=test_id)
     questions = _json(run["paper_snapshot"])
     if run["run_status"]=="in_progress":
-        questions = [{**q,"correct_answer":"","explanation":None,"explanation_json":None,"user_added_explanation":None}
+        questions = [{**q,"correct_answer":"","explanation":None,"explanation_json":None,"explanation_json_hi":None,"user_added_explanation":None}
                      for q in questions]
     return {"test_id":test_id,"test_name":_json(run["config_snapshot"])["title"],"next_attempt_no":1,
             "is_mock_test":True,"questions":questions,"companion":public_run(run)}
@@ -475,10 +512,11 @@ def comparison(conn, run):
         return {}
     rows = _rows(conn, """
         WITH rounds AS (
-          SELECT r.*,row_number() OVER (PARTITION BY r.user_id ORDER BY r.started_at,r.run_id) AS round_no
+          SELECT r.*,row_number() OVER (PARTITION BY r.user_id,r.config_snapshot->>'revision' ORDER BY r.started_at,r.run_id) AS round_no
           FROM study_segment_mock_runs r
           JOIN study_plan_members m ON m.user_id=r.user_id AND m.plan_id=%s
           WHERE r.source_segment_id=%s AND r.config_snapshot->>'plan_id'=%s AND r.run_status='submitted'
+            AND r.config_snapshot->>'revision' IS NOT DISTINCT FROM %s
         )
         SELECT r.user_id,r.round_no,r.paper_snapshot,r.config_snapshot,COALESCE(NULLIF(u.name,''),u.username) AS name,
                a.score,a.total_questions,a.correct_count,a.incorrect_count,a.unanswered_count,a.accuracy,a.time_taken,
@@ -488,11 +526,14 @@ def comparison(conn, run):
         JOIN test_attempts a ON a.attempt_id=r.attempt_id AND a.user_id=r.user_id
         WHERE r.round_no=(SELECT round_no FROM rounds WHERE run_id=%s AND user_id=%s)
         ORDER BY (r.user_id=%s) DESC,r.user_id
-    """,(plan_id,run["source_segment_id"],plan_id,run["run_id"],uid,uid))
+    """,(plan_id,run["source_segment_id"],plan_id,_json(run["config_snapshot"]).get("revision"),run["run_id"],uid,uid))
     if not rows:
         return {}
-    result = {"attemptNo":rows[0]["round_no"]}
-    if len(rows)<2:
+    result = {"attemptNo":_one(conn,"""SELECT count(*) AS n FROM study_segment_mock_runs
+        WHERE source_segment_id=%s AND user_id=%s AND run_status='submitted'
+        AND (started_at,run_id)<=(%s,%s)""",(run["source_segment_id"],uid,run["started_at"],run["run_id"]))["n"]}
+    if len(rows)<2 or _one(conn,"""SELECT 1 FROM study_segment_mock_runs WHERE user_id=%s
+            AND source_segment_id=%s AND run_status='in_progress'""",(uid,run["source_segment_id"])):
         return result
     paper = {q["question_id"]:q for q in _json(run["paper_snapshot"])}
     members = []
@@ -506,7 +547,7 @@ def comparison(conn, run):
             if not ref or qid not in choices:
                 continue
             selected = choices[qid]
-            if mine or not selected:
+            if mine or not selected or _json(run["config_snapshot"]).get("revision"):
                 mapped[qid] = selected
                 continue
             source = _option_texts(question)

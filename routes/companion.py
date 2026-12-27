@@ -6,7 +6,7 @@ from datetime import date, datetime, timedelta, timezone
 from typing import Any, Literal, Optional
 from zoneinfo import ZoneInfo
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Header, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
 
 from auth import get_current_user
@@ -64,7 +64,7 @@ from database.companion import (
 )
 from database.database import get_db_connection, is_postgres
 from database.mock_tests import get_mock_test_question_ids
-from database.companion_mock import authorize_config, start_run, save_draft, finalize_due_runs
+from database.companion_mock import claim_device, authorize_config, start_run, save_draft, finalize_due_runs
 from database.companion_templates import list_templates,get_template,save_template,delete_template
 from schemas.attempts import AttemptAnswerIn
 
@@ -583,23 +583,28 @@ def join_by_code(invite_code: str, current_user: dict = Depends(get_current_user
 
 
 @router.post("/segments/{segment_id}/start-mock")
-def start_scheduled_mock(segment_id: str, reattempt: bool = Query(False), current_user: dict = Depends(get_current_user)):
+def start_scheduled_mock(segment_id: str, reattempt: bool = Query(False), current_user: dict = Depends(get_current_user), x_mock_device: str = Header(default="")):
     with get_db_connection() as conn:
         _require_pg(conn)
         result = start_run(conn,current_user["user_id"],segment_id,reattempt)
+        claim_device(conn,{"run_status":result["companion"]["status"],"run_id":result["companion"]["runId"]},x_mock_device)
         conn.commit()
         return result
 
 
 class MockDraftRequest(BaseModel):
+    release: bool = False
     answers: list[AttemptAnswerIn] = Field(default_factory=list,max_length=400)
     current_index: int = Field(0,ge=0)
 
 
 @router.patch("/runs/{run_id}/draft")
-def patch_mock_draft(run_id: str, payload: MockDraftRequest, current_user: dict = Depends(get_current_user)):
+def patch_mock_draft(run_id: str, payload: MockDraftRequest, current_user: dict = Depends(get_current_user), x_mock_device: str = Header(default="")):
     with get_db_connection() as conn:
         _require_pg(conn)
+        from database.companion_mock import get_run
+        active = get_run(conn,current_user["user_id"],run_id=run_id,lock=True)
+        claim_device(conn,active,x_mock_device,release=payload.release)
         result = save_draft(conn,current_user["user_id"],run_id,[a.model_dump() for a in payload.answers],payload.current_index)
         conn.commit()
         return result
