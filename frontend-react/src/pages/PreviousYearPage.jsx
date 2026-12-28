@@ -64,6 +64,7 @@ function Papers({rows,section,search}) {
     if ((states.length && !states.includes(status)) || (tiers.length && !tiers.includes(p.tier)) ||
         (years.length && !years.includes(p.year)) ||
         ![p.name,p.date,p.shift && 'Shift '+p.shift].join(' ').toLowerCase().includes(search)) return null;
+    const percent=latest?.maximum>0?Math.max(0,Math.min(100,100*latest.score/latest.maximum)):null;
     const Icon=latest?FileCheck2:FileText;
     const Action=latest&&!active?RotateCcw:Play;
     const dated=p.date && Number.isFinite(Date.parse(p.date));
@@ -78,6 +79,11 @@ function Papers({rows,section,search}) {
         {latest && <div className="pyq-performance">
           <span><Trophy/>Rank XX/XX</span><span>Marks {Number(latest.score)}/{Number(latest.maximum)}</span>
           <span><Clock3/>Last attempted {dateLabel(latest.submitted)}</span>
+        </div>}
+        {Number.isFinite(percent)&&<div className="paper-score" role="meter" aria-label="Latest score"
+          aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}
+          aria-valuetext={latest.score+' of '+latest.maximum}>
+          <div className={percent>=70?'high':'low'} style={{width:percent+'%'}}/>
         </div>}
       </div>
       <div className="pyq-row-actions">

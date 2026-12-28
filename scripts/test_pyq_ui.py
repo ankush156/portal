@@ -35,7 +35,7 @@ def serve(route):
         if "exam=CGL" in url.query:
             data = [dict(id=str(i),date="2025-09-26",shift=i+1,name=title.replace("Shift 1","Shift "+str(i+1)),tier=1,year=2025,
                          sections={"Reasoning":25,"General Awareness":25,"Quantitative Aptitude":25,"English":25},
-                         history={"":{"latest": latest},"Reasoning":{"latest":latest}} if i==0 else {})
+                         history={"":{"latest": latest},"Reasoning":{"latest":latest}} if i==0 else {"":{"latest":dict(latest,score=score)}} if (score:={3:140,4:139}.get(i)) else {})
                     for i in range(5)]
     elif path.startswith("/api/pyq/setup/"):
         data=dict(title=title,exam="SSC CGL",tier=1,minutes=60,practice=False,schemes=[[2,0.5]],
@@ -97,8 +97,15 @@ with sync_playwright() as p:
     page.goto("http://portal.test/previous-year")
     try:
         page.get_by_text("SSC CGL",exact=True).click()
-        page.get_by_text("Rank XX/XX").wait_for()
+        page.get_by_text("Rank XX/XX").first.wait_for()
         page.get_by_text("Shift 1",exact=True).wait_for()
+        meters=page.get_by_role("meter")
+        assert meters.count()==3
+        for i,(percent,level) in enumerate([(78,'high'),(70,'high'),(69.5,'low')]):
+            meter=meters.nth(i)
+            assert float(meter.get_attribute('aria-valuenow'))==percent
+            assert meter.locator('.'+level).count()==1
+            assert abs(meter.locator('div').bounding_box()['width']/meter.bounding_box()['width']*100-percent)<0.1
         for selector,width in [(".pyq-header-card",1072),(".pyq-row",766),(".pyq-filter-sidebar",290)]:
             measured=page.locator(selector).first.bounding_box()["width"]
             print(selector,measured)

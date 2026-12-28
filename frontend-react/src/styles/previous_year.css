@@ -398,6 +398,13 @@ html.dark .page-pyq {
 .paper-info .pyq-row-title span{font-size:13px;color:var(--text-secondary);border-left:1px solid var(--border);padding-left:9px;font-weight:500}
 .paper-info small{padding:2px 7px;background:#94a3b829;border-radius:5px;font-size:11px}
 .paper-card .pyq-performance svg{width:13px;height:13px}
+.paper-score{height:5px;margin-top:7px;border-radius:6px;overflow:hidden;background:#e3e8ef}
+.paper-score>div{height:100%;border-radius:inherit}
+.paper-score .high{background:#00a846}
+.paper-score .low{background:#dc3545}
+html.dark .paper-score{background:#45474d}
+html.dark .paper-score .high{background:#22cf73}
+html.dark .paper-score .low{background:#ff6874}
 .page-pyq .paper-card .pyq-row-actions>*{font-size:12px;font-weight:600;line-height:16px;padding:7px 9px;border-radius:7px;border:1px solid #94a3b880;color:inherit;background:transparent;text-decoration:none;transition:background-color .16s,border-color .16s}
 .paper-card .pyq-row-actions .lucide-play{fill:currentColor}
 .paper-card .pyq-row-actions svg{width:15px;height:15px}
