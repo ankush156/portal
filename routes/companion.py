@@ -582,6 +582,15 @@ def join_by_code(invite_code: str, current_user: dict = Depends(get_current_user
     return {"plan": joined}
 
 
+@router.post("/segments/{segment_id}/mock-setup")
+def scheduled_mock_setup(segment_id: str, reattempt: bool = False, current_user: dict = Depends(get_current_user)):
+    with get_db_connection() as conn:
+        _require_pg(conn)
+        result = start_run(conn,current_user["user_id"],segment_id,reattempt,preview=True)
+        conn.rollback()
+        return result
+
+
 @router.post("/segments/{segment_id}/start-mock")
 def start_scheduled_mock(segment_id: str, reattempt: bool = Query(False), current_user: dict = Depends(get_current_user), x_mock_device: str = Header(default="")):
     with get_db_connection() as conn:

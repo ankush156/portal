@@ -960,10 +960,7 @@ export function CompanionCalendarPage({globalMode=false}={}) {
     if (!mockModal?.seg?.segment_id) return;
     setLaunchingMock(true);
     try {
-      const res = await apiFetch(`/api/companion/segments/${mockModal.seg.segment_id}/start-mock`, {
-        method: 'POST',
-      });
-      navigate(`/tests/${res.test_id}`);
+      navigate('/tests/setup/'+encodeURIComponent(mockModal.seg.segment_id));
     } catch (err) {
       setMockModal((prev) => (prev ? { ...prev, err: err.message || 'Cannot start Mock Test.' } : null));
     } finally {

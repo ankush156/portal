@@ -100,7 +100,9 @@ export function CompanionActivityDetails({block,seg,role,linkedResult=null,linke
     }catch(e){setError(e.message)}finally{setPending(false)}
   }
   async function backlog(){if(!window.confirm('Move this activity to Unscheduled? Its original history is preserved.'))return;setPending(true);setError('');try{await apiFetch('/api/companion/plans/'+encodeURIComponent(block.plan_id)+'/backlog',{method:'POST',body:JSON.stringify({source_segment_id:seg.segment_id})});invalidateCompanion(client);client.invalidateQueries({queryKey:['companion-backlog',block.plan_id]})}catch(e){setError(e.message)}finally{setPending(false)}}
-  async function start(sourceSeg,reattempt=false){setPending(true);setError('');try{const res=await apiFetch('/api/companion/segments/'+encodeURIComponent(sourceSeg.segment_id)+'/start-mock'+(reattempt?'?reattempt=true':''),{method:'POST'});invalidateCompanion(client);navigate(res.companion?.attemptId?'/analysis/'+res.companion.attemptId:'/tests/'+res.test_id)}catch(e){setError(e.message)}finally{setPending(false)}}
+  function start(sourceSeg,reattempt=false){
+    navigate('/tests/setup/'+encodeURIComponent(sourceSeg.segment_id)+(reattempt?'?reattempt=true':''));
+  }
   const canLaunch=writable&&canStartMock(block, seg,now);
   const actions=[<button type="button" key="notes" onClick={()=>setEditing(true)}>Edit progress</button>];
   if(editRole(role)&&writable&&seg.mode!=='break'&&['partial','skipped'].includes(current.state_code)&&seg.mock_run?.status!=='in_progress')actions.push(<button type="button" key="backlog" disabled={pending} onClick={backlog}>Unscheduled</button>);

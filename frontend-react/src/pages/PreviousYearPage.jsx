@@ -1,3 +1,4 @@
+import { FileText, FileCheck2, Play, RotateCcw, ChartColumn, BookOpen, Trophy, Clock3 } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -63,21 +64,30 @@ function Papers({rows,section,search}) {
     if ((states.length && !states.includes(status)) || (tiers.length && !tiers.includes(p.tier)) ||
         (years.length && !years.includes(p.year)) ||
         ![p.name,p.date,p.shift && 'Shift '+p.shift].join(' ').toLowerCase().includes(search)) return null;
-    return <article key={p.id} className="pyq-row">
-      <div><div className="pyq-row-title">{p.name}</div>
+    const Icon=latest?FileCheck2:FileText;
+    const Action=latest&&!active?RotateCcw:Play;
+    const dated=p.date && Number.isFinite(Date.parse(p.date));
+    return <article key={p.id} className="pyq-row paper-card" aria-label={p.name}>
+      <div className="paper-icon"><Icon size={21} aria-hidden="true"/></div>
+      <div className="paper-info"><div className="pyq-row-title" title={p.name}>
+        {dated?p.name.replace(/\s*\(Held On:.*$/i,''):p.name}
+        {dated&&<span>{dateLabel(p.date)}</span>}
+        {dated&&!!p.shift&&<small>Shift {p.shift}</small>}
+      </div>
+        {!latest&&<div className="pyq-performance">{active?'In progress':'Not attempted'}</div>}
         {latest && <div className="pyq-performance">
-          <span>Rank XX/XX</span><span>Marks {Number(latest.score)}/{Number(latest.maximum)}</span>
-          <span>Last attempted: {dateLabel(latest.submitted)}</span>
+          <span><Trophy/>Rank XX/XX</span><span>Marks {Number(latest.score)}/{Number(latest.maximum)}</span>
+          <span><Clock3/>Last attempted {dateLabel(latest.submitted)}</span>
         </div>}
       </div>
       <div className="pyq-row-actions">
         <button className={latest&&!active?'btn-secondary':'btn-primary'}
           onClick={()=>active && p.history[section].resume ? navigate("/tests/"+p.history[section].resume) : startPaper(navigate,p.id,section)}>
-          {active?'Resume':latest?'Re-attempt':'Start Test'}
+          <Action/>{active?'Resume':latest?'Re-attempt':'Start Test'}
         </button>
         {latest && <>
-          <Link className="btn-secondary" to={'/analysis/'+latest.id}>Analysis</Link>
-          <Link className="btn-secondary" to={'/tests/'+latest.id+'?mode=analysis&attemptId='+latest.id}>Solutions</Link>
+          <Link className="btn-secondary" to={'/analysis/'+latest.id}><ChartColumn/>Analysis</Link>
+          <Link className="btn-secondary" to={'/tests/'+latest.id+'?mode=analysis&attemptId='+latest.id}><BookOpen/>Solutions</Link>
         </>}
       </div>
     </article>;

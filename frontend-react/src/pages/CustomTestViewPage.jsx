@@ -1,3 +1,4 @@
+import {TestSkeleton} from './PyqSetup';
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -149,6 +150,7 @@ export function CustomTestViewPage() {
     }
   }
 
+  if(startingTest||loadingPractice)return <TestSkeleton/>;
   return (
     <div className="page-custom-test">
       <div className="ctv-topbar">

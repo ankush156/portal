@@ -1,3 +1,4 @@
+import {TestSkeleton} from './PyqSetup';
 import { memo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -262,6 +263,7 @@ export function HomePage() {
     year: 'numeric',
   });
 
+  if(generating)return <TestSkeleton/>;
   return (
     <div className="page-home">
       {/* Top bar */}

@@ -92,6 +92,7 @@ def serve_login(request: Request):
 
 
 @app.get("/")
+@app.get("/tests/setup/{segment}")
 @app.get("/tests/{test_id}")
 @app.get("/analysis/{attempt_id}")
 @app.get("/attempted")

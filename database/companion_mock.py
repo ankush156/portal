@@ -328,7 +328,13 @@ def shared_question(q):
     return {k:v for k,v in q.items() if k not in private}
 
 
-def start_run(conn, uid, segment_id, reattempt=False, now=None):
+def setup_summary(cfg, duration, count):
+    return {"title":cfg["title"], "durationSeconds":duration,
+            "parts":[{"name":"Full mock","count":count,"marks":count*cfg["positive"]}],
+            "schemes":[[cfg["positive"],cfg["negative"]]]}
+
+
+def start_run(conn, uid, segment_id, reattempt=False, now=None, preview=False):
     now = _aware(now) or datetime.now(timezone.utc)
     row = _one(conn, """SELECT s.segment_id FROM study_block_segments s JOIN study_blocks b ON b.block_id=s.block_id
         WHERE s.segment_id=%s AND s.archived_at IS NULL AND b.archived_at IS NULL FOR UPDATE OF b,s""",(segment_id,))
@@ -342,6 +348,9 @@ def start_run(conn, uid, segment_id, reattempt=False, now=None):
         fail("This activity is not a mock test.")
     latest = _one(conn, """SELECT * FROM study_segment_mock_runs WHERE source_segment_id=%s AND user_id=%s
         ORDER BY started_at DESC,run_id DESC LIMIT 1 FOR UPDATE""",(segment_id,uid))
+    if preview and latest and (not reattempt or (
+            latest["run_status"]=="in_progress" and now < _aware(latest["expires_at"]))):
+        return {"test_id":latest["test_id"]}
     if latest and latest["run_status"]=="in_progress":
         if now >= _aware(latest["expires_at"]):
             finalize_run(conn,latest,now=now)
@@ -365,6 +374,8 @@ def start_run(conn, uid, segment_id, reattempt=False, now=None):
         paper = [shared_question(q) for q in _json(shared["paper_snapshot"])]
         cfg = {**_json(shared["config_snapshot"]),"title":seg["title"]}
         duration = shared["duration_seconds"]
+        if preview:
+            return setup_summary(cfg,duration,len(paper))
         test_id = create_test(conn,None,None,None,None,len(paper))
         insert_test_questions(conn,test_id,[q["question_id"] for q in paper])
     else:
@@ -377,6 +388,8 @@ def start_run(conn, uid, segment_id, reattempt=False, now=None):
         cfg = {"title":seg["title"],"plan_id":seg["plan_id"],"revision":revision,
                "positive":_number(qcfg.get("positive"),2,0,1000),
                "negative":abs(_number(qcfg.get("negative"),0.5,-1000,1000))}
+        if preview:
+            return setup_summary(cfg,duration,len(selected))
         test_id = create_test(conn,None,None,None,None,len(selected))
         insert_test_questions(conn,test_id,[qid for qid,_ in selected])
         paper = []

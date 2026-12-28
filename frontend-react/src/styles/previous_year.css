@@ -387,3 +387,26 @@ html.dark .page-pyq {
   .page-pyq .pyq-row,.page-pyq .pyq-card{padding:12px}
   .page-pyq .exam-browser{padding:0}
 }
+
+.page-pyq .paper-card{display:flex;align-items:center;gap:12px;padding:12px 14px;flex-wrap:wrap;border:1px solid var(--border);border-radius:10px;background:var(--surface,#fff);transition:border-color .18s,box-shadow .18s}
+.page-pyq .paper-card:hover{border-color:#94a3b8;box-shadow:0 2px 8px #0000000c}
+.paper-icon{display:grid;place-items:center;width:36px;height:38px;border-radius:9px;background:#94a3b824;color:#475569}
+.paper-icon svg:not(.lucide-file-text) path:last-child{stroke:#00b85a}
+.paper-info{flex:1 1 310px;min-width:0}
+.paper-info .pyq-row-title,.paper-card .pyq-performance span,.paper-card .pyq-row-actions>*{display:inline-flex;align-items:center;gap:5px}
+.paper-info .pyq-row-title{flex-wrap:wrap;font-size:14px;gap:9px}
+.paper-info .pyq-row-title span{font-size:13px;color:var(--text-secondary);border-left:1px solid var(--border);padding-left:9px;font-weight:500}
+.paper-info small{padding:2px 7px;background:#94a3b829;border-radius:5px;font-size:11px}
+.paper-card .pyq-performance svg{width:13px;height:13px}
+.page-pyq .paper-card .pyq-row-actions>*{font-size:12px;font-weight:600;line-height:16px;padding:7px 9px;border-radius:7px;border:1px solid #94a3b880;color:inherit;background:transparent;text-decoration:none;transition:background-color .16s,border-color .16s}
+.paper-card .pyq-row-actions .lucide-play{fill:currentColor}
+.paper-card .pyq-row-actions svg{width:15px;height:15px}
+.page-pyq .paper-card .pyq-row-actions .btn-primary{background:#008641;color:white;border-color:transparent;padding-inline:14px}
+.page-pyq .paper-card .pyq-row-actions a:first-of-type{background:#00bd5914;border-color:#00ac58;color:#007337}
+.page-pyq .paper-card .pyq-row-actions>*:hover{border-color:#00b85a;background-color:#00ad5726}
+.page-pyq .paper-card .pyq-row-actions .btn-primary:hover{background:#006c36}
+html.dark .page-pyq .paper-card{background:#202123;color:#f4f4f5}
+html.dark .paper-icon{color:#eee}
+html.dark .page-pyq .paper-card .pyq-row-actions .btn-primary{background:#00cd64;color:#092017}
+html.dark .page-pyq .paper-card .pyq-row-actions a:first-of-type{color:#31e783}
+@media(max-width:550px){.paper-icon{display:none}.page-pyq .paper-card .pyq-row-actions>*{padding:6px;font-size:11px}}

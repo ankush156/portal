@@ -42,7 +42,11 @@ def response(route):
     elif path=="/api/companion/plans/p1/templates":data={"templates":[]}
     elif path=="/api/companion/segments/s1/progress":data={"track":study["track"]}
     elif path=="/api/auth/me":data={"user":{"user_id":101,"name":"QA","username":"qa"}}
-    elif path=="/api/hierarchy":data={"subjects":[],"subSubjects":[],"topics":[],"subTopics":[]}
+    elif path=="/api/practice/sessions":data={"sessions":[]}
+    elif path=="/api/practice/generate":data={"sessionId":"pqa","questions":[question]}
+    elif path=="/api/hierarchy":data={"subjects":[{"subjectId":1,"name":"English"}],"subSubjects":[],"topics":[],"subTopics":[]}
+    elif path=="/api/companion/segments/s2/mock-setup":
+        data={"title":"Shared mock","durationSeconds":600,"parts":[{"name":"Full mock","count":1,"marks":3}],"schemes":[[3,1]]}
     elif path=="/api/companion/segments/s2/start-mock":data={"test_id":"t1","companion":run}
     elif path=="/api/tests/t1":data={"testId":"t1","testName":"Sectional mock","nextAttemptNo":1,"isMockTest":True,"questions":[question],"companion":run}
     elif path=="/api/companion/runs/r1/draft":data=run
@@ -77,7 +81,9 @@ with sync_playwright() as p:
     page.get_by_role("button",name="Save changes").click()
     page.get_by_text("Sectional mock",exact=True).click()
     page.get_by_role("button",name="Start mock",exact=True).click()
+    page.get_by_text("Begin Test",exact=True).evaluate("(b)=>{b.click();b.click()}")
     page.wait_for_url("**/tests/t1**")
+    assert sum(path.endswith("/start-mock") for _,path,_ in calls)==1
     page.get_by_text("TIME LEFT",exact=True).wait_for()
     assert page.get_by_text("Quiz",exact=True).count()==0
     save=page.get_by_text("Save & return to Companion",exact=True)
@@ -140,6 +146,7 @@ with sync_playwright() as p:
     page.get_by_text("Performance Analysis",exact=True).last.wait_for()
     page.get_by_text("Correct Answers (+3 each)",exact=True).wait_for()
     page.goto("http://portal.test/tests/std1")
+    page.get_by_text("Begin Test",exact=True).click()
     page.get_by_text("Quiz",exact=True).wait_for()
     assert page.get_by_text("Save & return to Companion",exact=True).count()==0
     assert page.get_by_text("TIME LEFT",exact=True).count()==0
@@ -193,5 +200,13 @@ with sync_playwright() as p:
     notes.wait_for()
     assert notes.evaluate("e=>e.offsetWidth>=e.parentElement.clientWidth-2")
     assert not errors,errors
+    page.goto("http://portal.test/practice")
+    page.locator("select").first.select_option("1")
+    page.locator(".start-practice-btn").click()
+    page.get_by_text("Begin Test",exact=True).wait_for()
+    assert not any(path=="/api/practice/generate" for _,path,_ in calls)
+    page.get_by_text("Begin Test",exact=True).evaluate("(b)=>{b.click();b.click()}")
+    page.get_by_text("Submit Practice",exact=True).wait_for()
+    assert sum(path=="/api/practice/generate" for _,path,_ in calls)==1
     print("PASS: React homepage, nested progress, mock launch/countdown/draft, calendar settings, draft-safe editor collapse, regular non-Companion test and result routes.")
     browser.close()

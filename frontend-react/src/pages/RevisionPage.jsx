@@ -1,3 +1,4 @@
+import {TestSkeleton} from './PyqSetup';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -138,6 +139,7 @@ export function RevisionPage() {
     }
   }
 
+  if(generating)return <TestSkeleton/>;
   return (
     <div className="page-revision">
       <div className="rev-container">

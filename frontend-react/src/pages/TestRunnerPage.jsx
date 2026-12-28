@@ -1,4 +1,4 @@
-import {TestSkeleton} from './PyqSetup';
+import {TestSkeleton,ExamSetup} from './PyqSetup';
 import {MemberMenu,Votes} from '../components/PlanComparison';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
@@ -50,6 +50,7 @@ export default function TestRunnerPage() {
 
   const isAnalysisRoute = modeParam === 'analysis' && Boolean(attemptParam);
 
+  const [needsSetup,setNeedsSetup]=useState(false);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
   const [testTitle, setTestTitle] = useState('Test');
@@ -162,6 +163,7 @@ export default function TestRunnerPage() {
         if (cancelled) return;
 
         const cp = testData.companion;
+        setNeedsSetup(!cp && !isAnalysisRoute);
         setCompanion(cp || null);
         if (cp && !isAnalysisRoute && cp.attemptId) {
           navigate(`/analysis/${encodeURIComponent(cp.attemptId)}`, {replace:true});
@@ -371,7 +373,7 @@ export default function TestRunnerPage() {
 
   // Stopwatch timers (only in normal mode when active, not submitted, not paused)
   useEffect(() => {
-    if (loading || loadError || activeMode === 'analysis' || submitted || isPaused || !questions.length) {
+    if (needsSetup || loading || loadError || activeMode === 'analysis' || submitted || isPaused || !questions.length) {
       return undefined;
     }
     const timer = setInterval(() => {
@@ -386,7 +388,7 @@ export default function TestRunnerPage() {
       });
     }, 1000);
     return () => clearInterval(timer);
-  }, [loading, loadError, activeMode, submitted, isPaused, questions.length, companion]);
+  }, [needsSetup, loading, loadError, activeMode, submitted, isPaused, questions.length, companion]);
 
   // Keep server drafts in request order. A refreshed tab restores the persisted paper and answer map.
   const makeAnswers = () => questions.map((q,i)=>({
@@ -1082,14 +1084,13 @@ export default function TestRunnerPage() {
     sectionMap,
   ]);
 
-  if (loading) {
-    if(testId.startsWith('pyq-')) return <TestSkeleton/>;
-    return (
-      <div className="tr-shell" style={{ alignItems: 'center', justifyContent: 'center' }}>
-        <div style={{ fontSize: '1rem', fontWeight: 600 }}>Loading test...</div>
-      </div>
-    );
-  }
+  if(loading)return <TestSkeleton/>;
+  if(needsSetup&&!loadError&&currentQuestion)return <ExamSetup key={testId} title={testTitle} questions={questions}
+    practice={isPracticeRevision} onBegin={lang=>{
+      setCurrentLang(lang);
+      setStartedAt(new Date().toISOString());
+      setNeedsSetup(false);
+    }}/>;
 
   if (loadError || !currentQuestion) {
     return (
@@ -1299,7 +1300,7 @@ export default function TestRunnerPage() {
           )}
 
           <div className="workspace-stack">
-            <div className="questions-card">
+            <div className="questions-card" key={currentIdx}>
               <div className="card-header-title">
                 <span>Question</span>
                 {currentQuestion.askedIn && (

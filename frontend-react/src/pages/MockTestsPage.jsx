@@ -1,3 +1,4 @@
+import {TestSkeleton} from './PyqSetup';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -95,16 +96,18 @@ export function MockTestsPage() {
   else if (sortMode === 'qs_desc') filtered = [...filtered].sort((a, b) => (b.total_questions || 0) - (a.total_questions || 0));
   else if (sortMode === 'qs_asc') filtered = [...filtered].sort((a, b) => (a.total_questions || 0) - (b.total_questions || 0));
 
+  const [launching,setLaunching]=useState(false);
   async function handleStart(t, isReattempt) {
     if (isReattempt && !window.confirm('Are you sure you want to start a new reattempt for this mock test?')) return;
     try {
+      setLaunching(true);
       const res = await apiFetch(`/api/mock-tests/${t.mock_test_id}/start`, { method: 'POST' });
       if (res.test_id) {
         navigate(`/tests/${res.test_id}?attemptNo=${res.next_attempt_no || 1}`);
       }
     } catch (err) {
       alert(err.message);
-    }
+    } finally {setLaunching(false)}
   }
 
   async function confirmDeleteMock() {
@@ -146,6 +149,7 @@ export function MockTestsPage() {
     }
   }
 
+  if(launching)return <TestSkeleton/>;
   return (
     <div className="page-mock-tests">
       <div className="mock-shell" style={{ padding: '28px 28px 64px' }}>

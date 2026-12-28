@@ -366,8 +366,7 @@ export function AnalysisPage() {
                     if(pyq) return startPaper(navigate,pyq.paper,pyq.section);
                     if(!attemptData.companion) {navigate(reattemptUrl);return;}
                     try {
-                      const res=await apiFetch(`/api/companion/segments/${attemptData.companion.segmentId}/start-mock?reattempt=true`,{method:'POST'});
-                      navigate(res.companion?.attemptId?`/analysis/${res.companion.attemptId}`:`/tests/${res.test_id}`);
+                      navigate('/tests/setup/'+encodeURIComponent(attemptData.companion.segmentId)+'?reattempt=true');
                     } catch(e){window.alert(e.message);}
                   }
                 }}

@@ -38,7 +38,7 @@ html.dark .pyq-setup,html.dark .pyq-loading{--paper:#1e293b;--line:#475569;--rai
 .pyq-columns footer{text-align:center;margin-top:auto}
 .pyq-columns footer button{width:100%;margin-top:12px;padding:10px}
 .pyq-error{align-items:center;justify-content:center;gap:12px}
-.pyq-loading i{display:block;height:48px;border-radius:8px;background:linear-gradient(100deg,var(--line),var(--paper),var(--line));background-size:200% 100%;animation:pyq-pulse 1.4s infinite}
+.pyq-loading i{display:block;height:48px;border-radius:8px;background:linear-gradient(100deg,var(--line),var(--paper),var(--line));background-size:200% 100%;animation:pyq-pulse 2.4s ease-in-out infinite;opacity:.55}
 .pyq-loading i:first-child{height:90px}
 @keyframes pyq-pulse{to{background-position:-200% 0}}
 @media(prefers-reduced-motion:reduce){.pyq-loading i{animation:none}}
@@ -64,3 +64,11 @@ html.dark .pyq-setup,html.dark .pyq-loading{--paper:#1e293b;--line:#475569;--rai
 .pyq-columns .pyq-toolbar button,.pyq-columns label{font-weight:600}
 .pyq-setup .header-right{flex-shrink:0}
 .pyq-columns input[type=radio]{vertical-align:middle;width:16px;height:16px;margin-right:6px}
+
+@media(prefers-reduced-motion:no-preference){
+  @keyframes portal-arrive{from{opacity:.78;transform:translateY(2px)}to{opacity:1;transform:none}}
+  .tr-shell .questions-card,.pyq-columns>main>section,.tr-shell .sm-modal-card,.pyq-loading .pyq-columns{animation:portal-arrive .17s ease-out}
+  .tr-shell :is(.option-btn,.action-btn,.palette-node,.section-tab-btn,.pyq-toolbar button){transition:background-color .14s,color .14s,border-color .14s,box-shadow .14s}
+}
+@media(prefers-reduced-motion:reduce){.tr-shell *,.page-pyq .paper-card *{animation:none!important;transition:none!important}}
+.tr-shell.pyq-setup,.tr-shell.pyq-loading{position:fixed;inset:0;z-index:1100;height:100dvh}

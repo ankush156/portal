@@ -61,8 +61,7 @@ export function AttemptedTestsPage() {
     if(starting || !window.confirm('Start another attempt for this Companion mock?')) return;
     setStarting(true);
     try {
-      const result=await apiFetch('/api/companion/segments/'+encodeURIComponent(segmentId)+'/start-mock?reattempt=true',{method:'POST'});
-      navigate(result.companion?.attemptId?'/analysis/'+result.companion.attemptId:'/tests/'+result.test_id);
+      navigate('/tests/setup/'+encodeURIComponent(segmentId)+'?reattempt=true');
     } catch(error){window.alert(error.message)}
     finally{setStarting(false)}
   }

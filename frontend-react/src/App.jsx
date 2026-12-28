@@ -1,4 +1,4 @@
-import { PyqSetup } from './pages/PyqSetup';
+import { PyqSetup, ScheduledSetup, TestSkeleton } from './pages/PyqSetup';
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Layout } from './components/Layout';
@@ -30,6 +30,7 @@ const CustomTestViewPage = lazy(() =>
 const ReportsPage = lazy(() => import('./pages/ReportsPage').then((m) => ({ default: m.ReportsPage })));
 
 function PageFallback() {
+  if(/^\/(tests|practice\/session)\//.test(window.location.pathname))return <TestSkeleton/>;
   return (
     <div style={{ padding: 28, color: 'var(--ink-3, #9aa0a6)', fontSize: 14 }}>
       Loading...
@@ -44,6 +45,7 @@ export function App() {
         <Routes>
           <Route path="/login" element={<LoginPage />} />
           <Route path="/previous-year/setup/:paper" element={<PyqSetup />} />
+          <Route path="/tests/setup/:segment" element={<ScheduledSetup />} />
           <Route path="/tests/:testId" element={<TestRunnerPage />} />
           <Route path="/analysis/:attemptId" element={<AnalysisPage />} />
           <Route path="/practice/session/:sessionId" element={<PracticeSessionPage />} />

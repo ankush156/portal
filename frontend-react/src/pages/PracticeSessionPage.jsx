@@ -1,3 +1,4 @@
+import {TestSkeleton,ExamSetup} from './PyqSetup';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
@@ -35,6 +36,8 @@ export default function PracticeSessionPage() {
   const searchParams = useMemo(() => new URLSearchParams(location.search), [location.search]);
   const isAnalysis = searchParams.get('mode') === 'analysis';
 
+  const [needsSetup,setNeedsSetup]=useState(!isAnalysis&&!location.state?.begun);
+  const [language,setLanguage]=useState('en');
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
   const [questions, setQuestions] = useState([]);
@@ -173,7 +176,7 @@ export default function PracticeSessionPage() {
   }, [sessionId, isAnalysis]);
 
   useEffect(() => {
-    if (loading || loadError || submitted || isPaused || !questions.length) return undefined;
+    if (needsSetup || loading || loadError || submitted || isPaused || !questions.length) return undefined;
     const timer = setInterval(() => {
       setTotalTimerSeconds((prev) => prev + 1);
       setQuestionTimeSpent((prev) => {
@@ -185,11 +188,11 @@ export default function PracticeSessionPage() {
       });
     }, 1000);
     return () => clearInterval(timer);
-  }, [loading, loadError, submitted, isPaused, questions.length]);
+  }, [needsSetup, loading, loadError, submitted, isPaused, questions.length]);
 
   const currentQuestion = questions[currentIdx] || null;
-  const questionHtml = useMemo(() => buildQuestionHtml(currentQuestion, 'en'), [currentQuestion]);
-  const currentOptions = useMemo(() => getQuestionOptions(currentQuestion, 'en'), [currentQuestion]);
+  const questionHtml = useMemo(() => buildQuestionHtml(currentQuestion, language), [currentQuestion,language]);
+  const currentOptions = useMemo(() => getQuestionOptions(currentQuestion, language), [currentQuestion,language]);
   const explanationHtml = useMemo(() => buildExplanationHtml(currentQuestion), [currentQuestion]);
 
   const effectiveAnswer = userAnswers[currentIdx] ?? null;
@@ -458,13 +461,10 @@ export default function PracticeSessionPage() {
     return { nodes, correctCnt, incorrectCnt, reviewCnt, unattemptedCnt };
   }, [questions, currentIdx, userAnswers, submitted, reviewStatus, mode, visitedStatus, bookmarkStatus, isWatchOut]);
 
-  if (loading) {
-    return (
-      <div className="tr-shell" style={{ alignItems: 'center', justifyContent: 'center' }}>
-        <div style={{ fontSize: '1rem', fontWeight: 600 }}>Loading practice session...</div>
-      </div>
-    );
-  }
+  if(loading)return <TestSkeleton/>;
+  if(needsSetup&&!loadError&&currentQuestion)return <ExamSetup title="Practice" questions={questions} practice onBegin={lang=>{
+    setLanguage(lang);setNeedsSetup(false);
+  }}/>;
 
   if (loadError || !currentQuestion) {
     return (
@@ -606,7 +606,7 @@ export default function PracticeSessionPage() {
           )}
 
           <div className="workspace-stack">
-            <div className="questions-card">
+            <div className="questions-card" key={currentIdx}>
               <div className="card-header-title">
                 <span>Question</span>
                 {currentQuestion.askedIn && (

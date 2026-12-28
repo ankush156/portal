@@ -1,3 +1,4 @@
+import {Instructions} from './PyqSetup';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -65,11 +66,15 @@ export function PracticePage() {
   const toggle = (setter, val) =>
     setter((prev) => (prev.includes(val) ? prev.filter((x) => x !== val) : [...prev, val]));
 
-  async function handleStart() {
+  const [setup,setSetup]=useState(false);
+  function handleStart() {
     if (!subjectId && !subSubjectId && !topicId && !subTopicId) {
       alert('Please select at least one level from the hierarchy.');
       return;
     }
+    setSetup(true);
+  }
+  async function generate(){
     setGenerating(true);
     try {
       const data = await apiFetch('/api/practice/generate', {
@@ -82,13 +87,10 @@ export function PracticePage() {
         }),
       });
       if (!data.questions?.length) {
-        alert('No questions found for this selection.');
-        return;
+        throw new Error('No questions found for this selection.');
       }
       sessionStorage.setItem('practiceQuestions', JSON.stringify(data.questions));
-      navigate(`/practice/session/${data.sessionId}`, { state: { questions: data.questions } });
-    } catch (err) {
-      alert(err.message);
+      navigate(`/practice/session/${data.sessionId}`, { state: { questions: data.questions, begun:true } });
     } finally {
       setGenerating(false);
     }
@@ -118,6 +120,7 @@ export function PracticePage() {
     return true;
   });
 
+  if(setup)return <Instructions data={{title:'Practice',practice:true,parts:[{name:'Selected topics',count:25,marks:0}],upTo:true}} onBegin={generate} onBack={()=>setSetup(false)}/>;
   return (
     <div className="page-practice">
       <div className="practice-shell" style={{ padding: '28px 28px 64px' }}>
