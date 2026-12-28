@@ -46,7 +46,7 @@ function Papers({rows,section,search}) {
   const [tiers,setTiers] = useState([]);
   const [years,setYears] = useState([]);
   const [states,setStates] = useState([]);
-  const [busy,setBusy] = useState(false);
+
   const [now,setNow] = useState(Date.now);
   const navigate = useNavigate();
   useEffect(()=>{
@@ -71,8 +71,8 @@ function Papers({rows,section,search}) {
         </div>}
       </div>
       <div className="pyq-row-actions">
-        <button disabled={busy} className={latest&&!active?'btn-secondary':'btn-primary'}
-          onClick={async()=>{setBusy(true); await startPaper(navigate,p.id,section); setBusy(false)}}>
+        <button className={latest&&!active?'btn-secondary':'btn-primary'}
+          onClick={()=>active && p.history[section].resume ? navigate("/tests/"+p.history[section].resume) : startPaper(navigate,p.id,section)}>
           {active?'Resume':latest?'Re-attempt':'Start Test'}
         </button>
         {latest && <>

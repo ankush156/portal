@@ -853,6 +853,7 @@ export function AnalysisPage() {
                 ['all', `All (${qmapCounts.all})`],
                 ['fast-correct', `Fast Correct (${qmapCounts['fast-correct']})`],
                 ['slow-correct', `Slow Correct (${qmapCounts['slow-correct']})`],
+                ['reviewed', `Marked for Review Only (${enriched.filter(q=>q.wasMarkedReview).length})`],
                 ['wrong', `Wrong (${qmapCounts.wrong})`],
                 ['skipped', `Skipped (${qmapCounts.skipped})`],
               ].map(([key, lbl]) => (
@@ -870,7 +871,7 @@ export function AnalysisPage() {
             <div className="qmap-sections-row">
               {qmapSections.map((sec) => {
                 const cells = enriched.filter(
-                  (q) => q.section === sec && (qmapFilter === 'all' || q.mapStatus === qmapFilter)
+                  (q) => q.section === sec && (qmapFilter === 'all' || (qmapFilter==='reviewed' && q.wasMarkedReview) || q.mapStatus === qmapFilter)
                 );
                 if (!cells.length) return null;
                 const displaySec = sec.length > 22 ? `${sec.slice(0, 20)}…` : sec;
@@ -888,8 +889,8 @@ export function AnalysisPage() {
                         <Link
                           key={q.questionId}
                           to={solUrl(q)}
-                          className={`qcell ${q.mapStatus}`}
-                          title={`Q${q.qNum} • ${fmtHMS(q.sec)} • Click to view Solution`}
+                          className={`qcell ${q.mapStatus}${q.wasMarkedReview?" was-reviewed":""}`}
+                          title={`Q${q.qNum}${q.wasMarkedReview?" · Marked for review":""} • ${fmtHMS(q.sec)} • Click to view Solution`}
                         >
                           {q.qNum}
                           {q.flagged && <span className="review-dot" />}

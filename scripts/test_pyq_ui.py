@@ -11,8 +11,9 @@ now = datetime.now(timezone.utc)
 stamp = now.isoformat()
 title = "SSC CGL 2025 (Held On: 26 Sept, 2025 Shift 1)"
 latest = dict(id="pyq-old", submitted=stamp, score=156, maximum=200)
-answers = [dict(questionId="q", selectedAnswer="a", isCorrect=True, timeSpentSeconds=3)]
+answers = [dict(questionId="q", wasMarkedReview=True,selectedAnswer="a", isCorrect=True, timeSpentSeconds=3)]
 submitted = []
+starts = []
 errors = []
 
 
@@ -36,24 +37,43 @@ def serve(route):
                          sections={"Reasoning":25,"General Awareness":25,"Quantitative Aptitude":25,"English":25},
                          history={"":{"latest": latest},"Reasoning":{"latest":latest}} if i==0 else {})
                     for i in range(5)]
+    elif path.startswith("/api/pyq/setup/"):
+        data=dict(title=title,exam="SSC CGL",tier=1,minutes=60,practice=False,schemes=[[2,0.5]],
+                  returnPath="/previous-year?org=SSC&exam=CGL",
+                  parts=[dict(name=n,minutes=15,marks=50,count=25) for n in
+                         ("Reasoning","General Awareness","Quantitative Aptitude","English")])
     elif path.startswith("/api/pyq/start/"):
+        starts.append(req.post_data_json)
         assert req.headers.get("x-mock-device")
         data = {"id":"pyq-new"}
     elif path.endswith("/attempts") and path.startswith("/api/tests/"):
         data = {"attempts":[dict(attemptId="pyq-old",attemptNo=2,score=2),dict(attemptId="pyq-first",attemptNo=1,score=0)]}
     elif path.startswith("/api/tests/"):
         rid=path.split("/")[-1]
-        done=rid!="pyq-new" or bool(submitted)
+        done=rid!="pyq-auto" and (rid!="pyq-new" or bool(submitted))
         clock=datetime.now(timezone.utc)
         cp=dict(pyq=True,returnPath="/previous-year?org=SSC&exam=CGL",runId=rid,status="submitted" if done else "in_progress",attemptId=rid if done else None,
                 expiresAt=(clock+timedelta(seconds=3)).isoformat(),serverNow=clock.isoformat(),durationSeconds=3)
+        if not done:
+            cp.update(language="hi",startedAt=clock.isoformat(),durationSeconds=123,
+                      parts=[dict(name="Reasoning",end=120,seconds=120),dict(name="English",end=123,seconds=3)],
+                      expiresAt=(clock+timedelta(seconds=123)).isoformat())
+        if rid=="pyq-auto":
+            cp["parts"][0].update(end=2,seconds=2)
+            cp["parts"][1].update(seconds=121)
         data=dict(testId=rid,testName=title,nextAttemptNo=1,isMockTest=True,companion=cp,
                   questions=[dict(questionId="q",sectionName="Reasoning",correctAnswer="a" if done else "",
                                   contentJson=[dict(type="html",content="Select a colour")],
                                   optionsJson=[dict(id="a",text="Blue"),dict(id="b",text="Red")])])
+        if not done:
+            data["questions"].append(dict(data["questions"][0],sectionName="English",questionId="q2"))
     elif path.startswith("/api/pyq/runs/"):
         assert req.headers.get("x-mock-device")
         data={"saved":True}
+        if req.post_data_json.get("advance"):
+            clock=datetime.now(timezone.utc)
+            data.update(parts=[dict(name="Reasoning",end=0,seconds=120),dict(name="English",end=3,seconds=3)],
+                        expiresAt=(clock+timedelta(seconds=3)).isoformat(),serverNow=clock.isoformat())
     elif path=="/api/attempts":
         submitted.append(req.post_data_json)
         if len(submitted)==1:
@@ -92,11 +112,31 @@ with sync_playwright() as p:
         page.get_by_text("Reasoning (25 Qs)").wait_for()
         page.get_by_text("Solutions",exact=True).click()
         page.locator('select[aria-label="Attempt history"]').wait_for()
+        page.locator(".palette-node.was-reviewed.correct").wait_for()
+        page.get_by_text("Marked for Review Only").click()
         page.goto("http://portal.test/previous-year?org=SSC&exam=CGL")
         page.get_by_text("Start Test",exact=True).first.click()
+        page.get_by_label("Total duration minutes").fill("80")
+        assert page.locator("tbody").get_by_text("20 min").count()==4
+        page.get_by_text("By section",exact=True).click()
+        page.get_by_label("Quantitative Aptitude minutes").fill("25")
+        assert page.get_by_text("70 min",exact=True).count()>=2
+        page.locator("input[type=radio]").last.check()
+        assert not starts
+        page.get_by_text("Begin Test").evaluate("(b)=>{b.click();b.click()}")
         page.get_by_text("Save & return",exact=True).click()
+        assert len(starts)==1 and starts[0]["language"]=="hi" and starts[0]["seconds"]["Quantitative Aptitude"]==1500
         page.get_by_text("Start Test",exact=True).first.click()
+        page.get_by_text("Begin Test").click()
+        assert page.locator("#lang-select").input_value()=="hi"
         page.get_by_text("Blue",exact=True).first.click()
+        page.get_by_text("Mark for Review",exact=True).click()
+        page.locator(".next-section").click()
+        page.get_by_text("Cancel",exact=True).click()
+        page.locator(".next-section").click()
+        page.get_by_role("dialog").get_by_text("Next Section →").click()
+        page.locator(".section-tab-btn.active",has_text="English").wait_for()
+        assert page.locator(".section-tab-btn").first.is_disabled()
         page.context.set_offline(True)
         page.wait_for_timeout(3600)
         page.context.set_offline(False)
@@ -104,7 +144,14 @@ with sync_playwright() as p:
         page.wait_for_timeout(700)
         assert submitted[0]["autoExpired"] and submitted[0]["answers"][0]["selectedAnswer"]=="a"
         assert len(submitted)==2 and submitted[0]==submitted[1]
+        assert submitted[0]["answers"][0]["wasMarkedReview"]
+        page.locator(".qcell.was-reviewed").first.wait_for()
         assert not errors,errors
+        page.goto("http://portal.test/tests/pyq-auto")
+        page.locator(".section-tab-btn.active",has_text="Reasoning").wait_for()
+        page.locator(".section-tab-btn.active",has_text="English").wait_for(timeout=5500)
+        assert page.locator(".section-tab-btn").first.is_disabled()
+        assert len(submitted)==2 and not errors
         print("PYQ UI OK")
     finally:
         print(page.url,ascii(errors))

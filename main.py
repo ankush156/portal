@@ -103,6 +103,7 @@ def serve_login(request: Request):
 @app.get("/reports")
 @app.get("/hand-pick")
 @app.get("/hand-pick/{custom_mock_test_id}")
+@app.get("/previous-year/setup/{paper}")
 @app.get("/previous-year")
 @app.get("/profile")
 @app.get("/companion")

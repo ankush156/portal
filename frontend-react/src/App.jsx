@@ -1,3 +1,4 @@
+import { PyqSetup } from './pages/PyqSetup';
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Layout } from './components/Layout';
@@ -42,6 +43,7 @@ export function App() {
       <Suspense fallback={<PageFallback />}>
         <Routes>
           <Route path="/login" element={<LoginPage />} />
+          <Route path="/previous-year/setup/:paper" element={<PyqSetup />} />
           <Route path="/tests/:testId" element={<TestRunnerPage />} />
           <Route path="/analysis/:attemptId" element={<AnalysisPage />} />
           <Route path="/practice/session/:sessionId" element={<PracticeSessionPage />} />

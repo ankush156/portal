@@ -3,10 +3,10 @@ Backend routes for Previous Year Question (PYQ) tests and questions.
 """
 
 from fastapi import Header, APIRouter, Depends, Response
-from typing import Optional, Dict, Any
+from typing import Literal, Optional, Dict, Any
 from database import pyq_sessions as sessions
 from schemas.attempts import AttemptAnswerIn
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from auth import get_current_user
 from database.database import get_db_connection
 from database.ttl_cache import get_or_set
@@ -157,11 +157,23 @@ def catalogue(org: str = "", exam: str = "", current_user: dict = Depends(get_cu
         return sessions.catalogue(conn,current_user["user_id"],org,exam)
 
 
+@router.get("/setup/{paper}")
+def setup(paper: str, section: str = "", current_user: dict = Depends(get_current_user)):
+    with get_db_connection() as conn:
+        return sessions.setup(conn,current_user["user_id"],paper,section)
+
+
+class Settings(BaseModel):
+    key: str = Field(min_length=1, max_length=100)
+    seconds: dict[str,int]
+    language: Literal["en","hi"]
+
+
 @router.post("/start/{paper}")
-def start(paper: str, section: str = "", current_user: dict = Depends(get_current_user),
+def start(paper: str, settings: Settings, section: str = "", current_user: dict = Depends(get_current_user),
           x_mock_device: str = Header(default="")):
     with get_db_connection() as conn:
-        rid = sessions.start(conn,current_user["user_id"],paper,section,x_mock_device)
+        rid = sessions.start(conn,current_user["user_id"],paper,section,x_mock_device,settings.model_dump())
         conn.commit()
         return {"id":rid}
 
@@ -174,6 +186,8 @@ class Draft(BaseModel):
     answers: list[DraftAnswer]
     current_index: int
     release: bool = False
+    advance: str | None = None
+    language: Literal["en","hi"] | None = None
 
 
 @router.patch("/runs/{rid}/draft")
@@ -181,6 +195,6 @@ def draft(rid: str, payload: Draft, current_user: dict = Depends(get_current_use
           x_mock_device: str = Header(default="")):
     with get_db_connection() as conn:
         result = sessions.save(conn,current_user["user_id"],rid,x_mock_device,
-                               [a.model_dump() for a in payload.answers],payload.current_index,payload.release)
+                               [a.model_dump() for a in payload.answers],payload.current_index,payload.release,payload.advance,payload.language)
         conn.commit()
         return result

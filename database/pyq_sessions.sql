@@ -33,3 +33,6 @@ INSERT INTO pyq_section_minutes
  CROSS JOIN (VALUES ('Reasoning',30),('General Awareness',20),('Quantitative Aptitude',30),('English',40),('Computer Knowledge',15)) timing(subject,minutes)
  UNION ALL SELECT 'SSC','CPO',2,'English',120
  ON CONFLICT DO NOTHING;
+ALTER TABLE pyq_sessions ADD COLUMN IF NOT EXISTS timing jsonb;
+ALTER TABLE pyq_sessions ADD COLUMN IF NOT EXISTS start_key text;
+CREATE UNIQUE INDEX IF NOT EXISTS pyq_start_key ON pyq_sessions(user_id,start_key) WHERE start_key IS NOT NULL;

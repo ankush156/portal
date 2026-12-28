@@ -1,3 +1,4 @@
+import {TestSkeleton} from './PyqSetup';
 import {MemberMenu,Votes} from '../components/PlanComparison';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
@@ -80,6 +81,9 @@ export default function TestRunnerPage() {
   const [isPaused, setIsPaused] = useState(false);
   const [pyqHistory,setPyqHistory] = useState([]);
   const [companion, setCompanion] = useState(null);
+  const [confirmPart,setConfirmPart]=useState(false);
+  const [advancing,setAdvancing]=useState(false);
+  const advancingRef=useRef(false);
   const [remaining, setRemaining] = useState(0);
   const [draftError, setDraftError] = useState('');
   const draftQueue = useRef(Promise.resolve());
@@ -167,6 +171,7 @@ export default function TestRunnerPage() {
           throw new Error('This scheduled mock is no longer active.');
         }
         if (cp && !isAnalysisRoute) {
+          if(cp.language) setCurrentLang(cp.language);
           setMode('test');
           deadlineRef.current = Date.now() + Math.max(0, Date.parse(cp.expiresAt)-Date.parse(cp.serverNow));
           setRemaining(Math.max(0, Math.ceil((deadlineRef.current-Date.now())/1000)));
@@ -307,6 +312,14 @@ export default function TestRunnerPage() {
           const s = q.sectionName || 'Default Section';
           if (!uniqueSecs.includes(s)) uniqueSecs.push(s);
         });
+        if(cp?.parts && !isAnalysisRoute) {
+          const elapsed=(Date.parse(cp.serverNow)-Date.parse(cp.startedAt))/1000;
+          const name=cp.parts.find(p=>p.end>elapsed)?.name;
+          if(name && loadedQuestions[startIdx]?.sectionName!==name) {
+            startIdx=Math.max(0,loadedQuestions.findIndex(q=>q.sectionName===name));
+            initVisited[startIdx]=true;
+          }
+        }
         const initialSection =
           uniqueSecs.length > 1 ? loadedQuestions[startIdx]?.sectionName || uniqueSecs[0] : null;
 
@@ -333,7 +346,7 @@ export default function TestRunnerPage() {
           setSubmitted(false);
           setAttemptId(null);
           setStartedAt(cp?.startedAt || new Date().toISOString());
-          if(cp) setTotalTimerSeconds(Math.max(0,Math.round(cp.durationSeconds-(deadlineRef.current-Date.now())/1000)));
+          if(cp) setTotalTimerSeconds(Math.max(0,Math.floor(cp.durationSeconds-(deadlineRef.current-Date.now())/1000)));
           if (testData.nextAttemptNo) {
             const nextParams = new URLSearchParams(location.search);
             nextParams.set('attemptNo', String(testData.nextAttemptNo));
@@ -378,26 +391,34 @@ export default function TestRunnerPage() {
   // Keep server drafts in request order. A refreshed tab restores the persisted paper and answer map.
   const makeAnswers = () => questions.map((q,i)=>({
     question_id:q.questionId, selected_answer:userAnswers[i]||null, is_correct:false,
-    was_marked_review:Boolean(everMarked[i]),...(companion?.pyq?{review:Boolean(reviewStatus[i])}:{}),is_watch_out:Boolean(isWatchOut[i]),
+    was_marked_review:Boolean(companion?.pyq ? reviewStatus[i] : everMarked[i]),...(companion?.pyq?{review:Boolean(reviewStatus[i])}:{}),is_watch_out:Boolean(isWatchOut[i]),
     time_spent_seconds:questionTimeSpent[i]||0
   }));
-  latestDraft.current = {answers:makeAnswers(),current_index:currentIdx};
+  latestDraft.current = {session:companion?.runId,answers:makeAnswers(),current_index:currentIdx,...(companion?.pyq?{language:currentLang}:{})};
   function cacheDraft(runId,payload) {
     try { sessionStorage.setItem(draftKey(runId),JSON.stringify(payload)); } catch {}
   }
-  function queueDraft(release=false) {
+  function queueDraft(release=false,advance=null) {
     if(!companion?.runId || submitted || activeMode==='analysis' || loadError || leaving) return draftQueue.current;
     const payload=latestDraft.current;
     const runId=companion.runId;
     cacheDraft(runId,payload);
     draftQueue.current=draftQueue.current.catch(()=>{}).then(async()=>{
       const res=await apiFetch((companion.pyq?'/api/pyq/runs/':'/api/companion/runs/')+runId+'/draft',{
-        method:'PATCH',body:JSON.stringify({...payload,release}),signal:AbortSignal.timeout(12000)
+        method:'PATCH',body:JSON.stringify({answers:payload.answers,current_index:payload.current_index,language:payload.language,release,...(advance?{advance}:{})}),signal:AbortSignal.timeout(12000)
       });
       setDraftError('');
       try {
         if(sessionStorage.getItem(draftKey(runId))===JSON.stringify(payload)) forgetDraft(runId);
       } catch {}
+      if(res.parts && res.expiresAt!==companion.expiresAt && latestDraft.current?.session===runId) {
+        const left=Math.max(0,(Date.parse(res.expiresAt)-Date.parse(res.serverNow))/1000);
+        const duration=res.parts.at(-1).end;
+        deadlineRef.current=Date.now()+left*1000;
+        setRemaining(Math.ceil(left));
+        setTotalTimerSeconds(Math.floor(duration-left));
+        setCompanion(old=>({...old,parts:res.parts,durationSeconds:duration,expiresAt:res.expiresAt}));
+      }
       if(res.expired) setRemaining(0);
       if(res.attemptId) navigate('/analysis/'+res.attemptId,{replace:true});
       return res;
@@ -413,7 +434,7 @@ export default function TestRunnerPage() {
     cacheDraft(companion.runId,latestDraft.current);
     const t=setTimeout(()=>queueDraft(),150);
     return ()=>clearTimeout(t);
-  },[companion?.runId,loading,submitted,activeMode,userAnswers,everMarked,reviewStatus,isWatchOut,currentIdx,leaving,loadError]);
+  },[companion?.runId,loading,submitted,activeMode,userAnswers,everMarked,reviewStatus,isWatchOut,currentIdx,currentLang,leaving,loadError]);
   useEffect(()=>{
     if(!companion?.runId || loading || submitted || activeMode==='analysis' || leaving || loadError)return;
     const sync=()=>queueDraft();
@@ -461,6 +482,47 @@ export default function TestRunnerPage() {
     return { sectionNames: Object.keys(map), sectionMap: map };
   }, [questions]);
 
+  const timedParts = !isAnalysisRoute && companion?.pyq ? companion.parts : null;
+  const elapsedMs = timedParts ? Math.round(timedParts.at(-1).end*1000)-(deadlineRef.current-Date.now()) : 0;
+  const partIndex = timedParts?.findIndex(p=>Math.round(p.end*1000)>elapsedMs) ?? -1;
+  const part = timedParts?.[partIndex];
+  const nextPart = part && timedParts[partIndex+1];
+  const partLeft = part ? Math.max(0,Math.ceil((part.end*1000-elapsedMs)/1000)) : remaining;
+  const partIndices = sectionMap[part?.name] || [];
+  const partAnswered = partIndices.filter(i=>userAnswers[i]!=null).length;
+  const activeTiming = Boolean(part && !submitted);
+  useEffect(()=>{
+    if(!activeTiming || loading)return;
+    const refresh=()=>{
+      const left = Math.max(0,Math.ceil((deadlineRef.current-Date.now())/1000));
+      setRemaining(left);
+      setTotalTimerSeconds(Math.max(0,Math.floor(companion.durationSeconds-left)));
+    };
+    const timeout=setTimeout(refresh,Math.max(0,part.end*1000-elapsedMs)+10);
+    window.addEventListener('focus',refresh);
+    return ()=>{clearTimeout(timeout);window.removeEventListener('focus',refresh)};
+  },[activeTiming,loading,part,companion]);
+  useEffect(()=>{
+    setConfirmPart(false);
+    if(part && !loading) setSubmitStats(null);
+    if(!part || loading || submitted) return;
+    const list=sectionMap[part.name];
+    if(list?.length && !list.includes(currentIdxRef.current)) {
+      setActiveSectionName(part.name);
+      setCurrentIdx(list[0]);
+      setVisitedStatus(prev=>prev.map((v,i)=>v || i===list[0]));
+    }
+  },[part?.name,loading,submitted,sectionMap]);
+
+  async function finishSection(){
+    if(advancingRef.current || !nextPart)return;
+    advancingRef.current=true;
+    setAdvancing(true);
+    const result=await queueDraft(false,part.name);
+    if(result)setConfirmPart(false);
+    advancingRef.current=false;
+    setAdvancing(false);
+  }
   const comparisonMembers = isAnalysisRoute && !isReattemptActive && companion?.members;
   const currentQuestion = questions[currentIdx] || null;
 
@@ -494,6 +556,7 @@ export default function TestRunnerPage() {
   );
 
   function markVisitedAndGo(idx) {
+    if(part && questions[idx]?.sectionName!==part.name) return;
     if (!submitted && activeMode !== 'analysis') {
       setVisitedStatus((prev) => {
         if (prev[idx]) return prev;
@@ -510,6 +573,7 @@ export default function TestRunnerPage() {
   }
 
   function switchSection(secName) {
+    if(part && secName!==part.name)return;
     setActiveSectionName(secName);
     const list = sectionMap[secName];
     if (list && list.length > 0) {
@@ -524,6 +588,7 @@ export default function TestRunnerPage() {
     if (filter === 'correct') return isCorrect;
     if (filter === 'incorrect') return isAttempted && !isCorrect;
     if (filter === 'unattempted') return !isAttempted;
+    if (filter === 'reviewed') return Boolean(everMarked[idx]);
     if (filter === 'watchout') return Boolean(isWatchOut[idx]);
     return true;
   }
@@ -554,7 +619,14 @@ export default function TestRunnerPage() {
     }
   }
 
+  function sectionClosed(){
+    if(!part)return Boolean(timedParts);
+    const elapsed=timedParts.at(-1).end-(deadlineRef.current-Date.now())/1000;
+    return advancingRef.current || elapsed>=part.end || questions[currentIdx]?.sectionName!==part.name;
+  }
+
   function selectAnswer(key) {
+    if(sectionClosed())return;
     if (activeMode === 'analysis') {
       if (!isReattemptActive) return;
       if (reattemptAnswers[currentIdx] !== null) return;
@@ -574,6 +646,7 @@ export default function TestRunnerPage() {
   }
 
   function handleClearOption() {
+    if(sectionClosed())return;
     if (activeMode === 'analysis') {
       if (!isReattemptActive) return;
       setReattemptAnswers((prev) => {
@@ -592,6 +665,7 @@ export default function TestRunnerPage() {
   }
 
   function toggleReview() {
+    if(sectionClosed())return;
     if (submitted || activeMode === 'analysis') return;
     setReviewStatus((prev) => {
       const next = [...prev];
@@ -803,7 +877,7 @@ export default function TestRunnerPage() {
         questionId: q.questionId,
         selectedAnswer: ans,
         isCorrect: checkCorrectness(q, userAnswers[i]),
-        wasMarkedReview: everMarked[i],
+        wasMarkedReview: companion?.pyq ? reviewStatus[i] : everMarked[i],
         isWatchOut: isWatchOut[i],
         timeSpentSeconds: questionTimeSpent[i],
       };
@@ -938,6 +1012,10 @@ export default function TestRunnerPage() {
       if (qIdx === currentIdx) classes.push('active');
 
       if (submitted || activeMode === 'analysis') {
+        if(everMarked[qIdx]) {
+          classes.push('was-reviewed');
+          reviewCnt++;
+        }
         if (ans !== null && ans !== undefined) {
           if (ans === questions[qIdx]?.correctAnswer) {
             classes.push('correct');
@@ -947,7 +1025,7 @@ export default function TestRunnerPage() {
             incorrectCnt += 1;
           }
         } else {
-          if (visitedStatus[qIdx]) classes.push('not-answered');
+          classes.push('skipped');
           unattemptedCnt += 1;
         }
       } else if (reviewStatus[qIdx]) {
@@ -970,7 +1048,7 @@ export default function TestRunnerPage() {
       }
 
       if (bookmarkStatus[qIdx]) classes.push('bookmarked');
-      if (isWatchOut[qIdx]) classes.push('watched');
+      if (isWatchOut[qIdx] && !everMarked[qIdx]) classes.push('watched');
 
       return {
         qIdx,
@@ -996,6 +1074,7 @@ export default function TestRunnerPage() {
     questions,
     visitedStatus,
     reviewStatus,
+    everMarked,
     mode,
     bookmarkStatus,
     isWatchOut,
@@ -1004,6 +1083,7 @@ export default function TestRunnerPage() {
   ]);
 
   if (loading) {
+    if(testId.startsWith('pyq-')) return <TestSkeleton/>;
     return (
       <div className="tr-shell" style={{ alignItems: 'center', justifyContent: 'center' }}>
         <div style={{ fontSize: '1rem', fontWeight: 600 }}>Loading test...</div>
@@ -1062,10 +1142,10 @@ export default function TestRunnerPage() {
                 <circle cx="12" cy="12" r="10" />
                 <polyline points="12 6 12 12 16 14" />
               </svg>{' '}
-              {companion ? 'TIME LEFT' : 'TIME'}
+              {part ? 'SECTION TIME LEFT' : companion ? 'TIME LEFT' : 'TIME'}
             </div>
             <div className="timer-value">
-              {activeMode === 'analysis' ? 'Analysis' : formatHMS(companion ? remaining : totalTimerSeconds)}
+              {activeMode === 'analysis' ? 'Analysis' : formatHMS(companion ? partLeft : totalTimerSeconds)}
             </div>
           </div>
         </div>
@@ -1147,7 +1227,7 @@ export default function TestRunnerPage() {
       </div>}
       {draftError && <div role="alert" style={{padding:8,color:"#b45309",textAlign:"center"}}>{draftError}</div>}
 
-      {sectionNames.length > 1 && (
+      {(sectionNames.length > 1 || companion?.pyq) && (
         <div className="test-section-bar">
           <div className="section-bar-left">
             <span className="sections-label">SECTIONS |</span>
@@ -1155,6 +1235,7 @@ export default function TestRunnerPage() {
               {sectionNames.map((secName) => (
                 <button
                   key={secName}
+                  disabled={Boolean(part && secName!==part.name)}
                   type="button"
                   className={`section-tab-btn ${activeSectionName === secName ? 'active' : ''}`}
                   onClick={() => switchSection(secName)}
@@ -1202,6 +1283,7 @@ export default function TestRunnerPage() {
                 { key: 'incorrect', label: 'Incorrect Only' },
                 { key: 'unattempted', label: 'Unattempted Only' },
                 { key: 'correct', label: 'Correct Only' },
+                { key: 'reviewed', label: 'Marked for Review Only' },
                 { key: 'watchout', label: 'Watch Out Only' },
               ].map((chip) => (
                 <button
@@ -1229,7 +1311,7 @@ export default function TestRunnerPage() {
               <div className="question-header">
                 <div className="question-header-left">
                   <span className="q-num-display">
-                    Question {currentIdx + 1} of {questions.length}
+                    Question {part ? partIndices.indexOf(currentIdx)+1 : currentIdx+1} of {part ? partIndices.length : questions.length}
                   </span>
                   <span className="q-mode-tag">{modeTagText}</span>
                 </div>
@@ -1463,7 +1545,7 @@ export default function TestRunnerPage() {
               <button
                 type="button"
                 className="action-btn secondary"
-                disabled={currentIdx === 0}
+                disabled={part ? currentIdx===partIndices[0] : currentIdx===0}
                 onClick={() => navigateQuestion(-1)}
               >
                 Previous
@@ -1502,10 +1584,10 @@ export default function TestRunnerPage() {
               <button
                 type="button"
                 className="action-btn"
-                disabled={currentIdx === questions.length - 1}
+                disabled={part ? currentIdx===partIndices.at(-1) : currentIdx===questions.length-1}
                 onClick={() => navigateQuestion(1)}
               >
-                Next
+                {part?'Save & Next':'Next'}
               </button>
             </div>
           </div>
@@ -1514,26 +1596,27 @@ export default function TestRunnerPage() {
         <aside className="test-palette-sidebar">
           <div className="score-stats">
             <div className="stat-badge">
-              <span className="badge-square badge-green">{paletteStats.correctCnt}</span> Correct
+              <span className="badge-square badge-green">{activeTiming?partAnswered:paletteStats.correctCnt}</span> {activeTiming?'Answered':'Correct'}
             </div>
             <div className="stat-badge">
-              <span className="badge-square badge-red">{paletteStats.incorrectCnt}</span> Incorrect
+              <span className="badge-square badge-red">{activeTiming?partIndices.filter(i=>visitedStatus[i] && !userAnswers[i]).length:paletteStats.incorrectCnt}</span> {activeTiming?'Skipped':'Incorrect'}
             </div>
             <div className="stat-badge">
               <span className="badge-square badge-purple">{paletteStats.reviewCnt}</span> Reviewed
             </div>
             <div className="stat-badge">
-              <span className="badge-square badge-white">{paletteStats.unattemptedCnt}</span> Remaining
+              <span className="badge-square badge-white">{activeTiming?partIndices.filter(i=>!visitedStatus[i]).length:paletteStats.unattemptedCnt}</span> Remaining
             </div>
           </div>
 
           <div className="palette-title">QUESTION PALETTE</div>
 
           <div className="palette-grid">
-            {paletteStats.nodes.map((node) => (
+            {paletteStats.nodes.filter(node=>reviewFilter!=='reviewed'||everMarked[node.qIdx]).map((node) => (
               <div
                 key={node.qIdx}
                 className={node.className}
+                title={everMarked[node.qIdx]?'Marked for review':undefined}
                 onClick={() => markVisitedAndGo(node.qIdx)}
               >
                 {node.label}
@@ -1555,6 +1638,8 @@ export default function TestRunnerPage() {
                   else setLeaving(false);
                 }}>{leaving?'Saving…':companion.pyq?'Save & return':'Save & return to Companion'}</button>
             )}
+            {nextPart && activeTiming && <button type="button" className="action-btn next-section"
+              disabled={leaving||advancing} onClick={()=>setConfirmPart(true)}>Next Section →</button>}
             {!isInAnalysisOrReview && (
               <button
                 type="button"
@@ -1604,6 +1689,27 @@ export default function TestRunnerPage() {
         </aside>
       </div>
 
+      {confirmPart && nextPart && activeTiming && <div className="sm-modal-overlay">
+        <div className="sm-modal-card pyq-confirm" role="dialog" aria-modal="true" aria-label="Section summary">
+          <div className="sm-modal-header">SECTION SUMMARY
+            <button className="rm-close-btn" aria-label="Close" disabled={advancing} onClick={()=>setConfirmPart(false)}>×</button>
+          </div>
+          <div className="sm-modal-body">
+            <p>Finish {part.name}?</p>
+            <div className="sm-stats-grid">
+              {[[partIndices.length,'Total Questions',''],[partAnswered,'Answered','sm-stat-answered'],[partIndices.length-partAnswered,'Unanswered','sm-stat-not-answered']].map(([value,label,style])=>
+                <div key={label} className="sm-stat-box"><div className={'sm-stat-val '+style}>{value}</div><div className="sm-stat-lbl">{label}</div></div>)}
+            </div>
+            <div className="section-warning">You’ll lose the remaining {formatHMS(partLeft).replace(/^00:/,"")} and won’t be able to return to this section.</div>
+            <p>Next section: {nextPart.name} · {nextPart.seconds%60 ? formatHMS(nextPart.seconds) : (nextPart.seconds/60)+' min'}</p>
+            {draftError && <p role="alert">{draftError}</p>}
+            <div className="section-actions">
+              <button className="action-btn secondary" disabled={advancing} onClick={()=>setConfirmPart(false)}>Cancel</button>
+              <button className="action-btn" disabled={advancing} onClick={finishSection}>{advancing?'Saving…':'Next Section →'}</button>
+            </div>
+          </div>
+        </div>
+      </div>}
       <SubmitSummaryModal
         open={Boolean(submitStats)}
         stats={submitStats}

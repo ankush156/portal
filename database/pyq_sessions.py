@@ -1,5 +1,5 @@
 """Owner-scoped PYQ sessions. Submitted snapshots intentionally survive source deletion."""
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from urllib.parse import urlencode
 import json
 import uuid
@@ -46,6 +46,7 @@ def catalogue(conn, uid, org, exam):
                 item["latest"] = r
             else:
                 item["deadline"] = r["deadline"]
+                item["resume"] = r["id"]
     return list(papers.values())
 
 
@@ -76,10 +77,98 @@ def snapshot(conn, paper, section):
     return questions
 
 
-def start(conn, uid, paper, section, device):
+def setup(conn,uid,paper,section):
+    active = _one(conn, """SELECT id FROM pyq_sessions WHERE user_id=%s AND paper=%s
+        AND section=%s AND submitted IS NULL AND deadline>clock_timestamp()""",(uid,paper,section))
+    if active:
+        return {"resume": active["id"]}
+    t = _one(conn,"SELECT * FROM pyq_tests WHERE test_id=%s",(paper,))
+    if not t:
+        fail("Paper not found.",404)
+    times = {r["subject"]: r["minutes"] for r in _rows(conn,
+        "SELECT subject,minutes FROM pyq_section_minutes WHERE organisation=%s AND exam=%s AND tier=%s",
+        (t["organisation"],t["exam_name"],t["tier"]))}
+    rows = _rows(conn, """SELECT section_name,q.marks,s.pos_marks,s.neg_marks,s.correct_answer
+        FROM pyq_questions q LEFT JOIN pyq_solutions s USING(test_id,question_id)
+        WHERE q.test_id=%s AND q.is_active ORDER BY ss_no,qs_no,q.question_id""",(paper,))
+    parts = {}
+    schemes = set()
+    practice = False
+    for q in rows:
+        name = subject(q["section_name"])
+        if section and name != section:
+            continue
+        part = parts.setdefault(name,dict(name=name,count=0,marks=0,minutes=times.get(name)))
+        part["count"] += 1
+        part["marks"] += float(q["pos_marks"] if q["pos_marks"] is not None else q["marks"] or 0)
+        if not q["correct_answer"] or q["pos_marks"] is None or q["neg_marks"] is None:
+            practice = True
+        else:
+            schemes.add((float(q["pos_marks"]),abs(float(q["neg_marks"]))))
+    if not parts:
+        fail("No questions available.",404)
+    if not section and len(parts)==1:
+        next(iter(parts.values()))["minutes"] = t["duration_minutes"]
+    if not all(p["minutes"] for p in parts.values()):
+        fail("Section timing is missing for this paper.")
+    return dict(title=t["name"],exam=t["organisation"]+" "+t["exam_name"],tier=t["tier"],year=t["year"],
+                parts=list(parts.values()),practice=practice,schemes=sorted(schemes),
+                minutes=times[section] if section else t["duration_minutes"],
+                returnPath="/previous-year?"+urlencode(dict(org=t["organisation"],exam=t["exam_name"],section=section)))
+
+
+def build_timing(questions,settings):
+    names = list(dict.fromkeys(q["section_name"] for q in questions))
+    if set(settings["seconds"]) != set(names):
+        fail("Sections have changed. Please reload the instructions.",409)
+    end = 0
+    parts = []
+    for name in names:
+        seconds = settings["seconds"][name]
+        if not 60 <= seconds <= 86400:
+            fail("Choose between 1 and 1440 minutes per section.")
+        end += seconds
+        parts.append(dict(name=name,end=end,seconds=seconds))
+    return dict(parts=parts,language=settings["language"],locked=0)
+
+
+def position(timing,elapsed):
+    return next((i for i,p in enumerate(timing["parts"]) if p["end"]>elapsed),len(timing["parts"]))
+
+
+def transition(timing,elapsed,advance):
+    index = position(timing,elapsed)
+    if advance and index<len(timing["parts"])-1 and timing["parts"][index]["name"]==advance:
+        unused = timing["parts"][index]["end"]-elapsed
+        for p in timing["parts"][index:]:
+            p["end"] -= unused
+        index += 1
+    return index
+
+
+def merge_draft(r,answers,index):
+    """Preserve closed sections. Accept the first synced draft after an offline boundary."""
+    timing = r["timing"]
+    previous = r["draft"].get("answers",{})
+    allowed = {p["name"] for p in timing["parts"][timing["locked"]:index+1]}
+    incoming = {a["question_id"]:a for a in answers}
+    for q in r["layout"]:
+        key = q["id"]
+        if q["name"] in allowed and key in incoming:
+            previous[key] = incoming[key]
+    return previous
+
+
+def start(conn, uid, paper, section, device, settings):
     if not device:
         fail("Please enable local storage to start this test.")
     _one(conn,"SELECT pg_advisory_xact_lock(7312,%s)",(uid,))
+    prior = _one(conn,"SELECT id,paper,section FROM pyq_sessions WHERE user_id=%s AND start_key=%s",
+                 (uid,settings["key"]))
+    if prior:
+        if prior["paper"]!=paper or prior["section"]!=section:
+            fail("Invalid start request.",409)
+        return prior["id"]
     _write(conn,"""DELETE FROM pyq_sessions WHERE user_id=%s AND submitted IS NULL
         AND (deadline<clock_timestamp()-interval '24 hours' OR (deadline<=clock_timestamp() AND paper=%s AND section=%s))""",(uid,paper,section))
     existing = _one(conn,"""SELECT id,device,lease_until>clock_timestamp() AS busy FROM pyq_sessions
@@ -98,13 +187,16 @@ def start(conn, uid, paper, section, device):
         fail("Duration has not been configured for this test.")
     questions = snapshot(conn,paper,section)
     practice = any(q["correct_answer"] not in {"a","b","c","d"} or q["pos_marks"] is None or q["neg_marks"] is None for q in questions)
+    timing = build_timing(questions,settings)
+    timing["layout"] = [dict(id=q["question_id"],name=q["section_name"]) for q in questions]
+    duration = timing["parts"][-1]["end"]
     rid = "pyq-"+uuid.uuid4().hex
     path = "/previous-year?"+urlencode(dict(org=t["organisation"],exam=t["exam_name"],section=section))
     title = t["name"]+" · "+(section or "Full Paper")
     _write(conn,"""INSERT INTO pyq_sessions(id,user_id,paper,section,title,return_path,device,lease_until,
-        started,deadline,questions,practice) VALUES(%s,%s,%s,%s,%s,%s,%s,clock_timestamp()+interval '25 seconds',
-        clock_timestamp(),clock_timestamp()+%s*interval '1 minute',%s,%s)""",
-        (rid,uid,paper,section,title,path,device,minutes,json.dumps(questions),practice))
+        started,deadline,questions,practice,timing,start_key) VALUES(%s,%s,%s,%s,%s,%s,%s,clock_timestamp()+interval '25 seconds',
+        clock_timestamp(),clock_timestamp()+%s*interval '1 second',%s,%s,%s,%s)""",
+        (rid,uid,paper,section,title,path,device,duration,json.dumps(questions),practice,json.dumps(timing),settings["key"]))
     return rid
 
 
@@ -144,6 +236,8 @@ def test(conn,uid,rid,device):
               durationSeconds=round((r["deadline"]-r["started"]).total_seconds()),
               expiresAt=r["deadline"].isoformat(),serverNow=now.isoformat(),returnPath=r["return_path"],
               answersDraft=r["draft"].get("answers",{}),currentIndex=r["draft"].get("index",0))
+    if r["timing"] and not r["submitted"]:
+        cp.update(parts=r["timing"]["parts"],language=r["timing"]["language"],startedAt=r["started"].isoformat())
     return dict(test_id=rid,test_name=r["title"],is_mock_test=True,companion=cp,
                 next_attempt_no=len(history(conn,uid,rid))+1,questions=r["questions"])
 
@@ -163,8 +257,8 @@ def normalize(r,answers):
     return result
 
 
-def save(conn,uid,rid,device,answers,index,release):
-    r = _one(conn,"""SELECT id,device,deadline,submitted FROM pyq_sessions
+def save(conn,uid,rid,device,answers,index,release,advance=None,language=None):
+    r = _one(conn,"""SELECT id,device,started,deadline,submitted,timing,draft FROM pyq_sessions
         WHERE id=%s AND user_id=%s FOR UPDATE""",(rid,uid))
     if not r:
         fail("Session unavailable.",404)
@@ -175,9 +269,20 @@ def save(conn,uid,rid,device,answers,index,release):
     if now>=r["deadline"]:
         return {"expired":True}
     draft = dict(index=index,answers={a["question_id"]:a for a in answers})
-    _write(conn,"""UPDATE pyq_sessions SET draft=%s,lease_until=clock_timestamp()+%s*interval '1 second',
-        device=%s WHERE id=%s""",(json.dumps(draft),0 if release else 25,"" if release else device,rid))
-    return {"saved":True}
+    timing = r["timing"]
+    if timing:
+        elapsed = (now-r["started"]).total_seconds()
+        r["layout"] = timing["layout"]
+        draft["answers"] = merge_draft(r,answers,position(timing,elapsed))
+        idx = transition(timing,elapsed,advance)
+        timing["locked"] = idx
+        if language:
+            timing["language"] = language
+        r["deadline"] = r["started"]+timedelta(seconds=timing["parts"][-1]["end"])
+    _write(conn,"""UPDATE pyq_sessions SET timing=%s,deadline=%s,draft=%s,lease_until=clock_timestamp()+%s*interval '1 second',
+        device=%s WHERE id=%s""",(json.dumps(timing) if timing else None,r["deadline"],json.dumps(draft),0 if release else 25,"" if release else device,rid))
+    return dict(saved=True,parts=timing["parts"] if timing else None,expiresAt=r["deadline"].isoformat(),
+                serverNow=now.isoformat())
 
 
 def grade(questions,answers,elapsed):
@@ -221,6 +326,10 @@ def finish(conn,uid,rid,device,answers,expired=False):
         _write(conn,"DELETE FROM pyq_sessions WHERE id=%s",(rid,))
         return {"practice":True,"returnPath":r["return_path"]}
     submitted = min(now,r["deadline"])
+    if r["timing"]:
+        r["layout"] = r["timing"]["layout"]
+        idx = position(r["timing"],(submitted-r["started"]).total_seconds())
+        answers = list(merge_draft(r,answers,idx).values())
     cleaned = normalize(r,answers)
     result = grade(r["questions"],cleaned,round((submitted-r["started"]).total_seconds()))
     _write(conn,"""UPDATE pyq_sessions SET submitted=%s,result=%s,answers=%s,draft='{}',device=''
