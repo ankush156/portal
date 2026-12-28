@@ -47,9 +47,21 @@ def get_dashboard_stats(conn, user_id: int, year: Optional[int] = None) -> dict:
         # 1. Solved Questions Breakdown (1 combined UNION ALL query)
         # ------------------------------------------------------------
         subj_counts: dict[str, int] = {}
+        pg = getattr(conn, "is_postgres", False)
 
+        subjects_pyq = """
+            SELECT item->>'section_name' AS subj,count(*) AS cnt
+            FROM pyq_sessions pa, jsonb_array_elements(pa.questions) WITH ORDINALITY AS q(item,i)
+            WHERE pa.user_id=%s AND pa.submitted IS NOT NULL
+            AND pa.answers->(i::int-1)->>'selected_answer' IS NOT NULL GROUP BY 1
+        """ if pg else """
+            SELECT pq.section_name AS subj, COUNT(*) AS cnt
+            FROM pyq_test_attempt_answers paa JOIN pyq_test_attempts pa USING(attempt_id)
+            JOIN pyq_questions pq USING(question_id)
+            WHERE pa.user_id=%s AND paa.selected_answer IS NOT NULL GROUP BY pq.section_name
+        """
         cursor.execute(
-            """
+            f"""
             SELECT s.name AS subj, COUNT(taa.question_id) AS cnt
             FROM test_attempt_answers taa
             JOIN test_attempts ta ON taa.attempt_id = ta.attempt_id
@@ -60,12 +72,7 @@ def get_dashboard_stats(conn, user_id: int, year: Optional[int] = None) -> dict:
 
             UNION ALL
 
-            SELECT COALESCE(pq.section_name, 'General') AS subj, COUNT(paa.question_id) AS cnt
-            FROM pyq_test_attempt_answers paa
-            JOIN pyq_test_attempts pa ON paa.attempt_id = pa.attempt_id
-            JOIN pyq_questions pq ON paa.question_id = pq.question_id
-            WHERE pa.user_id = %s AND paa.selected_answer IS NOT NULL
-            GROUP BY pq.section_name
+            {subjects_pyq}
 
             UNION ALL
 
@@ -104,8 +111,16 @@ def get_dashboard_stats(conn, user_id: int, year: Optional[int] = None) -> dict:
             all_daily[d_str]["quizzes"] += int(quizzes or 0)
             all_daily[d_str]["questions_solved"] += int(solved or 0)
 
+        daily_pyq = """
+            SELECT DATE(started) AS d,COUNT(*) AS quizzes,
+                   SUM((result->>'correct_count')::int+(result->>'incorrect_count')::int) AS solved
+            FROM pyq_sessions WHERE user_id=%s AND submitted IS NOT NULL GROUP BY 1
+        """ if pg else """
+            SELECT DATE(started_at) AS d, COUNT(*) AS quizzes, SUM(correct_count+incorrect_count) AS solved
+            FROM pyq_test_attempts WHERE user_id=%s GROUP BY 1
+        """
         cursor.execute(
-            """
+            f"""
             SELECT
                 DATE(started_at) AS d,
                 COUNT(*) AS quizzes,
@@ -116,13 +131,7 @@ def get_dashboard_stats(conn, user_id: int, year: Optional[int] = None) -> dict:
 
             UNION ALL
 
-            SELECT
-                DATE(started_at) AS d,
-                COUNT(*) AS quizzes,
-                COALESCE(SUM(correct_count + incorrect_count), 0) AS solved
-            FROM pyq_test_attempts
-            WHERE user_id = %s AND started_at IS NOT NULL
-            GROUP BY DATE(started_at)
+            {daily_pyq}
 
             UNION ALL
 
@@ -221,6 +230,18 @@ def get_recent_exams(
 
         params = [user_id, *bounds, user_id, *bounds, user_id, *bounds, limit + 1, offset]
 
+        recent_pyq = f"""
+            SELECT id,'pyq' AS exam_type,title AS test_name,started AS attempt_date,
+                (result->>'score')::numeric AS score,(result->>'total_questions')::int AS total_questions,
+                (result->>'accuracy')::numeric AS accuracy, CONCAT('/analysis/',id) AS review_url
+            FROM pyq_sessions pa WHERE pa.user_id=%s AND submitted IS NOT NULL
+            {date_filter_pa.replace('started_at','started')}
+        """ if getattr(conn,"is_postgres",False) else f"""
+            SELECT pa.attempt_id,'pyq',pt.name,pa.started_at,pa.score,pa.total_questions,pa.accuracy,
+                CONCAT('/analysis/',pa.attempt_id)
+            FROM pyq_test_attempts pa JOIN pyq_tests pt ON pa.test_id=pt.test_id
+            WHERE pa.user_id=%s {date_filter_pa}
+        """
         query = f"""
             SELECT * FROM (
                 SELECT
@@ -248,22 +269,7 @@ def get_recent_exams(
 
                 UNION ALL
 
-                SELECT
-                    pa.attempt_id AS id,
-                    'pyq' AS exam_type,
-                    CASE
-                        WHEN pa.section_filter IS NOT NULL AND pa.section_filter != ''
-                        THEN CONCAT(pt.name, ' [', pa.section_filter, ']')
-                        ELSE pt.name
-                    END AS test_name,
-                    pa.started_at AS attempt_date,
-                    pa.score AS score,
-                    pa.total_questions AS total_questions,
-                    pa.accuracy AS accuracy,
-                    CONCAT('/analysis/', pa.attempt_id) AS review_url
-                FROM pyq_test_attempts pa
-                JOIN pyq_tests pt ON pa.test_id = pt.test_id
-                WHERE pa.user_id = %s {date_filter_pa}
+                {recent_pyq}
 
                 UNION ALL
 

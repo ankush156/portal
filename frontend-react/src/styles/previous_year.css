@@ -344,3 +344,46 @@ html.dark .page-pyq {
   height: 15px;
   cursor: pointer;
 }
+
+.page-pyq .pyq-header-row {margin-bottom:0}
+.page-pyq h1 a {margin-right:10px;text-decoration:none;color:var(--score-text)}
+.page-pyq .subject-tabs {margin-top:12px;flex-wrap:wrap}
+.page-pyq .pyq-row-actions .btn-secondary {
+  background:var(--surface);border:1px solid #20ac59;color:var(--score-text);
+  font-size:11px;padding:5px 9px;line-height:1.2;border-radius:5px
+}
+.page-pyq .pyq-row-actions .btn-secondary:hover {background:var(--score-bg)}
+.page-pyq .pyq-performance {display:flex;flex-wrap:wrap;font-size:11px;gap:4px 10px;color:var(--text-secondary);margin-top:5px}
+.pyq-performance span + span {border-left:1px solid var(--border);padding-left:10px}
+.page-pyq .pyq-row-actions {gap:7px;flex-wrap:wrap}
+.page-pyq button {cursor:pointer}
+.page-pyq button:disabled {cursor:wait;opacity:.65}
+.page-pyq .exam-browser {display:grid;grid-template-columns:208px minmax(0,1fr);padding:0;overflow:hidden}
+.exam-browser nav {padding:10px;border-right:1px solid var(--border)}
+.page-pyq .exam-browser nav button {width:100%;border:1px solid transparent;background:transparent;gap:15px;font-size:13px;padding:12px 8px}
+.page-pyq .exam-browser nav button.active,.page-pyq .exam-browser nav button:hover {
+  background:var(--score-bg);color:var(--score-text);border-color:#77d99d
+}
+.exam-browser section {background:var(--bg);padding:16px}
+.exam-browser header {display:flex;justify-content:space-between;font-size:14px;margin-bottom:14px}
+.exam-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.exam-grid a {display:flex;gap:10px;align-items:center;padding:12px;background:var(--surface);border-radius:8px;
+  border:1px solid var(--border);text-decoration:none;color:var(--muted)}
+.exam-grid a:hover {border-color:#2cbb5d}
+.exam-grid div {flex:1;font-size:13px;color:var(--text)}
+.exam-browser small {display:block;font-size:10px;color:var(--muted);margin-top:3px}
+.exam-grid span {display:grid;place-items:center;background:var(--score-bg);border-radius:50%;
+  width:36px;height:36px;color:var(--score-text);font-size:10px;font-weight:700}
+@media(max-width:1160px){.exam-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:960px){
+  .page-pyq .exam-browser,.exam-grid{grid-template-columns:1fr}
+  .page-pyq .pyq-filter-sidebar{order:-1;position:static;display:flex;flex-flow:row wrap;gap:16px}
+  .page-pyq .pyq-fg-list{flex-flow:row wrap}
+  .page-pyq .pyq-divider{display:none}
+}
+@media(max-width:600px){
+  .page-pyq .pyq-container{padding:12px}
+  .page-pyq .pyq-search,.page-pyq .pyq-top-right{width:100%}
+  .page-pyq .pyq-row,.page-pyq .pyq-card{padding:12px}
+  .page-pyq .exam-browser{padding:0}
+}

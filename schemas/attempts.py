@@ -39,6 +39,7 @@ class SubmitAttemptRequest(CamelModel):
     time_taken: int
     section: str | None = None
     answers: list[AttemptAnswerIn]
+    auto_expired: bool = False
 
 
 class SubmitAttemptResponse(CamelModel):
@@ -122,6 +123,8 @@ class GetAttemptHistoryResponse(CamelModel):
 
 
 class UserAttemptItemOut(CamelModel):
+    pyq_paper: str | None = None
+    pyq_section: str | None = None
     companion_segment_id: str | None = None
     companion_attempt_no: int | None = None
     plan_title: str | None = None

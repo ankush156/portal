@@ -16,6 +16,7 @@ from typing import Optional
 
 from auth import get_current_user
 from database.database import get_db_connection, is_postgres
+from database import pyq_sessions
 from database.companion_mock import claim_device, fetch_run_test, get_run
 from database.ttl_cache import get_or_set
 from database.question_bank import get_random_questions
@@ -97,6 +98,11 @@ def get_test(test_id: str, section: Optional[str] = None, current_user: dict = D
     """
 
     with get_db_connection() as conn:
+        if test_id.startswith("pyq-"):
+            data = pyq_sessions.test(conn,current_user["user_id"],test_id,x_mock_device)
+            response = GetTestResponse(**data)
+            conn.commit()
+            return response
         if is_postgres(conn):
             scheduled = fetch_run_test(conn,current_user["user_id"],test_id)
             if scheduled:
@@ -106,80 +112,18 @@ def get_test(test_id: str, section: Optional[str] = None, current_user: dict = D
         questions = get_test_questions(conn, test_id, user_id=current_user["user_id"])
 
         if not questions:
-            # Check if this is a Previous Year Paper (PYQ test)
-            cursor = conn.cursor(dictionary=True)
-            cursor.execute("SELECT * FROM pyq_tests WHERE test_id = %s", (test_id,))
-            pyq = cursor.fetchone()
-            if pyq:
-                if section:
-                    cursor.execute("""
-                        SELECT 
-                            q.question_id,
-                            q.test_id,
-                            q.section_name,
-                            q.topic_name,
-                            q.content_json,
-                            q.content_json_hi,
-                            q.options_json,
-                            q.options_json_hi,
-                            COALESCE(s.correct_answer, '') as correct_answer,
-                            s.explanation_json,
-                            s.explanation_json_hi,
-                            q.marks,
-                            q.is_active
-                        FROM pyq_questions q
-                        LEFT JOIN pyq_solutions s ON q.question_id = s.question_id
-                        WHERE q.test_id = %s AND q.section_name = %s
-                        ORDER BY q.question_id
-                    """, (test_id, section))
-                else:
-                    cursor.execute("""
-                        SELECT 
-                            q.question_id,
-                            q.test_id,
-                            q.section_name,
-                            q.topic_name,
-                            q.content_json,
-                            q.content_json_hi,
-                            q.options_json,
-                            q.options_json_hi,
-                            COALESCE(s.correct_answer, '') as correct_answer,
-                            s.explanation_json,
-                            s.explanation_json_hi,
-                            q.marks,
-                            q.is_active
-                        FROM pyq_questions q
-                        LEFT JOIN pyq_solutions s ON q.question_id = s.question_id
-                        WHERE q.test_id = %s
-                        ORDER BY q.section_name, q.question_id
-                    """, (test_id,))
-
-                pyq_qs = cursor.fetchall()
-                cursor.close()
-
-                displayName = f"{pyq['name']} [{section}]" if section else pyq["name"]
-
-                return GetTestResponse(
-                    test_id=test_id,
-                    test_name=displayName,
-                    next_attempt_no=1,
-                    is_mock_test=True,
-                    questions=pyq_qs,
-                )
-            cursor.close()
-
             raise HTTPException(
                 status_code=404,
                 detail=f"Test '{test_id}' not found.",
             )
 
         attempt_count = get_attempt_count(conn, test_id, user_id=current_user["user_id"])
-        
+
         cursor = conn.cursor(dictionary=True)
         cursor.execute(
             """
-            SELECT 
-                t.mock_test_id, 
+            SELECT
+                t.mock_test_id,
                 mt.mock_name,
                 s.name as subject_name,
                 t_table.name as topic_name
@@ -188,7 +132,7 @@ def get_test(test_id: str, section: Optional[str] = None, current_user: dict = D
             LEFT JOIN subjects s ON t.subject_id = s.subject_id
             LEFT JOIN topics t_table ON t.topic_id = t_table.topic_id
             WHERE t.test_id = %s
-            """, 
+            """,
             (test_id,)
         )
         test_row = cursor.fetchone()
@@ -228,6 +172,8 @@ def get_test_attempt_history(test_id: str, current_user: dict = Depends(get_curr
     """
 
     with get_db_connection() as conn:
+        if test_id.startswith("pyq-"):
+            return GetAttemptHistoryResponse(test_id=test_id,attempts=pyq_sessions.history(conn,current_user["user_id"],test_id))
         if is_postgres(conn):
             get_run(conn,current_user["user_id"],test_id=test_id)
         rows = get_test_attempts_history(conn, test_id, user_id=current_user["user_id"])
@@ -286,4 +232,4 @@ def get_filters_metadata(response: Response):
                 cursor.close()
         return {"asked_in": asked_in_list, "source": source_list}
 
-    return get_or_set("filters_metadata:all", 1800, _load)
+    return get_or_set("filters_metadata:all", 1800, _load)

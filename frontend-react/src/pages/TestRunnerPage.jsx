@@ -78,6 +78,7 @@ export default function TestRunnerPage() {
 
   const [totalTimerSeconds, setTotalTimerSeconds] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [pyqHistory,setPyqHistory] = useState([]);
   const [companion, setCompanion] = useState(null);
   const [remaining, setRemaining] = useState(0);
   const [draftError, setDraftError] = useState('');
@@ -134,6 +135,17 @@ export default function TestRunnerPage() {
       setCompanion(null); autoSubmitRef.current = false; setDraftError('');
 
       try {
+        if (testId.startsWith('pyq-') && !isAnalysisRoute) {
+          let frozen;
+          try { frozen=sessionStorage.getItem('pyq.submit.'+testId); } catch {}
+          if (frozen) {
+            const result=await apiFetch('/api/attempts',{method:'POST',body:frozen});
+            sessionStorage.removeItem('pyq.submit.'+testId);
+            forgetDraft(testId);
+            navigate(result.practice ? result.returnPath : '/analysis/'+result.attemptId,{replace:true});
+            return;
+          }
+        }
         const fetchUrl =
           `/api/tests/${encodeURIComponent(testId)}` +
           (sectionParam ? `?section=${encodeURIComponent(sectionParam)}` : '');
@@ -175,6 +187,11 @@ export default function TestRunnerPage() {
             staleTime: cp ? 0 : 5 * 60_000,
           });
           if (cancelled) return;
+          if (cp?.pyq) {
+            const h=await apiFetch('/api/tests/'+testId+'/attempts');
+            if(cancelled) return;
+            setPyqHistory(h.attempts);
+          }
           if (cp) setCompanion(attemptData.companion || cp);
           if (attemptData.testId !== testId) throw new Error('Attempt does not match this test.');
           if (cp && !cp.attemptId) throw new Error('Submit this mock before viewing the solution.');
@@ -229,7 +246,7 @@ export default function TestRunnerPage() {
             const a = restored.get(q.questionId) || cp.answersDraft?.[q.questionId];
             if (!a) return;
             initUserAnswers[i] = a.selected_answer ?? null;
-            initReview[i] = Boolean(a.was_marked_review);
+            initReview[i] = Boolean(a.review ?? a.was_marked_review);
             initEverMarked[i] = Boolean(a.was_marked_review);
             initWatchOut[i] = Boolean(a.is_watch_out);
             initTimeSpent[i] = Number(a.time_spent_seconds)||0;
@@ -361,7 +378,7 @@ export default function TestRunnerPage() {
   // Keep server drafts in request order. A refreshed tab restores the persisted paper and answer map.
   const makeAnswers = () => questions.map((q,i)=>({
     question_id:q.questionId, selected_answer:userAnswers[i]||null, is_correct:false,
-    was_marked_review:Boolean(everMarked[i]),is_watch_out:Boolean(isWatchOut[i]),
+    was_marked_review:Boolean(everMarked[i]),...(companion?.pyq?{review:Boolean(reviewStatus[i])}:{}),is_watch_out:Boolean(isWatchOut[i]),
     time_spent_seconds:questionTimeSpent[i]||0
   }));
   latestDraft.current = {answers:makeAnswers(),current_index:currentIdx};
@@ -374,13 +391,14 @@ export default function TestRunnerPage() {
     const runId=companion.runId;
     cacheDraft(runId,payload);
     draftQueue.current=draftQueue.current.catch(()=>{}).then(async()=>{
-      const res=await apiFetch('/api/companion/runs/'+runId+'/draft',{
+      const res=await apiFetch((companion.pyq?'/api/pyq/runs/':'/api/companion/runs/')+runId+'/draft',{
         method:'PATCH',body:JSON.stringify({...payload,release}),signal:AbortSignal.timeout(12000)
       });
       setDraftError('');
       try {
         if(sessionStorage.getItem(draftKey(runId))===JSON.stringify(payload)) forgetDraft(runId);
       } catch {}
+      if(res.expired) setRemaining(0);
       if(res.attemptId) navigate('/analysis/'+res.attemptId,{replace:true});
       return res;
     }).catch(err=>{
@@ -395,7 +413,7 @@ export default function TestRunnerPage() {
     cacheDraft(companion.runId,latestDraft.current);
     const t=setTimeout(()=>queueDraft(),150);
     return ()=>clearTimeout(t);
-  },[companion?.runId,loading,submitted,activeMode,userAnswers,everMarked,isWatchOut,currentIdx,leaving,loadError]);
+  },[companion?.runId,loading,submitted,activeMode,userAnswers,everMarked,reviewStatus,isWatchOut,currentIdx,leaving,loadError]);
   useEffect(()=>{
     if(!companion?.runId || loading || submitted || activeMode==='analysis' || leaving || loadError)return;
     const sync=()=>queueDraft();
@@ -404,7 +422,7 @@ export default function TestRunnerPage() {
     return ()=>{clearInterval(t);window.removeEventListener('online',sync)};
   },[companion?.runId,loading,submitted,activeMode,leaving,loadError]);
   useEffect(()=>{
-    if(!companion?.runId || loading || submitted || activeMode==='analysis' || remaining>0 || autoSubmitRef.current) return;
+    if(!companion?.runId || loading || loadError || submitted || activeMode==='analysis' || remaining>0 || autoSubmitRef.current) return;
     autoSubmitRef.current=true;
     confirmAndSubmitTest();
   },[companion?.runId,loading,submitted,activeMode,remaining]);
@@ -546,7 +564,7 @@ export default function TestRunnerPage() {
         return next;
       });
     } else {
-      if (submitted) return;
+      if (submitted || (companion?.pyq && Date.now()>=deadlineRef.current)) return;
       setUserAnswers((prev) => {
         const next = [...prev];
         next[currentIdx] = key;
@@ -795,18 +813,37 @@ export default function TestRunnerPage() {
       sectionParam || (sectionNames.length === 1 && sectionNames[0] !== 'Default Section' ? sectionNames[0] : null);
 
     try {
-      if(companion) await draftQueue.current;
-      const data = await apiFetch('/api/attempts', {
-        method: 'POST',
-        body: JSON.stringify({
-          testId,
-          userId: 1,
-          startedAt,
-          timeTaken: totalTimerSeconds,
-          section: currentSec,
-          answers: answersPayload,
-        }),
-      });
+      const body=JSON.stringify({testId,startedAt,timeTaken:totalTimerSeconds,section:currentSec,
+        answers:answersPayload,autoExpired:Boolean(companion?.pyq && autoSubmitRef.current)});
+      if(companion && !companion.pyq) await draftQueue.current;
+      let data;
+      if(companion?.pyq) {
+        // Freeze the submission before any network I/O. Retry this same payload, never a later edit.
+        try {sessionStorage.setItem('pyq.submit.'+testId,body)} catch {}
+        for (;;) {
+          try {
+            data=await apiFetch('/api/attempts',{method:'POST',body,signal:AbortSignal.timeout(15000)});
+            break;
+          } catch(err) {
+            if(err.status && err.status<500) {
+              sessionStorage.removeItem('pyq.submit.'+testId);
+              setLoadError(err.message);
+              return;
+            }
+            setDraftError('Answers locked. Waiting for connection to submit. Keep this tab open.');
+            await new Promise(resolve=>setTimeout(resolve,3500));
+          }
+        }
+        try {sessionStorage.removeItem('pyq.submit.'+testId)} catch {}
+        if(data.practice) {
+          forgetDraft(testId);
+          queryClient.invalidateQueries({queryKey:['pyq-tests']});
+          navigate(data.returnPath,{replace:true});
+          return;
+        }
+      } else {
+        data=await apiFetch('/api/attempts',{method:'POST',body});
+      }
       const savedAttemptId = data?.attemptId;
       if (savedAttemptId) {
         if(companion)forgetDraft(companion.runId);
@@ -817,7 +854,7 @@ export default function TestRunnerPage() {
         queryClient.invalidateQueries({ queryKey: ['mock-tests'] });
         queryClient.invalidateQueries({ queryKey: ['pyq-tests'] });
         await queryClient.invalidateQueries({ queryKey: ['test-detail', testId] });
-        if(companion) queryClient.invalidateQueries({queryKey:['companion-dashboard']});
+        if(companion && !companion.pyq) queryClient.invalidateQueries({queryKey:['companion-dashboard']});
         queryClient.invalidateQueries({ queryKey: ['test-attempts-history', testId] });
         navigate(`/analysis/${encodeURIComponent(savedAttemptId)}`);
         return;
@@ -1009,6 +1046,10 @@ export default function TestRunnerPage() {
     <div className={`tr-shell ${isInAnalysisOrReview ? 'analysis-mode' : ''}`}>
       <header className="test-header">
         <div className="header-left">
+          {isAnalysisRoute && pyqHistory.length>1 && <select aria-label="Attempt history" value={attemptParam}
+            onChange={e=>navigate('/tests/'+e.target.value+'?mode=analysis&attemptId='+e.target.value)}>
+            {pyqHistory.map(a=><option key={a.attemptId} value={a.attemptId}>Attempt {a.attemptNo} · {a.score}</option>)}
+          </select>}
           <div className="header-title-main" title={testTitle}>
             {testTitle}
           </div>
@@ -1101,6 +1142,9 @@ export default function TestRunnerPage() {
         </div>
       </header>
 
+      {companion?.practice && <div role="status" style={{padding:6,textAlign:'center'}}>
+        Practice only · Answer key or marking information incomplete. No score or report will be saved.
+      </div>}
       {draftError && <div role="alert" style={{padding:8,color:"#b45309",textAlign:"center"}}>{draftError}</div>}
 
       {sectionNames.length > 1 && (
@@ -1504,9 +1548,12 @@ export default function TestRunnerPage() {
                 onClick={async()=>{
                   setLeaving(true);
                   const saved=await queueDraft(true);
-                  if(saved && !saved.attemptId) navigate(companion.returnPath||'/companion');
+                  if(saved && !saved.expired && !saved.attemptId) {
+                    if(companion.pyq) queryClient.invalidateQueries({queryKey:['pyq-tests']});
+                    navigate(companion.returnPath||(companion.pyq?'/previous-year':'/companion'));
+                  }
                   else setLeaving(false);
-                }}>{leaving?'Saving…':'Save & return to Companion'}</button>
+                }}>{leaving?'Saving…':companion.pyq?'Save & return':'Save & return to Companion'}</button>
             )}
             {!isInAnalysisOrReview && (
               <button

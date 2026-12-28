@@ -1,3 +1,4 @@
+import { startPaper } from '../lib/pyq';
 import {PlanComparison} from '../components/PlanComparison';
 import { useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
@@ -51,14 +52,14 @@ export function AnalysisPage() {
     queryKey: ['test-detail', testId],
     queryFn: () => apiFetch(`/api/tests/${encodeURIComponent(testId)}`).catch(() => null),
     enabled: Boolean(testId),
-    staleTime: 5 * 60_000,
+    staleTime: testId?.startsWith('pyq-') ? 0 : 5 * 60_000,
   });
 
   const { data: historyData } = useQuery({
     queryKey: ['test-attempts-history', testId],
     queryFn: () => apiFetch(`/api/tests/${encodeURIComponent(testId)}/attempts`).catch(() => null),
     enabled: Boolean(testId),
-    staleTime: 5 * 60_000,
+    staleTime: testId?.startsWith('pyq-') ? 0 : 5 * 60_000,
   });
 
   const { data: hierData } = useQuery({
@@ -214,7 +215,7 @@ export function AnalysisPage() {
             <span>Performance Analysis</span>
           </div>
           <Link className="btn" to={attemptData?.companion?.returnPath || "/"}>
-            &larr; {attemptData?.companion ? "Companion" : "Home"}
+            &larr; {attemptData?.companion?.pyq ? "Previous Year" : attemptData?.companion ? "Companion" : "Home"}
           </Link>
         </header>
         <main className="container">
@@ -270,7 +271,8 @@ export function AnalysisPage() {
 
   const MARKS_CORRECT = attemptData.companion?.positive ?? 2;
   const MARKS_INCORRECT = -(attemptData.companion?.negative ?? 0.5);
-  const maxScore = totalQuestions * MARKS_CORRECT;
+  const pyq = attemptData.companion?.pyq ? attemptData.companion : null;
+  const maxScore = pyq?.maximum ?? totalQuestions * MARKS_CORRECT;
   const avgTimeSecs = totalQuestions > 0 ? Math.round(timeTaken / totalQuestions) : 0;
   const cutoffScore = maxScore * CUTOFF_PERCENT;
   const passedCutoff = score >= cutoffScore;
@@ -339,7 +341,7 @@ export function AnalysisPage() {
             </select>
           )}
           <Link className="btn" to={attemptData.companion?.returnPath || "/"}>
-            &larr; {attemptData.companion ? "Companion" : "Home"}
+            &larr; {pyq ? "Previous Year" : attemptData.companion ? "Companion" : "Home"}
           </Link>
         </div>
       </header>
@@ -351,8 +353,8 @@ export function AnalysisPage() {
               <h1>Performance Analysis</h1>
               <p>
                 {currAttempt ? `Attempt #${attemptData.companion?.attemptNo ?? currAttempt.attemptNo} • ` : ''}
-                Submitted {fmtDate(startedAt)}
-                {sectionName ? ` • ${sectionName}` : ''}
+                Submitted {fmtDate(pyq?.submittedAt || startedAt)}
+                {pyq ? ` • ${testData?.testName || "Previous Year"}` : sectionName ? ` • ${sectionName}` : ''}
               </p>
             </div>
             <div className="head-actions">
@@ -361,6 +363,7 @@ export function AnalysisPage() {
                 className="btn"
                 onClick={async () => {
                   if (window.confirm('Are you sure you want to start a new reattempt for this test?')) {
+                    if(pyq) return startPaper(navigate,pyq.paper,pyq.section);
                     if(!attemptData.companion) {navigate(reattemptUrl);return;}
                     try {
                       const res=await apiFetch(`/api/companion/segments/${attemptData.companion.segmentId}/start-mock?reattempt=true`,{method:'POST'});
@@ -486,8 +489,8 @@ export function AnalysisPage() {
                     {sectionScorecard.map(([secName, st]) => {
                       const attempted = st.correct + st.wrong;
                       const acc = attempted > 0 ? Math.round((st.correct / attempted) * 100) : 0;
-                      const secScore = st.correct * MARKS_CORRECT + st.wrong * MARKS_INCORRECT;
-                      const maxSec = st.total * MARKS_CORRECT;
+                      const secScore = pyq?.sections[secName]?.score ?? st.correct * MARKS_CORRECT + st.wrong * MARKS_INCORRECT;
+                      const maxSec = pyq?.sections[secName]?.maximum ?? st.total * MARKS_CORRECT;
                       const avgSec = st.total > 0 ? Math.round(st.time / st.total) : 0;
                       return (
                         <tr key={secName}>
@@ -621,18 +624,18 @@ export function AnalysisPage() {
                 <span>Score Details &amp; Target Cutoff</span>
               </div>
               <div className="score-row">
-                <span>Correct Answers (+{MARKS_CORRECT} each)</span>
+                <span>Correct Answers {!pyq?.mixed && `(+${MARKS_CORRECT} each)`}</span>
                 <span className="mono">
                   {correctCount} &rarr;{' '}
-                  <span className="score-row-points positive">+{(correctCount * MARKS_CORRECT).toFixed(1)}</span>
+                  <span className="score-row-points positive">+{(pyq?.earned ?? correctCount * MARKS_CORRECT).toFixed(1)}</span>
                 </span>
               </div>
               <div className="score-row">
-                <span>Wrong Answers ({MARKS_INCORRECT} each)</span>
+                <span>Wrong Answers {!pyq?.mixed && `(${MARKS_INCORRECT} each)`}</span>
                 <span className="mono">
                   {incorrectCount} &rarr;{' '}
                   <span className="score-row-points negative">
-                    {(incorrectCount * MARKS_INCORRECT).toFixed(1)}
+                    {(pyq ? -pyq.penalty : incorrectCount * MARKS_INCORRECT).toFixed(1)}
                   </span>
                 </span>
               </div>

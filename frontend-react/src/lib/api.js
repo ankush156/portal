@@ -2,7 +2,7 @@
 // Same-origin session cookie, JSON request/response, and existing 401 redirect.
 export async function apiFetch(url, options = {}) {
   const deviceHeader = {};
-  if (typeof url==='string' && /^\/api\/(tests\/|attempts$|companion\/(segments|runs)\/)/.test(url)) {
+  if (typeof url==='string' && /^\/api\/(tests\/|pyq\/|attempts$|companion\/(segments|runs)\/)/.test(url)) {
     try {
       let id=localStorage.getItem('portal.mock.device');
       if (!id) {

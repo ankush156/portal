@@ -1,0 +1,1 @@
+import{a as n}from"./index-CUdF2q95.js";async function r(e,o,a=""){try{const{id:t}=await n("/api/pyq/start/"+encodeURIComponent(o)+"?section="+encodeURIComponent(a),{method:"POST"});e("/tests/"+t)}catch(t){window.alert(t.message)}}export{r as s};

@@ -1,281 +1,142 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { apiFetch } from '../lib/api';
+import { startPaper } from '../lib/pyq';
 import '../styles/previous_year.css';
 
+const unique = values => [...new Set(values.filter(Boolean))];
+const dateLabel = value => new Date(value).toLocaleDateString('en-GB', {
+  day: '2-digit', month: 'short', year: 'numeric'
+});
+const examName = ({org,exam}) => exam.startsWith(org+' ') ? exam : org+' '+exam;
+
+function ExamGrid({rows}) {
+  const [choice, choose] = useState('');
+  const groups = unique(rows.map(row => row.org));
+  const current = groups.includes(choice) ? choice : groups[0];
+  const exams = rows.filter(row => row.org === current);
+  return <div className="pyq-card exam-browser">
+    <nav aria-label="Exam categories">{groups.map(org =>
+      <button key={org} className={'pyq-exam-tab '+(org===current?'active':'')} onClick={()=>choose(org)}>
+        <small>{org}</small> {org} Exams
+      </button>)}</nav>
+    <section>
+      <header><strong>{current} Exams</strong><small>{exams.length} {exams.length===1?'exam':'exams'}</small></header>
+      <div className="exam-grid">{exams.map(row =>
+        <Link key={row.exam} to={'?'+new URLSearchParams({org:current,exam:row.exam})}>
+          <span>{current.slice(0,3)}</span>
+          <div><strong>{examName(row)}</strong><small>{row.papers} Papers</small></div>›
+        </Link>)}</div>
+    </section>
+  </div>;
+}
+
+function FilterGroup({label,items,selected,onChange}) {
+  return <div><div className="pyq-fg-title">{label}</div>
+    <div className="pyq-fg-list">{items.map(item =>
+      <label key={item} className="pyq-check-label">
+        <input type="checkbox" checked={selected.includes(item)}
+          onChange={()=>onChange(selected.includes(item) ? selected.filter(v=>v!==item) : [...selected,item])}/>
+        {label==='Tier' ? 'Tier '+({1:'I',2:'II',3:'III'}[item]||item) : item}
+      </label>)}</div></div>;
+}
+
+function Papers({rows,section,search}) {
+  const [tiers,setTiers] = useState([]);
+  const [years,setYears] = useState([]);
+  const [states,setStates] = useState([]);
+  const [busy,setBusy] = useState(false);
+  const [now,setNow] = useState(Date.now);
+  const navigate = useNavigate();
+  useEffect(()=>{
+    const deadlines = rows.map(p=>Date.parse(p.history[section]?.deadline)).filter(t=>t>now);
+    if (!deadlines.length) return;
+    const timer=setTimeout(()=>setNow(Date.now()), Math.max(0,Math.min(...deadlines)-Date.now()+100));
+    return ()=>clearTimeout(timer);
+  },[rows,section,now]);
+  const available = rows.filter(p=>!section || p.sections[section]);
+  const cards = available.map(p=>{
+    const {latest,deadline}=p.history[section]||{};
+    const active=Date.parse(deadline)>now;
+    const status=active?'In Progress':latest?'Attempted':'Not Attempted';
+    if ((states.length && !states.includes(status)) || (tiers.length && !tiers.includes(p.tier)) ||
+        (years.length && !years.includes(p.year)) ||
+        ![p.name,p.date,p.shift && 'Shift '+p.shift].join(' ').toLowerCase().includes(search)) return null;
+    return <article key={p.id} className="pyq-row">
+      <div><div className="pyq-row-title">{p.name}</div>
+        {latest && <div className="pyq-performance">
+          <span>Rank XX/XX</span><span>Marks {Number(latest.score)}/{Number(latest.maximum)}</span>
+          <span>Last attempted: {dateLabel(latest.submitted)}</span>
+        </div>}
+      </div>
+      <div className="pyq-row-actions">
+        <button disabled={busy} className={latest&&!active?'btn-secondary':'btn-primary'}
+          onClick={async()=>{setBusy(true); await startPaper(navigate,p.id,section); setBusy(false)}}>
+          {active?'Resume':latest?'Re-attempt':'Start Test'}
+        </button>
+        {latest && <>
+          <Link className="btn-secondary" to={'/analysis/'+latest.id}>Analysis</Link>
+          <Link className="btn-secondary" to={'/tests/'+latest.id+'?mode=analysis&attemptId='+latest.id}>Solutions</Link>
+        </>}
+      </div>
+    </article>;
+  }).filter(Boolean);
+  return <div className="pyq-body-grid">
+    <div className="pyq-list">{cards.length ? cards : <div className="pyq-row">No matching papers.</div>}</div>
+    <aside className="pyq-filter-sidebar">
+      <FilterGroup label="Tier" items={unique(available.map(p=>p.tier)).sort()} selected={tiers} onChange={setTiers}/>
+      <div className="pyq-divider"/>
+      <FilterGroup label="Status" items={['Attempted','In Progress','Not Attempted']} selected={states} onChange={setStates}/>
+      <div className="pyq-divider"/>
+      <FilterGroup label="Year" items={unique(available.map(p=>p.year)).sort((a,b)=>b-a)} selected={years} onChange={setYears}/>
+    </aside>
+  </div>;
+}
+
 export function PreviousYearPage() {
-  const [currentExam, setCurrentExam] = useState('CGL');
-  const [currentMode, setCurrentMode] = useState('full');
-  const [currentSection, setCurrentSection] = useState(null);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [checkedTiers, setCheckedTiers] = useState([]);
-  const [checkedStatus, setCheckedStatus] = useState([]);
-  const [checkedYears, setCheckedYears] = useState([]);
-
-  const { data: metaData } = useQuery({
-    queryKey: ['pyq-meta'],
-    queryFn: () => apiFetch('/api/pyq/meta'),
-    staleTime: 30 * 60_000,
+  const [params,setParams]=useSearchParams();
+  const org=params.get('org')||'';
+  const exam=params.get('exam')||'';
+  const section=params.get('section')||'';
+  const [input,setInput]=useState('');
+  useEffect(()=>setInput(''),[exam,org]);
+  const search=input.trim().toLowerCase();
+  const {data=[],isLoading,error,refetch}=useQuery({
+    queryKey:['pyq-tests',org,exam],
+    queryFn:()=>apiFetch('/api/pyq/catalogue?'+new URLSearchParams({org,exam})),
+    staleTime:0,refetchOnMount:'always'
   });
-
-  const { data: sectionsData, isLoading: loadingSections } = useQuery({
-    queryKey: ['pyq-sections', currentExam],
-    queryFn: () => apiFetch(`/api/pyq/sections?exam_name=${encodeURIComponent(currentExam)}`),
-    enabled: currentMode === 'sectional',
-    staleTime: 30 * 60_000,
-  });
-
-  const sectionsList = sectionsData?.sections || [];
-  const activeSection =
-    currentMode === 'sectional'
-      ? currentSection && sectionsList.some((s) => s.section_name === currentSection)
-        ? currentSection
-        : sectionsList[0]?.section_name || null
-      : null;
-
-  const { data: testsData, isLoading } = useQuery({
-    queryKey: ['pyq-tests', currentExam, currentMode, activeSection],
-    queryFn: () => {
-      const params = new URLSearchParams({ org: 'SSC', exam: currentExam });
-      if (currentMode === 'sectional' && activeSection) {
-        params.set('section', activeSection);
-      }
-      return apiFetch(`/api/pyq/tests?${params.toString()}`);
-    },
-    enabled: currentMode !== 'sectional' || Boolean(activeSection),
-    staleTime: 5 * 60_000,
-  });
-
-  const orgData = metaData?.metadata?.SSC || {};
-  const examKeys = Object.keys(orgData);
-  const yearsList = orgData[currentExam]?.years || [];
-  const tests = testsData?.tests || [];
-
-  const toggleItem = (setter, val) =>
-    setter((prev) => (prev.includes(val) ? prev.filter((x) => x !== val) : [...prev, val]));
-
-  const q = searchQuery.trim().toLowerCase();
-  const filtered = tests.filter((t) => {
-    if (checkedTiers.length && !checkedTiers.includes(Number(t.tier))) return false;
-    if (checkedYears.length && !checkedYears.includes(Number(t.year))) return false;
-    if (checkedStatus.length === 1) {
-      const isAttempted = t.status === 'completed';
-      if (checkedStatus[0] === 'Attempted' && !isAttempted) return false;
-      if (checkedStatus[0] === 'Unattempted' && isAttempted) return false;
-    }
-    if (q && !(t.name || '').toLowerCase().includes(q)) return false;
-    return true;
-  });
-
-  return (
-    <div className="page-pyq">
-      <div className="pyq-container">
-        <section className="pyq-card pyq-header-card">
-          <div className="pyq-header-row">
-            <div>
-              <h1>Previous Year Papers</h1>
-              <p>Practice official previous year question papers &amp; sectional shifts</p>
-            </div>
-          </div>
-
-          <div className="pyq-top-bar">
-            <div className="pyq-exam-tabs">
-              {examKeys.map((exam) => {
-                const info = orgData[exam];
-                return (
-                  <button
-                    key={exam}
-                    type="button"
-                    className={`pyq-exam-tab ${exam === currentExam ? 'active' : ''}`}
-                    onClick={() => {
-                      setCurrentExam(exam);
-                      setCurrentSection(null);
-                    }}
-                  >
-                    SSC {exam} <span className="pyq-count-chip">{info.total_tests}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="pyq-top-right">
-              <input
-                className="pyq-search"
-                type="text"
-                placeholder="Search shift or date..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-              />
-              <div className="pill-group">
-                <button
-                  className={`seg-pill ${currentMode === 'full' ? 'active' : ''}`}
-                  type="button"
-                  onClick={() => {
-                    setCurrentMode('full');
-                    setCurrentSection(null);
-                  }}
-                >
-                  Full Papers
-                </button>
-                <button
-                  className={`seg-pill ${currentMode === 'sectional' ? 'active' : ''}`}
-                  type="button"
-                  onClick={() => setCurrentMode('sectional')}
-                >
-                  Sectional Tests
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {currentMode === 'sectional' && (
-            <div className="pill-group" style={{ display: 'flex', marginTop: 12 }}>
-              {loadingSections ? (
-                <span style={{ fontSize: 12, color: 'var(--muted)' }}>Loading sections...</span>
-              ) : sectionsList.length === 0 ? (
-                <span style={{ fontSize: 12, color: 'var(--muted)' }}>No sectional papers found.</span>
-              ) : (
-                sectionsList.map((sec) => (
-                  <button
-                    key={sec.section_name}
-                    type="button"
-                    className={`seg-pill ${sec.section_name === activeSection ? 'active' : ''}`}
-                    onClick={() => setCurrentSection(sec.section_name)}
-                  >
-                    {sec.display_title} (25 Qs)
-                  </button>
-                ))
-              )}
-            </div>
-          )}
-        </section>
-
-        <div className="pyq-body-grid">
-          <div className="pyq-list">
-            {isLoading ? (
-              <div className="pyq-row" style={{ color: 'var(--muted)' }}>
-                Loading papers...
-              </div>
-            ) : filtered.length === 0 ? (
-              <div className="pyq-row" style={{ color: 'var(--muted)' }}>
-                No papers match the selected filters.
-              </div>
-            ) : (
-              filtered.map((test) => {
-                const testUrl =
-                  currentMode === 'sectional' && activeSection
-                    ? `/tests/${test.test_id}?type=pyq&section=${encodeURIComponent(activeSection)}`
-                    : `/tests/${test.test_id}?type=pyq`;
-                const tierLabel = test.tier ? `Tier ${test.tier === 1 ? 'I' : test.tier === 2 ? 'II' : test.tier}` : '';
-                const isDone = test.status === 'completed';
-                const isProg = test.status === 'in_progress';
-
-                return (
-                  <div key={test.test_id} className="pyq-row">
-                    <div>
-                      <div className="pyq-row-title">{test.name}</div>
-                      <div className="pyq-row-badges">
-                        {tierLabel && <span className="pyq-badge">{tierLabel}</span>}
-                        {test.year && <span className="pyq-badge">{test.year}</span>}
-                        <span className="pyq-badge">
-                          {test.total_questions} Qs &bull; {test.duration_minutes} Mins &bull; {test.total_marks} Marks
-                        </span>
-                        {isDone && (
-                          <span className="pyq-badge done">
-                            Attempted &bull; {test.user_score !== null ? test.user_score : '-'} / {test.total_marks}
-                          </span>
-                        )}
-                        {isProg && (
-                          <span className="pyq-badge" style={{ color: '#ffc01e' }}>
-                            In Progress
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                    <div className="pyq-row-actions">
-                      {isDone ? (
-                        <>
-                          <Link to={`/analysis/${test.attempt_id}`} className="btn-secondary">
-                            Analysis
-                          </Link>
-                          <Link to={testUrl} className="btn-primary">
-                            Retake
-                          </Link>
-                        </>
-                      ) : (
-                        <Link to={testUrl} className="btn-primary">
-                          {isProg ? 'Resume' : 'Start Test'}
-                        </Link>
-                      )}
-                    </div>
-                  </div>
-                );
-              })
-            )}
-          </div>
-
-          <aside className="pyq-filter-sidebar">
-            <div>
-              <div className="pyq-fg-title">Tier</div>
-              <div className="pyq-fg-list">
-                {[
-                  { val: 1, label: 'Tier I' },
-                  { val: 2, label: 'Tier II' },
-                ].map((t) => (
-                  <label key={t.val} className="pyq-check-label">
-                    <input
-                      type="checkbox"
-                      checked={checkedTiers.includes(t.val)}
-                      onChange={() => toggleItem(setCheckedTiers, t.val)}
-                    />{' '}
-                    {t.label}
-                  </label>
-                ))}
-              </div>
-            </div>
-
-            <div className="pyq-divider" />
-
-            <div>
-              <div className="pyq-fg-title">Status</div>
-              <div className="pyq-fg-list">
-                {[
-                  { val: 'Attempted', label: 'Attempted' },
-                  { val: 'Unattempted', label: 'Not Attempted' },
-                ].map((s) => (
-                  <label key={s.val} className="pyq-check-label">
-                    <input
-                      type="checkbox"
-                      checked={checkedStatus.includes(s.val)}
-                      onChange={() => toggleItem(setCheckedStatus, s.val)}
-                    />{' '}
-                    {s.label}
-                  </label>
-                ))}
-              </div>
-            </div>
-
-            <div className="pyq-divider" />
-
-            <div>
-              <div className="pyq-fg-title">Year</div>
-              <div className="pyq-fg-list">
-                {yearsList.map((yr) => (
-                  <label key={yr} className="pyq-check-label">
-                    <input
-                      type="checkbox"
-                      checked={checkedYears.includes(Number(yr))}
-                      onChange={() => toggleItem(setCheckedYears, Number(yr))}
-                    />{' '}
-                    {yr}
-                  </label>
-                ))}
-              </div>
-            </div>
-          </aside>
+  const subjects=exam ? unique(data.flatMap(p=>Object.keys(p.sections))) : [];
+  const select=section=>setParams({org,exam,section},{replace:true});
+  const matches=exam ? data : data.filter(row=>examName(row).toLowerCase().includes(search));
+  return <div className="page-pyq"><div className="pyq-container">
+    <section className="pyq-card pyq-header-card">
+      <div className="pyq-header-row">
+        <div><h1>{exam && <Link aria-label="Back to exams" to="/previous-year">←</Link>}Previous Year Papers</h1>
+          <p>Practice official previous year question papers &amp; sectional shifts</p></div>
+        <div className="pyq-top-right">
+          <input type="search" className="pyq-search" value={input} onChange={e=>setInput(e.target.value)}
+            placeholder={exam?'Search shift or date...':'Search exam...'} aria-label={exam?'Search papers':'Search exams'}/>
+          {exam && <div className="pill-group">
+            <button className={'seg-pill '+(!section?'active':'')} onClick={()=>select('')}>Full Papers</button>
+            <button className={'seg-pill '+(section?'active':'')} disabled={!subjects.length}
+              onClick={()=>select(section||subjects[0])}>Sectional Tests</button>
+          </div>}
         </div>
       </div>
-    </div>
-  );
+      {section && <div className="pill-group subject-tabs">{subjects.map(name=>{
+        const counts=unique(data.map(p=>p.sections[name]));
+        const label={'General Awareness':'General Awareness (GS)','Quantitative Aptitude':'Quantitative Aptitude (Maths)'}[name]||name;
+        return <button key={name} className={'seg-pill '+(section===name?'active':'')} onClick={()=>select(name)}>
+          {label} ({counts.length===1?counts[0]:Math.min(...counts)+'–'+Math.max(...counts)} Qs)
+        </button>;
+      })}</div>}
+    </section>
+    {error ? <button className="pyq-card" onClick={()=>refetch()}>Could not load papers. Retry</button>
+      : isLoading ? <div role="status">Loading…</div>
+      : !matches.length ? <div className="pyq-card">No matching exams.</div>
+      : exam ? <Papers key={JSON.stringify([org,exam,section])} rows={data} section={section} search={search}/>
+      : <ExamGrid rows={matches}/>}
+  </div></div>;
 }

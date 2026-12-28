@@ -1,3 +1,4 @@
+import { startPaper } from '../lib/pyq';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -225,7 +226,7 @@ export function AttemptedTestsPage() {
                               <div className="title-block">
                                 <div className="badges-row">
                                   <span className={`type-pill ${attempt.companionSegmentId ? 'topic' : isMock ? 'pyq' : 'topic'}`}>
-                                    {attempt.companionSegmentId ? 'Companion' : isMock ? 'Mock / Full' : 'Topic Practice'}
+                                    {attempt.pyqPaper ? 'Previous Year' : attempt.companionSegmentId ? 'Companion' : isMock ? 'Mock / Full' : 'Topic Practice'}
                                   </span>
                                   <span className="date-text">
                                     {dateStr} • ⏱ {fmtDuration(attempt.timeTaken)}
@@ -265,7 +266,10 @@ export function AttemptedTestsPage() {
                                 <Link className="btn" to={`/analysis/${attempt.attemptId}`}>
                                   Analysis
                                 </Link>
-                                {attempt.companionSegmentId ?
+                                {attempt.pyqPaper ?
+                                  <button type="button" className="btn btn-primary"
+                                    onClick={()=>startPaper(navigate,attempt.pyqPaper,attempt.pyqSection)}>Re-attempt →</button> :
+                                attempt.companionSegmentId ?
                                   <button type="button" className="btn btn-primary" disabled={starting}
                                     onClick={()=>restart(attempt.companionSegmentId)}>Reattempt →</button> :
                                 <Link

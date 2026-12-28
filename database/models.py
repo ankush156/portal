@@ -847,6 +847,11 @@ def _create_tables_postgres(cursor):
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
     """)
+    cursor.execute("SELECT to_regclass('public.pyq_sessions'),to_regclass('public.pyq_section_minutes')")
+    if not all(cursor.fetchone()):
+        from pathlib import Path
+        cursor.execute(Path(__file__).with_name("pyq_sessions.sql").read_text(encoding="utf-8"))
+
     cursor.execute("CREATE INDEX IF NOT EXISTS idx_pyq_org_exam ON pyq_tests (organisation, exam_name)")
     cursor.execute("CREATE INDEX IF NOT EXISTS idx_pyq_year_tier ON pyq_tests (year, tier)")
 
