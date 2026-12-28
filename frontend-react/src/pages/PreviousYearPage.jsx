@@ -1,4 +1,4 @@
-import { FileText, FileCheck2, Play, RotateCcw, ChartColumn, BookOpen, Trophy, Clock3 } from 'lucide-react';
+import { FileText, CircleCheck, Play, RotateCcw, ChartColumn, BookOpen, Trophy, Clock3 } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -65,7 +65,7 @@ function Papers({rows,section,search}) {
         (years.length && !years.includes(p.year)) ||
         ![p.name,p.date,p.shift && 'Shift '+p.shift].join(' ').toLowerCase().includes(search)) return null;
     const percent=latest?.maximum>0?Math.max(0,Math.min(100,100*latest.score/latest.maximum)):null;
-    const Icon=latest?FileCheck2:FileText;
+    const Icon=latest?CircleCheck:FileText;
     const Action=latest&&!active?RotateCcw:Play;
     const dated=p.date && Number.isFinite(Date.parse(p.date));
     return <article key={p.id} className="pyq-row paper-card" aria-label={p.name}>
@@ -77,7 +77,7 @@ function Papers({rows,section,search}) {
       </div>
         {!latest&&<div className="pyq-performance">{active?'In progress':'Not attempted'}</div>}
         {latest && <div className="pyq-performance">
-          <span><Trophy/>Rank XX/XX</span><span>Marks {Number(latest.score)}/{Number(latest.maximum)}</span>
+          <span><Trophy/>Rank XX/XX</span><span>Marks <strong>{Number(latest.score)}/{Number(latest.maximum)}</strong></span>
           <span><Clock3/>Last attempted {dateLabel(latest.submitted)}</span>
         </div>}
         {Number.isFinite(percent)&&<div className="paper-score" role="meter" aria-label="Latest score"
