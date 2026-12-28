@@ -867,10 +867,14 @@ def _create_tables_postgres(cursor):
             marks NUMERIC(4,2) DEFAULT 2.00,
             avg_time NUMERIC(8,2) NULL,
             answer_type VARCHAR(64) DEFAULT 'optional',
+            ss_no INT NULL,
+            qs_no INT NULL,
             is_active BOOLEAN DEFAULT TRUE,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
     """)
+    cursor.execute("ALTER TABLE pyq_questions ADD COLUMN IF NOT EXISTS ss_no INT NULL")
+    cursor.execute("ALTER TABLE pyq_questions ADD COLUMN IF NOT EXISTS qs_no INT NULL")
     cursor.execute("CREATE INDEX IF NOT EXISTS idx_pyq_test_id ON pyq_questions (test_id)")
     cursor.execute("CREATE INDEX IF NOT EXISTS idx_pyq_section ON pyq_questions (section_name)")
 
