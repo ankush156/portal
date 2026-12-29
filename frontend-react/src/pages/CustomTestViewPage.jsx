@@ -27,6 +27,7 @@ function remapPracticeQuestion(q) {
     optionB: q.option_b,
     optionC: q.option_c,
     optionD: q.option_d,
+    optionE: q.option_e,
     correctAnswer: q.correct_answer,
     explanation: q.explanation,
     explanationJson: parseJ(q.explanation_json),

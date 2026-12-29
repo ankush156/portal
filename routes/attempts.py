@@ -23,6 +23,7 @@ from auth import get_current_user
 from database.database import bulk_execute_values, get_db_connection, is_postgres
 from database.companion_mock import claim_device, get_run, finalize_run, public_run
 from database.ttl_cache import invalidate_user_dashboard
+from database.choice_options import KEYS, choices
 from database.attempts import (
     insert_attempt,
     insert_attempt_answers,
@@ -75,6 +76,25 @@ def submit_attempt(payload: SubmitAttemptRequest, current_user: dict = Depends(g
         cursor.execute("SELECT test_id FROM pyq_tests WHERE test_id = %s", (payload.test_id,))
         is_pyq = cursor.fetchone() is not None
 
+        if not is_pyq:
+            cursor.execute("""
+                SELECT q.question_id, q.correct_answer, q.options_json
+                FROM test_questions tq JOIN questions q ON tq.question_id=q.question_id
+                WHERE tq.test_id=%s
+            """, (payload.test_id,))
+            keys = {str(q["question_id"]): q for q in cursor.fetchall()}
+            for answer in answers:
+                question = keys.get(str(answer["question_id"]))
+                selected = answer["selected_answer"]
+                if selected is not None:
+                    selected = selected.strip().lower()
+                    answer["selected_answer"] = selected
+                if selected == "e" and (not question or not any(
+                    opt.get("id") == "e" for opt in choices(question)
+                )):
+                    raise HTTPException(400, "Option E is unavailable for this question.")
+                if question and question["correct_answer"] in KEYS:
+                    answer["is_correct"] = selected == question["correct_answer"]
         cursor.close()
         if is_pyq:
             raise HTTPException(409,"Start this paper from Previous Year Papers.")

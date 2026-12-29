@@ -160,7 +160,7 @@ export function getQuestionOptions(q, lang = 'en') {
     }));
   }
   const opts = [];
-  ['a', 'b', 'c', 'd'].forEach((key) => {
+  ['a', 'b', 'c', 'd', 'e'].forEach((key) => {
     const val = q[`option${key.toUpperCase()}`] ?? q[`option_${key}`];
     if (val !== undefined && val !== null && val !== '') {
       opts.push({ id: key, text: String(val), html: '', image: '' });

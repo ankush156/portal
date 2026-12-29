@@ -186,7 +186,7 @@ def start(conn, uid, paper, section, device, settings):
     if not minutes or minutes<=0:
         fail("Duration has not been configured for this test.")
     questions = snapshot(conn,paper,section)
-    practice = any(q["correct_answer"] not in {"a","b","c","d"} or q["pos_marks"] is None or q["neg_marks"] is None for q in questions)
+    practice = any(q["correct_answer"] not in {"a","b","c","d","e"} or q["pos_marks"] is None or q["neg_marks"] is None for q in questions)
     timing = build_timing(questions,settings)
     timing["layout"] = [dict(id=q["question_id"],name=q["section_name"]) for q in questions]
     duration = timing["parts"][-1]["end"]

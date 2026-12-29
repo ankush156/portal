@@ -5,8 +5,9 @@ from database.models import (get_or_create_subject,get_or_create_sub_subject,get
                              get_or_create_sub_topic,hash_question,insert_question)
 from database.database import is_postgres
 
+from database.choice_options import KEYS, compatible
+
 MAX_QUESTIONS=400
-KEYS=("a","b","c","d")
 
 
 def _fail(index,message):
@@ -40,16 +41,16 @@ def parse_bulk(raw):
             _fail(index,"content_json must contain question text.")
         stem=string(content.get("text"),"question text",30000)
         options=q.get("options_json")
-        if not isinstance(options,list) or len(options)!=4 or any(not isinstance(o,dict) for o in options):
-            _fail(index,"Provide four options with ids a, b, c, d.")
-        if [o.get("id") for o in options]!=list(KEYS) or any(set(o)!={"id","text"} for o in options):
-            _fail(index,"Options must be ordered a, b, c, d and contain id and text.")
-        clean_options=[{"id":o["id"],"text":string(o.get("text"),"option text",10000)} for o in options]
-        if len({o["text"] for o in clean_options})!=4:
+        if not isinstance(options,list) or len(options) not in (4,5) or any(not isinstance(o,dict) for o in options):
+            _fail(index,"Provide four or five options with IDs A–D or A–E.")
+        if [str(o.get("id")).lower() for o in options]!=list(KEYS[:len(options)]) or any(set(o)!={"id","text"} for o in options):
+            _fail(index,"Options must be ordered a, b, c, d, optionally e, and contain id and text.")
+        clean_options=[{"id":o["id"].lower(),"text":string(o.get("text"),"option text",10000)} for o in options]
+        if len({o["text"] for o in clean_options})!=len(options):
             _fail(index,"Option text must be distinct.")
-        answer=q.get("correct_answer")
-        if answer not in KEYS:
-            _fail(index,"correct_answer must match an option id a, b, c or d.")
+        answer=str(q.get("correct_answer") or "").strip().lower()
+        if answer not in KEYS[:len(options)]:
+            _fail(index,"correct_answer must match a provided option ID.")
         blocks=q.get("explanation_json",[])
         if not isinstance(blocks,list) or len(blocks)>100 or any(not isinstance(b,dict) or b.get("type")!="text" or set(b)!={"type","content"} for b in blocks):
             _fail(index,"explanation_json must be a list of text blocks.")
@@ -89,11 +90,11 @@ def import_bulk(conn, raw):
             ssid=get_or_create_sub_subject(conn,sid,_canonical_name(conn,"sub_subjects",q["sub_subject"],"subject_id",sid))
             tid=get_or_create_topic(conn,ssid,_canonical_name(conn,"topics",q["topic"],"sub_subject_id",ssid))
             stid=get_or_create_sub_topic(conn,tid,_canonical_name(conn,"sub_topics",q["sub_topic"],"topic_id",tid))
-            cur.execute("""SELECT question_id,option_a,option_b,option_c,option_d,correct_answer,is_active
+            cur.execute("""SELECT question_id,option_a,option_b,option_c,option_d,options_json,correct_answer,is_active
                 FROM questions WHERE sub_topic_id=%s AND question_hash=%s""",(stid,hash_question(q["question"])))
             old=cur.fetchone()
             if old:
-                if not old["is_active"] or old["correct_answer"]!=q["correct_answer"] or any(old[f"option_{k}"]!=q[f"option_{k}"] for k in KEYS):
+                if not old["is_active"] or not compatible(old,q):
                     raise HTTPException(status_code=409,detail=f"Bulk question {index} conflicts with an existing question; existing record was not modified.")
                 qid=old["question_id"]
             else:

@@ -16,7 +16,7 @@ from schemas import QuestionOut
 from database.companion_bulk import import_bulk
 
 MAX_QUESTIONS = 400
-KEYS = ("a", "b", "c", "d")
+from database.choice_options import KEYS
 
 
 def fail(message, status=400):

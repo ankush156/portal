@@ -117,7 +117,7 @@ def create_tables():
                 option_c TEXT NOT NULL,
                 option_d TEXT NOT NULL,
 
-                correct_answer ENUM('a', 'b', 'c', 'd') NOT NULL,
+                correct_answer ENUM('a', 'b', 'c', 'd', 'e') NOT NULL,
 
                 explanation TEXT,
 
@@ -292,7 +292,7 @@ def create_tables():
                 attempt_id         CHAR(36) NOT NULL,
                 question_id        CHAR(36) NOT NULL,
 
-                selected_answer    ENUM('a','b','c','d'),
+                selected_answer    ENUM('a','b','c','d','e'),
                 is_correct         BOOLEAN NOT NULL DEFAULT FALSE,
 
                 was_marked_review  BOOLEAN NOT NULL DEFAULT FALSE,
@@ -637,7 +637,7 @@ def _create_tables_postgres(cursor):
             option_b TEXT NOT NULL,
             option_c TEXT NOT NULL,
             option_d TEXT NOT NULL,
-            correct_answer VARCHAR(4) NOT NULL CHECK (correct_answer IN ('a', 'b', 'c', 'd')),
+            correct_answer VARCHAR(4) NOT NULL CHECK (correct_answer IN ('a', 'b', 'c', 'd', 'e')),
             explanation TEXT,
             question_type VARCHAR(50) DEFAULT 'standard',
             content_json JSONB,
@@ -742,7 +742,7 @@ def _create_tables_postgres(cursor):
         CREATE TABLE IF NOT EXISTS test_attempt_answers (
             attempt_id CHAR(36) NOT NULL REFERENCES test_attempts(attempt_id),
             question_id CHAR(36) NOT NULL REFERENCES questions(question_id),
-            selected_answer VARCHAR(4) CHECK (selected_answer IN ('a','b','c','d')),
+            selected_answer VARCHAR(4) CHECK (selected_answer IN ('a','b','c','d','e')),
             is_correct BOOLEAN NOT NULL DEFAULT FALSE,
             was_marked_review BOOLEAN NOT NULL DEFAULT FALSE,
             is_watch_out BOOLEAN NOT NULL DEFAULT FALSE,
@@ -889,7 +889,7 @@ def _create_tables_postgres(cursor):
         CREATE TABLE IF NOT EXISTS pyq_solutions (
             question_id VARCHAR(64) PRIMARY KEY REFERENCES pyq_questions(question_id) ON DELETE CASCADE,
             test_id VARCHAR(64) NOT NULL,
-            correct_answer VARCHAR(4) NOT NULL CHECK (correct_answer IN ('a','b','c','d')),
+            correct_answer VARCHAR(4) NOT NULL CHECK (correct_answer IN ('a','b','c','d','e')),
             explanation_json JSONB NULL,
             explanation_json_hi JSONB NULL,
             stats_json JSONB NULL,
@@ -926,7 +926,7 @@ def _create_tables_postgres(cursor):
         CREATE TABLE IF NOT EXISTS pyq_test_attempt_answers (
             attempt_id CHAR(36) NOT NULL REFERENCES pyq_test_attempts(attempt_id) ON DELETE CASCADE,
             question_id VARCHAR(64) NOT NULL REFERENCES pyq_questions(question_id) ON DELETE CASCADE,
-            selected_answer VARCHAR(4) CHECK (selected_answer IN ('a','b','c','d')),
+            selected_answer VARCHAR(4) CHECK (selected_answer IN ('a','b','c','d','e')),
             is_correct BOOLEAN DEFAULT FALSE,
             was_marked_review BOOLEAN DEFAULT FALSE,
             time_spent_seconds INT DEFAULT 0,
@@ -1339,6 +1339,7 @@ def insert_question(conn, data):
                 {"id": "b", "text": data["option_b"]},
                 {"id": "c", "text": data["option_c"]},
                 {"id": "d", "text": data["option_d"]},
+                *([{"id":"e","text":data["option_e"]}] if data.get("option_e") else []),
             ], ensure_ascii=False)
 
         # explanation_json: use the provided value, or auto-build from flat 'explanation'

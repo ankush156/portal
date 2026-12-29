@@ -61,9 +61,9 @@ def response(route):
     elif path=="/api/companion/analytics":data={"summary":{"planned":120,"actual":30,"complete":1,"due":2,"percent":50,"partial":1,"skipped":0,"inprogress":0,"mocks":0,"days":[{"date":day,"planned":120,"actual":30}],"modes":[{"mode":"study","planned":60,"actual":30,"activities":1,"complete":0}],"scores":[]}}
     elif path=="/api/attempts/a1":data={"attemptId":"a1","testId":"t1","userId":101,"startedAt":now.isoformat(),"timeTaken":20,"score":3,"correctCount":1,"incorrectCount":0,"unansweredCount":0,"totalQuestions":1,"accuracy":100,"completionRate":100,"answers":[{"questionId":"q1","selectedAnswer":"a","isCorrect":True,"wasMarkedReview":False,"isWatchOut":False,"timeSpentSeconds":20}],"companion":{**run,"status":"submitted","attemptId":"a1"}}
     elif path=="/api/tests/t1/attempts":data={"testId":"t1","attempts":[]}
-    elif path=="/api/tests/std1":data={"testId":"std1","testName":"Standard test","nextAttemptNo":1,"isMockTest":True,"questions":[{**question,"correctAnswer":"a"}]}
+    elif path=="/api/tests/std1":data={"testId":"std1","testName":"Standard test","nextAttemptNo":1,"isMockTest":True,"questions":[{**question,"correctAnswer":"e","optionsJson":[dict(id=k,text=k) for k in "abcde"]}]}
     elif path=="/api/tests/std1/attempts":data={"testId":"std1","attempts":[]}
-    elif path=="/api/attempts/std-a":data={"attemptId":"std-a","testId":"std1","userId":101,"startedAt":now.isoformat(),"timeTaken":20,"score":2,"correctCount":1,"incorrectCount":0,"unansweredCount":0,"totalQuestions":1,"accuracy":100,"completionRate":100,"answers":[{"questionId":"q1","selectedAnswer":"a","isCorrect":True,"wasMarkedReview":False,"isWatchOut":False,"timeSpentSeconds":20}]}
+    elif path=="/api/attempts/std-a":data={"attemptId":"std-a","testId":"std1","userId":101,"startedAt":now.isoformat(),"timeTaken":20,"score":2,"correctCount":1,"incorrectCount":0,"unansweredCount":0,"totalQuestions":1,"accuracy":100,"completionRate":100,"answers":[{"questionId":"q1","selectedAnswer":"e","isCorrect":True,"wasMarkedReview":False,"isWatchOut":False,"timeSpentSeconds":20}]}
     if path=="/api/user/attempts":
         data={"attempts":[dict(attemptId="a1",testId="t1",startedAt=now.isoformat(),totalQuestions=1,timeTaken=20,score=3,accuracy=100,correctCount=1,incorrectCount=0,unansweredCount=0,mockName="Shared mock",companionAttemptNo=1,companionSegmentId="s2",planTitle="SSC Study",maxMarks=3)]}
     if path=="/api/attempts/a1":
@@ -82,7 +82,7 @@ with sync_playwright() as p:
     page.goto("http://portal.test/mock-tests")
     page.get_by_text("+ Add Mock Test",exact=True).click()
     def mockfile(name):
-        return {"name":name+".json","mimeType":"application/json","buffer":json.dumps(dict(mock_name=name,subject="English",category="Grammar",questions=[dict(question="test",correct_answer="a")])).encode()}
+        return {"name":name+".json","mimeType":"application/json","buffer":json.dumps(dict(mock_name=name,subject="English",category="Grammar",questions=[dict(question="test "+key,correct_answer=key,options_json=[dict(id=k,text=k) for k in ids]) for key,ids in [("a","abcd"),("e","abcde")]])).encode()}
     page.locator("input[type=file]").set_input_files([mockfile("One"),mockfile("Two"),mockfile("One"),dict(name='bad.json',mimeType='application/json',buffer=b'!')])
     page.get_by_text("Duplicate mock",exact=True).wait_for()
     page.get_by_text("Invalid JSON",exact=True).wait_for()
@@ -172,9 +172,9 @@ with sync_playwright() as p:
     page.get_by_text("Quiz",exact=True).wait_for()
     assert page.get_by_text("Save & return to Companion",exact=True).count()==0
     assert page.get_by_text("TIME LEFT",exact=True).count()==0
-    page.locator(".option-btn").first.click()
+    page.locator(".option-btn").nth(4).click(timeout=4500)
     page.wait_for_timeout(400)
-    assert any(method=="PUT" and url=="/api/auth/checkpoint" and body["userAnswers"]==["a"] for method,url,body in calls)
+    assert any(method=="PUT" and url=="/api/auth/checkpoint" and body["userAnswers"]==["e"] for method,url,body in calls)
     def fake_login(suffix):
         page.goto("http://portal.test/login"+suffix)
         page.locator("#signin-email").fill("qa@example.com")
@@ -183,6 +183,7 @@ with sync_playwright() as p:
     fake_login("")
     page.wait_for_url("**/tests/std1?attemptNo=1")
     page.locator(".option-btn.selected").first.wait_for()
+    assert page.locator(".option-btn").nth(4).evaluate("el=>el.classList.contains('selected')")
     page.evaluate("localStorage.clear()")
     fake_login("#invite=example-invite")
     page.wait_for_url("**/companion/plan/p1")
@@ -190,6 +191,9 @@ with sync_playwright() as p:
     page.get_by_text("Performance Analysis",exact=True).last.wait_for()
     page.get_by_text("Correct Answers (+2 each)",exact=True).wait_for()
     assert not page.locator(".plan-person").count()
+    page.goto("http://portal.test/tests/std1?mode=analysis&attemptId=std-a")
+    page.locator(".option-btn").nth(4).wait_for(timeout=5000)
+    assert "correct-show" in page.locator(".option-btn").nth(4).get_attribute("class")
     page.goto("http://portal.test/attempted")
     page.get_by_text("Shared mock · Attempt 1",exact=True).wait_for(timeout=6000)
     page.get_by_text("Solution",exact=True).first.click()

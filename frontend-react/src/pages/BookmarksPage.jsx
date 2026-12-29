@@ -81,7 +81,7 @@ function getOptionsList(q) {
     return oj.map((o) => ({ id: (o.id || '').toLowerCase(), text: o.text || o.html || '' }));
   }
   const opts = [];
-  ['a', 'b', 'c', 'd'].forEach((key) => {
+  ['a', 'b', 'c', 'd', 'e'].forEach((key) => {
     const val = q[`option${key.toUpperCase()}`];
     if (val) opts.push({ id: key, text: val });
   });

@@ -27,10 +27,17 @@ export function ReportsPage() {
     staleTime: 5 * 60_000,
   });
 
+  let hasE = false;
+  if (jsonMode) {
+    try {
+      hasE = JSON.parse(jsonText).options_json?.some(o => o.id?.toLowerCase() === 'e');
+    } catch { /* The JSON may be incomplete while typing. */ }
+  }
+
   function openEditModal(report) {
     setEditing(report);
     const isRich = Boolean(report.question_type && report.question_type !== 'standard');
-    setJsonMode(isRich);
+    setJsonMode(isRich || report.options_json?.length === 5);
     setQText(report.question || '');
     setOptA(report.option_a || '');
     setOptB(report.option_b || '');
@@ -230,7 +237,7 @@ export function ReportsPage() {
 
             <form onSubmit={handleSaveEdit}>
               <label style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14, cursor: 'pointer' }}>
-                <input type="checkbox" checked={jsonMode} onChange={(e) => setJsonMode(e.target.checked)} />
+                <input type="checkbox" disabled={editing.options_json?.length === 5} checked={jsonMode} onChange={(e) => setJsonMode(e.target.checked)} />
                 <span style={{ fontSize: 13.5, fontWeight: 600 }}>Advanced JSON Edit</span>
               </label>
 
@@ -268,6 +275,7 @@ export function ReportsPage() {
                       <option value="b">B</option>
                       <option value="c">C</option>
                       <option value="d">D</option>
+                      {hasE && <option value="e">E</option>}
                     </select>
                   </div>
                   <div className="rep-field">
@@ -298,6 +306,7 @@ export function ReportsPage() {
                       <option value="b">B</option>
                       <option value="c">C</option>
                       <option value="d">D</option>
+                      {hasE && <option value="e">E</option>}
                     </select>
                   </div>
                 </>

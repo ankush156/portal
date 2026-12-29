@@ -10,8 +10,17 @@ function parse(text,name){
     if(typeof mock?.[field]!=='string'||!mock[field].trim())return {name,error:'Missing '+field};
   }
   if(!Array.isArray(mock.questions)||!mock.questions.length)return {name,error:'Missing questions'};
-  const bad=mock.questions.findIndex(q=>!q?.correct_answer || !(q.content_json||q.question||q.question_text||q.preamble||q.assertion));
-  if(bad>=0)return {name,error:'Check question '+(bad+1)};
+  for(const [i,q] of mock.questions.entries()){
+    const error=reason=>({name,error:'Question #'+(i+1)+': '+reason});
+    if(!(q?.content_json||q?.question||q?.question_text||q?.preamble||q?.assertion))return error('Missing question text');
+    const ids=Array.isArray(q.options_json)&&q.options_json.length
+      ? q.options_json.map(o=>String(o?.id||'').trim().toLowerCase())
+      : [...'abcde'].filter(k=>q['option_'+k]);
+    if(ids.length<2||ids.length>5||ids.slice().sort().join('')!=='abcde'.slice(0,ids.length))
+      return error('Use unique consecutive option IDs starting at A and ending at or before E');
+    if(!ids.includes(String(q.correct_answer||'').trim().toLowerCase()))
+      return error('Correct answer must be one of '+ids.join(', ').toUpperCase());
+  }
   return {mock,name};
 }
 

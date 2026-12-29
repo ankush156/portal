@@ -70,6 +70,7 @@ def update_question_rating(question_id: str, request: UpdateQuestionRatingReques
         return {"success": True}
 
 from schemas.questions import EditQuestionRequest
+from database.choice_options import validate_choices
 from database.questions import edit_question, soft_delete_question
 
 @router.patch("/questions/{question_id}/edit")
@@ -78,6 +79,10 @@ def edit_question_route(question_id: str, request: EditQuestionRequest):
     Edits a question's core fields.
     """
     with get_db_connection() as conn:
+        if request.options_json is not None or request.correct_answer.strip().lower() == "e":
+            validated = validate_choices(request.model_dump(), 1)
+            request.options_json = validated["options_json"]
+            request.correct_answer = validated["correct_answer"]
         edit_question(
             conn, 
             question_id, 

@@ -21,6 +21,7 @@ from database.mock_tests import (
     link_mock_test_questions,
     delete_mock_test,
 )
+from database.choice_options import validate_choices, compatible
 from database.tests import create_test, insert_test_questions
 from database.models import (
     get_or_create_subject,
@@ -85,6 +86,8 @@ def ingest_mock_test(payload: IngestMockTestRequest, current_user: dict = Depend
     """
     data = payload.json_data
 
+    if not isinstance(data,dict):
+        raise HTTPException(400,"Expected one mock object per file.")
     # Validate required fields
     required = ["subject", "mock_name", "category", "questions"]
     for field in required:
@@ -112,6 +115,9 @@ def ingest_mock_test(payload: IngestMockTestRequest, current_user: dict = Depend
         for idx, q in enumerate(questions):
             if not isinstance(q, dict):
                 raise HTTPException(status_code=400, detail=f"Question #{idx + 1} must be an object.")
+            validate_choices(q,idx+1)
+            if q.get("content_json") is not None and not isinstance(q["content_json"],dict):
+                raise HTTPException(400,f"Question #{idx+1}: content_json must be an object.")
             # Older exports omit the question subject. Explicit values are authoritative.
             name = q.get("subject", mock_subject)
             if not isinstance(name, str) or not name.strip():
@@ -140,7 +146,7 @@ def ingest_mock_test(payload: IngestMockTestRequest, current_user: dict = Depend
             sub_topic_id = sub_topic_cache[(topic_id, st_name)]
 
             # Build content_json if it was provided as flat fields (AI looseness)
-            content_json = q.get("content_json", {})
+            content_json = q.get("content_json") or {}
             if not content_json:
                 if q.get("question_text"): content_json["text"] = q["question_text"]
                 if q.get("preamble"): content_json["preamble"] = q["preamble"]
@@ -166,6 +172,13 @@ def ingest_mock_test(payload: IngestMockTestRequest, current_user: dict = Depend
 
             # Single query duplicate check
             qid = get_existing_question_id(conn, sub_topic_id, question_text)
+            if qid:
+                cur=conn.cursor(dictionary=True)
+                cur.execute("SELECT correct_answer,options_json,option_a,option_b,option_c,option_d FROM questions WHERE question_id=%s",(qid,))
+                existing=cur.fetchone()
+                cur.close()
+                if not compatible(existing,q):
+                    raise HTTPException(409,f"Question #{idx+1}: the same question already exists with different options or a different answer.")
             if not qid:
                 correct_answer = q.get("correct_answer")
                 if not correct_answer:

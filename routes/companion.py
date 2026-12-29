@@ -1163,7 +1163,7 @@ def preview_mock_config(plan_id:str,payload:MockPreviewRequest,current_user:dict
                     q=byid.get(qid,{})
                     content=q.get('content_json');content=json.loads(content) if isinstance(content,str) else content
                     opts=q.get('options_json');opts=json.loads(opts) if isinstance(opts,str) else opts
-                    result.append({'question_id':qid,'batch':label,'text':q.get('question') or (content.get('text','') if isinstance(content,dict) else ''),'options':[str(x.get('text','')) for x in opts if isinstance(x,dict)] if isinstance(opts,list) else [q.get('option_'+k) or '' for k in 'abcd']})
+                    result.append({'question_id':qid,'batch':label,'text':q.get('question') or (content.get('text','') if isinstance(content,dict) else ''),'options':[str(x.get('text','')) for x in opts if isinstance(x,dict)] if isinstance(opts,list) else [q.get('option_'+k) or '' for k in 'abcde' if q.get('option_'+k)]})
                 return {'questions':result,'total':len(result)}
             finally:c.close()
         finally:
