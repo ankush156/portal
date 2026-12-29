@@ -315,3 +315,22 @@ html:not(.dark) .cp-v16-calendar .gcal-event-block.color-amber,html:not(.dark) .
  .cp-v16-calendar .cn [data-tool=search]{width:335px;right:181px}
 }
 @media(max-width:900px){.cp-v16-calendar .cn .cp-toolbar-popup{position:fixed;top:64px;right:12px;max-width:calc(100vw - 24px)}}
+
+.cp-v16-calendar .calendar-members{padding:20px;display:flex;flex-direction:column;gap:12px;font-size:14px}
+.calendar-members header,.calendar-members form,.calendar-members .member-link,.calendar-members .comp-collab-row{display:flex;align-items:center;gap:10px}
+.calendar-members header{font-size:17px;margin-bottom:10px}
+.calendar-members header small{display:block;color:var(--c-muted);font-size:13px;margin-top:6px}
+.calendar-members header button{margin-left:auto;font-size:22px;background:none;border:none;color:inherit}
+.calendar-members form{flex-wrap:wrap}
+.calendar-members input{flex:1;min-width:100px}
+.calendar-members label{width:100%;display:flex;justify-content:flex-end;align-items:center;gap:6px;font-size:12px;color:var(--c-muted)}
+.calendar-members input,.calendar-members select,.calendar-members .member-link{border:1px solid var(--c-border);border-radius:7px;padding:9px;background:transparent;color:inherit;font:inherit}
+.calendar-members select{padding:4px 8px}
+html.dark .calendar-members select{color-scheme:dark}
+.calendar-members .member-link{justify-content:center;font-weight:600;color:#007955;border-color:currentColor}
+.dark .calendar-members .member-link,.calendar-members header svg{color:#29c996}
+.calendar-members h4{margin:5px 0 0;padding-top:19px;border-top:1px solid var(--c-border)}
+.calendar-members .comp-collab-row{overflow-wrap:anywhere;padding:9px 0;border-bottom:1px solid var(--c-border)}
+.member-initial{display:grid;place-items:center;background:#bceaca;color:#162332;width:34px;height:34px;border-radius:50%}
+.comp-collab-row:nth-child(even) .member-initial{background:#c2d6ff}
+.cp-v16-calendar button[aria-label="Collaborators"][aria-pressed=true]{background:#09b77b22;color:#0bbc82}

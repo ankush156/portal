@@ -79,7 +79,11 @@ def _serve_spa_html():
 
 def _protected_spa(request: Request):
     if not get_optional_user(request):
-        return RedirectResponse(url="/login", status_code=302)
+        target="/login?logged_out=1&replaced=1" if getattr(request.state,"displaced",False) else "/login"
+        if request.path_params.get("invite_code"):
+            from urllib.parse import quote
+            target+="#invite="+quote(request.path_params["invite_code"],safe="")
+        return RedirectResponse(url=target,status_code=302)
     return _serve_spa_html()
 
 

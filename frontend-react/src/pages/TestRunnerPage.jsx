@@ -1,3 +1,4 @@
+import {useCheckpoint,restoreDraft} from '../lib/checkpoint';
 import {TestSkeleton,ExamSetup} from './PyqSetup';
 import {MemberMenu,Votes} from '../components/PlanComparison';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -349,6 +350,16 @@ export default function TestRunnerPage() {
           setAttemptId(null);
           setStartedAt(cp?.startedAt || new Date().toISOString());
           if(cp) setTotalTimerSeconds(Math.max(0,Math.floor(cp.durationSeconds-(deadlineRef.current-Date.now())/1000)));
+          if(!cp){
+          const saved=restoreDraft(location.state,loadedQuestions);
+          if(saved){
+            setNeedsSetup(false);
+            setUserAnswers(saved.userAnswers);setReviewStatus(saved.reviewStatus);setEverMarked(saved.everMarked);
+            setQuestionTimeSpent(saved.questionTimeSpent);setVisitedStatus(saved.visitedStatus);setIsWatchOut(saved.isWatchOut);
+            setCurrentIdx(saved.currentIdx);setMode(saved.mode);setIsPaused(saved.isPaused);setTotalTimerSeconds(saved.totalTimerSeconds);
+            setCurrentLang(saved.language);setStartedAt(saved.startedAt);if(uniqueSecs.length>1)setActiveSectionName(loadedQuestions[saved.currentIdx].sectionName||"Default Section");
+          }
+          }
           if (testData.nextAttemptNo) {
             const nextParams = new URLSearchParams(location.search);
             nextParams.set('attemptNo', String(testData.nextAttemptNo));
@@ -370,6 +381,11 @@ export default function TestRunnerPage() {
     // Intentionally keyed on route & primary query flags so replaceState for attemptNo doesn't re-fetch
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [testId, modeParam, attemptParam, sectionParam]);
+
+  const clearCheckpoint=useCheckpoint(!loading&&!needsSetup&&!loadError&&!submitted&&questions.length>0&&!companion&&!isAnalysisRoute,{
+    userAnswers,reviewStatus,everMarked,questionTimeSpent,visitedStatus,currentIdx,isWatchOut,mode,isPaused,totalTimerSeconds,
+    ids:questions.map(q=>q.questionId),language:currentLang,startedAt
+  });
 
   // Stopwatch timers (only in normal mode when active, not submitted, not paused)
   useEffect(() => {
@@ -865,6 +881,7 @@ export default function TestRunnerPage() {
     setSubmitStats(null);
 
     if (isPracticeRevision && !companion) {
+      await clearCheckpoint();
       setFallbackReview(true);
       setReviewFilter('all');
       setCurrentIdx(0);
@@ -920,6 +937,7 @@ export default function TestRunnerPage() {
       } else {
         data=await apiFetch('/api/attempts',{method:'POST',body});
       }
+      if(!companion)await clearCheckpoint();
       const savedAttemptId = data?.attemptId;
       if (savedAttemptId) {
         if(companion)forgetDraft(companion.runId);

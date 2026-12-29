@@ -33,7 +33,13 @@ def response(route):
     if path.endswith('/members/102') and req.method=='PATCH':
         plan['members'][0]['role']=payload['role']
         data={'members':plan['members']}
-    elif path.endswith('/members'):data={'members':plan['members']}
+    elif path.endswith('/members'):data={'members':plan['members'],'invite_code':'example-invite'}
+    elif path=="/api/auth/config":data={"supabaseUrl":"http://portal.test/api/fake","supabaseAnonKey":"fake"}
+    elif path=="/api/fake/auth/v1/token":data={"access_token":"fake.login.token","refresh_token":"sample","expires_in":3600,"token_type":"bearer","user":{"id":"qa"}}
+    elif path=="/api/auth/session":data={"resume":"/tests/std1?attemptNo=1"}
+    elif path=="/api/auth/checkpoint" and req.method=="GET":
+        data={"checkpoint":next(body for method,url,body in reversed(calls) if method=="PUT" and url==path and body["path"].startswith("/tests/std1")),"elapsed":12}
+    elif path=="/api/companion/join/example-invite":data={"plan":{"plan_id":"p1"}}
     elif path=="/api/companion/dashboard":data={"plans":[plan],"blocks":[block],"day":day,"preferences":{}}
     elif path=="/api/companion/plans":data={"plans":[plan],"mock_tests":[{"mock_test_id":"m1","mock_name":"Paper","subject_name":"Math","category":"Mocks","total_questions":1}]}
     elif path=="/api/companion/global" or path=="/api/companion/plans/p1/blocks":data={"blocks":[block],"plans":[plan],"role":plan["my_role"],"timezone":"Asia/Kolkata","busy_blocks":[],"tasks":[]}
@@ -71,6 +77,22 @@ with sync_playwright() as p:
     page=browser.new_page(viewport={"width":1440,"height":900},timezone_id="Asia/Kolkata")
     errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
     page.route("http://portal.test/**",response)
+    page.add_init_script("Object.defineProperty(navigator,'clipboard',{value:{writeText:async t=>window.testClip=t}})")
+    page.set_default_timeout(10000)
+    page.goto("http://portal.test/mock-tests")
+    page.get_by_text("+ Add Mock Test",exact=True).click()
+    def mockfile(name):
+        return {"name":name+".json","mimeType":"application/json","buffer":json.dumps(dict(mock_name=name,subject="English",category="Grammar",questions=[dict(question="test",correct_answer="a")])).encode()}
+    page.locator("input[type=file]").set_input_files([mockfile("One"),mockfile("Two"),mockfile("One"),dict(name='bad.json',mimeType='application/json',buffer=b'!')])
+    page.get_by_text("Duplicate mock",exact=True).wait_for()
+    page.get_by_text("Invalid JSON",exact=True).wait_for()
+    page.get_by_text("Import 2 mocks",exact=True).evaluate("(b)=>{b.click();b.click()}")
+    page.get_by_text("2 imported",exact=False).wait_for()
+    assert len([1 for method,path,_ in calls if method=='POST' and path=='/api/mock-tests'])==2
+    page.get_by_text("Paste JSON",exact=True).click()
+    page.locator(".panel-textarea").fill(mockfile("Three")["buffer"].decode())
+    page.get_by_text("✓ Save Mock Test",exact=True).click()
+    page.locator(".upload-panel").wait_for(state="hidden")
     page.goto("http://portal.test/companion")
     page.get_by_text("Today's Plan",exact=True).wait_for()
     page.get_by_text("Grammar",exact=True).click()
@@ -150,6 +172,20 @@ with sync_playwright() as p:
     page.get_by_text("Quiz",exact=True).wait_for()
     assert page.get_by_text("Save & return to Companion",exact=True).count()==0
     assert page.get_by_text("TIME LEFT",exact=True).count()==0
+    page.locator(".option-btn").first.click()
+    page.wait_for_timeout(400)
+    assert any(method=="PUT" and url=="/api/auth/checkpoint" and body["userAnswers"]==["a"] for method,url,body in calls)
+    def fake_login(suffix):
+        page.goto("http://portal.test/login"+suffix)
+        page.locator("#signin-email").fill("qa@example.com")
+        page.locator("#signin-password").fill("synthetic-qa-only")
+        page.locator(".login-primary-btn").first.click()
+    fake_login("")
+    page.wait_for_url("**/tests/std1?attemptNo=1")
+    page.locator(".option-btn.selected").first.wait_for()
+    page.evaluate("localStorage.clear()")
+    fake_login("#invite=example-invite")
+    page.wait_for_url("**/companion/plan/p1")
     page.goto("http://portal.test/analysis/std-a")
     page.get_by_text("Performance Analysis",exact=True).last.wait_for()
     page.get_by_text("Correct Answers (+2 each)",exact=True).wait_for()
@@ -182,6 +218,13 @@ with sync_playwright() as p:
             assert ('PATCH','/api/companion/plans/p1/members/102',{'role':'admin'}) in calls
         else:assert not picker.count()
         page.goto("http://portal.test/companion/plan/p1")
+        page.get_by_title("Collaborators",exact=True).click()
+        page.locator(".gcal-left.collapsed").wait_for(state="attached")
+        page.get_by_text("Copy invite link",exact=True).wait_for()
+        page.get_by_text("Copy invite link",exact=True).click()
+        assert page.evaluate("window.testClip")=="http://portal.test/companion/join/example-invite"
+        page.get_by_label("Close collaborators").click()
+        page.locator(".gcal-left:not(.collapsed)").wait_for(state="attached")
         page.get_by_title("Calendar Settings").click()
         page.get_by_text("Sharing settings",exact=True).click()
         invite.wait_for()

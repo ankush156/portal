@@ -7,6 +7,10 @@ Authentication routes:
 """
 
 import re
+import json
+from fastapi import Request
+from database.portal_sessions import activate
+from database.database import is_postgres
 from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
 from pydantic import BaseModel
@@ -65,9 +69,10 @@ def create_session(payload: SessionExchangeRequest, response: Response):
 
     with get_db_connection() as conn:
         user = get_or_create_user_from_supabase(conn, supa_user)
+        sid,resume = activate(conn,user['user_id'],supa_user['id'],payload.access_token)
         conn.commit()
 
-    session_token = create_session_token(user)
+    session_token = create_session_token(user,sid)
     response.set_cookie(
         key=COOKIE_NAME,
         value=session_token,
@@ -78,6 +83,7 @@ def create_session(payload: SessionExchangeRequest, response: Response):
     )
 
     return {
+        "resume": resume,
         "user": {
             "user_id": user["user_id"],
             "username": user.get("username") or user["name"],
@@ -105,6 +111,7 @@ def get_me(current_user: dict = Depends(get_current_user)):
 
 @router.put("/profile")
 def update_profile(
+    request: Request,
     payload: UpdateProfileRequest,
     response: Response,
     current_user: dict = Depends(get_current_user),
@@ -148,7 +155,7 @@ def update_profile(
         cur.close()
         conn.commit()
 
-    session_token = create_session_token(updated)
+    session_token = create_session_token(updated,request.state.portal_sid)
     response.set_cookie(
         key=COOKIE_NAME,
         value=session_token,
@@ -161,6 +168,48 @@ def update_profile(
 
 
 @router.post("/logout")
-def logout(response: Response):
+def logout(response: Response, request: Request):
+    from auth import get_optional_user
+    user=get_optional_user(request)
+    if user:
+        with get_db_connection() as conn:
+            if is_postgres(conn):
+                cur=conn.cursor()
+                cur.execute("UPDATE portal_active_login SET revoked=true WHERE user_id=%s AND sid=%s",
+                            (user["user_id"],request.state.portal_sid))
+                conn.commit()
     response.delete_cookie(key=COOKIE_NAME, path="/")
     return {"success": True}
+
+@router.get("/active")
+def check_login(current_user: dict = Depends(get_current_user)):
+    return {"ok": True}
+
+
+@router.api_route("/checkpoint", methods=["GET","PUT","DELETE"])
+def checkpoint(request: Request, payload: Optional[dict] = None, current_user: dict = Depends(get_current_user)):
+    with get_db_connection() as conn:
+        if not is_postgres(conn):
+            return {}
+        cur=conn.cursor(dictionary=True)
+        uid=current_user['user_id']
+        args=(uid,request.state.portal_sid)
+        if request.method=="GET":
+            cur.execute("""SELECT checkpoint,extract(epoch from now()-saved_at) AS elapsed
+                FROM portal_active_login WHERE user_id=%s AND sid=%s AND NOT revoked
+                AND saved_at>now()-interval '24 hours'""",args)
+            return cur.fetchone() or {}
+        path=(payload or {}).get("path","")
+        if not re.fullmatch(r"/(?:tests|practice/session)/[\w-]+(?:\?[^#\s\\]*)?",path):
+            raise HTTPException(400,"Invalid exam path")
+        if request.method=="DELETE":
+            cur.execute("""UPDATE portal_active_login SET checkpoint=NULL,saved_at=NULL
+                WHERE user_id=%s AND sid=%s AND checkpoint->>'path'=%s""",(*args,path))
+        else:
+            data=json.dumps(payload,ensure_ascii=False)
+            if len(data)>8000000:
+                raise HTTPException(413,"Draft too large")
+            cur.execute("""UPDATE portal_active_login SET checkpoint=%s::jsonb,saved_at=now()
+                WHERE user_id=%s AND sid=%s AND NOT revoked""",(data,*args))
+        conn.commit()
+        return {"ok": True}

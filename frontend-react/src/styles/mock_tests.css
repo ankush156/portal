@@ -863,3 +863,17 @@ html.dark .page-mock-tests .subj-pill.active {
   font-size: 11.5px;
   font-weight: 500;
 }
+
+.page-mock-tests .mock-import{overflow:auto;min-height:0;font-size:13px;gap:14px}
+.import-tabs,.import-file{display:flex;align-items:center;gap:10px}
+.import-tabs{border-bottom:1px solid var(--border)}
+.import-tabs button,.import-file button{background:none;color:inherit;border:0;cursor:pointer;padding:8px}
+.import-tabs button[aria-pressed=true]{border-bottom:3px solid #00bc82;font-weight:700}
+.import-drop{display:grid;justify-items:center;gap:14px;padding:32px 8px;border:1px dashed #74849e;border-radius:9px}
+.import-file{padding:12px 8px;border-radius:8px;background:#879ab411;border:1px solid var(--border);overflow-wrap:anywhere}
+.import-file div{min-width:0;flex:1}
+.mock-import small{display:block;font-size:12px;color:var(--ink-2);margin-top:4px}
+.import-file span{max-width:40%;color:#047857;background:#10b98121;padding:4px 7px;border-radius:6px;font-weight:600;font-size:12px}
+.import-file span.invalid{color:#c02c37;background:#ef444423}
+.dark .import-file span{color:#54e7bb}.dark .import-file span.invalid{color:#ff939b}
+.upload-panel button:disabled{opacity:.55;cursor:default}

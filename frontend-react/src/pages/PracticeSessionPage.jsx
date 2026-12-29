@@ -1,3 +1,4 @@
+import {useCheckpoint,restoreDraft} from '../lib/checkpoint';
 import {TestSkeleton,ExamSetup} from './PyqSetup';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
@@ -159,6 +160,16 @@ export default function PracticeSessionPage() {
         setQuestionTimeSpent(initTimeSpent);
         setVisitedStatus(initVisited);
         setCurrentIdx(0);
+        if(!isAnalysis){
+          const saved=restoreDraft(location.state,loadedQuestions);
+          if(saved){
+            setNeedsSetup(false);
+            setUserAnswers(saved.userAnswers);setReviewStatus(saved.reviewStatus);setEverMarked(saved.everMarked);
+            setQuestionTimeSpent(saved.questionTimeSpent);setVisitedStatus(saved.visitedStatus);setIsWatchOut(saved.isWatchOut);
+            setCurrentIdx(saved.currentIdx);setMode(saved.mode);setIsPaused(saved.isPaused);setTotalTimerSeconds(saved.totalTimerSeconds);
+            setLanguage(saved.language);
+          }
+        }
       } catch (err) {
         if (!cancelled) {
           setLoadError(err?.message || 'Error loading practice session.');
@@ -401,6 +412,7 @@ export default function PracticeSessionPage() {
         queryClient.invalidateQueries({ queryKey: ['dashboard-insights'] });
         queryClient.invalidateQueries({ queryKey: ['dashboard-recent'] });
       }
+      await clearCheckpoint();
     } catch (err) {
       console.error('Submit error:', err);
     } finally {
@@ -460,6 +472,11 @@ export default function PracticeSessionPage() {
 
     return { nodes, correctCnt, incorrectCnt, reviewCnt, unattemptedCnt };
   }, [questions, currentIdx, userAnswers, submitted, reviewStatus, mode, visitedStatus, bookmarkStatus, isWatchOut]);
+
+  const clearCheckpoint=useCheckpoint(!loading&&!needsSetup&&!loadError&&!submitted&&questions.length>0&&!isAnalysis,{
+    userAnswers,reviewStatus,everMarked,questionTimeSpent,visitedStatus,currentIdx,isWatchOut,mode,isPaused,totalTimerSeconds,
+    ids:questions.map(q=>q.questionId),questions,language
+  });
 
   if(loading)return <TestSkeleton/>;
   if(needsSetup&&!loadError&&currentQuestion)return <ExamSetup title="Practice" questions={questions} practice onBegin={lang=>{

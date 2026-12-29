@@ -20,7 +20,8 @@ export async function apiFetch(url, options = {}) {
   });
   if (response.status === 401) {
     try { sessionStorage.removeItem('portal_rq_cache_v1'); } catch (_) {}
-    window.location.href = '/login';
+    const replaced=response.headers.get('X-Portal-Replaced');
+    window.location.replace('/login?logged_out=1'+(replaced?'&replaced=1':''));
     throw new Error('Authentication required');
   }
   if (!response.ok) {

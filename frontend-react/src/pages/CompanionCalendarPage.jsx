@@ -11,7 +11,7 @@ import { apiFetch } from '../lib/api';
 import '../styles/companion.css';
 import {CompanionBlockDetails,MODE_ICON,invalidateCompanion} from '../components/CompanionActivityDetails';
 import {CompanionV16BlockEditor} from '../components/CompanionV16BlockEditor';
-import { BookOpen, Menu, ChevronLeft, ChevronRight, ChevronDown, Search, SlidersHorizontal, ListFilter, ChartNoAxesCombined, BarChart3, History, Settings, ListTodo, Coffee, CalendarCheck, Pencil, MoreHorizontal, Lock, Unlock, Copy, Clipboard, Repeat, Trash2, CalendarDays, CheckCircle, MoveRight } from 'lucide-react';
+import { Users, Link2, BookOpen, Menu, ChevronLeft, ChevronRight, ChevronDown, Search, SlidersHorizontal, ListFilter, ChartNoAxesCombined, BarChart3, History, Settings, ListTodo, Coffee, CalendarCheck, Pencil, MoreHorizontal, Lock, Unlock, Copy, Clipboard, Repeat, Trash2, CalendarDays, CheckCircle, MoveRight } from 'lucide-react';
 import '../styles/companion-v16-calendar.css';
 
 
@@ -173,7 +173,7 @@ export function CompanionCalendarPage({globalMode=false}={}) {
   });
 
   const [viewMode, setViewMode] = useState('week');
-  const [leftCollapsed, setLeftCollapsed] = useState(false);
+  const [leftPreference, setLeftCollapsed] = useState(false);
   const [rightCollapsed, setRightCollapsed] = useState(true);
   const [activeRailTab, setActiveRailTab] = useState(null);
   const [selectedBlockId,setSelectedBlockId]=useState(null);
@@ -562,13 +562,16 @@ export function CompanionCalendarPage({globalMode=false}={}) {
     });
   }
 
+  const leftCollapsed=activeRailTab==='friends'||leftPreference;
+  const members=membersData?.members||activePlan?.members||[];
+  const inviteCode=membersData?.invite_code||activePlan?.invite_code;
   function toggleRailDrawer(tab) {
-    if(activeRailTab===tab){setActiveRailTab(null);setLeftCollapsed(false);setRightCollapsed(true);}else openSide(tab);
+    if(activeRailTab===tab){setActiveRailTab(null);if(tab!=='friends')setLeftCollapsed(false);setRightCollapsed(true);}else openSide(tab);
   }
 
-  function openSide(tab){setLastPanel(tab);setActiveRailTab(tab);setRightCollapsed(false);setLeftCollapsed(tab==='editor'||tab==='activity');setHoverBlock(null);}
+  function openSide(tab){setLastPanel(tab);setActiveRailTab(tab);setRightCollapsed(false);if(tab!=='friends')setLeftCollapsed(tab==='editor'||tab==='activity');setHoverBlock(null);}
   function toggleRightRail() {
-    if(activeRailTab){setLastPanel(activeRailTab);setActiveRailTab(null);setRightCollapsed(true);setLeftCollapsed(false);}
+    if(activeRailTab){setLastPanel(activeRailTab);setActiveRailTab(null);setRightCollapsed(true);if(activeRailTab!=='friends')setLeftCollapsed(false);}
     else {openSide(lastPanel);}
   }
 
@@ -1040,6 +1043,7 @@ export function CompanionCalendarPage({globalMode=false}={}) {
     setShareMsg({ text: '', type: '' });
     try {
       if (nextVal === 'remove') {
+        if(!window.confirm('Remove this collaborator from the plan?'))return;
         await apiFetch(`/api/companion/plans/${planId}/members/${memberUserId}`, { method: 'DELETE' });
       } else {
         await apiFetch(`/api/companion/plans/${planId}/members/${memberUserId}`, {
@@ -1065,11 +1069,12 @@ export function CompanionCalendarPage({globalMode=false}={}) {
     } catch (_) {}
   }
 
-  function copyInviteUrl() {
+  async function copyInviteUrl() {
     const code = membersData?.invite_code || activePlan?.invite_code;
     if (!code) return;
     const url = `${window.location.origin}/companion/join/${code}`;
-    navigator.clipboard?.writeText(url).catch(() => {});
+    try{await navigator.clipboard.writeText(url)}
+    catch{window.prompt('Copy invite link',url);return}
     setCopiedLink(true);
     setTimeout(() => setCopiedLink(false), 1800);
   }
@@ -1112,9 +1117,10 @@ export function CompanionCalendarPage({globalMode=false}={}) {
         <label className="cn-plan"><select aria-label="Switch plan" value={globalMode?'global':planId} onChange={e=>{if(editor&&!window.confirm('Discard the current draft?'))return;navigate(e.target.value==='global'?'/companion/global':'/companion/plan/'+encodeURIComponent(e.target.value));closeBlockEditor();}}><option value="global">Global Calendar</option>{plans.map(p=><option key={p.plan_id} value={p.plan_id}>{p.title}</option>)}</select><ChevronDown size={14}/></label>
         <div className="cn-right">
           <div className="cp-toolbar" ref={toolbarRef}>
-            {[['search',Search,'Search calendar'],['filters',ListFilter,'Calendar Filters'],['analysis',ChartNoAxesCombined,'Progress & analytics'],['lock',creationLocked?Lock:Unlock,creationLocked?'Unlock session creation':'Lock session creation'],...(!globalMode?[['history',History,'Recent changes']]:[]),['settings',Settings,'Calendar Settings']].map(([id,Icon,label])=>id==='lock'?
+            {[['search',Search,'Search calendar'],['filters',ListFilter,'Calendar Filters'],['analysis',ChartNoAxesCombined,'Progress & analytics'],['lock',creationLocked?Lock:Unlock,creationLocked?'Unlock session creation':'Lock session creation'],...(!globalMode?[['history',History,'Recent changes'],['friends',Users,'Collaborators']]:[]),['settings',Settings,'Calendar Settings']].map(([id,Icon,label])=>id==='lock'?
               <button key={id} type="button" title={label} aria-label={label} aria-pressed={creationLocked}
                 disabled={!prefs||savingLock} onClick={toggleCreationLock}><Icon size={18}/></button>
+               :id==='friends'?<button key={id} title={label} aria-label={label} aria-pressed={activeRailTab==='friends'} onClick={()=>{setTool(null);toggleRailDrawer('friends')}}><Icon size={18}/></button>
               :<button title={label} aria-label={label} aria-expanded={tool===id} key={id} onClick={e=>{e.stopPropagation();if(id==='settings')setSettingsDraft(calendarSettings);if(id==='filters')setFiltersDraft(effectiveFilters);setTool(tool===id?null:id);}}><Icon size={18}/></button>)}
             {tool&&<div className="cp-toolbar-popup" data-tool={tool} onClick={e=>e.stopPropagation()}>
               <header><strong>{{search:'Search calendar',settings:'Calendar settings',filters:'Calendar filters',analysis:'Progress & analytics',history:'Recent changes',backlog:'Unscheduled'}[tool]}</strong><button onClick={()=>setTool(null)}>×</button></header>
@@ -1636,59 +1642,35 @@ export function CompanionCalendarPage({globalMode=false}={}) {
               </>
             )}
 
-            {activeRailTab === 'friends' && (
-              <>
-                <div className="gcal-rail-drawer-head">
-                  <span>&#128100; Collaborators</span>
-                  <button
-                    type="button"
-                    className="gcal-icon-circle"
-                    style={{ width: 28, height: 28, fontSize: 16 }}
-                    onClick={() => setActiveRailTab(null)}
-                  >
-                    &times;
-                  </button>
-                </div>
-
-                {shareMsg.text && <div className={`comp-alert ${shareMsg.type}`}>{shareMsg.text}</div>}
-
-                {['owner','admin'].includes(myRole) && (
-                  <form className="comp-field" onSubmit={handleInviteMember}>
-                    <label>Invite friend</label>
-                    <input
-                      type="text"
-                      placeholder="@username or email"
-                      value={inviteIdent}
-                      onChange={(e) => setInviteIdent(e.target.value)}
-                      style={{ marginBottom: 8 }}
-                    />
-                    <div style={{ display: 'flex', gap: 8 }}>
-                      <select
-                        aria-label="Invite role" value={inviteRole}
-                        onChange={(e) => setInviteRole(e.target.value)}
-                        style={{ flex: 1 }}
-                      >
-                        {myRole === 'owner' && <option value="admin">Admin</option>}
-                        <option value="editor">Can Edit</option>
-                        <option value="viewer">View Only</option>
-                      </select>
-                      <button type="submit" className="comp-btn-primary" style={{ flex: 'none', padding: '0 14px' }}>
-                        Invite
-                      </button>
-                    </div>
-                  </form>
-                )}
-
-                <div>
-                  {(membersData?.members || activePlan?.members || []).map((m) => (
+            {activeRailTab==='friends'&&!globalMode&&<section className="calendar-members">
+              <header><Users size={20}/><div><b>Collaborators</b><small>{activePlan?.title}</small></div>
+                <button aria-label="Close collaborators" onClick={()=>toggleRailDrawer('friends')}>×</button></header>
+              {shareMsg.text&&<div role="status" className={'comp-alert '+shareMsg.type}>{shareMsg.text}</div>}
+              {['owner','admin'].includes(myRole)&&<>
+                <form onSubmit={handleInviteMember}>
+                  <input required placeholder="Invite @username or email" value={inviteIdent} onChange={e=>setInviteIdent(e.target.value)}/>
+                  <button className="comp-btn-primary">Invite</button>
+                  <label>Invite as <select aria-label="Invite role" value={inviteRole} onChange={e=>setInviteRole(e.target.value)}>
+                    {myRole==='owner'&&<option value="admin">Admin</option>}
+                    <option value="editor">Editor</option><option value="viewer">Viewer</option>
+                  </select></label>
+                </form>
+                <button className="member-link" disabled={!inviteCode} onClick={copyInviteUrl}><Link2 size={17}/>{copiedLink?'Link copied':'Copy invite link'}</button>
+                <label>Link access <select aria-label="Link access" value={membersData?.invite_role||activePlan?.invite_role||'viewer'} onChange={e=>handleInviteLinkRoleChange(e.target.value)}>
+                  <option value="viewer">Viewer</option><option value="editor">Editor</option>
+                  {(membersData?.invite_role||activePlan?.invite_role)==='admin'&&<option disabled>Admin</option>}
+                </select></label>
+              </>}
+              <h4>Members ({members.length})</h4>
+              {members.map(m=>(
                     <div key={m.user_id} className="comp-collab-row">
-                      <div style={{ minWidth: 0 }}>
+                      <span className="member-initial">{(m.name||m.username||"?")[0].toUpperCase()}</span><div style={{minWidth:0,flex:1}}>
                         <div style={{ fontWeight: 700, fontSize: 13 }}>{m.name || m.username}</div>
                         <div style={{ fontSize: 11.5, color: 'var(--c-muted)' }}>@{m.username}</div>
                       </div>
                       {m.role === 'owner' || !['owner','admin'].includes(myRole) || (m.role === 'admin' && myRole !== 'owner') ? (
                         <span className={`comp-role-badge ${m.role === 'owner' ? '' : m.role}`}>
-                          {m.role === 'owner' ? 'Owner' : m.role === 'admin' ? 'Admin' : m.role === 'editor' ? 'Can Edit' : 'View Only'}
+                          {m.role === 'owner' ? 'Owner' : m.role === 'admin' ? 'Admin' : m.role === 'editor' ? 'Editor' : 'Viewer'}
                         </span>
                       ) : (
                         <select
@@ -1697,43 +1679,15 @@ export function CompanionCalendarPage({globalMode=false}={}) {
                           onChange={(e) => handleMemberRoleChange(m.user_id, e.target.value)}
                         >
                           {myRole === 'owner' && <option value="admin">Admin</option>}
-                          <option value="editor">Can Edit</option>
-                          <option value="viewer">View Only</option>
+                          <option value="editor">Editor</option>
+                          <option value="viewer">Viewer</option>
                           <option value="remove">Remove</option>
                         </select>
                       )}
                     </div>
-                  ))}
-                </div>
 
-                {['owner','admin'].includes(myRole) && (
-                  <div
-                    style={{
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: 8,
-                      paddingTop: 10,
-                      borderTop: '1px solid var(--c-border)',
-                    }}
-                  >
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                      <span style={{ fontSize: 12, color: 'var(--c-muted)' }}>Invite link joins as:</span>
-                      <select
-                        className="comp-collab-select"
-                        value={membersData?.invite_role || activePlan?.invite_role || 'viewer'}
-                        onChange={(e) => handleInviteLinkRoleChange(e.target.value)}
-                      >
-                        <option value="viewer">View Only</option>
-                        <option value="editor">Can Edit</option>
-                      </select>
-                    </div>
-                    <button type="button" className="gcal-pill-btn" style={{ justifyContent: 'center' }} onClick={copyInviteUrl}>
-                      {copiedLink ? 'Copied Invite Link!' : 'Copy Invite Link'}
-                    </button>
-                  </div>
-                )}
-              </>
-            )}
+              ))}
+            </section>}
           </div>
         </aside>
 

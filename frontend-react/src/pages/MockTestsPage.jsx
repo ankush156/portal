@@ -1,3 +1,4 @@
+import MockUpload from './MockUpload';
 import {TestSkeleton} from './PyqSetup';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -45,9 +46,6 @@ export function MockTestsPage() {
   const [lenFilter, setLenFilter] = useState([]);
 
   const [panelOpen, setPanelOpen] = useState(false);
-  const [jsonText, setJsonText] = useState('');
-  const [panelError, setPanelError] = useState('');
-  const [saving, setSaving] = useState(false);
 
   const [pendingDelete, setPendingDelete] = useState(null);
   const [deleting, setDeleting] = useState(false);
@@ -124,30 +122,6 @@ export function MockTestsPage() {
     }
   }
 
-  async function handleSaveMock() {
-    setPanelError('');
-    let parsed;
-    try {
-      parsed = JSON.parse(jsonText.trim());
-    } catch {
-      setPanelError('Invalid JSON. Please check the format and try again.');
-      return;
-    }
-    setSaving(true);
-    try {
-      await apiFetch('/api/mock-tests', {
-        method: 'POST',
-        body: JSON.stringify({ json_data: parsed }),
-      });
-      setPanelOpen(false);
-      setJsonText('');
-      queryClient.invalidateQueries({ queryKey: ['mock-tests'] });
-    } catch (err) {
-      setPanelError(err.message || 'Failed to save.');
-    } finally {
-      setSaving(false);
-    }
-  }
 
   if(launching)return <TestSkeleton/>;
   return (
@@ -172,11 +146,7 @@ export function MockTestsPage() {
               <button
                 className="add-btn"
                 type="button"
-                onClick={() => {
-                  setJsonText('');
-                  setPanelError('');
-                  setPanelOpen(true);
-                }}
+                onClick={() => setPanelOpen(true)}
               >
                 + Add Mock Test
               </button>
@@ -425,37 +395,7 @@ export function MockTestsPage() {
         </div>
       </div>
 
-      {panelOpen && (
-        <>
-          <div className="panel-overlay open" onClick={() => setPanelOpen(false)} />
-          <div className="upload-panel open">
-            <div className="panel-header">
-              <span className="panel-title">📋 Add Mock Test</span>
-              <button className="panel-close" type="button" onClick={() => setPanelOpen(false)}>
-                ✕
-              </button>
-            </div>
-            <div className="panel-body">
-              <div className="panel-label">Paste JSON content</div>
-              <textarea
-                className="panel-textarea"
-                value={jsonText}
-                onChange={(e) => setJsonText(e.target.value)}
-                placeholder={'{\n  "subject": "english",\n  "mock_name": "Sentence Improvement - 1",\n  "category": "Sentence Improvement",\n  "questions": [...]\n}'}
-              />
-              {panelError && <div className="panel-error visible">{panelError}</div>}
-            </div>
-            <div className="panel-footer">
-              <button className="btn" type="button" onClick={() => setPanelOpen(false)}>
-                Cancel
-              </button>
-              <button className="add-btn" type="button" disabled={saving} onClick={handleSaveMock}>
-                {saving ? 'Saving...' : '✓ Save Mock Test'}
-              </button>
-            </div>
-          </div>
-        </>
-      )}
+      {panelOpen&&<MockUpload existing={allTests} close={()=>setPanelOpen(false)} refresh={()=>queryClient.invalidateQueries({queryKey:['mock-tests']})}/>}
 
       {pendingDelete && (
         <div className="confirm-overlay open">

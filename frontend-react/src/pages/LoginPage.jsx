@@ -95,7 +95,21 @@ export function LoginPage() {
       sessionStorage.removeItem('portal_rq_cache_v1');
     } catch (_) {}
     queryClient.clear();
-    navigate('/', { replace: true });
+    const {resume}=await res.json();
+    const invite=sessionStorage.getItem('portal.pendingInvite');
+    sessionStorage.removeItem('portal.pendingInvite');
+    if(invite){
+      navigate('/companion/join/'+encodeURIComponent(invite),{replace:true});
+      return;
+    }
+    if(resume){
+      let state;
+      try{
+        const saved=await fetch('/api/auth/checkpoint',{cache:'no-store'}).then(r=>r.json());
+        if(saved.checkpoint?.path===resume)state={handoff:saved.checkpoint,elapsed:saved.elapsed,questions:saved.checkpoint.questions,begun:true};
+      }catch{}
+      navigate(resume,{replace:true,state});
+    }else navigate('/',{replace:true});
   }
 
   async function checkUsernameAvailability(raw) {
@@ -126,6 +140,8 @@ export function LoginPage() {
     let mounted = true;
     const searchParams = new URLSearchParams(window.location.search);
     const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+    if(searchParams.has('replaced'))showMessage('You have been logged out because your account was accessed from another device.');
+    if(hashParams.get('invite'))sessionStorage.setItem('portal.pendingInvite',hashParams.get('invite'));
     const wasLoggedOut = searchParams.get('logged_out') === '1';
     const urlError =
       hashParams.get('error_description') ||
@@ -186,7 +202,7 @@ export function LoginPage() {
       } catch (err) {
         if (mounted) {
           showMessage(err.message || 'Could not initialize authentication.', 'error');
-          setBusy(true);
+          clearSupabaseLocalTokens();setBusy(false);
         }
       }
     })();

@@ -847,6 +847,8 @@ def _create_tables_postgres(cursor):
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
     """)
+    from pathlib import Path
+    cursor.execute(Path(__file__).with_name("portal_sessions.sql").read_text(encoding="utf-8-sig"))
     cursor.execute("SELECT to_regclass('public.pyq_sessions'),to_regclass('public.pyq_section_minutes')")
     if not all(cursor.fetchone()):
         from pathlib import Path

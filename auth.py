@@ -14,7 +14,8 @@ from typing import Optional
 from fastapi import HTTPException, Request, status
 from itsdangerous import BadSignature, SignatureExpired, URLSafeTimedSerializer
 
-from database.database import is_postgres
+from database.database import is_postgres, get_db_connection
+from database.portal_sessions import active, REPLACED
 
 COOKIE_NAME = "portal_session"
 SESSION_MAX_AGE_SECONDS = 60 * 60 * 24 * 30  # 30 days
@@ -31,8 +32,9 @@ def _get_serializer() -> URLSafeTimedSerializer:
     return URLSafeTimedSerializer(key, salt="portal-auth-session")
 
 
-def create_session_token(user: dict) -> str:
+def create_session_token(user: dict, sid: str) -> str:
     payload = {
+        "sid": sid,
         "user_id": int(user["user_id"]),
         "username": user.get("username") or user.get("name") or "user",
         "email": user.get("email") or "",
@@ -56,12 +58,25 @@ def decode_session_token(token: str) -> Optional[dict]:
 
 def get_optional_user(request: Request) -> Optional[dict]:
     token = request.cookies.get(COOKIE_NAME)
-    return decode_session_token(token)
+    user=decode_session_token(token)
+    if not user:
+        return None
+    sid=user.pop("sid",None)
+    legacy=not sid
+    sid=sid or hashlib.sha256(token.encode()).hexdigest()
+    with get_db_connection() as conn:
+        if not active(conn,user["user_id"],sid,legacy):
+            request.state.displaced=True
+            return None
+    request.state.portal_sid=sid
+    return user
 
 
 def get_current_user(request: Request) -> dict:
     user = get_optional_user(request)
     if not user:
+        if getattr(request.state,'displaced',False):
+            raise HTTPException(401,REPLACED,headers={"X-Portal-Replaced":"1"})
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Authentication required. Please log in.",
