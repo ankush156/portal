@@ -55,6 +55,8 @@ export default function TestRunnerPage() {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
   const [testTitle, setTestTitle] = useState('Test');
+  const collectionMock=useRef(false),startingMock=useRef(false);
+  const [canRetry,setCanRetry]=useState(true);
   const [isMockTest, setIsMockTest] = useState(true);
 
   const [questions, setQuestions] = useState([]);
@@ -179,6 +181,9 @@ export default function TestRunnerPage() {
           deadlineRef.current = Date.now() + Math.max(0, Date.parse(cp.expiresAt)-Date.parse(cp.serverNow));
           setRemaining(Math.max(0, Math.ceil((deadlineRef.current-Date.now())/1000)));
         }
+        collectionMock.current=!!testData.collectionMock;
+        setCanRetry(testData.canRetry!==false);
+        if(!isAnalysisRoute && testData.canRetry===false) throw new Error('This mock is no longer available. Your results are still in Attempted Tests.');
         setIsMockTest(Boolean(testData.isMockTest));
         let loadedQuestions = Array.isArray(testData.questions) ? testData.questions : [];
         if (loadedQuestions.length === 0) {
@@ -1104,7 +1109,14 @@ export default function TestRunnerPage() {
 
   if(loading)return <TestSkeleton/>;
   if(needsSetup&&!loadError&&currentQuestion)return <ExamSetup key={testId} title={testTitle} questions={questions}
-    practice={isPracticeRevision} onBegin={lang=>{
+    practice={isPracticeRevision} onBegin={async lang=>{
+      if(startingMock.current)return;
+      if(collectionMock.current){
+        startingMock.current=true;
+        try{await apiFetch('/api/mock-session/'+encodeURIComponent(testId)+'/begin',{method:'POST'})}
+        catch(err){setLoadError(err.message);return}
+        finally{startingMock.current=false}
+      }
       setCurrentLang(lang);
       setStartedAt(new Date().toISOString());
       setNeedsSetup(false);
@@ -1580,7 +1592,7 @@ export default function TestRunnerPage() {
               )}
             </div>
 
-            {activeMode === 'analysis' && (
+            {canRetry && activeMode === 'analysis' && (
               <div className="reattempt-toggle-box">
                 <span className="reattempt-label">Re-attempt Questions</span>
                 <label className="switch-label">

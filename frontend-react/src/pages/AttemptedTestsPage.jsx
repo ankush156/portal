@@ -265,7 +265,7 @@ export function AttemptedTestsPage() {
                                 <Link className="btn" to={`/analysis/${attempt.attemptId}`}>
                                   Analysis
                                 </Link>
-                                {attempt.pyqPaper ?
+                                {attempt.canRetry===false ? null : attempt.pyqPaper ?
                                   <button type="button" className="btn btn-primary"
                                     onClick={()=>startPaper(navigate,attempt.pyqPaper,attempt.pyqSection)}>Re-attempt →</button> :
                                 attempt.companionSegmentId ?

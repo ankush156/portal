@@ -66,6 +66,15 @@ def response(route):
     elif path=="/api/attempts/std-a":data={"attemptId":"std-a","testId":"std1","userId":101,"startedAt":now.isoformat(),"timeTaken":20,"score":2,"correctCount":1,"incorrectCount":0,"unansweredCount":0,"totalQuestions":1,"accuracy":100,"completionRate":100,"answers":[{"questionId":"q1","selectedAnswer":"e","isCorrect":True,"wasMarkedReview":False,"isWatchOut":False,"timeSpentSeconds":20}]}
     if path=="/api/user/attempts":
         data={"attempts":[dict(attemptId="a1",testId="t1",startedAt=now.isoformat(),totalQuestions=1,timeTaken=20,score=3,accuracy=100,correctCount=1,incorrectCount=0,unansweredCount=0,mockName="Shared mock",companionAttemptNo=1,companionSegmentId="s2",planTitle="SSC Study",maxMarks=3)]}
+    if path=="/api/mock-tests" and req.method=="GET":
+        data=dict(collections=[dict(id=str(i),username=u,role=r,subject_name="English") for i,(u,r) in enumerate([("one","owner"),("two","admin"),("three","member")])],
+                  mock_tests=[dict(collection_id=str(i),mock_test_id=str(i),mock_name="Paper "+str(i),subject_name="English",category="Grammar",total_questions=4) for i in range(3)])
+    if path.startswith("/api/mock-collections/"):
+        data=dict(role="member" if path.endswith("/2") else "owner",me=1,links=[],requests=[dict(user_id=9,username="nisha")],
+                  members=[dict(user_id=i+1,username=u,role=r) for i,(u,r) in enumerate([("one","owner"),("two","admin"),("three","member")])])
+        if req.method=="POST":data=dict(token="demo",expires_at=(now+timedelta(hours=12)).isoformat())
+    if path=="/api/mock-invite":
+        data=dict(status="pending" if payload["accept"] else "approval",subject_name="English",username="one")
     if path=="/api/attempts/a1":
         data["companion"]["members"]=[
             dict(name="Ankush",mine=True,answers={"q1":"a"},correct=1,wrong=0,skipped=0,score=3,max=3,total=1,accuracy=100,seconds=20),
@@ -79,8 +88,27 @@ with sync_playwright() as p:
     page.route("http://portal.test/**",response)
     page.add_init_script("Object.defineProperty(navigator,'clipboard',{value:{writeText:async t=>window.testClip=t}})")
     page.set_default_timeout(10000)
-    page.goto("http://portal.test/mock-tests")
+    page.goto("http://portal.test/mock-tests#mockInvite=demo")
+    page.get_by_role("button",name="Request access",exact=True).click()
+    page.get_by_text("Request sent.",exact=False).wait_for()
+    page.keyboard.press("Escape")
+    page.locator(".ma-edit").first.click()
+    page.get_by_text("Approve",exact=True).wait_for()
+    assert page.locator(".mock-access").bounding_box()["width"]==420
+    page.get_by_text("Copy link",exact=True).first.click()
+    page.get_by_text("Link copied.",exact=True).wait_for()
+    assert page.evaluate("window.testClip").endswith("#mockInvite=demo")
+    page.get_by_label("Role for three").select_option("admin")
+    page.locator(".mock-access select:enabled").first.wait_for()
+    page.keyboard.press("Escape")
+    page.locator(".ma-edit").last.click()
+    page.get_by_text("Leave collection",exact=True).wait_for()
+    assert page.locator(".ma-copy,.btn-del").count()==0
+    page.keyboard.press("Escape")
+    page.locator(".ma-tile .subj-tile").nth(1).click()
+    assert page.locator(".mock-card").count()==1
     page.get_by_text("+ Add Mock Test",exact=True).click()
+    assert page.locator(".ma-target select").input_value()=="1"
     def mockfile(name):
         return {"name":name+".json","mimeType":"application/json","buffer":json.dumps(dict(mock_name=name,subject="English",category="Grammar",questions=[dict(question="test "+key,correct_answer=key,options_json=[dict(id=k,text=k) for k in ids]) for key,ids in [("a","abcd"),("e","abcde")]])).encode()}
     page.locator("input[type=file]").set_input_files([mockfile("One"),mockfile("Two"),mockfile("One"),dict(name='bad.json',mimeType='application/json',buffer=b'!')])

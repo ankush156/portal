@@ -1,3 +1,5 @@
+import {MockAccess,MockInvite} from './MockAccess';
+import {Pencil,Users} from 'lucide-react';
 import MockUpload from './MockUpload';
 import {TestSkeleton} from './PyqSetup';
 import { useState } from 'react';
@@ -53,16 +55,21 @@ export function MockTestsPage() {
   const { data, isLoading } = useQuery({
     queryKey: ['mock-tests'],
     queryFn: () => apiFetch('/api/mock-tests'),
-    staleTime: 5 * 60_000,
+    staleTime: 0, refetchInterval: 30000,
   });
 
   const allTests = data?.mock_tests || [];
-  const subjCounts = {};
-  allTests.forEach((t) => {
-    subjCounts[t.subject_name] = (subjCounts[t.subject_name] || 0) + 1;
-  });
-
-  const subjList = activeSubject === 'All' ? allTests : allTests.filter((t) => t.subject_name === activeSubject);
+  const [drawer,setDrawer]=useState(null);
+  const [invite,setInvite]=useState(()=>new URLSearchParams(window.location.hash.slice(1)).get('mockInvite'));
+  const collections=data?.collections||[];
+  const byId=new Map(collections.map(c=>[c.id,c]));
+  const current=byId.get(activeSubject);
+  const refresh=(reset=false)=>{
+    if(reset){setActiveSubject('All');setActiveCategory('All')}
+    queryClient.invalidateQueries({queryKey:['mock-tests']});
+    queryClient.invalidateQueries({queryKey:['user-attempts']});
+  };
+  const subjList = !current ? allTests : allTests.filter(t=>t.collection_id===activeSubject);
   const catCounts = {};
   subjList.forEach((t) => {
     catCounts[t.category] = (catCounts[t.category] || 0) + 1;
@@ -158,7 +165,7 @@ export function MockTestsPage() {
         <div className="subject-tiles-row">
           <button
             type="button"
-            className={`subj-tile ${activeSubject === 'All' ? 'active' : ''}`}
+            className={`subj-tile ${!current ? 'active' : ''}`}
             onClick={() => {
               setActiveSubject('All');
               setActiveCategory('All');
@@ -170,23 +177,23 @@ export function MockTestsPage() {
               {allTests.length} {allTests.length === 1 ? 'test' : 'tests'}
             </span>
           </button>
-          {Object.entries(subjCounts).map(([subj, cnt]) => (
-            <button
-              key={subj}
-              type="button"
-              className={`subj-tile ${activeSubject === subj ? 'active' : ''}`}
-              onClick={() => {
-                setActiveSubject(subj);
-                setActiveCategory('All');
-              }}
-            >
-              <span className="tile-icon">{getEmoji(subj)}</span>
-              <span className="tile-name">{subj}</span>
-              <span className="tile-count">
-                {cnt} {cnt === 1 ? 'test' : 'tests'}
-              </span>
-            </button>
-          ))}
+          {collections.map(c=>{
+            const count=allTests.filter(t=>t.collection_id===c.id).length;
+            const title=c.role==='member'?'View collaborators':'Manage access';
+            return <div className="ma-tile" key={c.id}>
+              <button type="button" className={'subj-tile '+(activeSubject===c.id?'active':'')}
+                onClick={()=>{setActiveSubject(c.id);setActiveCategory('All')}}>
+                <span className="tile-icon">{getEmoji(c.subject_name)}</span>
+                <span className="tile-name">{c.subject_name}</span>
+                <small>{c.role==='owner'?'You':'By '+(c.username||c.name)}</small>
+                <span className="tile-count">{count} {count===1?'test':'tests'}</span>
+              </button>
+              <button className="ma-edit" title={title} aria-label={title+' · '+c.subject_name+' · '+c.username}
+                onClick={()=>{setActiveSubject(c.id);setActiveCategory('All');setDrawer({...c,count})}}>
+                {c.role==='member'?<Users size={16}/>:<Pencil size={16}/>}
+              </button>
+            </div>
+          })}
         </div>
 
         <div className="body-grid">
@@ -249,6 +256,7 @@ export function MockTestsPage() {
                       <div className="mock-top">
                         <div className="mock-info">
                           <div className="mock-title">{t.mock_name}</div>
+                          {!current&&byId.get(t.collection_id)?.role!=='owner'&&<small>By {byId.get(t.collection_id)?.username}</small>}
                           <div className="mock-meta">
                             <span className="cat-badge">{t.category}</span>
                             <span>📄 {t.total_questions} Questions</span>
@@ -274,9 +282,9 @@ export function MockTestsPage() {
                               Attempt →
                             </button>
                           )}
-                          <button type="button" className="btn btn-del" title="Delete mock test" onClick={() => setPendingDelete(t)}>
+                          {['owner','admin'].includes(byId.get(t.collection_id)?.role)&&<button type="button" className="btn btn-del" title="Delete mock test" onClick={() => setPendingDelete(t)}>
                             🗑
-                          </button>
+                          </button>}
                         </div>
                       </div>
 
@@ -395,16 +403,19 @@ export function MockTestsPage() {
         </div>
       </div>
 
-      {panelOpen&&<MockUpload existing={allTests} close={()=>setPanelOpen(false)} refresh={()=>queryClient.invalidateQueries({queryKey:['mock-tests']})}/>}
+      {drawer&&<MockAccess item={drawer} close={()=>setDrawer(null)} refresh={refresh}/>}
+      {invite&&<MockInvite token={invite} finish={id=>{
+        setInvite(null);navigate('/mock-tests',{replace:true});
+        if(id){setActiveSubject(id);setActiveCategory('All');refresh()}
+      }}/>}
+      {panelOpen&&<MockUpload collections={collections} initial={current?.role==='admin'?current.id:''} existing={allTests} close={()=>setPanelOpen(false)} refresh={()=>queryClient.invalidateQueries({queryKey:['mock-tests']})}/>}
 
       {pendingDelete && (
         <div className="confirm-overlay open">
           <div className="confirm-box">
             <div className="confirm-title">Delete Mock Test?</div>
             <div className="confirm-sub">
-              {(pendingDelete.attempt_count || 0) > 0
-                ? `"${pendingDelete.mock_name}" has attempts. It will be hidden but your history stays intact.`
-                : `"${pendingDelete.mock_name}" has no attempts and will be permanently deleted.`}
+              “{pendingDelete.mock_name}” will be removed for everyone. Previous results will be preserved.
             </div>
             <div className="confirm-actions">
               <button className="btn" type="button" onClick={() => setPendingDelete(null)}>

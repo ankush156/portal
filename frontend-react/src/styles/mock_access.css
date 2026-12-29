@@ -1,0 +1,40 @@
+.page-mock-tests .subject-tiles-row>.subj-tile{height:126px;width:145px;min-width:145px}
+.page-mock-tests .ma-tile {position:relative;flex:none}
+.page-mock-tests .ma-tile .subj-tile{height:126px;width:145px;gap:4px;padding:10px 7px}
+.ma-tile small,.mock-access small{color:var(--ink-2);font-size:12px;display:block}
+.ma-tile small{max-width:128px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.ma-edit{position:absolute;top:4px;right:4px;display:grid;place-items:center;color:var(--accent-dark);border:none;cursor:pointer;background:transparent;border-radius:6px;width:28px;height:28px}
+.ma-edit:hover{background:rgba(0,180,92,.15)}
+.page-mock-tests dialog.mock-access{box-sizing:border-box;margin:0 0 0 auto;inset:0 0 0 auto;padding:0;border:0;max-height:100dvh;color:var(--ink);font:inherit;font-size:13px;animation:ma-in .23s ease-out}
+.mock-access::backdrop{background:rgba(14,24,42,.36)}
+@keyframes ma-in{from{transform:translateX(100%)}to{transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.page-mock-tests dialog.mock-access{animation:none}}
+.page-mock-tests .mock-access .panel-header{gap:10px;justify-content:flex-start;font-size:18px}
+.mock-access .panel-header>svg,.ma-link>svg{color:var(--accent-dark);flex:none}
+.mock-access .panel-close{margin-left:auto}
+.page-mock-tests .mock-access .panel-body{overflow:auto;gap:21px;overscroll-behavior:contain}
+.mock-access h2,.mock-access h3{margin:0 0 7px;font-size:18px;line-height:1.3}
+.mock-access h3{font-size:14px}
+.mock-access section{border-top:1px solid var(--border);padding-top:17px}
+.mock-access .ma-row{display:flex;align-items:center;gap:8px;padding:9px 0;flex-wrap:wrap}
+.mock-access .ma-row+.ma-row:not(.ma-link){border-top:1px solid var(--border)}
+.mock-access form .ma-row{padding:0}
+.mock-access .ma-grow,.mock-access input{flex:1;min-width:80px;overflow-wrap:anywhere}
+.mock-access small{margin-top:3px;line-height:1.4}
+.mock-access .ma-link{padding:10px;border-radius:9px;border:1px solid var(--border);margin-top:7px;gap:6px}
+.mock-access button,.mock-access input,.mock-access select,.ma-target select{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:6px 10px;border:1px solid var(--border-strong,var(--border));background:var(--surface);color:var(--ink);border-radius:7px;font:inherit;cursor:pointer}
+.mock-access button{font-weight:600;font-size:12px}
+.mock-access input{cursor:text;padding:10px}
+.mock-access button[title]{padding:4px;border:0;color:var(--ink-2)}
+.mock-access button:hover{filter:brightness(.94);border-color:var(--accent)}
+.mock-access .ma-green{background:#008e47;color:white;border-color:#008e47;padding:8px 14px}
+.mock-access .ma-copy{color:var(--accent-dark);border-color:currentColor}
+.mock-access .ma-danger{color:#df5252;align-self:flex-start}
+.mock-access em,.ma-face{background:#d9fae8;color:#046737;padding:2px 7px;font-size:12px;font-style:normal;border-radius:25px}
+.ma-face{width:34px;height:34px;box-sizing:border-box;display:grid;place-items:center;font-weight:700}
+.ma-row:nth-child(3n) .ma-face{background:#dbeafe;color:#2355a3}
+.ma-row:nth-child(3n+1) .ma-face{background:#fce7f3;color:#a1245d}
+.ma-note{display:flex!important;gap:8px}
+.ma-note svg{flex:none}
+.ma-target select{width:100%;margin:6px 0 10px}
+@media(max-width:450px){.page-mock-tests .mock-access .panel-body{padding:14px}.mock-access .ma-row{gap:5px}.mock-access button{padding:5px 7px}}

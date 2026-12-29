@@ -24,13 +24,17 @@ function parse(text,name){
   return {mock,name};
 }
 
-export default function MockUpload({existing,close,refresh}){
+export default function MockUpload({existing,close,refresh,collections=[],initial='' }){
+  const [dest,setDest]=useState(initial);
+  const targets=collections.filter(c=>c.role==='admin');
+  const target=targets.find(c=>c.id===dest);
   const [files,setFiles]=useState([]),[paste,setPaste]=useState(false),[text,setText]=useState('');
   const [busy,setBusy]=useState(false),[message,msg]=useState('');
   const lock=useRef(false),picker=useRef(null),done=useRef(new Set());
-  const seen=new Set([...existing.map(identity),...done.current]);
+  const seen=new Set([...existing.filter(t=>dest?t.collection_id===dest:!t.collection_id||collections.some(c=>c.id===t.collection_id&&c.role==='owner')).map(identity),...done.current]);
   const list=(paste?(text.trim()?[parse(text,'Pasted JSON')]:[]):files).map(item=>{
     if(!item.mock||item.saved)return item;
+    if(dest&&item.mock.subject.trim().toLowerCase()!==target?.subject_name.toLowerCase())return {...item,error:'Subject must match the destination'};
     const key=identity(item.mock);
     if(seen.has(key))return {...item,error:'Duplicate mock'};
     seen.add(key);
@@ -58,7 +62,7 @@ export default function MockUpload({existing,close,refresh}){
         msg('Importing '+item.name+'…');
         let update;
         try{
-          await apiFetch('/api/mock-tests',{method:'POST',body:JSON.stringify({json_data:item.mock})});
+          await apiFetch('/api/mock-tests',{method:'POST',body:JSON.stringify({json_data:item.mock,collection_id:dest||undefined})});
           done.current.add(identity(item.mock));count++;update={saved:true};
         }catch(e){update={error:e.message};if(paste){msg(e.message);return}}
         if(!paste)setFiles(old=>old.map(x=>x===item?{...x,...update}:x));
@@ -72,6 +76,12 @@ export default function MockUpload({existing,close,refresh}){
     <div className="upload-panel open" role="dialog" aria-label="Add Mock Test" aria-modal="true">
       <div className="panel-header">📋 Add Mock Test<button disabled={busy} className="panel-close" aria-label="Close" onClick={close}>×</button></div>
       <div className="panel-body mock-import">
+        {targets.length>0&&<label className="ma-target">Destination
+          <select disabled={busy||files.some(x=>x.saved)} value={dest} onChange={e=>{setDest(e.target.value);msg('')}}>
+            <option value="">My collections · use JSON subject</option>
+            {targets.map(c=><option key={c.id} value={c.id}>{c.subject_name} · By {c.username} (Admin)</option>)}
+          </select>
+        </label>}
         <div className="import-tabs">{['Upload files','Paste JSON'].map((label,i)=><button key={label} disabled={busy} aria-pressed={paste===!!i} onClick={()=>{setPaste(!!i);msg('')}}>{label}</button>)}</div>
         {paste?<textarea aria-label="Paste JSON content" className="panel-textarea" value={text} disabled={busy} placeholder="Paste JSON content" onChange={e=>{setText(e.target.value);msg('')}}/>:
         <div className="import-drop" onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();add(e.dataTransfer.files)}}>

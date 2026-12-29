@@ -77,6 +77,9 @@ def submit_attempt(payload: SubmitAttemptRequest, current_user: dict = Depends(g
         is_pyq = cursor.fetchone() is not None
 
         if not is_pyq:
+            if is_postgres(conn):
+                from database.mock_access import guard_test
+                guard_test(conn,payload.test_id,uid,"submit")
             cursor.execute("""
                 SELECT q.question_id, q.correct_answer, q.options_json
                 FROM test_questions tq JOIN questions q ON tq.question_id=q.question_id

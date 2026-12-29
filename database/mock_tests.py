@@ -8,14 +8,14 @@ from database.database import bulk_execute_values
 
 def get_all_mock_tests(conn, user_id=1):
     """
-    Returns a summary list of all active mock tests owned by `user_id`,
+    Returns a summary list of all active mock tests accessible to `user_id`,
     including the subject name, attempt count, and latest attempt_id.
     """
     cursor = conn.cursor(dictionary=True)
     try:
         cursor.execute("""
             SELECT
-                mt.mock_test_id,
+                mt.mock_test_id, mt.collection_id,
                 mt.mock_name,
                 mt.category,
                 mt.total_questions,
@@ -46,13 +46,16 @@ def get_all_mock_tests(conn, user_id=1):
                 ORDER BY ta2.started_at DESC
                 LIMIT 1
             ) la ON TRUE
-            WHERE mt.is_active = TRUE AND mt.user_id = %s
+            JOIN mock_collections mc ON mc.id=mt.collection_id AND mc.active
+            WHERE mt.is_active AND (mc.owner_id=%s OR EXISTS (
+                SELECT 1 FROM mock_collection_members mm WHERE mm.collection_id=mc.id
+                AND mm.user_id=%s AND mm.role IN ('admin','member')))
             GROUP BY mt.mock_test_id, mt.mock_name, mt.category,
                      mt.total_questions, mt.created_at, s.name,
                      la.latest_attempt_id, la.latest_test_id, la.latest_score,
                      la.latest_accuracy, la.latest_answered_count, la.latest_started_at
             ORDER BY mt.created_at DESC
-        """, (user_id, user_id, user_id))
+        """, (user_id, user_id, user_id, user_id))
         return cursor.fetchall()
     finally:
         cursor.close()
@@ -87,7 +90,7 @@ def get_mock_test_question_ids(conn, mock_test_id, user_id=None):
 
 def insert_mock_test(conn, mock_name, category, subject_id, total_questions, user_id=1):
     """
-    Inserts a mock test record owned by `user_id` and returns its mock_test_id.
+    Inserts a mock test record accessible to `user_id` and returns its mock_test_id.
     """
     mock_test_id = str(uuid.uuid4())
     cursor = conn.cursor()

@@ -109,6 +109,11 @@ def get_test(test_id: str, section: Optional[str] = None, current_user: dict = D
                 claim_device(conn,{"run_status":scheduled["companion"]["status"],"run_id":scheduled["companion"]["runId"]},x_mock_device)
                 conn.commit()
                 return GetTestResponse(**scheduled)
+        if is_postgres(conn):
+            from database.mock_access import guard_test
+            can_retry=guard_test(conn,test_id,current_user["user_id"],"read") is not False
+        else:
+            can_retry=True
         questions = get_test_questions(conn, test_id, user_id=current_user["user_id"])
 
         if not questions:
@@ -158,6 +163,8 @@ def get_test(test_id: str, section: Optional[str] = None, current_user: dict = D
         test_name=test_name,
         next_attempt_no=attempt_count + 1,
         is_mock_test=is_mock_test,
+        collection_mock=is_mock_test,
+        can_retry=can_retry,
         questions=questions,
     )
 

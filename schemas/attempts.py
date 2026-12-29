@@ -123,6 +123,7 @@ class GetAttemptHistoryResponse(CamelModel):
 
 
 class UserAttemptItemOut(CamelModel):
+    can_retry: bool = True
     pyq_paper: str | None = None
     pyq_section: str | None = None
     companion_segment_id: str | None = None

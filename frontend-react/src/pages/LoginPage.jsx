@@ -96,6 +96,12 @@ export function LoginPage() {
     } catch (_) {}
     queryClient.clear();
     const {resume}=await res.json();
+    const mockInvite=sessionStorage.getItem('portal.mockInvite');
+    sessionStorage.removeItem('portal.mockInvite');
+    if(mockInvite){
+      navigate('/mock-tests#mockInvite='+encodeURIComponent(mockInvite),{replace:true});
+      return;
+    }
     const invite=sessionStorage.getItem('portal.pendingInvite');
     sessionStorage.removeItem('portal.pendingInvite');
     if(invite){
@@ -141,6 +147,7 @@ export function LoginPage() {
     const searchParams = new URLSearchParams(window.location.search);
     const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
     if(searchParams.has('replaced'))showMessage('You have been logged out because your account was accessed from another device.');
+    if(hashParams.get('mockInvite'))sessionStorage.setItem('portal.mockInvite',hashParams.get('mockInvite'));
     if(hashParams.get('invite'))sessionStorage.setItem('portal.pendingInvite',hashParams.get('invite'));
     const wasLoggedOut = searchParams.get('logged_out') === '1';
     const urlError =

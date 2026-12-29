@@ -52,14 +52,14 @@ export function AnalysisPage() {
     queryKey: ['test-detail', testId],
     queryFn: () => apiFetch(`/api/tests/${encodeURIComponent(testId)}`).catch(() => null),
     enabled: Boolean(testId),
-    staleTime: testId?.startsWith('pyq-') ? 0 : 5 * 60_000,
+    staleTime: 0,
   });
 
   const { data: historyData } = useQuery({
     queryKey: ['test-attempts-history', testId],
     queryFn: () => apiFetch(`/api/tests/${encodeURIComponent(testId)}/attempts`).catch(() => null),
     enabled: Boolean(testId),
-    staleTime: testId?.startsWith('pyq-') ? 0 : 5 * 60_000,
+    staleTime: 0,
   });
 
   const { data: hierData } = useQuery({
@@ -358,7 +358,7 @@ export function AnalysisPage() {
               </p>
             </div>
             <div className="head-actions">
-              <button
+              {testData?.canRetry!==false && <button
                 type="button"
                 className="btn"
                 onClick={async () => {
@@ -372,7 +372,7 @@ export function AnalysisPage() {
                 }}
               >
                 &#8635; Reattempt
-              </button>
+              </button>}
               <button type="button" className="btn btn-purple" onClick={() => navigate(solUrl(null))}>
                 Solutions &rarr;
               </button>

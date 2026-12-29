@@ -297,6 +297,11 @@ def get_all_user_attempts(conn, user_id=1, limit=15, offset=0):
             fields = """COALESCE(r.config_snapshot->>'title',mt.mock_name) AS mock_name,
                 r.source_segment_id AS companion_segment_id, sp.title AS plan_title,
                 r.attempt_no AS companion_attempt_no,
+                (ts.mock_test_id IS NULL OR (mt.is_active AND EXISTS (
+                    SELECT FROM mock_collections mc WHERE mc.id=mt.collection_id AND mc.active
+                    AND (mc.owner_id=ta.user_id OR EXISTS (SELECT FROM mock_collection_members mm
+                        WHERE mm.collection_id=mc.id AND mm.user_id=ta.user_id AND mm.role IN ('admin','member')))
+                ))) AS can_retry,
                 (r.config_snapshot->>'positive')::float * ta.total_questions AS max_marks"""
             joins = """LEFT JOIN (
                 SELECT attempt_id,source_segment_id,config_snapshot,

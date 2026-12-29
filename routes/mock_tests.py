@@ -13,13 +13,13 @@ import json
 
 from auth import get_current_user
 from database.database import get_db_connection
+from database import mock_access as access
 from database.ttl_cache import invalidate_prefix
 from database.mock_tests import (
     get_all_mock_tests,
     get_mock_test_question_ids,
     insert_mock_test,
     link_mock_test_questions,
-    delete_mock_test,
 )
 from database.choice_options import validate_choices, compatible
 from database.tests import create_test, insert_test_questions
@@ -39,18 +39,21 @@ router = APIRouter(prefix="/api", tags=["mock-tests"])
 @router.get("/mock-tests")
 def list_mock_tests(current_user: dict = Depends(get_current_user)):
     """
-    Returns all mock tests owned by the current user with subject name and attempt count.
+    Returns all mock tests accessible to the current user with subject name and attempt count.
     """
     with get_db_connection() as conn:
+        collections = access.collections(conn.cursor(dictionary=True),current_user["user_id"])
         tests = get_all_mock_tests(conn, user_id=current_user["user_id"])
 
     # Filter out None before sorting to prevent TypeError in Python 3
     categories = sorted(set(t["category"] for t in tests if t["category"]))
 
     return {
+        "collections": collections,
         "mock_tests": [
             {
                 "mock_test_id": t["mock_test_id"],
+                "collection_id": t["collection_id"],
                 "mock_name": t["mock_name"],
                 "category": t["category"],
                 "subject_name": t["subject_name"],
@@ -71,6 +74,7 @@ def list_mock_tests(current_user: dict = Depends(get_current_user)):
 
 
 class IngestMockTestRequest(BaseModel):
+    collection_id: str | None = None
     json_data: Any   # the raw parsed JSON from the textarea
 
 
@@ -104,7 +108,16 @@ def ingest_mock_test(payload: IngestMockTestRequest, current_user: dict = Depend
         if not isinstance(mock_subject, str) or not mock_subject.strip():
             raise HTTPException(status_code=400, detail="A mock subject is required.")
         mock_subject = mock_subject.strip()
-        mock_subject_id = get_or_create_subject(conn, mock_subject)
+        owner_id=current_user["user_id"]
+        if payload.collection_id:
+            c=conn.cursor(dictionary=True)
+            dest=access.access(c,payload.collection_id,owner_id,True)
+            owner_id=dest['owner_id']
+            mock_subject_id=dest['subject_id']
+            subject=access.one(c,"SELECT name FROM subjects WHERE subject_id=%s",(mock_subject_id,))
+            access.require(subject['name'].casefold()==mock_subject.casefold(),"JSON subject must match the destination collection.",400)
+        else:
+            mock_subject_id = get_or_create_subject(conn, mock_subject)
         subjects = {mock_subject: mock_subject_id}
         question_ids = []
         seen_ids = set()
@@ -221,7 +234,7 @@ def ingest_mock_test(payload: IngestMockTestRequest, current_user: dict = Depend
             category=data["category"],
             subject_id=mock_subject_id,
             total_questions=len(question_ids),
-            user_id=current_user["user_id"],
+            user_id=owner_id,
         )
 
         # 4. Link questions in order
@@ -241,12 +254,13 @@ def ingest_mock_test(payload: IngestMockTestRequest, current_user: dict = Depend
 @router.delete("/mock-tests/{mock_test_id}")
 def delete_mock_test_route(mock_test_id: str, current_user: dict = Depends(get_current_user)):
     """
-    Smart delete a mock test owned by the current user.
+    Archive a mock for all collaborators while retaining their test history.
     """
     with get_db_connection() as conn:
-        was_soft = delete_mock_test(conn, mock_test_id, user_id=current_user["user_id"])
-        if was_soft is None:
-            raise HTTPException(status_code=404, detail="Mock test not found.")
+        c=conn.cursor(dictionary=True)
+        access.check_mock(c,mock_test_id,current_user["user_id"],True)
+        c.execute("UPDATE mock_tests SET is_active=false WHERE mock_test_id=%s",(mock_test_id,))
+        was_soft=True
         conn.commit()
 
     return {"success": True, "soft_deleted": was_soft}
@@ -260,7 +274,8 @@ def start_mock_test(mock_test_id: str, current_user: dict = Depends(get_current_
     """
     uid = current_user["user_id"]
     with get_db_connection() as conn:
-        question_ids = get_mock_test_question_ids(conn, mock_test_id, user_id=uid)
+        access.check_mock(conn.cursor(dictionary=True),mock_test_id,uid)
+        question_ids = get_mock_test_question_ids(conn, mock_test_id)
 
         if not question_ids:
             raise HTTPException(status_code=404, detail="Mock test not found.")
@@ -286,8 +301,39 @@ def start_mock_test(mock_test_id: str, current_user: dict = Depends(get_current_
             mock_test_id=mock_test_id,
         )
 
+        conn.cursor().execute("UPDATE tests SET mock_runner_id=%s WHERE test_id=%s",(uid,test_id))
         insert_test_questions(conn, test_id=test_id, question_ids=question_ids)
 
         conn.commit()
 
     return {"test_id": test_id, "next_attempt_no": 1}
+
+
+@router.get("/mock-collections/{cid}")
+def collection_info(cid: str, current_user: dict = Depends(get_current_user)):
+    with get_db_connection() as conn:
+        return access.details(conn.cursor(dictionary=True),cid,current_user['user_id'])
+
+
+@router.post("/mock-collections/{cid}")
+def manage_collection(cid: str, body: dict, current_user: dict = Depends(get_current_user)):
+    with get_db_connection() as conn:
+        result=access.change(conn.cursor(dictionary=True),cid,current_user['user_id'],body)
+        conn.commit()
+        return result
+
+
+@router.post("/mock-invite")
+def accept_invitation(body: dict, current_user: dict = Depends(get_current_user)):
+    with get_db_connection() as conn:
+        result=access.invite(conn.cursor(dictionary=True),current_user['user_id'],str(body.get('token','')),body.get('accept') is True)
+        conn.commit()
+        return result
+
+
+@router.post("/mock-session/{tid}/begin")
+def begin_session(tid: str, current_user: dict = Depends(get_current_user)):
+    with get_db_connection() as conn:
+        access.guard_test(conn,tid,current_user['user_id'],'begin')
+        conn.commit()
+        return {"ok":True}
