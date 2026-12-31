@@ -82,6 +82,32 @@ async def run():
             changed = await first.get(dashboard, headers=headers)
             assert changed.status_code == 200 and len(changed.json()["plans"]) == 1
             assert changed.headers["etag"] != initial.headers["etag"]
+            assert changed.headers["X-Companion-Cache"] == "miss"
+            warm = await first.get(dashboard, headers={"If-None-Match":changed.headers["etag"]})
+            assert warm.status_code == 304 and warm.headers["X-Companion-Cache"] == "hit"
+            from database.companion import create_study_block
+            pid = changed.json()["plans"][0]["plan_id"]
+            bid = create_study_block(PgConnectionWrapper(db),pid,103,"Review","2027-03-01",540,600,"green",[
+                {"mode":"study","title":"Review","start_minute":540,"end_minute":600}
+            ])
+            c.execute("INSERT INTO study_plan_members(plan_id,user_id,role) VALUES (%s,102,'viewer')",(pid,))
+            db.commit()
+            updated = await first.get(dashboard, headers={"If-None-Match":changed.headers["etag"]})
+            assert updated.status_code == 200 and updated.json()["blocks"][0]["block_id"] == bid
+            assert updated.headers["X-Companion-Cache"] == "miss"
+            url = f"/api/companion/plans/{pid}/blocks?start_date=2027-03-01&end_date=2027-03-01"
+            for browser in (first, mod):
+                cold = await browser.get(url)
+                assert cold.status_code == 200 and cold.headers["X-Companion-Cache"] == "miss", cold.text
+                hit = await browser.get(url)
+                assert hit.headers["X-Companion-Cache"] == "hit" and hit.json() == cold.json()
+            c.execute("DELETE FROM study_plan_members WHERE plan_id=%s AND user_id=102",(pid,))
+            db.commit()
+            assert (await mod.get(url, headers={"If-None-Match":hit.headers["etag"]})).status_code == 404
+            c.execute("UPDATE study_blocks SET archived_at=now() WHERE block_id=%s",(bid,))
+            db.commit()
+            refreshed = await first.get(url)
+            assert refreshed.headers["X-Companion-Cache"] == "miss" and not refreshed.json()["blocks"]
             payload = {"sessionId":practice, "answers":[{"questionId":q, "selectedAnswer":"b",
                                                        "isCorrect":True, "timeSpentSeconds":7}]}
             assert (await mod.post("/api/practice/submit",json=payload)).status_code == 404

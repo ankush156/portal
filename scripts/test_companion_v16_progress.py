@@ -152,6 +152,51 @@ def verify_calendar_batch(conn, api):
     assert {b["block_id"]:b for b in original} == {b["block_id"]:b for b in batch}
     assert cp.calendar_summary(original) == cp.calendar_summary(summary)
     assert (before,after,lean)==(40,4,3)
+    import subprocess
+    import sys
+    from collections import OrderedDict
+    from database.companion_cache import calendar_read
+    from types import SimpleNamespace
+    request = SimpleNamespace(state=SimpleNamespace())
+    def read_range(expected, uid=101):
+        rows = calendar_read(request, conn, ids, week, week, uid)
+        assert request.state.companion_cache == expected, request.state.companion_cache
+        return rows
+
+    cold = read_range("miss")
+    cold[0]["segments"][0]["title"] = "local mutation"
+    assert read_range("hit") == batch
+    with patch("database.companion_cache.get_calendar_blocks",side_effect=AssertionError("unexpected reload")):
+        _, _, warm_ms = measure(lambda: read_range("hit"))
+        print(f"10 plans calendar median ms: batched {new_ms}, cached {warm_ms}")
+    read_range("miss", 102)
+    with psycopg2.connect(os.environ["COMPANION_TEST_DSN"]) as writer:
+        with writer.cursor() as cur:
+            sid = batch[0]["segments"][0]["segment_id"]
+            sql = "UPDATE study_block_segments SET title='Revised' WHERE segment_id=%s"
+            cur.execute(sql,(sid,))
+            assert read_range("hit") == batch
+            writer.rollback()
+            assert read_range("hit") == batch
+            # A second process commits without touching this worker's cache.
+            subprocess.run([sys.executable, "-c", """
+import os, sys, psycopg2
+with psycopg2.connect(os.environ["COMPANION_TEST_DSN"]) as db:
+    db.cursor().execute(sys.argv[1], (sys.argv[2],))
+""", sql, str(sid)], check=True)
+            assert any(b["segments"][0]["title"]=="Revised" for b in read_range("miss"))
+            read_range("hit")
+            cur.execute("UPDATE study_blocks SET block_date=%s WHERE block_id=%s",
+                        ("2027-03-03",batch[0]["block_id"]))
+            writer.commit()
+            assert len(read_range("miss")) == 9
+            cur.execute("UPDATE study_blocks SET block_date=%s WHERE block_id=%s",
+                        (week,batch[0]["block_id"]))
+            writer.commit()
+            assert len(read_range("miss")) == 10
+    with patch("database.companion_cache._TTL",0), patch("database.companion_cache._entries",OrderedDict()):
+        read_range("miss")
+        read_range("miss")
     assert len(cp.get_calendar_blocks(conn,ids,week,week,101,extra_day=other)) == 20
     assert not cp.get_calendar_blocks(conn,[],week,week,101)
     with patch.object(api,"get_db_connection",side_effect=lambda:nullcontext(conn)), patch.object(

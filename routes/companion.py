@@ -9,9 +9,10 @@ from datetime import date, datetime, timedelta, timezone
 from typing import Any, Literal, Optional
 from zoneinfo import ZoneInfo
 
-from fastapi import APIRouter, Header, Depends, HTTPException, Query
+from fastapi import APIRouter, Request, Header, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
 
+from database.companion_cache import calendar_read
 from auth import get_current_user
 from database.companion import (
     CompanionConflict,
@@ -49,7 +50,6 @@ from database.companion import (
     get_block_by_id,
     get_companion_mock_tests,
     get_other_plans_busy_blocks,
-    get_plan_blocks,
     get_calendar_blocks,
     get_plan_members,
     get_plan_membership,
@@ -319,6 +319,7 @@ def list_blocks(
     start_date: date = Query(...),
     end_date: date = Query(...),
     current_user: dict = Depends(get_current_user),
+    request: Request = None,
 ):
     uid = current_user["user_id"]
     if end_date < start_date:
@@ -331,7 +332,7 @@ def list_blocks(
             raise HTTPException(status_code=404, detail="Study plan not found.")
         s_str = start_date.isoformat()
         e_str = end_date.isoformat()
-        blocks = get_plan_blocks(conn, plan_id, s_str, e_str, user_id=uid)
+        blocks = calendar_read(request, conn, [plan_id], s_str, e_str, uid)
         busy_blocks = get_other_plans_busy_blocks(conn, uid, plan_id, s_str, e_str)
         notes = membership.get("notes") or ""
         tasks = get_plan_tasks(conn, plan_id)
@@ -873,7 +874,7 @@ def lock_segment(segment_id: str,payload: LockRequest,current_user: dict=Depends
 
 
 @router.get("/global")
-def global_calendar(start_date: date=Query(...),end_date: date=Query(...),current_user: dict=Depends(get_current_user)):
+def global_calendar(start_date: date=Query(...),end_date: date=Query(...),current_user: dict=Depends(get_current_user), request: Request = None):
     _window(start_date,end_date)
     uid=current_user["user_id"]
     with get_db_connection() as conn:
@@ -882,7 +883,7 @@ def global_calendar(start_date: date=Query(...),end_date: date=Query(...),curren
         plans=get_user_plans(conn,uid)
         visible=[p for p in plans if p.get("show_in_global",True)]
         by_id = {p["plan_id"]: p for p in visible}
-        blocks = get_calendar_blocks(conn, list(by_id), start_date.isoformat(), end_date.isoformat(), uid)
+        blocks = calendar_read(request, conn, list(by_id), start_date.isoformat(), end_date.isoformat(), uid)
         for block in blocks:
             plan = by_id[block["plan_id"]]
             block.update(plan_title=plan["title"], my_role=plan["my_role"])
@@ -891,7 +892,7 @@ def global_calendar(start_date: date=Query(...),end_date: date=Query(...),curren
 
 
 @router.get("/dashboard")
-def companion_dashboard(day: date=Query(...),current_user: dict=Depends(get_current_user)):
+def companion_dashboard(day: date=Query(...),current_user: dict=Depends(get_current_user), request: Request = None):
     uid=current_user["user_id"]
     with get_db_connection() as conn:
         if is_postgres(conn): finalize_due_runs(conn,uid)
@@ -908,7 +909,7 @@ def companion_dashboard(day: date=Query(...),current_user: dict=Depends(get_curr
         by_id = {p["plan_id"]: p for p in plans}
         weeks = {pid: [] for pid in by_id}
         start, end, selected = week_start.isoformat(), week_end.isoformat(), day.isoformat()
-        rows = get_calendar_blocks(conn, list(by_id), start, end, uid,
+        rows = calendar_read(request, conn, list(by_id), start, end, uid,
                                    extra_day=None if start <= selected <= end else selected)
         blocks = []
         for block in rows:

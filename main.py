@@ -61,6 +61,8 @@ async def portal_headers(request: Request, call_next):
                 history.append(now)
     if response is None:
         response = await call_next(request)
+    if path.startswith("/api/companion/") and request.method == "GET":
+        response.headers["X-Companion-Cache"] = getattr(request.state, "companion_cache", "bypass")
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["X-Frame-Options"] = "DENY"
     response.headers["Referrer-Policy"] = "same-origin"

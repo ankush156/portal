@@ -358,7 +358,7 @@ def get_plan_blocks(conn, plan_id: str, start_date: str, end_date: str, user_id:
     return get_calendar_blocks(conn, [plan_id], start_date, end_date, user_id)
 
 
-def get_calendar_blocks(conn, plan_ids, start_date, end_date, user_id, *, extra_day=None, summary_only=False):
+def get_calendar_blocks(conn, plan_ids, start_date, end_date, user_id, *, extra_day=None, summary_only=False, versions=None):
     """Load authorized plans together, including a single optional out-of-week day."""
     if not plan_ids:
         return []
@@ -366,6 +366,9 @@ def get_calendar_blocks(conn, plan_ids, start_date, end_date, user_id, *, extra_
     dates = [start_date, end_date]
     if extra_day:
         dates.append(extra_day)
+    # Collect the exact row versions loaded, even when a writer commits between queries.
+    block_version = "sb.xmin::text AS _rev," if versions is not None else ""
+    segment_version = "sbs.xmin::text AS _rev," if versions is not None else ""
     # Analytics never renders editor notes, question configuration, or block metadata.
     if summary_only:
         return _summary_blocks(conn, plan_ids, start_date, end_date, user_id)
@@ -375,7 +378,7 @@ def get_calendar_blocks(conn, plan_ids, start_date, end_date, user_id, *, extra_
         cursor.execute(
             f"""
             SELECT
-                sb.block_id,
+                {block_version} sb.block_id,
                 sb.plan_id,
                 sb.created_by,
                 sb.title,
@@ -407,7 +410,7 @@ def get_calendar_blocks(conn, plan_ids, start_date, end_date, user_id, *, extra_
         cursor.execute(
             f"""
             SELECT
-                sbs.segment_id,
+                {segment_version} sbs.segment_id,
                 sbs.block_id,
                 sbs.position,
                 sbs.mode,
@@ -430,6 +433,8 @@ def get_calendar_blocks(conn, plan_ids, start_date, end_date, user_id, *, extra_
         )
         segs_by_block: dict[str, list[dict]] = {bid: [] for bid in block_ids}
         for s in cursor.fetchall():
+            if versions is not None:
+                versions[("s", s["segment_id"])] = (s["_rev"], s["mock_name"], s["subject_name"])
             raw_cfg = s.get("question_config")
             parsed_cfg = None
             if isinstance(raw_cfg, (dict, list)):
@@ -462,6 +467,8 @@ def get_calendar_blocks(conn, plan_ids, start_date, end_date, user_id, *, extra_
             )
 
         for b in blocks:
+            if versions is not None:
+                versions[("b", b["block_id"])] = (b.pop("_rev"), b["creator_username"], b["creator_name"], b["timezone"])
             b["block_date"] = str(b["block_date"])
             b["start_minute"] = int(b["start_minute"])
             b["end_minute"] = int(b["end_minute"])
