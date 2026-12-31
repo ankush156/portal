@@ -172,6 +172,17 @@ with sync_playwright() as p:
     page.get_by_title("Collapse panel").click()
     page.get_by_title("Restore panel").click()
     assert title.input_value()=="Draft retained"
+    page.reload()
+    page.locator(".gcal-event-block").first.click()
+    page.get_by_role("button",name="Edit",exact=True).last.click()
+    title.wait_for()
+    assert title.input_value()=="Draft retained", "Refresh lost a draft"
+    page.once("dialog",lambda dialog:dialog.accept())
+    page.get_by_title("Close editor").click()
+    page.locator(".gcal-event-block").first.click()
+    page.get_by_role("button",name="Edit",exact=True).last.click()
+    title.wait_for()
+    assert title.input_value()==block["title"], "Discarded draft came back"
     run.update(status="submitted", attemptId="a1")
     mock["mock_run"]={"status":"submitted","attempt_id":"a1","test_id":"t1","result":{"score":3,"max_score":3,"correct":1,"wrong":0,"skipped":0,"total":1,"accuracy":100}}
     question["correctAnswer"]="a"

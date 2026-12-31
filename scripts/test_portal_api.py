@@ -69,6 +69,19 @@ async def run():
                 res = await browser.post("/api/auth/session",json={"access_token":token})
                 assert res.status_code == 200, res.text
             assert (await first.get("/api/auth/me")).json()["user"]["role"] == "student"
+            dashboard = "/api/companion/dashboard?day=2027-03-01"
+            initial = await first.get(dashboard)
+            assert initial.status_code == 200, initial.text
+            headers = {"If-None-Match": initial.headers["etag"]}
+            same = await first.get(dashboard, headers=headers)
+            assert same.status_code == 304 and not same.content
+            from database.companion import create_study_plan
+            from database.database import PgConnectionWrapper
+            create_study_plan(PgConnectionWrapper(db),103,"Dashboard refresh")
+            db.commit()
+            changed = await first.get(dashboard, headers=headers)
+            assert changed.status_code == 200 and len(changed.json()["plans"]) == 1
+            assert changed.headers["etag"] != initial.headers["etag"]
             payload = {"sessionId":practice, "answers":[{"questionId":q, "selectedAnswer":"b",
                                                        "isCorrect":True, "timeSpentSeconds":7}]}
             assert (await mod.post("/api/practice/submit",json=payload)).status_code == 404
@@ -85,6 +98,7 @@ async def run():
             assert c.fetchone() == (False,"solved")
             assert (await first.get("/api/auth/active")).status_code == 200
             assert (await second.post("/api/auth/session",json={"access_token":tokens[3]})).status_code == 200
+            assert (await first.get(dashboard, headers=headers)).status_code == 401
             old = await first.get("/api/auth/active")
             assert old.status_code == 401 and old.headers["X-Portal-Replaced"] == "1"
             assert (await first.post("/api/auth/session",json={"access_token":tokens[2]})).status_code == 401

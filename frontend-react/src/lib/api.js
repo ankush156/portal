@@ -1,7 +1,10 @@
 import { endAccount } from './accountStorage.js';
 // Restores the API helper already present in the checked-in production bundle.
 // Same-origin session cookie, JSON request/response, and existing 401 redirect.
-export async function apiFetch(url, options = {}) {
+const validators = new WeakMap();
+export async function apiFetch(url, options = {}, previous = null) {
+  const validator = validators.get(previous);
+  const tag = validator?.url === url ? validator.tag : null;
   const deviceHeader = {};
   if (typeof url==='string' && /^\/api\/(tests\/|pyq\/|attempts$|companion\/(segments|runs)\/)/.test(url)) {
     try {
@@ -14,6 +17,7 @@ export async function apiFetch(url, options = {}) {
       deviceHeader['X-Mock-Device']=id;
     } catch { /* The server refuses a mock start without a device ID. */ }
   }
+  if (tag) deviceHeader['If-None-Match'] = tag;
   const response = await fetch(url, {
     credentials: 'include',
     ...options,
@@ -26,6 +30,7 @@ export async function apiFetch(url, options = {}) {
     window.location.replace('/login?logged_out=1'+(replaced?'&replaced=1':'&expired=1'));
     throw new Error('Authentication required');
   }
+  if (tag && response.status === 304) return previous;
   if (!response.ok) {
     const body = await response.json().catch(() => ({}));
     const detail = typeof body.detail === 'string'
@@ -37,5 +42,8 @@ export async function apiFetch(url, options = {}) {
     error.status = response.status;
     throw error;
   }
-  return response.json();
+  const data = await response.json();
+  const etag = response.headers.get('ETag');
+  if (etag && data && typeof data === 'object') validators.set(data, {url, tag:etag});
+  return data;
 }

@@ -103,6 +103,79 @@ def run(raw, require_disposable_name=True):
         assert cp.get_segment_with_plan(conn,sid)["block_id"]==block
         cp.reverse_schedule_change(conn,pid,101,undo["change_id"],"redo");raw.commit()
         assert cp.get_segment_with_plan(conn,sid)["block_date"]==day
+    verify_calendar_batch(conn, api)
+
+
+def verify_calendar_batch(conn, api):
+    from contextlib import nullcontext
+    from unittest.mock import patch
+    from time import perf_counter
+    from statistics import median
+
+    ids = []
+    week = "2027-03-01"
+    other = "2027-04-05"
+    for n in range(10):
+        pid = cp.create_study_plan(conn,101,f"Benchmark {n}")["plan_id"]
+        ids.append(pid)
+        for date in [week, other]:
+            cp.create_study_block(conn,pid,101,"Review",date,540,600,"green",[
+                {"mode":"study","title":"Review","start_minute":540,"end_minute":600}
+            ])
+    conn.commit()
+
+    class CountingConnection:
+        is_postgres = True
+        count = 0
+        def cursor(self, **kwargs):
+            cur = conn.cursor(**kwargs)
+            def execute(*args):
+                self.count += 1
+                return cur.execute(*args)
+            return type("Cursor", (), {"execute": staticmethod(execute),
+                                       "fetchall": staticmethod(cur.fetchall), "close": staticmethod(cur.close)})()
+
+    measured = CountingConnection()
+    def measure(fn):
+        timing = []
+        for _ in range(5):
+            measured.count = 0
+            start = perf_counter()
+            result = fn()
+            timing.append((perf_counter()-start)*1000)
+        return result, measured.count, round(median(timing), 2)
+
+    original, before, old_ms = measure(lambda: [
+        b for pid in ids for b in cp.get_plan_blocks(measured,pid,week,week,101)])
+    batch, after, new_ms = measure(lambda: cp.get_calendar_blocks(measured,ids,week,week,101))
+    summary, lean, lean_ms = measure(lambda: cp.get_calendar_blocks(measured,ids,week,week,101,summary_only=True))
+    assert {b["block_id"]:b for b in original} == {b["block_id"]:b for b in batch}
+    assert cp.calendar_summary(original) == cp.calendar_summary(summary)
+    assert (before,after,lean)==(40,4,3)
+    assert len(cp.get_calendar_blocks(conn,ids,week,week,101,extra_day=other)) == 20
+    assert not cp.get_calendar_blocks(conn,[],week,week,101)
+    with patch.object(api,"get_db_connection",side_effect=lambda:nullcontext(conn)), patch.object(
+            api,"_now_in_tz",return_value=datetime.fromisoformat(week)):
+        day = datetime.fromisoformat(other).date()
+        result = api.companion_dashboard(day,{"user_id":101})
+        assert len([b for b in result["blocks"] if b["plan_id"] in ids]) == 10
+        assert all(p["week_summary"]["count"]==1 for p in result["plans"] if p["plan_id"] in ids)
+        visible = api.global_calendar(day,day,{"user_id":102})
+        assert not set(ids).intersection(visible["visible_plan_ids"])
+        stats = api.companion_analytics(day,day,None,{"user_id":101})
+        assert stats["summary"]["count"] == 10
+        from fastapi import HTTPException
+        sample = original[0]
+        try:
+            api.remove_block(sample["block_id"],"one",{"user_id":101},sample["version"]+1)
+        except HTTPException as exc:
+            assert exc.status_code == 409
+        else:
+            raise AssertionError("A stale delete should be rejected")
+        assert cp.get_block_by_id(conn,sample["block_id"])
+        api.remove_block(sample["block_id"],"one",{"user_id":101},sample["version"])
+        assert not cp.get_plan_blocks(conn,sample["plan_id"],week,week,101)
+    print(f"10 plans, SQL statements / median ms: per plan {before}/{old_ms}, batched {after}/{new_ms}, summary {lean}/{lean_ms}")
     print("PASS: agenda progress, permission checks, split, stable identity, undo and redo")
     print("PASS: private per-user progress, expired partial vs explicit skip, independent pin/preferences, summary, locks, role visibility, activity type.")
 

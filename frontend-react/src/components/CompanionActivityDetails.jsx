@@ -1,3 +1,4 @@
+import { refreshProgress } from '../lib/companionCalendar';
 import { useEffect,useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { apiFetch } from '../lib/api';
@@ -96,7 +97,7 @@ export function CompanionActivityDetails({block,seg,role,linkedResult=null,linke
     if(client.getQueryData(['companion-preferences'])?.calendar_settings?.status&&values.state!==(current.state_code||'scheduled')&&!window.confirm('Mark as '+STATUS[statusIndex(values.state)][1]+'?'))return;
     setPending(true);setError('');
     try{if(rescheduling){const [h,m]=resTime.split(':').map(Number);await apiFetch('/api/companion/segments/'+encodeURIComponent(seg.segment_id)+'/reschedule',{method:'POST',body:JSON.stringify({block_date:resDate,start_minute:h*60+m,allow_overlap:client.getQueryData(['companion-preferences'])?.calendar_settings?.conflict==='allow'})});setRescheduling(false);setEditing(false);invalidateCompanion(client);client.invalidateQueries({queryKey:['companion-backlog',block.plan_id]});return;}const data=await apiFetch('/api/companion/segments/'+encodeURIComponent(seg.segment_id)+'/progress',{method:'PATCH',body:JSON.stringify({state:values.state,completion_percent:values.percent,subject_label:values.subject,activity_type:seg.mode==='study'?values.kind:undefined,...(values.notes!==(current.personal_notes||seg.notes||'')?{personal_notes:values.notes}:{}),...(values.remarks!==(current.remarks||'')?{remarks:values.remarks}:{})})});
-      const saved=data.track||{};setDraft(p=>({...p,state:saved.state_code||p.state,percent:saved.percent??p.percent,notes:saved.personal_notes??p.notes,remarks:saved.remarks??p.remarks,subject:saved.subject_label??p.subject,kind:saved.activity_type??p.kind}));setEditing(false);invalidateCompanion(client);
+      const saved=data.track||{};setDraft(p=>({...p,state:saved.state_code||p.state,percent:saved.percent??p.percent,notes:saved.personal_notes??p.notes,remarks:saved.remarks??p.remarks,subject:saved.subject_label??p.subject,kind:saved.activity_type??p.kind}));setEditing(false);refreshProgress(client,block.plan_id,block.block_date);
     }catch(e){setError(e.message)}finally{setPending(false)}
   }
   async function backlog(){if(!window.confirm('Move this activity to Unscheduled? Its original history is preserved.'))return;setPending(true);setError('');try{await apiFetch('/api/companion/plans/'+encodeURIComponent(block.plan_id)+'/backlog',{method:'POST',body:JSON.stringify({source_segment_id:seg.segment_id})});invalidateCompanion(client);client.invalidateQueries({queryKey:['companion-backlog',block.plan_id]})}catch(e){setError(e.message)}finally{setPending(false)}}

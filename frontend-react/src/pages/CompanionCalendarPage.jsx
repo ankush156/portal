@@ -1,3 +1,5 @@
+import {editorKey, forgetDraft} from '../lib/companionDraftRecovery';
+import { rangeOptions } from '../lib/companionCalendar';
 import { preferences } from '../lib/accountStorage';
 import {CompanionAgenda} from '../components/CompanionV16Agenda'
 import {dragDraft} from '../components/companionDraft'
@@ -392,29 +394,38 @@ export function CompanionCalendarPage({globalMode=false}={}) {
     };
   }, [selectedDate, viewMode, todayIso,firstDay]);
 
-  const isSharedPlan = (activePlan?.member_count || activePlan?.members?.length || 1) > 1;
+  const isSharedPlan = globalMode
+    ? plans.some(p => p.show_in_global !== false && (p.member_count || p.members?.length || 1) > 1)
+    : (activePlan?.member_count || activePlan?.members?.length || 1) > 1;
   const { data: blocksData, isLoading: blocksLoading } = useQuery({
-    queryKey: ['companion-blocks', planId, queryStartDate, queryEndDate],
-    queryFn: () =>
-      apiFetch(
-        globalMode ? `/api/companion/global?start_date=${queryStartDate}&end_date=${queryEndDate}` : `/api/companion/plans/${planId}/blocks?start_date=${queryStartDate}&end_date=${queryEndDate}`
-      ),
-    enabled: Boolean(planId),
-    staleTime: isSharedPlan ? 15_000 : 120_000,
-    refetchInterval: isSharedPlan ? 15_000 : false,
+    ...rangeOptions(queryClient, planId, queryStartDate, queryEndDate, isSharedPlan),
+    refetchInterval: isSharedPlan ? 15000 : false,
     refetchIntervalInBackground: false,
   });
 
-  const allBlocks=blocksData?.blocks||[];
-  const memberNames=new Map(plans.flatMap(p=>(p.members||[]).map(m=>[String(m.user_id),m.name||m.username||String(m.user_id)])));
-  const filterDefinitions={
-    'Activity type':{choices:[...new Set([...Object.keys(cardIcons),...allBlocks.flatMap(b=>b.segments.map(s=>s.mode))])].map(x=>[x,({study:'Study',mock:'Mock tests',break:'Breaks',analysis:'Analysis',custom:'Custom'})[x]||x]),value:s=>s.mode},
-    Subject:{choices:[...new Map(allBlocks.flatMap(b=>b.segments.filter(s=>s.track?.subject_label||s.subject_id!=null||s.subject_name).map(s=>[String(s.track?.subject_label??s.subject_id??s.subject_name),s.track?.subject_label||s.subject_name||String(s.subject_id)])))],value:s=>String(s.track?.subject_label??s.subject_id??s.subject_name??'')},
-    Status:{choices:[['scheduled','Scheduled'],['in_progress','In progress'],['partial','Partially completed'],['completed','Completed'],['skipped','Skipped'],['rescheduled','Rescheduled']],value:s=>s.track?.state_code||'scheduled'},
-    Member:{choices:[...new Map(allBlocks.flatMap(b=>b.segments.map(s=>{const id=String(s.assignee??s.assignee_user_id??'unassigned');return [id,id==='unassigned'?'Unassigned':memberNames.get(id)||s.assignee_name||id]})))],value:s=>String(s.assignee??s.assignee_user_id??'unassigned')}
-  };
-  const effectiveFilters={...calendarFilters,...(!calendarFilters['Activity type']&&filterModes.length?{'Activity type':filterModes}:{})};
-  const blocks=Object.values(effectiveFilters).some(v=>Array.isArray(v)&&v.length)?allBlocks.map(b=>({...b,segments:b.segments.filter(seg=>Object.entries(filterDefinitions).every(([k,d])=>!(effectiveFilters[k]?.length)||effectiveFilters[k].map(String).includes(String(d.value(seg)))))})).filter(b=>b.segments.length):allBlocks;
+  // Warm only the requested direction. Passive calendar viewers incur no extra requests.
+  function prefetchRange(direction) {
+    if (!planId || !blocksData || viewMode === 'month' || navigator.connection?.saveData || !navigator.onLine) return;
+    const days = direction * (viewMode === 'day' ? 1 : 7);
+    queryClient.prefetchQuery({
+      ...rangeOptions(queryClient, planId, datePlus(queryStartDate, days), datePlus(queryEndDate, days), isSharedPlan),
+      retry: false,
+    });
+  }
+
+  const allBlocks = blocksData?.blocks || [];
+  const {filterDefinitions, effectiveFilters, blocks} = useMemo(() => {
+    const memberNames=new Map(plans.flatMap(p=>(p.members||[]).map(m=>[String(m.user_id),m.name||m.username||String(m.user_id)])));
+    const filterDefinitions={
+      'Activity type':{choices:[...new Set([...Object.keys(cardIcons),...allBlocks.flatMap(b=>b.segments.map(s=>s.mode))])].map(x=>[x,({study:'Study',mock:'Mock tests',break:'Breaks',analysis:'Analysis',custom:'Custom'})[x]||x]),value:s=>s.mode},
+      Subject:{choices:[...new Map(allBlocks.flatMap(b=>b.segments.filter(s=>s.track?.subject_label||s.subject_id!=null||s.subject_name).map(s=>[String(s.track?.subject_label??s.subject_id??s.subject_name),s.track?.subject_label||s.subject_name||String(s.subject_id)])))],value:s=>String(s.track?.subject_label??s.subject_id??s.subject_name??'')},
+      Status:{choices:[['scheduled','Scheduled'],['in_progress','In progress'],['partial','Partially completed'],['completed','Completed'],['skipped','Skipped'],['rescheduled','Rescheduled']],value:s=>s.track?.state_code||'scheduled'},
+      Member:{choices:[...new Map(allBlocks.flatMap(b=>b.segments.map(s=>{const id=String(s.assignee??s.assignee_user_id??'unassigned');return [id,id==='unassigned'?'Unassigned':memberNames.get(id)||s.assignee_name||id]})))],value:s=>String(s.assignee??s.assignee_user_id??'unassigned')}
+    };
+    const effectiveFilters={...calendarFilters,...(!calendarFilters['Activity type']&&filterModes.length?{'Activity type':filterModes}:{})};
+    const blocks=Object.values(effectiveFilters).some(v=>Array.isArray(v)&&v.length)?allBlocks.map(b=>({...b,segments:b.segments.filter(seg=>Object.entries(filterDefinitions).every(([k,d])=>!(effectiveFilters[k]?.length)||effectiveFilters[k].map(String).includes(String(d.value(seg)))))})).filter(b=>b.segments.length):allBlocks;
+    return {filterDefinitions, effectiveFilters, blocks};
+  }, [plans, allBlocks, calendarFilters, filterModes]);
   const selectedBlock=allBlocks.find(b=>b.block_id===selectedBlockId);
   const {data:todayReport}=useQuery({
     queryKey:['companion-analytics',planId,todayIso,todayIso],
@@ -443,12 +454,13 @@ export function CompanionCalendarPage({globalMode=false}={}) {
   }
   useEffect(()=>{if(prefs){setFilterModes(prefs.calendar_filters?.modes||[]);setCalendarFilters(prefs.calendar_filters||{});setDensity(prefs.calendar_settings?.density||60);const {creation_locked,...displaySettings}=prefs.calendar_settings||{};setCalendarSettings({...DEFAULT_CALENDAR,...displaySettings});}},[prefs]);
   async function updatePrefs(settings,filters){try{await apiFetch('/api/companion/preferences',{method:'PATCH',body:JSON.stringify({calendar_settings:settings,calendar_filters:filters})});queryClient.invalidateQueries({queryKey:['companion-preferences']});}catch(e){alert(e.message);}}
-  const {data:analytics}=useQuery({queryKey:['companion-analytics',planId,queryStartDate,queryEndDate],queryFn:()=>apiFetch(`/api/companion/analytics?start_date=${queryStartDate}&end_date=${queryEndDate}${globalMode?'':'&plan_id='+planId}`),enabled:tool==='analysis'});
-  const stats=analytics?.summary||{};
+  const {data:analytics}=useQuery({queryKey:['companion-analytics',planId,queryStartDate,queryEndDate],queryFn:()=>apiFetch(`/api/companion/analytics?start_date=${queryStartDate}&end_date=${queryEndDate}${globalMode?'':'&plan_id='+planId}`),enabled:tool==='analysis'&&!(globalMode&&blocksData?.summary)});
+  const stats=(globalMode ? blocksData?.summary : null) || analytics?.summary || {};
   const matches=tool==='search'?allBlocks.filter(b=>[b.title,b.notes,...b.segments.flatMap(x=>[x.title,x.notes])]
     .some(text=>String(text??'').toLowerCase().includes(searchTerm.trim().toLowerCase()))):[];
 
-  const {data:backlog}=useQuery({queryKey:['companion-backlog',planId],queryFn:()=>apiFetch(`/api/companion/plans/${planId}/backlog`),enabled:!globalMode&&!!planId});
+  const leftCollapsed=activeRailTab==='friends'||leftPreference;
+  const {data:backlog}=useQuery({queryKey:['companion-backlog',planId],queryFn:()=>apiFetch(`/api/companion/plans/${planId}/backlog`),enabled:!globalMode&&!!planId&&(!leftCollapsed||tool==='backlog')});
   const {data:history}=useQuery({queryKey:['companion-history',planId],queryFn:()=>apiFetch(`/api/companion/plans/${planId}/history`),enabled:!globalMode&&tool==='history'});
   async function scheduleItem(item,date=backlogDate,minute=null){
     if(preventCreation)return notifyCalendar('Unlock session creation to schedule this activity.');
@@ -563,7 +575,7 @@ export function CompanionCalendarPage({globalMode=false}={}) {
     });
   }
 
-  const leftCollapsed=activeRailTab==='friends'||leftPreference;
+
   const members=membersData?.members||activePlan?.members||[];
   const inviteCode=membersData?.invite_code||activePlan?.invite_code;
   function toggleRailDrawer(tab) {
@@ -628,6 +640,7 @@ export function CompanionCalendarPage({globalMode=false}={}) {
   function openNewBlockModal(dateIso,startMin,endMin) {
     if(!editable||preventCreation)return;
     if(editor&&calendarSettings.discard&&!window.confirm('Discard the current draft and start another block?')){setDragPreview(null);openSide('editor');return;}
+    if(editor)forgetDraft(editorKey(editor));
     setEditorDraft({block_date:dateIso,start_minute:startMin,end_minute:endMin,title:'New Study Block',color:'green',segments:[{mode:'study',title:'Study',start_minute:startMin,end_minute:endMin}]});
     setDragPreview(null);
     setEditor({planId,date:dateIso,newBlock:true,start:startMin,end:endMin,key:'new-'+Date.now()});
@@ -639,13 +652,18 @@ export function CompanionCalendarPage({globalMode=false}={}) {
     if(!['owner','admin','editor'].includes(role))return;
     if(editor&&editor.blockId===block.block_id){openSide('editor');return;}
     if(editor&&calendarSettings.discard&&!window.confirm('Discard the current draft and edit another block?')){openSide('editor');return;}
+    if(editor)forgetDraft(editorKey(editor));
     setDragPreview(null);setEditorDraft(block);
     setEditor({planId:block.plan_id||planId,date:block.block_date,start:block.start_minute,end:block.end_minute,blockId:block.block_id,segmentId,key:block.block_id+'-'+(segmentId||'full')+'-'+Date.now()});
     openSide('editor');
   }
 
   function closeBlockEditor(){setEditor(null);setEditorDraft(null);setDragPreview(null);setActiveRailTab(null);setRightCollapsed(true);setLeftCollapsed(false);}
-  function onBlockSaved(){invalidateCompanion(queryClient);closeBlockEditor();}
+  function onBlockSaved(){
+    closeBlockEditor();
+    invalidateCompanion(queryClient);
+    queryClient.invalidateQueries({queryKey:['companion-history',planId]});
+  }
 
   function handleParentStartChange(nextStart) {
     setEvStartMin(nextStart);
@@ -847,7 +865,7 @@ export function CompanionCalendarPage({globalMode=false}={}) {
     throw Error('No available slot found in the next 60 days.');
   }catch(e){notifyCalendar(e.message)}}
   async function lockBlock(block){setCardMenu(null);try{const result=await apiFetch('/api/companion/blocks/'+encodeURIComponent(block.block_id)+'/lock',{method:'PATCH',body:JSON.stringify({locked:!block.locked})});invalidateCompanion(queryClient);notifyCalendar(block.locked?'Unlocked block':'Locked block',block.plan_id,result.change_id)}catch(e){notifyCalendar(e.message)}}
-  async function deleteBlockFromCalendar(block,scope='one'){setCardMenu(null);if(block.locked||block.segments.some(s=>s.locked)){notifyCalendar('Unlock protected activities first.');return;}if(!block.series_id&&scope==='one'&&calendarSettings.delete&&!window.confirm('Delete '+block.title+'?'))return;try{const r=await apiFetch('/api/companion/blocks/'+encodeURIComponent(block.block_id)+'?scope='+scope,{method:'DELETE'});invalidateCompanion(queryClient);setDeletePanel(null);notifyCalendar('Deleted '+block.title,block.plan_id,r.change_id)}catch(e){notifyCalendar(e.message)}}
+  async function deleteBlockFromCalendar(block,scope='one'){setCardMenu(null);if(block.locked||block.segments.some(s=>s.locked)){notifyCalendar('Unlock protected activities first.');return;}if(!block.series_id&&scope==='one'&&calendarSettings.delete&&!window.confirm('Delete '+block.title+'?'))return;try{const r=await apiFetch('/api/companion/blocks/'+encodeURIComponent(block.block_id)+'?scope='+scope+(block.version?'&expected_version='+block.version:''),{method:'DELETE'});invalidateCompanion(queryClient);setDeletePanel(null);notifyCalendar('Deleted '+block.title,block.plan_id,r.change_id)}catch(e){notifyCalendar(e.message)}}
   async function repeatExisting(block,recurrence){const send=allow=>apiFetch('/api/companion/blocks/'+encodeURIComponent(block.block_id)+'/repeat',{method:'POST',body:JSON.stringify({recurrence,expected_version:block.version,allow_overlap:allow})});let result;try{result=await send(calendarSettings.conflict==='allow')}catch(e){if(e.status===409&&/overlap|time conflict|conflict with/i.test(e.message)&&calendarSettings.conflict==='warn'&&window.confirm(e.message+' Continue?'))result=await send(true);else throw e;}invalidateCompanion(queryClient);notifyCalendar('Repeating block saved',block.plan_id,result.change_id);}
   function markActivity(block,seg){setCardMenu(null);setSelectedStatus(true);setSelectedBlockId(block.block_id);setSelectedSegment(seg.segment_id);openSide('activity');}
   function openReschedule(block,seg){setCardMenu(null);if(!['partial','skipped'].includes(seg.track?.state_code)){notifyCalendar('Only partially completed or skipped activities can be rescheduled. Mark the activity first.');return;}setRescheduleDate(todayIso>block.block_date?todayIso:datePlus(block.block_date,1));setRescheduleMinute(seg.start_minute);setReschedulePanel({block,seg});}
@@ -872,6 +890,7 @@ export function CompanionCalendarPage({globalMode=false}={}) {
       const rect=col.getBoundingClientRect(),delta=Math.round((mv.clientY-originY+originTop-rect.top)*60/SLOT_H/snap)*snap,min=block.segments.length*15;
       let start=block.start_minute,end=block.end_minute;
       if(resize==='start')start=Math.max(0,Math.min(start+delta,end-min));else if(resize==='end')end=Math.min(1440,Math.max(end+delta,start+min));else{start=Math.max(0,Math.min(1440-duration,start+delta));end=start+duration;}
+      if(target && target.date===col.dataset.gridDate && target.start===start && target.end===end)return;
       target={date:col.dataset.gridDate,start,end,mode:resize?'Resize':'Move'};setMovePreview({block,target,copy});
     };
     function move(mv){if(!moved&&Math.hypot(mv.clientX-originX,mv.clientY-originY)<5)return;moved=true;lastPointer={clientX:mv.clientX,clientY:mv.clientY};compute(mv);}
@@ -909,7 +928,7 @@ export function CompanionCalendarPage({globalMode=false}={}) {
   useEffect(()=>{if(!clipboard)return;let raf=0,since=0,dir=0;
     function tick(now){raf=requestAnimationFrame(tick);const q=pointerRef.current,body=calBodyRef.current;if(!q||!body)return;const br=body.getBoundingClientRect(),head=body.querySelector('.gcal-header-row')?.getBoundingClientRect(),top=Math.max(br.top,head?.bottom||br.top);const next=q.y<top+42&&q.y>=top-2?-1:q.y>br.bottom-42&&q.y<=br.bottom+2?1:0;if(next!==dir){dir=next;since=now;}if(!dir||now-since<180)return;const before=body.scrollTop;body.scrollTop+=dir*12;if(before!==body.scrollTop)setPasteSlot({date:q.date,start:snapAt(q.element,q.y,SLOT_H,displayStart,displayEnd,calendarSettings.snap||5)});}
     raf=requestAnimationFrame(tick);return()=>cancelAnimationFrame(raf);
-  },[clipboard,SLOT_H,displayStart,displayEnd,calendarSettings.snap]);
+  },[clipboard,SLOT_H,displayStart,displayEnd,calendarSettings,planId]);
   useEffect(()=>{if(!calendarToast)return;const id=setTimeout(()=>setCalendarToast(null),6500);return()=>clearTimeout(id)},[calendarToast]);
   function handleColumnMouseDown(e, dayIso) {
     if (e.button !== 0) return;
@@ -934,14 +953,25 @@ export function CompanionCalendarPage({globalMode=false}={}) {
       if (Math.abs(mv.clientY - startY) < 6) return;
       moved = true;
       const t = snapMin(mv.clientY);
-      curStart = Math.min(initialStart, t);
-      curEnd = Math.max(curStart + 15, Math.max(initialStart, t));
+      const nextStart = Math.min(initialStart, t);
+      const nextEnd = Math.max(nextStart + 15, Math.max(initialStart, t));
+      if (nextStart === curStart && nextEnd === curEnd) return;
+      curStart = nextStart;
+      curEnd = nextEnd;
       setDragPreview({ dayIso, startMin: curStart, endMin: curEnd });
     }
 
-    function onUp() {
+    function cleanup() {
       document.removeEventListener('mousemove', onMove);
       document.removeEventListener('mouseup', onUp);
+      window.removeEventListener('blur', cancel);
+      window.removeEventListener('keydown', escape);
+      dragCleanupRef.current = null;
+    }
+    function cancel() { cleanup(); setDragPreview(null); }
+    function escape(event) { if (event.key === 'Escape') cancel(); }
+    function onUp() {
+      cleanup();
       if (!moved) {
         openNewBlockModal(dayIso, initialStart, Math.min(displayEnd*60, initialStart + defaultDuration));
       } else {
@@ -949,6 +979,10 @@ export function CompanionCalendarPage({globalMode=false}={}) {
       }
     }
 
+    dragCleanupRef.current?.();
+    dragCleanupRef.current = cleanup;
+    window.addEventListener('blur', cancel);
+    window.addEventListener('keydown', escape);
     document.addEventListener('mousemove', onMove);
     document.addEventListener('mouseup', onUp);
   }
@@ -1114,8 +1148,8 @@ export function CompanionCalendarPage({globalMode=false}={}) {
           <button type="button" title="Toggle sidebar" aria-label="Toggle sidebar" onClick={()=>setLeftCollapsed(v=>!v)}><Menu size={18}/></button>
           <button type="button" title="All study plans" onClick={()=>navigate('/companion')}><span><CalendarDays size={18}/></span>Companion</button>
         </div>
-        <div className="cn-date"><button type="button" className="cn-box" onClick={jumpToToday}>Today</button><button type="button" title="Previous" aria-label="Previous" onClick={()=>navigateDate(-1)}><ChevronLeft size={18}/></button><button type="button" title="Next" aria-label="Next" onClick={()=>navigateDate(1)}><ChevronRight size={18}/></button><strong>{headerTitle}</strong></div>
-        <label className="cn-plan"><select aria-label="Switch plan" value={globalMode?'global':planId} onChange={e=>{if(editor&&!window.confirm('Discard the current draft?'))return;navigate(e.target.value==='global'?'/companion/global':'/companion/plan/'+encodeURIComponent(e.target.value));closeBlockEditor();}}><option value="global">Global Calendar</option>{plans.map(p=><option key={p.plan_id} value={p.plan_id}>{p.title}</option>)}</select><ChevronDown size={14}/></label>
+        <div className="cn-date"><button type="button" className="cn-box" onClick={jumpToToday}>Today</button><button type="button" title="Previous" aria-label="Previous" onPointerEnter={()=>prefetchRange(-1)} onFocus={()=>prefetchRange(-1)} onClick={()=>navigateDate(-1)}><ChevronLeft size={18}/></button><button type="button" title="Next" aria-label="Next" onPointerEnter={()=>prefetchRange(1)} onFocus={()=>prefetchRange(1)} onClick={()=>navigateDate(1)}><ChevronRight size={18}/></button><strong>{headerTitle}</strong></div>
+        <label className="cn-plan"><select aria-label="Switch plan" value={globalMode?'global':planId} onChange={e=>{if(editor&&!window.confirm('Discard the current draft?'))return;if(editor)forgetDraft(editorKey(editor));navigate(e.target.value==='global'?'/companion/global':'/companion/plan/'+encodeURIComponent(e.target.value));closeBlockEditor();}}><option value="global">Global Calendar</option>{plans.map(p=><option key={p.plan_id} value={p.plan_id}>{p.title}</option>)}</select><ChevronDown size={14}/></label>
         <div className="cn-right">
           <div className="cp-toolbar" ref={toolbarRef}>
             {[['search',Search,'Search calendar'],['filters',ListFilter,'Calendar Filters'],['analysis',ChartNoAxesCombined,'Progress & analytics'],['lock',creationLocked?Lock:Unlock,creationLocked?'Unlock session creation':'Lock session creation'],...(!globalMode?[['history',History,'Recent changes'],['friends',Users,'Collaborators']]:[]),['settings',Settings,'Calendar Settings']].map(([id,Icon,label])=>id==='lock'?
@@ -1508,7 +1542,7 @@ export function CompanionCalendarPage({globalMode=false}={}) {
                         )}
 
                         {pendingMove?.target.mode!=="Resize"&&movePreview?.target.date===d.iso&&<div className="ghost714 move-preview" aria-hidden="true" style={{top:(Math.max(displayStart*60,movePreview.target.start)/60-displayStart)*SLOT_H,height:Math.max(9,(Math.min(displayEnd*60,movePreview.target.end)-Math.max(displayStart*60,movePreview.target.start))*SLOT_H/60)}}><b>{movePreview.copy?'Copy':movePreview.target.mode} · {movePreview.block.title}</b><div>{timeRange(movePreview.target.start,movePreview.target.end,format)}</div></div>}
-                        {dayDraft && <div className={'cp-calendar-draft dock-ghost cp-v9-draft cp-v9-card cp-v6-card gcal-event-block color-'+(dayDraft.color||'green')+(dayDraft.hasConflict?' draft-conflict':'')} style={{top:(Math.max(displayStart*60,dayDraft.start_minute)/60-displayStart)*SLOT_H+1,height:Math.max(9,(Math.min(displayEnd*60,dayDraft.end_minute)-Math.max(displayStart*60,dayDraft.start_minute))*SLOT_H/60-2)}} onContextMenu={e=>{e.preventDefault();e.stopPropagation()}} onMouseDown={e=>dragDraft(e,dayDraft,gridDraftRef.current,SLOT_H,displayStart,displayEnd,calendarSettings.snap||5,draftCleanup)}><CalendarCardContents fmt={minute=>fmtMinute(minute,format)} displayStart={displayStart} displayEnd={displayEnd} block={dayDraft} height={(dayDraft.end_minute-dayDraft.start_minute)*SLOT_H/60} draft/><i data-edge="start"/><i data-edge="end"/></div>}
+                        {dayDraft && <div className={'cp-calendar-draft dock-ghost cp-v9-draft cp-v9-card cp-v6-card gcal-event-block color-'+(dayDraft.color||'green')+(dayDraft.hasConflict?' draft-conflict':'')} style={{touchAction:'none',top:(Math.max(displayStart*60,dayDraft.start_minute)/60-displayStart)*SLOT_H+1,height:Math.max(9,(Math.min(displayEnd*60,dayDraft.end_minute)-Math.max(displayStart*60,dayDraft.start_minute))*SLOT_H/60-2)}} onContextMenu={e=>{e.preventDefault();e.stopPropagation()}} onPointerDown={e=>dragDraft(e,dayDraft,gridDraftRef.current,SLOT_H,displayStart,displayEnd,calendarSettings.snap||5,draftCleanup)}><CalendarCardContents fmt={minute=>fmtMinute(minute,format)} displayStart={displayStart} displayEnd={displayEnd} block={dayDraft} height={(dayDraft.end_minute-dayDraft.start_minute)*SLOT_H/60} draft/><i data-edge="start"/><i data-edge="end"/></div>}
                         {dayBlocks.map((block) => {
                           const occupied=[...dayBlocks,...dayOverlay];
                           const base=cpCardGeometry(block,occupied,displayStart,displayEnd,SLOT_H);

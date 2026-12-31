@@ -30,7 +30,9 @@ export function dragDraft(event,draft,setDraft,slotHeight,firstHour,lastHour,sna
   const origin=column.getBoundingClientRect().top
   const x=event.clientX,y=event.clientY
   const columns=[...column.parentElement.querySelectorAll('[data-grid-date]')]
+  let lastPosition
   function move(pointer){
+    if(pointer.pointerId!==event.pointerId)return
     if(Math.hypot(pointer.clientX-x,pointer.clientY-y)<4)return
     const target=edge?column:columns.find(el=>{
       const box=el.getBoundingClientRect()
@@ -38,6 +40,9 @@ export function dragDraft(event,draft,setDraft,slotHeight,firstHour,lastHour,sna
     })
     if(!target)return
     const delta=Math.round((pointer.clientY-y+origin-target.getBoundingClientRect().top)*60/slotHeight/snap)*snap
+    const position = target.dataset.gridDate + ':' + delta
+    if(position===lastPosition)return
+    lastPosition=position
     const {start_minute:start,end_minute:end,segments}=draft
     if(edge==='start')setDraft(resizeDraft(draft,clamp(start+delta,firstHour*60,segments[0].end_minute-15),end))
     else if(edge==='end')setDraft(resizeDraft(draft,start,clamp(end+delta,segments.at(-1).start_minute+15,lastHour*60)))
@@ -46,16 +51,23 @@ export function dragDraft(event,draft,setDraft,slotHeight,firstHour,lastHour,sna
   function cancel(e){
     if(e.key==='Escape'){e.stopImmediatePropagation();setDraft(draft);stop()}
   }
+  function release(pointer){
+    if(pointer.pointerId!==event.pointerId)return
+    if(pointer.type==='pointercancel')setDraft(draft)
+    stop()
+  }
   function stop(){
-    window.removeEventListener('mousemove',move)
-    window.removeEventListener('mouseup',stop)
+    window.removeEventListener('pointercancel',release)
+    window.removeEventListener('pointermove',move)
+    window.removeEventListener('pointerup',release)
     window.removeEventListener('blur',stop)
     window.removeEventListener('keydown',cancel,true)
     cleanup.current=null
   }
   cleanup.current=stop
-  window.addEventListener('mousemove',move)
-  window.addEventListener('mouseup',stop)
+  window.addEventListener('pointercancel',release)
+  window.addEventListener('pointermove',move)
+  window.addEventListener('pointerup',release)
   window.addEventListener('blur',stop)
   window.addEventListener('keydown',cancel,true)
 }

@@ -2,6 +2,9 @@
 Companion collaborative study planner API routes.
 """
 
+from hashlib import sha256
+from fastapi.routing import APIRoute
+from fastapi.responses import Response
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Literal, Optional
 from zoneinfo import ZoneInfo
@@ -47,6 +50,7 @@ from database.companion import (
     get_companion_mock_tests,
     get_other_plans_busy_blocks,
     get_plan_blocks,
+    get_calendar_blocks,
     get_plan_members,
     get_plan_membership,
     get_plan_tasks,
@@ -68,7 +72,28 @@ from database.companion_mock import claim_device, authorize_config, start_run, s
 from database.companion_templates import list_templates,get_template,save_template,delete_template
 from schemas.attempts import AttemptAnswerIn
 
-router = APIRouter(prefix="/api/companion", tags=["companion"])
+class CompanionRoute(APIRoute):
+    """Validate access and compute current private data before checking a polling validator."""
+    def get_route_handler(self):
+        handler = super().get_route_handler()
+        if self.endpoint.__name__ not in {"list_blocks", "global_calendar", "companion_dashboard"}:
+            return handler
+
+        async def revalidate(request):
+            response = await handler(request)
+            if response.status_code != 200:
+                return response
+            tag = 'W/"' + sha256(response.body).hexdigest() + '"'
+            headers = {"ETag": tag, "Cache-Control": "private, no-store"}
+            if request.headers.get("if-none-match") == tag:
+                return Response(status_code=304, headers=headers)
+            response.headers.update(headers)
+            return response
+
+        return revalidate
+
+
+router = APIRouter(prefix="/api/companion", tags=["companion"], route_class=CompanionRoute)
 
 
 def _now_in_tz(tz_name: str) -> datetime:
@@ -455,7 +480,8 @@ def edit_block(block_id: str, payload: SaveBlockRequest, current_user: dict = De
 
 
 @router.delete("/blocks/{block_id}")
-def remove_block(block_id: str, scope: Literal["one","next","all"]=Query("one"),current_user: dict = Depends(get_current_user)):
+def remove_block(block_id: str, scope: Literal["one","next","all"]=Query("one"),
+                 current_user: dict = Depends(get_current_user), expected_version: Optional[int] = None):
     uid = current_user["user_id"]
     with get_db_connection() as conn:
         existing = get_block_by_id(conn, block_id)
@@ -467,7 +493,12 @@ def remove_block(block_id: str, scope: Literal["one","next","all"]=Query("one"),
         try:
             ids=[block_id]
             if is_postgres(conn):
-                ids=[b["block_id"] for b in series_scope_blocks(conn,block_id,scope)]
+                targets = series_scope_blocks(conn,block_id,scope)
+                if expected_version is not None and not any(
+                    row["block_id"] == block_id and row["version"] == expected_version for row in targets
+                ):
+                    raise CompanionConflict("This block has changed. Reload before deleting it.")
+                ids = [b["block_id"] for b in targets]
                 before=snapshot_blocks(conn,ids)
             for bid in ids:delete_study_block(conn,bid)
             change_id=record_schedule_change(conn,existing["plan_id"],uid,"delete",before,snapshot_blocks(conn,ids)) if is_postgres(conn) else None
@@ -850,10 +881,11 @@ def global_calendar(start_date: date=Query(...),end_date: date=Query(...),curren
         _require_pg(conn)
         plans=get_user_plans(conn,uid)
         visible=[p for p in plans if p.get("show_in_global",True)]
-        blocks=[]
-        for plan in visible:
-            for block in get_plan_blocks(conn,plan["plan_id"],start_date.isoformat(),end_date.isoformat(),uid):
-                block["plan_title"]=plan["title"];block["my_role"]=plan["my_role"];blocks.append(block)
+        by_id = {p["plan_id"]: p for p in visible}
+        blocks = get_calendar_blocks(conn, list(by_id), start_date.isoformat(), end_date.isoformat(), uid)
+        for block in blocks:
+            plan = by_id[block["plan_id"]]
+            block.update(plan_title=plan["title"], my_role=plan["my_role"])
         blocks.sort(key=lambda b:(b["block_date"],b["start_minute"],b["block_id"]))
         return {"plans":plans,"visible_plan_ids":[p["plan_id"] for p in visible],"blocks":blocks,"summary":calendar_summary(blocks)}
 
@@ -873,14 +905,21 @@ def companion_dashboard(day: date=Query(...),current_user: dict=Depends(get_curr
         cur_dow=(today.weekday()+1)%7
         week_start=today-timedelta(days=(cur_dow-first)%7)
         week_end=week_start+timedelta(days=6)
-        blocks=[]
-        for plan in plans:
-            week=get_plan_blocks(conn,plan["plan_id"],week_start.isoformat(),week_end.isoformat(),uid)
-            plan["week_summary"]=calendar_summary(week)
-            plan["week_start"]=week_start.isoformat();plan["week_end"]=week_end.isoformat()
-            day_rows=([b for b in week if b["block_date"]==day.isoformat()] if week_start<=day<=week_end else get_plan_blocks(conn,plan["plan_id"],day.isoformat(),day.isoformat(),uid))
-            for block in day_rows:
-                block["plan_title"]=plan["title"];block["my_role"]=plan["my_role"];blocks.append(block)
+        by_id = {p["plan_id"]: p for p in plans}
+        weeks = {pid: [] for pid in by_id}
+        start, end, selected = week_start.isoformat(), week_end.isoformat(), day.isoformat()
+        rows = get_calendar_blocks(conn, list(by_id), start, end, uid,
+                                   extra_day=None if start <= selected <= end else selected)
+        blocks = []
+        for block in rows:
+            pid = block["plan_id"]
+            if start <= block["block_date"] <= end:
+                weeks[pid].append(block)
+            if block["block_date"] == selected:
+                block.update(plan_title=by_id[pid]["title"], my_role=by_id[pid]["my_role"])
+                blocks.append(block)
+        for pid, plan in by_id.items():
+            plan.update(week_summary=calendar_summary(weeks[pid]), week_start=start, week_end=end)
         blocks.sort(key=lambda b:(b["start_minute"],b["end_minute"],b["block_id"]))
         return {"plans":plans,"day":day.isoformat(),"blocks":blocks,"preferences":preferences}
 
@@ -896,7 +935,12 @@ def companion_analytics(start_date: date=Query(...),end_date: date=Query(...),pl
         if plan_id and not any(p["plan_id"]==plan_id for p in plans):
             raise HTTPException(status_code=404,detail="Study plan not found.")
         selected=[p for p in plans if (p["plan_id"]==plan_id if plan_id else p.get("show_in_global",True))]
-        blocks=[b for p in selected for b in get_plan_blocks(conn,p["plan_id"],start_date.isoformat(),end_date.isoformat(),uid)]
+        ids = [p["plan_id"] for p in selected]
+        rows = get_calendar_blocks(conn, ids, start_date.isoformat(), end_date.isoformat(), uid, summary_only=True)
+        groups = {pid: [] for pid in ids}
+        for row in rows:
+            groups[row["plan_id"]].append(row)
+        blocks = [row for group in groups.values() for row in group]
         return {"summary":calendar_summary(blocks),"plan_ids":[p["plan_id"] for p in selected],"start_date":start_date.isoformat(),"end_date":end_date.isoformat()}
 
 class BacklogRequest(BaseModel):

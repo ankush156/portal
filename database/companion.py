@@ -355,7 +355,21 @@ def delete_study_plan(conn, plan_id: str) -> None:
 
 
 def get_plan_blocks(conn, plan_id: str, start_date: str, end_date: str, user_id: Optional[int] = None) -> list[dict]:
-    """Returns blocks with ordered child segments (1..N) for the requested date range."""
+    return get_calendar_blocks(conn, [plan_id], start_date, end_date, user_id)
+
+
+def get_calendar_blocks(conn, plan_ids, start_date, end_date, user_id, *, extra_day=None, summary_only=False):
+    """Load authorized plans together, including a single optional out-of-week day."""
+    if not plan_ids:
+        return []
+    marks = ",".join(["%s"] * len(plan_ids))
+    dates = [start_date, end_date]
+    if extra_day:
+        dates.append(extra_day)
+    # Analytics never renders editor notes, question configuration, or block metadata.
+    if summary_only:
+        return _summary_blocks(conn, plan_ids, start_date, end_date, user_id)
+
     cursor = conn.cursor(dictionary=True)
     try:
         cursor.execute(
@@ -377,13 +391,12 @@ def get_plan_blocks(conn, plan_id: str, start_date: str, end_date: str, user_id:
             FROM study_blocks sb
             JOIN users u ON u.user_id = sb.created_by
             JOIN study_plans sp ON sp.plan_id = sb.plan_id
-            WHERE sb.plan_id = %s
+            WHERE sb.plan_id IN ({marks})
               {"AND sb.archived_at IS NULL" if is_postgres(conn) else ""}
-              AND sb.block_date >= %s
-              AND sb.block_date <= %s
+              AND (sb.block_date BETWEEN %s AND %s {"OR sb.block_date = %s" if extra_day else ""})
             ORDER BY sb.block_date ASC, sb.start_minute ASC
             """,
-            (plan_id, start_date, end_date),
+            (*plan_ids, *dates),
         )
         blocks = cursor.fetchall()
         if not blocks:
@@ -462,6 +475,33 @@ def get_plan_blocks(conn, plan_id: str, start_date: str, end_date: str, user_id:
         return blocks
     finally:
         cursor.close()
+
+
+def _summary_blocks(conn, plan_ids, start_date, end_date, user_id):
+    marks = ",".join(["%s"] * len(plan_ids))
+    cur = conn.cursor(dictionary=True)
+    try:
+        cur.execute(f"""
+            SELECT b.plan_id, b.block_id, b.block_date, p.timezone, s.segment_id,
+                   s.mode, s.start_minute, s.end_minute, s.activity_type, sub.name AS subject_name
+            FROM study_blocks b JOIN study_plans p ON p.plan_id=b.plan_id
+            JOIN study_block_segments s ON s.block_id=b.block_id AND s.archived_at IS NULL
+            LEFT JOIN subjects sub ON sub.subject_id=s.subject_id
+            WHERE b.plan_id IN ({marks}) AND b.archived_at IS NULL AND b.block_date BETWEEN %s AND %s
+            ORDER BY b.block_date, b.start_minute, b.block_id, s.position
+        """, (*plan_ids, start_date, end_date))
+        groups = {}
+        for row in cur.fetchall():
+            bid = row["block_id"]
+            if bid not in groups:
+                groups[bid] = dict(plan_id=row["plan_id"], block_date=str(row["block_date"]),
+                                   timezone=row["timezone"], segments=[])
+            groups[bid]["segments"].append(row)
+    finally:
+        cur.close()
+    blocks = list(groups.values())
+    attach_member_progress(conn, blocks, user_id)
+    return blocks
 
 
 def get_other_plans_busy_blocks(
@@ -1462,11 +1502,11 @@ def create_block_series(conn,plan_id,user_id,title,first_day,start,end,color,seg
 def series_scope_blocks(conn, block_id, scope):
     cursor=conn.cursor(dictionary=True)
     try:
-        cursor.execute("SELECT block_id,series_id,block_date,plan_id FROM study_blocks WHERE block_id=%s AND archived_at IS NULL FOR UPDATE",(block_id,))
+        cursor.execute("SELECT block_id,series_id,block_date,plan_id,version FROM study_blocks WHERE block_id=%s AND archived_at IS NULL FOR UPDATE",(block_id,))
         b=cursor.fetchone()
         if not b:raise CompanionConflict("Block no longer exists.")
         if scope=="one" or not b["series_id"]:return [b]
-        cursor.execute("""SELECT block_id,series_id,block_date,plan_id FROM study_blocks
+        cursor.execute("""SELECT block_id,series_id,block_date,plan_id,version FROM study_blocks
            WHERE series_id=%s AND archived_at IS NULL AND (%s='all' OR block_date>=%s)
            ORDER BY block_date,block_id FOR UPDATE""",(b["series_id"],scope,b["block_date"]))
         return cursor.fetchall()

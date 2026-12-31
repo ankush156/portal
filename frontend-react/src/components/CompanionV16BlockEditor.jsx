@@ -1,3 +1,5 @@
+import {rangeOptions} from '../lib/companionCalendar';
+import {editorKey, rememberDraft, recoverDraft, forgetDraft} from '../lib/companionDraftRecovery';
 import * as React from 'react'
 import * as runtime from 'react/jsx-runtime'
 import {useImperativeHandle,useEffect,useMemo,useRef,useState} from 'react';
@@ -251,7 +253,11 @@ export function CompanionV16BlockEditor({planId,date,start,end,blockId,segmentId
  const {data:plansData,isLoading:plansLoading}=useQuery({queryKey:['companion-plans'],queryFn:()=>apiFetch('/api/companion/plans')});
  const plans=plansData?.plans||[],mocks=plansData?.mock_tests||[],editablePlans=plans.filter(p=>['owner','admin','editor'].includes(p.my_role));
  const actualPlan=providedBlock?.plan_id||planId;
- const {data:blocksData,isLoading:loadingBlock,error:blockLoadError}=useQuery({queryKey:['companion-blocks',actualPlan,initialDate],queryFn:()=>apiFetch(`/api/companion/plans/${encodeURIComponent(actualPlan)}/blocks?start_date=${initialDate}&end_date=${initialDate}`),enabled:!!blockId&&!providedBlock&&actualPlan!=='global'});
+ const recoveryKey=editorKey({planId:actualPlan,blockId,date:initialDate,start,end});
+ const {data:blocksData,isLoading:loadingBlock,error:blockLoadError}=useQuery({
+   ...rangeOptions(qc,actualPlan,initialDate,initialDate),
+   enabled:!!blockId&&!providedBlock&&!!actualPlan&&actualPlan!=='global',
+ });
  const {data:prefs}=useQuery({queryKey:['companion-preferences'],queryFn:()=>apiFetch('/api/companion/preferences'),retry:false});
  const {data:hierarchy={}}=useQuery({queryKey:['hierarchy'],queryFn:()=>apiFetch('/api/hierarchy'),enabled:!!configure});
  const selectedPlan=plans.find(p=>String(p.plan_id)===String(draft.plan_id));
@@ -259,24 +265,49 @@ export function CompanionV16BlockEditor({planId,date,start,end,blockId,segmentId
  const templatesUrl=`/api/companion/plans/${encodeURIComponent(draft.plan_id)}/templates`;
  const {data:templatesData,error:templateError,isLoading:templatesLoading}=useQuery({queryKey:['companion-templates',draft.plan_id],queryFn:()=>apiFetch(templatesUrl),enabled:!!template&&!!draft.plan_id,retry:false});
  const templates=templatesData?.templates||[];
- const {data:conflictData}=useQuery({queryKey:['companion-blocks',draft.plan_id,draft.block_date,'draft-conflicts'],queryFn:()=>apiFetch(`/api/companion/plans/${encodeURIComponent(draft.plan_id)}/blocks?start_date=${draft.block_date}&end_date=${draft.block_date}`),enabled:!!draft.plan_id&&!!draft.block_date});
+ const {data:conflictData}=useQuery(rangeOptions(qc,draft.plan_id,draft.block_date,draft.block_date));
  const overlap=[...(conflictData?.blocks||[]),...(conflictData?.busy_blocks||[])].find(b=>b.block_id!==blockId&&(!b.block_date||b.block_date===draft.block_date)&&b.start_minute<draft.end_minute&&b.end_minute>draft.start_minute);
  const historyStart=useMemo(()=>{let d=new Date(draft.block_date+'T12:00:00');d.setDate(d.getDate()-365);return isoDate(d)},[draft.block_date]);
- const {data:historyData}=useQuery({queryKey:['companion-blocks',draft.plan_id,historyStart,draft.block_date,'editor-links'],queryFn:()=>apiFetch(`/api/companion/plans/${encodeURIComponent(draft.plan_id)}/blocks?start_date=${historyStart}&end_date=${draft.block_date}`),enabled:!!draft.plan_id&&draft.segments.some(r=>r.mode==='analysis')});
+ const {data:historyData}=useQuery({
+   ...rangeOptions(qc,draft.plan_id,historyStart,draft.block_date),
+   enabled:!!draft.plan_id&&draft.segments.some(r=>r.mode==='analysis'),
+ });
  const priorMocks=(historyData?.blocks||[]).filter(b=>b.block_id!==blockId).flatMap(b=>(b.segments||[]).filter(r=>r.mode==='mock'&&r.segment_id).map(r=>({...r,block_date:b.block_date,block_title:b.title}))).sort((a,b)=>b.block_date.localeCompare(a.block_date)||b.start_minute-a.start_minute);
 
  const defaults=m=>Math.max(15,Number(prefs?.calendar_settings?.['duration_'+m])||DEFAULTS[m]||60),snap=Number(prefs?.calendar_settings?.snap)||15;
- useEffect(()=>{if(loaded.current)return;const block=providedBlock||blocksData?.blocks?.find(b=>String(b.block_id)===String(blockId));if(blockId&&!block)return;
- if(block){const d={...block,plan_id:block.plan_id||actualPlan,notes:block.notes||'',segments:block.segments.map(r=>({...r,uid:r.segment_id||uid()}))};setDraft(d);initial.current=JSON.stringify(d);setFocus(segmentId||null)}
- else {const id=planId==='global'||!planId?editablePlans[0]?.plan_id:planId;if(!id)return;const d=makeDraft(id,initialDate,start,end);setDraft(d);initial.current=JSON.stringify(d)}
- loaded.current=true;
+ const readyDraft = useRef(null);
+ useEffect(()=>{
+   if(loaded.current)return;
+   const block=providedBlock||blocksData?.blocks?.find(b=>String(b.block_id)===String(blockId));
+   if(blockId&&!block)return;
+   const id=block?.plan_id||(planId==='global'||!planId?editablePlans[0]?.plan_id:planId);
+   if(!id)return;
+   const original=block
+     ? {...block,plan_id:id,notes:block.notes||'',segments:block.segments.map(r=>({...r,uid:r.segment_id||uid()}))}
+     : makeDraft(id,initialDate,start,end);
+   initial.current=JSON.stringify(original);
+   const saved=recoverDraft(recoveryKey,original);
+   const next=saved?.draft||original;
+   readyDraft.current=next;
+   setDraft(next);
+   setRepeat(saved?.repeat||initialRepeat);
+   setScope(saved?.scope||'one');
+   if(block)setFocus(segmentId||null);
+   loaded.current=true;
  },[blockId,providedBlock,blocksData,plansData]);
+ useEffect(()=>{
+   if(!loaded.current || (readyDraft.current && draft!==readyDraft.current))return;
+   readyDraft.current=null;
+   if(!editable || saving)return;
+   if(initial.current===JSON.stringify(draft)&&repeat.mode==='none'&&scope==='one')forgetDraft(recoveryKey);
+   else rememberDraft(recoveryKey,draft,scope,repeat);
+ },[draft,scope,repeat,editable,saving,recoveryKey]);
  useEffect(()=>{if(loaded.current)draftCallback.current?.({...draft,hasConflict:!!overlap})},[draft,overlap?.block_id]);
  useEffect(()=>{setError('');setConflict(false)},[draft,repeat,scope]);
  useImperativeHandle(gridDraftRef,()=>editable?setDraft:null,[editable]);
  const patch=p=>setDraft(d=>({...d,...p}));
  const patchRow=(id,p)=>setDraft(d=>({...d,segments:d.segments.map(r=>r.uid===id?{...r,...p}:r)}));
- function close(){if(initial.current&&initial.current!==JSON.stringify(draft)&&prefs?.calendar_settings?.discard!==false&&!window.confirm('Discard unsaved changes?'))return;onClose?.()}
+ function close(){if(saving)return;if(initial.current&&(initial.current!==JSON.stringify(draft)||repeat.mode!=='none'||scope!=='one')&&prefs?.calendar_settings?.discard!==false&&!window.confirm('Discard unsaved changes?'))return;forgetDraft(recoveryKey);onClose?.()}
  function changeStart(value){let t=+value,delta=t-draft.start_minute;if(t+duration(draft)>1440)return;patch({start_minute:t,end_minute:draft.end_minute+delta,segments:draft.segments.map(r=>({...r,start_minute:r.start_minute+delta,end_minute:r.end_minute+delta}))})}
  function changeEnd(value){const e=+value,rows=resizeFixed(draft.segments,draft.start_minute,e);if(rows)patch({end_minute:e,segments:rows})}
  function changeMode(row,mode){if(!editable||row.mode===mode)return;let rows=draft.segments,index=rows.findIndex(r=>r.uid===row.uid);if(row._default&&!row.segment_id){let res=fixedAllocate(rows,index,defaults(mode),draft.start_minute,draft.end_minute,snap);if(res){rows=res;if(duration(res[index])!==defaults(mode))setNotice(`Default ${defaults(mode)} min does not fit this fixed block. Section set to ${duration(res[index])} min.`);else setNotice('')}}patch({segments:rows.map(r=>r.uid===row.uid?{...r,mode,title:!r.title||r.title===SHORT[r.mode]?SHORT[mode]:r.title,...mode==='mock'&&!r.question_config?{question_config:emptyConfig()}:mode==='analysis'?{auto_link:true}:{} }:r)})}
@@ -284,9 +315,9 @@ export function CompanionV16BlockEditor({planId,date,start,end,blockId,segmentId
  function boundary(i,value){const v=+value;if(i<=0||i>=draft.segments.length)return;const rows=draft.segments.map((r,j)=>j===i?{...r,start_minute:v,_default:false}:j===i-1?{...r,end_minute:v,_default:false}:r);if(valid(rows,draft.start_minute,draft.end_minute))patch({segments:rows})}
  function remove(i){if(draft.segments.length<=1)return;const row=draft.segments[i];if((row.segment_id||row.question_config?.batches?.length)&&!window.confirm('Remove this section and its configuration?'))return;const rows=draft.segments.filter((_,j)=>i!==j);let target=i===0?0:i-1;rows[target]={...rows[target],...i===0?{start_minute:row.start_minute}:{end_minute:row.end_minute}};patch({segments:rows});setFocus(null)}
  function reorder(from,to){if(from===to||from<0||to<0||to>=draft.segments.length)return;const rows=draft.segments.slice();rows.splice(to,0,...rows.splice(from,1));let p=draft.start_minute;patch({segments:rows.map(r=>{const next={...r,start_minute:p,end_minute:p+duration(r)};p=next.end_minute;return next})})}
- async function save(allow=conflict){if(saving||!editable)return;if(!blockId&&prefs?.calendar_settings?.creation_locked)return setError('Unlock session creation to save this draft.');setSaving(true);setError('');try{if(!valid(draft.segments,draft.start_minute,draft.end_minute))throw Error('Sections must cover the full block with at least 15 minutes each.');const title=draft.title.trim()||draft.segments[0]?.title?.trim()||'Study Block';const segments=draft.segments.map((r,i)=>({template_row_uid:r.template_row_uid||null,segment_id:r.segment_id||null,mode:r.mode,title:r.title?.trim()||(r.mode==='study'&&draft.segments.length===1?title:SHORT[r.mode]),start_minute:r.start_minute,end_minute:r.end_minute,mock_test_id:r.mode==='mock'?r.mock_test_id||null:null,question_config:r.mode==='mock'?cleanConfig(r):null,notes:r.notes||'',subject_id:r.subject_id??null,activity_type:r.activity_type??null,linked_mock_segment_id:r.mode==='analysis'?r.linked_mock_segment_id||null:null,auto_link:r.auto_link!==false,assignee:r.assignee||null}));const result=await apiFetch(blockId?`/api/companion/blocks/${blockId}`:`/api/companion/plans/${draft.plan_id}/blocks`,{method:blockId?'PUT':'POST',body:JSON.stringify({title,template_id:draft.template_id||null,notes:draft.notes||'',color:draft.color,block_date:draft.block_date,start_minute:draft.start_minute,end_minute:draft.end_minute,segments,expected_version:blockId?draft.version??null:null,series_scope:scope,recurrence:!draft.series_id&&repeat.mode!=='none'?repeat:null,allow_overlap:allow||prefs?.calendar_settings?.conflict==='allow'})});await qc.invalidateQueries({queryKey:['companion-blocks']});qc.invalidateQueries({queryKey:['companion-dashboard']});qc.invalidateQueries({queryKey:['companion-global']});initial.current=JSON.stringify(draft);onSaved?.(result);}
+ async function save(allow=conflict){if(saving||!editable)return;if(!blockId&&prefs?.calendar_settings?.creation_locked)return setError('Unlock session creation to save this draft.');setSaving(true);setError('');try{if(!valid(draft.segments,draft.start_minute,draft.end_minute))throw Error('Sections must cover the full block with at least 15 minutes each.');const title=draft.title.trim()||draft.segments[0]?.title?.trim()||'Study Block';const segments=draft.segments.map((r,i)=>({template_row_uid:r.template_row_uid||null,segment_id:r.segment_id||null,mode:r.mode,title:r.title?.trim()||(r.mode==='study'&&draft.segments.length===1?title:SHORT[r.mode]),start_minute:r.start_minute,end_minute:r.end_minute,mock_test_id:r.mode==='mock'?r.mock_test_id||null:null,question_config:r.mode==='mock'?cleanConfig(r):null,notes:r.notes||'',subject_id:r.subject_id??null,activity_type:r.activity_type??null,linked_mock_segment_id:r.mode==='analysis'?r.linked_mock_segment_id||null:null,auto_link:r.auto_link!==false,assignee:r.assignee||null}));const result=await apiFetch(blockId?`/api/companion/blocks/${blockId}`:`/api/companion/plans/${draft.plan_id}/blocks`,{method:blockId?'PUT':'POST',body:JSON.stringify({title,template_id:draft.template_id||null,notes:draft.notes||'',color:draft.color,block_date:draft.block_date,start_minute:draft.start_minute,end_minute:draft.end_minute,segments,expected_version:blockId?draft.version??null:null,series_scope:scope,recurrence:!draft.series_id&&repeat.mode!=='none'?repeat:null,allow_overlap:allow||prefs?.calendar_settings?.conflict==='allow'})});forgetDraft(recoveryKey);initial.current=JSON.stringify(draft);onSaved?.(result);}
  catch(e){setError(e.message||'Could not save block.');if(e.status===409&&/overlap|time conflict|conflict with/i.test(e.message)&&prefs?.calendar_settings?.conflict!=='prevent')setConflict(true)}finally{setSaving(false)}}
- async function deleteBlock(){if(!blockId||!editable||!window.confirm('Delete this block?'))return;setSaving(true);try{await apiFetch(`/api/companion/blocks/${blockId}?scope=${scope}`,{method:'DELETE'});await qc.invalidateQueries({queryKey:['companion-blocks']});qc.invalidateQueries({queryKey:['companion-dashboard']});qc.invalidateQueries({queryKey:['companion-global']});onSaved?.({deleted:true,block_id:blockId})}catch(e){setError(e.message)}finally{setSaving(false)}}
+ async function deleteBlock(){if(!blockId||!editable||!window.confirm('Delete this block?'))return;setSaving(true);try{await apiFetch(`/api/companion/blocks/${blockId}?scope=${scope}${draft.version ? "&expected_version="+draft.version : ""}`,{method:'DELETE'});forgetDraft(recoveryKey);onSaved?.({deleted:true,block_id:blockId})}catch(e){setError(e.message)}finally{setSaving(false)}}
  const templateArea=useRef(null);
  useEffect(()=>{
    if(template!=='use')return;

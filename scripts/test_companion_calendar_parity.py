@@ -42,6 +42,25 @@ with sync_playwright() as p:
     assert page.get_by_role("combobox",name="Switch plan").input_value()=="p1"
     assert page.get_by_role("combobox",name="Calendar view").input_value()=="week"
     staging_metrics=metrics(page)
+    previous = os.getenv("COMPANION_PREVIOUS_BUILD")
+    if previous:
+        # Mount the previously deployed bundle with identical data and viewport.
+        current = build
+        for width in (1440, 390):
+            samples = []
+            for directory in (Path(previous), current):
+                build = directory
+                probe = browser.new_page(viewport={"width":width,"height":900})
+                probe.route("http://portal.test/**",route_api)
+                probe.goto("http://portal.test/companion/plan/p1")
+                probe.locator(".gcal-day-col").first.wait_for(state="attached",timeout=8000)
+                probe.evaluate("document.fonts.ready")
+                probe.wait_for_timeout(420)
+                samples.append(metrics(probe))
+                probe.close()
+            assert samples[0] == samples[1], (width, samples)
+            print("PASS: unchanged calendar geometry at",width)
+        build = current
     if reference.is_file():
         ref=browser.new_page(viewport={"width":1440,"height":900})
         ref.route("https://reference.test/**",lambda r:r.fulfill(status=200,body=reference.read_bytes(),content_type="text/html"))

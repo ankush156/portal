@@ -40,8 +40,8 @@ export function CompanionHubPage() {
 
   const { data: plansData, isLoading, error: dashboardError } = useQuery({
     queryKey: ['companion-dashboard',day],
-    queryFn: () => apiFetch(`/api/companion/dashboard?day=${day}`),
-    staleTime: 15_000,refetchInterval:30_000,
+    queryFn: ({queryKey}) => apiFetch(`/api/companion/dashboard?day=${day}`, {}, queryClient.getQueryData(queryKey)),
+    staleTime: 15_000, refetchInterval:30_000, refetchOnWindowFocus:true, refetchOnReconnect:true,
   });
   const plans = plansData?.plans || [];
   const dayBlocks=plansData?.blocks||[];

@@ -1,3 +1,5 @@
+import {rangeOptions} from '../lib/companionCalendar';
+import {editorKey, rememberDraft, recoverDraft, forgetDraft} from '../lib/companionDraftRecovery';
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {useNavigate,useParams,useSearchParams} from 'react-router-dom';
 import {useQuery,useQueryClient} from '@tanstack/react-query';
@@ -25,12 +27,32 @@ export function CompanionDayEditorPage(){
  const {data:me}=useQuery({queryKey:['auth-me'],queryFn:()=>apiFetch('/api/auth/me'),retry:false,staleTime:300000}),user=me?.user||me;
  const {data:plansData}=useQuery({queryKey:['companion-plans'],queryFn:()=>apiFetch('/api/companion/plans')}),plans=plansData?.plans||[],plan=plans.find(p=>p.plan_id===planId),mocks=plansData?.mock_tests||[];
  const {data:pData}=useQuery({queryKey:['companion-preferences'],queryFn:()=>apiFetch('/api/companion/preferences')}),prefs=pData?.calendar_settings||{};
- const {data:blockData,isLoading,error:loadErr}=useQuery({queryKey:['companion-blocks',planId,selected],queryFn:()=>apiFetch(`/api/companion/plans/${encodeURIComponent(planId)}/blocks?start_date=${selected}&end_date=${selected}`),enabled:!!planId}),blocks=blockData?.blocks||[];
+ const {data:blockData,isLoading,error:loadErr}=useQuery(rangeOptions(qc,planId,selected,selected)),blocks=blockData?.blocks||[];
  const {data:hierarchy}=useQuery({queryKey:['hierarchy'],queryFn:()=>apiFetch('/api/hierarchy'),enabled:detail!=null,staleTime:300000});
- const {data:prior}=useQuery({queryKey:['companion-blocks',planId,'linked-prior',selected],queryFn:()=>apiFetch(`/api/companion/plans/${encodeURIComponent(planId)}/blocks?start_date=${dateShift(selected,-365)}&end_date=${selected}`),enabled:detail!=null&&draft?.segments.find(s=>s.uid===detail)?.mode==='analysis'});
+ const {data:prior}=useQuery({...rangeOptions(qc,planId,dateShift(selected,-365),selected),enabled:detail!=null&&draft?.segments.find(s=>s.uid===detail)?.mode==='analysis'});
  const editable=['owner','admin','editor'].includes(plan?.my_role||blockData?.role),writable=editable&&!draft?.locked;
- function guard(){return !draft||snapshot(draft)===baseline.current||window.confirm('Discard unsaved changes?')}
- function choose(b,detailId=null){const next=b?draftOf(b):newDraft(selected,prefs);setDraft(next);baseline.current=snapshot(next);setExpanded(null);setSettings(null);setDetail(detailId);setScope('one');setSaveErr('');setSaveMsg('')}
+ const draftKey = useRef(null);
+ function guard(){
+   if(saving)return false;
+   if(!draft||(snapshot(draft)===baseline.current&&scope==='one'))return true;
+   if(!window.confirm('Discard unsaved changes?'))return false;
+   forgetDraft(draftKey.current);
+   return true;
+ }
+ function choose(b,detailId=null){
+   const next=b?draftOf(b):newDraft(selected,prefs);
+   const key='day:'+editorKey({planId,blockId:b?.block_id,date:selected});
+   draftKey.current=key;
+   const saved=recoverDraft(key,next);
+   setDraft(saved?.draft||next);
+   baseline.current=snapshot(next);
+   setExpanded(null);setSettings(null);setDetail(detailId);setScope(saved?.scope||'one');setSaveErr('');setSaveMsg('');
+ }
+ useEffect(()=>{
+   if(!writable||!draft||!draftKey.current||saving)return;
+   if(snapshot(draft)===baseline.current&&scope==='one')forgetDraft(draftKey.current);
+   else rememberDraft(draftKey.current,draft,scope);
+ },[draft,scope,writable,saving]);
  useEffect(()=>{if(isLoading||!blockData)return;const key=planId+':'+selected;if(loaded.current===key)return;loaded.current=key;const target=blocks.find(b=>b.block_id===params.get('block'))||blocks[0];choose(target,target?.segments.find(s=>s.segment_id===params.get('segment'))?.segment_id||null)},[planId,selected,isLoading,blockData]);
  function chooseBlock(b,seg=null){if(draft?.block_id===b.block_id){setDetail(seg?.segment_id||null);return}if(guard())choose(b,seg?.segment_id||null)}
  function changeDate(next){if(!guard())return;loaded.current='';setDraft(null);setSelected(next);let d=formatDate(next);setMonth(new Date(d.getFullYear(),d.getMonth(),1));setParams({date:next})}
@@ -49,8 +71,8 @@ export function CompanionDayEditorPage(){
  function split(i){const row=draft.segments[i];if(!row||row.locked||duration(row)<30)return setSaveErr('At least 30 minutes are needed to split a section.');setSplitting(i);setSplitPoint(row.start_minute+Math.max(15,Math.round(duration(row)/30)*15));setPartTitles([row.title||'Activity','Study'])}
  function applySplit(){let i=splitting,r=draft.segments[i];if(!r||splitPoint<r.start_minute+15||splitPoint>r.end_minute-15)return;const rows=[...draft.segments];rows.splice(i,1,{...r,title:partTitles[0]||r.title,end_minute:splitPoint},{...blank(splitPoint,r.end_minute),title:partTitles[1]||'Study'});setRows(rows);setSplitting(null)}
  function mergeNext(){let i=splitting,a=draft.segments[i],b=draft.segments[i+1];if(!a||!b||b.locked)return;if(!window.confirm('Merge this and the following activity? The second activity history will be retained.'))return;const rows=[...draft.segments];rows.splice(i,2,{...a,title:partTitles[0]||a.title,end_minute:b.end_minute});setRows(rows);setSplitting(null)}
- async function save(allow=false){if(!writable||saving)return;setSaving(true);setSaveErr('');try{const data={title:draft.title.trim()||draft.segments[0]?.title||'Study Block',block_date:selected,start_minute:draft.start_minute,end_minute:draft.end_minute,color:draft.color,notes:draft.notes||'',expected_version:draft.version||null,series_scope:scope,allow_overlap:allow||prefs.conflict==='allow',segments:draft.segments.map(s=>({segment_id:s.segment_id||null,mode:s.mode,title:s.title||MODES[s.mode],start_minute:s.start_minute,end_minute:s.end_minute,mock_test_id:s.mode==='mock'?s.mock_test_id||null:null,question_config:s.mode==='mock'?s.question_config||{batches:[]}:null,notes:s.notes||'',subject_id:s.subject_id??null,activity_type:s.activity_type??null,linked_mock_segment_id:s.mode==='analysis'?s.linked_mock_segment_id||null:null,auto_link:s.auto_link!==false,assignee:s.assignee||null}))};const res=await apiFetch(draft.block_id?`/api/companion/blocks/${draft.block_id}`:`/api/companion/plans/${planId}/blocks`,{method:draft.block_id?'PUT':'POST',body:JSON.stringify(data)});const next={...draft,block_id:res.block_id||draft.block_id,version:res.version||draft.version,segments:draft.segments.map((s,i)=>({...s,segment_id:res.segment_ids?.[i]||s.segment_id}))};setDraft(next);baseline.current=snapshot(next);invalidateCompanion(qc);setSaveMsg('Saved to calendar plan!')}catch(e){if(e.status===409&&/conflict/i.test(e.message)&&prefs.conflict!=='prevent'&&!allow&&window.confirm(e.message+' Save overlapping blocks anyway?')){setSaving(false);return save(true)}setSaveErr(e.message)}finally{setSaving(false)}}
- async function deleteBlock(){if(!draft?.block_id||!writable||!window.confirm('Delete this block? Its previous history stays available.'))return;try{await apiFetch(`/api/companion/blocks/${draft.block_id}?scope=${scope}`,{method:'DELETE'});choose(null);invalidateCompanion(qc);setSaveMsg('Block deleted.')}catch(e){setSaveErr(e.message)}}
+ async function save(allow=false){if(!writable||saving)return;setSaving(true);setSaveErr('');try{const data={title:draft.title.trim()||draft.segments[0]?.title||'Study Block',block_date:selected,start_minute:draft.start_minute,end_minute:draft.end_minute,color:draft.color,notes:draft.notes||'',expected_version:draft.version||null,series_scope:scope,allow_overlap:allow||prefs.conflict==='allow',segments:draft.segments.map(s=>({segment_id:s.segment_id||null,mode:s.mode,title:s.title||MODES[s.mode],start_minute:s.start_minute,end_minute:s.end_minute,mock_test_id:s.mode==='mock'?s.mock_test_id||null:null,question_config:s.mode==='mock'?s.question_config||{batches:[]}:null,notes:s.notes||'',subject_id:s.subject_id??null,activity_type:s.activity_type??null,linked_mock_segment_id:s.mode==='analysis'?s.linked_mock_segment_id||null:null,auto_link:s.auto_link!==false,assignee:s.assignee||null}))};const res=await apiFetch(draft.block_id?`/api/companion/blocks/${draft.block_id}`:`/api/companion/plans/${planId}/blocks`,{method:draft.block_id?'PUT':'POST',body:JSON.stringify(data)});const next={...draft,block_id:res.block_id||draft.block_id,version:res.version||draft.version,segments:draft.segments.map((s,i)=>({...s,segment_id:res.segment_ids?.[i]||s.segment_id}))};forgetDraft(draftKey.current);draftKey.current='day:'+editorKey({planId,blockId:next.block_id,date:selected});setScope('one');setDraft(next);baseline.current=snapshot(next);invalidateCompanion(qc);setSaveMsg('Saved to calendar plan!')}catch(e){if(e.status===409&&/conflict/i.test(e.message)&&prefs.conflict!=='prevent'&&!allow&&window.confirm(e.message+' Save overlapping blocks anyway?')){setSaving(false);return save(true)}setSaveErr(e.message)}finally{setSaving(false)}}
+ async function deleteBlock(){if(!draft?.block_id||!writable||!window.confirm('Delete this block? Its previous history stays available.'))return;try{await apiFetch(`/api/companion/blocks/${draft.block_id}?scope=${scope}${draft.version ? "&expected_version="+draft.version : ""}`,{method:'DELETE'});forgetDraft(draftKey.current);choose(null);invalidateCompanion(qc);setSaveMsg('Block deleted.')}catch(e){setSaveErr(e.message)}}
  const focus=draft?.segments.find(s=>s.uid===detail),index=draft?.segments.findIndex(s=>s.uid===detail)??0;
  const chooseMinutes=(row,i,start)=>{let a=start?(i?draft.segments[i-1].start_minute+15:row.start_minute):row.start_minute+15,b=start?row.end_minute-15:(i<draft.segments.length-1?draft.segments[i+1].end_minute-15:row.end_minute),value=start?row.start_minute:row.end_minute;let list=timeOptions(a,b,prefs.snap||15);if(!list.includes(value))list.push(value);return list.sort((a,b)=>a-b)};
  let priorMocks=[...(prior?.blocks||[]),...blocks].filter(b=>b.block_id!==draft?.block_id).flatMap(b=>(b.segments||[]).filter(s=>s.mode==='mock').map(s=>({...s,date:b.block_date}))).filter((s,i,a)=>a.findIndex(x=>x.segment_id===s.segment_id)===i);
