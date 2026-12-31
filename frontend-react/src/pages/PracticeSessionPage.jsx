@@ -1,3 +1,4 @@
+import { tabStore, accountId } from '../lib/accountStorage';
 import {useCheckpoint,restoreDraft} from '../lib/checkpoint';
 import {TestSkeleton,ExamSetup} from './PyqSetup';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -35,9 +36,11 @@ export default function PracticeSessionPage() {
   const { theme, toggleTheme } = useTheme();
 
   const searchParams = useMemo(() => new URLSearchParams(location.search), [location.search]);
+  const storageKey = 'practice:' + sessionId + (sessionId === 'handpick' ? ':' + searchParams.get('run') : '');
+  const ownState = location.state?.owner === accountId() ? location.state : null;
   const isAnalysis = searchParams.get('mode') === 'analysis';
 
-  const [needsSetup,setNeedsSetup]=useState(!isAnalysis&&!location.state?.begun);
+  const [needsSetup,setNeedsSetup]=useState(!isAnalysis&&!ownState?.begun);
   const [language,setLanguage]=useState('en');
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
@@ -51,6 +54,7 @@ export default function PracticeSessionPage() {
   const [visitedStatus, setVisitedStatus] = useState([]);
 
   const [currentIdx, setCurrentIdx] = useState(0);
+  const [submitError, setSubmitError] = useState('');
   const [submitted, setSubmitted] = useState(isAnalysis);
   const [reviewFilter, setReviewFilter] = useState('all');
   const [mode, setMode] = useState('quiz'); // 'quiz' | 'test'
@@ -106,10 +110,10 @@ export default function PracticeSessionPage() {
           initTimeSpent = loadedQuestions.map((q) => Number(q.timeSpentSeconds) || 0);
           setSubmitted(true);
         } else {
-          if (Array.isArray(location.state?.questions) && location.state.questions.length > 0) {
-            loadedQuestions = location.state.questions;
+          if (ownState?.handoff?.path === location.pathname + location.search || (!tabStore.getItem(storageKey) && ownState?.questions?.length)) {
+            loadedQuestions = ownState.questions;
           } else {
-            const stored = sessionStorage.getItem('practiceQuestions');
+            const stored = tabStore.getItem(storageKey);
             if (stored) {
               try {
                 loadedQuestions = JSON.parse(stored) || [];
@@ -161,7 +165,7 @@ export default function PracticeSessionPage() {
         setVisitedStatus(initVisited);
         setCurrentIdx(0);
         if(!isAnalysis){
-          const saved=restoreDraft(location.state,loadedQuestions);
+          const saved=restoreDraft(ownState,loadedQuestions);
           if(saved){
             setNeedsSetup(false);
             setUserAnswers(saved.userAnswers);setReviewStatus(saved.reviewStatus);setEverMarked(saved.everMarked);
@@ -184,7 +188,7 @@ export default function PracticeSessionPage() {
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sessionId, isAnalysis]);
+  }, [sessionId, isAnalysis, storageKey]);
 
   useEffect(() => {
     if (needsSetup || loading || loadError || submitted || isPaused || !questions.length) return undefined;
@@ -264,7 +268,7 @@ export default function PracticeSessionPage() {
   }
 
   function selectAnswer(key) {
-    if (submitted) return;
+    if (submitted || submitting) return;
     setUserAnswers((prev) => {
       const next = [...prev];
       next[currentIdx] = key;
@@ -273,7 +277,7 @@ export default function PracticeSessionPage() {
   }
 
   function toggleReview() {
-    if (submitted) return;
+    if (submitted || submitting) return;
     setReviewStatus((prev) => {
       const next = [...prev];
       const val = !next[currentIdx];
@@ -345,7 +349,7 @@ export default function PracticeSessionPage() {
         return next;
       });
       try {
-        sessionStorage.setItem('practiceQuestions', JSON.stringify(combined));
+        tabStore.setItem(storageKey, JSON.stringify(combined));
       } catch {
         // storage quota fallback
       }
@@ -390,7 +394,7 @@ export default function PracticeSessionPage() {
 
   async function confirmAndSubmitPractice() {
     setSubmitting(true);
-    setSubmitted(true);
+    setSubmitError('');
     setSubmitStats(null);
 
     const answersPayload = questions.map((q, i) => ({
@@ -402,23 +406,27 @@ export default function PracticeSessionPage() {
 
     try {
       if (sessionId !== 'handpick') {
-        await apiFetch('/api/practice/submit', {
+        const result = await apiFetch('/api/practice/submit', {
           method: 'POST',
-          body: JSON.stringify({ sessionId, answers: answersPayload }),
+          body: JSON.stringify({ sessionId, answers: answersPayload }), signal: AbortSignal.timeout(30000),
         });
+        if (!result?.success) throw new Error('Submission was not confirmed.');
         queryClient.invalidateQueries({ queryKey: ['practice-session', sessionId] });
         queryClient.invalidateQueries({ queryKey: ['practice-sessions'] });
         queryClient.invalidateQueries({ queryKey: ['dashboard-stats'] });
         queryClient.invalidateQueries({ queryKey: ['dashboard-insights'] });
         queryClient.invalidateQueries({ queryKey: ['dashboard-recent'] });
       }
+      setSubmitted(true);
+      tabStore.removeItem(storageKey);
+      navigate(location.pathname + location.search, { replace: true, state: null });
       await clearCheckpoint();
-    } catch (err) {
-      console.error('Submit error:', err);
-    } finally {
-      setSubmitting(false);
       setReviewFilter('all');
       setCurrentIdx(0);
+    } catch (err) {
+      setSubmitError((err.message || 'Submission failed.') + ' Your answers are still here. Please retry.');
+    } finally {
+      setSubmitting(false);
     }
   }
 
@@ -473,7 +481,7 @@ export default function PracticeSessionPage() {
     return { nodes, correctCnt, incorrectCnt, reviewCnt, unattemptedCnt };
   }, [questions, currentIdx, userAnswers, submitted, reviewStatus, mode, visitedStatus, bookmarkStatus, isWatchOut]);
 
-  const clearCheckpoint=useCheckpoint(!loading&&!needsSetup&&!loadError&&!submitted&&questions.length>0&&!isAnalysis,{
+  const {clearCheckpoint,status:saveStatus}=useCheckpoint(!loading&&!needsSetup&&!loadError&&!submitted&&questions.length>0&&!isAnalysis,{
     userAnswers,reviewStatus,everMarked,questionTimeSpent,visitedStatus,currentIdx,isWatchOut,mode,isPaused,totalTimerSeconds,
     ids:questions.map(q=>q.questionId),questions,language
   });
@@ -509,7 +517,9 @@ export default function PracticeSessionPage() {
       : 'Test Mode';
 
   return (
-    <div className={`tr-shell ${submitted ? 'analysis-mode' : ''}`}>
+    <div aria-busy={submitting} className={`tr-shell ${submitted ? 'analysis-mode' : ''}`}>
+      {submitError && <div role="alert" style={{padding:8,textAlign:"center",color:"#b45309"}}>{submitError}</div>}
+      {saveStatus && <small role="status">{saveStatus}</small>}
       <header className="test-header">
         <div className="header-left">
           <div className="header-title-main">

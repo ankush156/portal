@@ -39,8 +39,13 @@ export function AccountMenu() {
   async function handleSignOut() {
     if (loggingOut) return;
     setLoggingOut(true);
-    const { logoutUser } = await import('../lib/supabase');
-    await logoutUser();
+    try {
+      const { logoutUser } = await import('../lib/supabase');
+      await logoutUser();
+    } catch {
+      setLoggingOut(false);
+      window.alert('Could not confirm sign-out. Check your connection and try again.');
+    }
   }
 
   return (

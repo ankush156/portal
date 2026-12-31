@@ -1,3 +1,4 @@
+import { tabStore } from '../lib/accountStorage';
 import {useEffect,useState,useRef} from 'react';
 import {useQuery} from '@tanstack/react-query';
 import {Users, Link2, Info, RotateCw, Ban, X, UserMinus} from 'lucide-react';
@@ -46,9 +47,9 @@ export function MockAccess({item,close,refresh}){
       const result=await post(path,{action,...body});
       if(action==='leave'||action==='delete'){refresh(true);close();return}
       if(action==='add')setUsername('');
-      if(action==='revoke')sessionStorage.removeItem(key(body.kind));
+      if(action==='revoke')tabStore.removeItem(key(body.kind));
       if(action==='generate'){
-        sessionStorage.setItem(key(body.kind),JSON.stringify(result));
+        tabStore.setItem(key(body.kind),JSON.stringify(result));
         await copy(result.token);
       }
       await refetch();refresh(false);
@@ -73,7 +74,7 @@ export function MockAccess({item,close,refresh}){
       {['direct','approval'].map(kind=>{
         const live=d.links.find(l=>l.kind===kind);
         const left=remaining(live,now);
-        const saved=JSON.parse(sessionStorage.getItem(key(kind))||'null');
+        const saved=JSON.parse(tabStore.getItem(key(kind))||'null');
         const token=left&&saved?.expires_at===live?.expires_at?saved?.token:null;
         const generate=()=>act('generate',{kind},left?'Replace this link? The previous link will stop working.':null);
         return <div className="ma-row ma-link" key={kind}><Link2 size={18}/>

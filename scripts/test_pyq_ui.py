@@ -105,7 +105,9 @@ with sync_playwright() as p:
             meter=meters.nth(i)
             assert float(meter.get_attribute('aria-valuenow'))==percent
             assert meter.locator('.'+level).count()==1
-            assert abs(meter.locator('div').bounding_box()['width']/meter.bounding_box()['width']*100-percent)<0.1
+            # Measure both widths in one layout frame while web fonts finish loading.
+            actual = meter.evaluate("(el) => el.firstElementChild.getBoundingClientRect().width / el.getBoundingClientRect().width * 100")
+            assert abs(actual-percent)<0.1, (actual,percent)
         for selector,width in [(".pyq-header-card",1072),(".pyq-row",766),(".pyq-filter-sidebar",290)]:
             measured=page.locator(selector).first.bounding_box()["width"]
             print(selector,measured)

@@ -9,10 +9,12 @@ import os
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.gzip import GZipMiddleware
-from fastapi.responses import FileResponse, RedirectResponse
+from fastapi.responses import FileResponse, RedirectResponse, JSONResponse
+from time import monotonic
+from collections import deque
 from fastapi.staticfiles import StaticFiles
 
-from auth import get_optional_user
+from auth import get_optional_user, _get_serializer
 from database.models import create_tables, seed_guest_user
 from database.staging import validate_staging_environment, apply_staging_migration
 from routes.attempts import router as attempts_router
@@ -31,6 +33,42 @@ from routes.tests import router as tests_router
 
 app = FastAPI(title="Test Portal API")
 app.add_middleware(GZipMiddleware, minimum_size=500)
+
+# Per-worker burst limits. Only use the peer address supplied by the ASGI server.
+_limits = {"/api/auth/session": 60, "/api/auth/check-username": 180, "/api/reports": 60}
+_windows = {}
+
+
+@app.middleware("http")
+async def portal_headers(request: Request, call_next):
+    path = request.url.path
+    response = None
+    if path in _limits and request.client and (path != "/api/reports" or request.method == "POST"):
+        now = monotonic()
+        if len(_windows) >= 4096:
+            for key in list(_windows):
+                if not _windows[key] or _windows[key][-1] <= now - 60:
+                    del _windows[key]
+        key = (path, request.client.host)
+        if key in _windows or len(_windows) < 4096:
+            history = _windows.setdefault(key, deque())
+            while history and history[0] <= now - 60:
+                history.popleft()
+            if len(history) >= _limits[path]:
+                response = JSONResponse({"detail": "Too many requests. Retry shortly."}, 429,
+                                        headers={"Retry-After": "60"})
+            else:
+                history.append(now)
+    if response is None:
+        response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "same-origin"
+    response.headers["Content-Security-Policy"] = "frame-ancestors 'none'; object-src 'none'; base-uri 'self'"
+    if path.startswith("/api/") and "Cache-Control" not in response.headers:
+        response.headers["Cache-Control"] = "private, no-store"
+    return response
+
 
 _SPA_INDEX_PATH = "frontend-react/dist/index.html"
 
@@ -52,6 +90,7 @@ class CachedStaticFiles(StaticFiles):
 @app.on_event("startup")
 def startup():
     validate_staging_environment()
+    _get_serializer()  # Validate session configuration before accepting any logins.
     if os.getenv("SKIP_DB_INIT", "").strip() != "1":
         create_tables()
         apply_staging_migration()
@@ -80,6 +119,8 @@ def _serve_spa_html():
 def _protected_spa(request: Request):
     if not get_optional_user(request):
         target="/login?logged_out=1&replaced=1" if getattr(request.state,"displaced",False) else "/login"
+        if getattr(request.state, "expired", False):
+            target = "/login?logged_out=1&expired=1"
         if request.path_params.get("invite_code"):
             from urllib.parse import quote
             target+="#invite="+quote(request.path_params["invite_code"],safe="")

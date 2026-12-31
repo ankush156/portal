@@ -276,3 +276,19 @@ Every question has a `score` field (default `60.00`). After each attempt the sco
 - The app currently uses a **hardcoded `user_id = 1`** (the `guest` user). Multi-user auth can be added by replacing the hardcoded value with a proper authentication layer.
 - Static assets are served from `/static/` which maps directly to the `frontend/` directory.
 - The interactive API docs (Swagger UI) are available at **http://127.0.0.1:8000/docs**.
+
+### Authentication configuration
+
+Set a stable, private random `SESSION_SECRET` in the server environment before deployment. Generate one with `python -c "import secrets; print(secrets.token_urlsafe(48))"`. Use the same value on every worker. Changing it invalidates existing portal cookies. Render blueprints generate this value for new services. Configure existing services before rollout. Set `COOKIE_SECURE=1` behind an HTTPS proxy outside Render.
+
+The Supabase URL, public anonymous key and PostgreSQL connection must reference the same project. The backend requires access to Supabase session records and the portal login table. Enable email confirmation and allow the site's `/login` and `/login?type=recovery` redirects. Recovery uses the Supabase implicit email flow. Rebuild the checked-in frontend with `npm run build` in `frontend-react` before deploying.
+
+### Portal roles and release checks
+
+Assign report reviewers using `PORTAL_MODERATOR_USER_IDS` and administrators using `PORTAL_ADMIN_USER_IDS`. Both accept comma-separated numeric IDs from the portal users table. Leave unset to grant no elevated privileges. Moderator permissions include reviewing and resolving reports and editing questions. Administrators can also retire a question and close its pending reports together. Study-plan membership is independent. Save server logs to retain the actor and record IDs of moderation actions.
+
+Set the Supabase current-password requirement for password updates. The profile sends the current password to Supabase and verifies the signed-in identity. Keep a stable session secret and configure trusted proxies so IP limits use the actual client address. Request limits are per worker.
+
+Run `python -m unittest test_portal_auth` and, under frontend-react, `node --test auth.test.mjs` and `npm run build`. The browser fixtures require Python Playwright, COMPANION_REACT_BUILD pointing at the dist directory and COMPANION_CHROMIUM pointing at an installed Chromium browser. The API integration script uses HTTPX, the application requirements and COMPANION_TEST_DSN pointing to an empty local PostgreSQL database named companion_test_* on 127.0.0.1. Use a separate disposable database for each schema suite. Apply database/mock_collections.sql once to new installations before using mock collections.
+
+Before deployment, confirm the project's backup schedule and retention in Supabase and test restoring a backup into a separate database. Review dependency updates and run the regression suites before releasing.

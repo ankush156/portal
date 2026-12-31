@@ -187,3 +187,6 @@ Telegram Desktop/
 # React source lib is application code, not a Python build directory.
 !frontend-react/src/lib/
 !frontend-react/src/lib/api.js
+
+# FastAPI serves the committed Vite production bundle.
+!frontend-react/dist/

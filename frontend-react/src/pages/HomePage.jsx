@@ -1,3 +1,4 @@
+import { preferences } from '../lib/accountStorage';
 import {TestSkeleton} from './PyqSetup';
 import { memo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -117,7 +118,7 @@ export function HomePage() {
   const navigate = useNavigate();
   const { isDark, toggleTheme } = useTheme();
 
-  const [examGoal, setExamGoal] = useState(() => localStorage.getItem('portal_exam_goal') || 'SSC CGL');
+  const [examGoal, setExamGoal] = useState(() => preferences.getItem('portal_exam_goal') || 'SSC CGL');
   const [subjectId, setSubjectId] = useState('');
   const [subSubjectId, setSubSubjectId] = useState('');
   const [topicId, setTopicId] = useState('');
@@ -152,13 +153,13 @@ export function HomePage() {
   const { data: statsData } = useQuery({
     queryKey: ['dashboard-stats', selectedYear],
     queryFn: () => apiFetch(`/api/dashboard/stats?year=${selectedYear}`),
-    staleTime: 5 * 60_000,
+    staleTime: 30_000, refetchOnWindowFocus: true, refetchOnMount: 'always',
   });
 
   const { data: insightsData } = useQuery({
     queryKey: ['dashboard-insights', activeSubject],
     queryFn: () => apiFetch(`/api/dashboard/insights?subject=${encodeURIComponent(activeSubject)}`),
-    staleTime: 5 * 60_000,
+    staleTime: 30_000, refetchOnWindowFocus: true, refetchOnMount: 'always',
   });
 
   const { data: recentData } = useQuery({
@@ -168,7 +169,7 @@ export function HomePage() {
       if (selectedDate) url += `&date=${encodeURIComponent(selectedDate)}`;
       return apiFetch(url);
     },
-    staleTime: 5 * 60_000,
+    staleTime: 30_000, refetchOnWindowFocus: true, refetchOnMount: 'always',
   });
 
   const subjects = hierarchy?.subjects || [];
@@ -275,7 +276,7 @@ export function HomePage() {
             value={examGoal}
             onChange={(e) => {
               setExamGoal(e.target.value);
-              localStorage.setItem('portal_exam_goal', e.target.value);
+              preferences.setItem('portal_exam_goal', e.target.value);
             }}
           >
             {['SSC CGL', 'SSC CPO', 'SSC CHSL', 'JEE', 'NEET', 'UPSC'].map((g) => (

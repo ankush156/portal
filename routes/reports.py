@@ -1,9 +1,10 @@
 from fastapi import APIRouter, Depends, HTTPException
-from auth import get_current_user
+from auth import get_current_user, require_moderator
+import logging
 from database.database import get_db_connection
 from database.reports import insert_report, get_all_reports, mark_report_solved
 from schemas.reports import SubmitReportRequest, ReportResponse
-from typing import List, Optional
+from typing import List, Optional, Literal
 
 router = APIRouter(prefix="/api", tags=["reports"])
 
@@ -25,7 +26,7 @@ def submit_report(payload: SubmitReportRequest, current_user: dict = Depends(get
     return {"success": True, "report_id": report_id}
 
 @router.get("/reports", response_model=List[ReportResponse])
-def get_reports(status: Optional[str] = None):
+def get_reports(status: Optional[Literal["pending", "solved"]] = None, user=Depends(require_moderator)):
     """
     Get all reported questions, optionally filtered by status (pending|solved).
     """
@@ -34,11 +35,12 @@ def get_reports(status: Optional[str] = None):
     return reports
 
 @router.patch("/reports/{report_id}/solve")
-def solve_report(report_id: str):
+def solve_report(report_id: str, user=Depends(require_moderator)):
     """
     Marks a report as solved.
     """
     with get_db_connection() as conn:
         mark_report_solved(conn, report_id)
         conn.commit()
+        logging.getLogger("portal.audit").warning("report solved actor=%s report=%r", user["user_id"], report_id)
     return {"success": True}

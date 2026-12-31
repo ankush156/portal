@@ -1,3 +1,4 @@
+import { tabStore } from '../lib/accountStorage';
 import {TestSkeleton} from './PyqSetup';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -126,7 +127,7 @@ export function RevisionPage() {
       }
       let url = `/tests/${data.testId}`;
       if (isPractice) {
-        sessionStorage.setItem('revisionPracticePayload', JSON.stringify(payload));
+        tabStore.setItem('revisionPracticePayload:' + data.testId, JSON.stringify(payload));
         url += '?practice=true';
       } else {
         url += '?attemptNo=1';

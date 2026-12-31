@@ -57,6 +57,25 @@ def generate_more_practice(payload: GenerateMorePracticeRequest, current_user: d
 @router.post("/submit", response_model=SubmitPracticeResponse)
 def submit_practice(payload: SubmitPracticeRequest, current_user: dict = Depends(get_current_user)):
     with get_db_connection() as conn:
+        cur = conn.cursor()
+        try:
+            cur.execute("SELECT 1 FROM practice_sessions WHERE session_id=%s AND user_id=%s FOR UPDATE",
+                        (payload.session_id, current_user["user_id"]))
+            if not cur.fetchone():
+                raise HTTPException(404, "Practice session not found.")
+            cur.execute("""SELECT link.question_id, q.correct_answer FROM practice_session_questions link
+                           JOIN questions q ON q.question_id=link.question_id WHERE link.session_id=%s""",
+                        (payload.session_id,))
+            expected = {str(qid).strip(): correct for qid, correct in cur.fetchall()}
+            received = [answer.question_id for answer in payload.answers]
+            if not expected or set(received) != set(expected) or len(received) != len(expected):
+                raise HTTPException(409, "Questions do not match this session. Reload before submitting.")
+            for answer in payload.answers:
+                correct = expected[answer.question_id]
+                answer.is_correct = (answer.selected_answer.lower() == correct.strip().lower()
+                                     if answer.selected_answer and correct else None)
+        finally:
+            cur.close()
         save_practice_answers(conn, payload.session_id, payload.answers)
 
         conn.commit()

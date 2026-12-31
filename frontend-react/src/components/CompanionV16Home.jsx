@@ -1,3 +1,4 @@
+import { tabStore } from '../lib/accountStorage';
 import * as React from 'react';
 import * as runtime from 'react/jsx-runtime';
 import { CompanionActivityDetails, dayIso, atMinute, localClock } from './CompanionActivityDetails';
@@ -368,14 +369,14 @@ function CPHomeDayPanel({
 }) {
   const [collapsed, setCollapsed] = React.useState(() => {
       try {
-        return new Set(JSON.parse(sessionStorage.getItem("companion.home.collapsed.v15") || "[]"));
+        return new Set(JSON.parse(tabStore.getItem("companion.home.collapsed.v15") || "[]"));
       } catch {
         return new Set();
       }
     }),
     [selected, setSelected] = React.useState(() => {
       try {
-        return sessionStorage.getItem("companion.home.activity.v15") || null;
+        return tabStore.getItem("companion.home.activity.v15") || null;
       } catch {
         return null;
       }
@@ -421,7 +422,7 @@ function CPHomeDayPanel({
   function select(id) {
     setSelected(id);
     try {
-      id ? sessionStorage.setItem("companion.home.activity.v15", id) : sessionStorage.removeItem("companion.home.activity.v15");
+      id ? tabStore.setItem("companion.home.activity.v15", id) : tabStore.removeItem("companion.home.activity.v15");
     } catch {}
   }
   function toggleBlock(id) {
@@ -429,7 +430,7 @@ function CPHomeDayPanel({
       const values = new Set(old);
       values.has(id) ? values.delete(id) : values.add(id);
       try {
-        sessionStorage.setItem("companion.home.collapsed.v15", JSON.stringify([...values]));
+        tabStore.setItem("companion.home.collapsed.v15", JSON.stringify([...values]));
       } catch {}
       return values;
     });
@@ -440,7 +441,7 @@ function CPHomeDayPanel({
     setDate(d);
     select(null);
     try {
-      sessionStorage.setItem("companion.home.day.v1", d);
+      tabStore.setItem("companion.home.day.v1", d);
     } catch {}
     if (listRef.current) listRef.current.scrollTop = 0;
   }

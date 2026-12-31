@@ -8,6 +8,8 @@ Authentication routes:
 
 import re
 import json
+import os
+from psycopg2.errors import UniqueViolation
 from fastapi import Request
 from database.portal_sessions import activate
 from database.database import is_postgres
@@ -17,6 +19,7 @@ from pydantic import BaseModel
 
 from auth import (
     COOKIE_NAME,
+    portal_role,
     SESSION_MAX_AGE_SECONDS,
     create_session_token,
     get_current_user,
@@ -31,6 +34,7 @@ router = APIRouter(prefix="/api/auth", tags=["auth"])
 
 class SessionExchangeRequest(BaseModel):
     access_token: str
+    username: Optional[str] = None
 
 
 class UpdateProfileRequest(BaseModel):
@@ -41,7 +45,7 @@ class UpdateProfileRequest(BaseModel):
 
 @router.get("/config")
 def auth_config(response: Response):
-    response.headers["Cache-Control"] = "public, max-age=3600"
+    response.headers["Cache-Control"] = "no-store"
     return get_supabase_config()
 
 
@@ -63,25 +67,28 @@ def check_username(username: str = Query(..., min_length=3, max_length=30)):
     return {"available": True}
 
 
-@router.post("/session")
-def create_session(payload: SessionExchangeRequest, response: Response):
-    supa_user = verify_supabase_token(payload.access_token)
-
-    with get_db_connection() as conn:
-        user = get_or_create_user_from_supabase(conn, supa_user)
-        sid,resume = activate(conn,user['user_id'],supa_user['id'],payload.access_token)
-        conn.commit()
-
-    session_token = create_session_token(user,sid)
+def set_session_cookie(response, request, token):
     response.set_cookie(
-        key=COOKIE_NAME,
-        value=session_token,
-        max_age=SESSION_MAX_AGE_SECONDS,
-        httponly=True,
-        samesite="lax",
-        path="/",
+        key=COOKIE_NAME, value=token, max_age=SESSION_MAX_AGE_SECONDS,
+        httponly=True, samesite="lax", path="/",
+        secure=request.url.scheme == "https" or bool(os.getenv("RENDER")) or os.getenv("COOKIE_SECURE") == "1",
     )
 
+
+@router.post("/session")
+def create_session(payload: SessionExchangeRequest, response: Response, request: Request):
+    supa_user = verify_supabase_token(payload.access_token)
+
+    try:
+        with get_db_connection() as conn:
+            user = get_or_create_user_from_supabase(conn, supa_user, (payload.username or "").strip().lower())
+            sid, resume = activate(conn, user["user_id"], supa_user["id"], payload.access_token)
+            conn.commit()
+    except UniqueViolation as exc:
+        if "username" in (exc.diag.constraint_name or ""):
+            raise HTTPException(409, "Choose a different username.") from exc
+        raise HTTPException(409, "Account details conflict. Retry sign-in or contact support.") from exc
+    set_session_cookie(response, request, create_session_token(user, sid))
     return {
         "resume": resume,
         "user": {
@@ -99,14 +106,14 @@ def get_me(current_user: dict = Depends(get_current_user)):
     with get_db_connection() as conn:
         cur = conn.cursor(dictionary=True)
         cur.execute(
-            "SELECT user_id, username, name, email, phone, avatar_url FROM users WHERE user_id = %s",
+            "SELECT user_id, username, name, email, phone, avatar_url, supabase_uid FROM users WHERE user_id = %s",
             (current_user["user_id"],),
         )
         row = cur.fetchone()
         cur.close()
-    if row:
-        return {"user": row}
-    return {"user": current_user}
+    if not row:
+        raise HTTPException(401, "Account no longer available.")
+    return {"user": {**row, "role": portal_role(row)}}
 
 
 @router.put("/profile")
@@ -148,7 +155,7 @@ def update_profile(
             (full_name, username, phone, uid),
         )
         cur.execute(
-            "SELECT user_id, username, name, email, phone, avatar_url FROM users WHERE user_id = %s",
+            "SELECT user_id, username, name, email, phone, avatar_url, supabase_uid FROM users WHERE user_id = %s",
             (uid,),
         )
         updated = cur.fetchone()
@@ -156,15 +163,8 @@ def update_profile(
         conn.commit()
 
     session_token = create_session_token(updated,request.state.portal_sid)
-    response.set_cookie(
-        key=COOKIE_NAME,
-        value=session_token,
-        max_age=SESSION_MAX_AGE_SECONDS,
-        httponly=True,
-        samesite="lax",
-        path="/",
-    )
-    return {"user": updated}
+    set_session_cookie(response, request, session_token)
+    return {"user": {**updated, "role": portal_role(updated)}}
 
 
 @router.post("/logout")
@@ -183,10 +183,12 @@ def logout(response: Response, request: Request):
 
 @router.get("/active")
 def check_login(current_user: dict = Depends(get_current_user)):
-    return {"ok": True}
+    return {"ok": True, "user_id": current_user["user_id"]}
 
 
-@router.api_route("/checkpoint", methods=["GET","PUT","DELETE"])
+@router.get("/checkpoint")
+@router.put("/checkpoint")
+@router.delete("/checkpoint")
 def checkpoint(request: Request, payload: Optional[dict] = None, current_user: dict = Depends(get_current_user)):
     with get_db_connection() as conn:
         if not is_postgres(conn):
@@ -207,9 +209,11 @@ def checkpoint(request: Request, payload: Optional[dict] = None, current_user: d
                 WHERE user_id=%s AND sid=%s AND checkpoint->>'path'=%s""",(*args,path))
         else:
             data=json.dumps(payload,ensure_ascii=False)
-            if len(data)>8000000:
+            if len(data.encode("utf8"))>8000000:
                 raise HTTPException(413,"Draft too large")
             cur.execute("""UPDATE portal_active_login SET checkpoint=%s::jsonb,saved_at=now()
                 WHERE user_id=%s AND sid=%s AND NOT revoked""",(data,*args))
+            if cur.rowcount != 1:
+                raise HTTPException(409, "Session changed. Reload to continue.")
         conn.commit()
-        return {"ok": True}
+        return {"ok": True, "user_id": current_user["user_id"]}

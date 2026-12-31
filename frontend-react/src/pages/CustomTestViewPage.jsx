@@ -1,3 +1,4 @@
+import { tabStore, accountId } from '../lib/accountStorage';
 import {TestSkeleton} from './PyqSetup';
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
@@ -102,8 +103,9 @@ export function CustomTestViewPage() {
         `/api/hand-pick/${encodeURIComponent(customMockTestId)}/practice-questions`
       );
       const remapped = (res.questions || []).map(remapPracticeQuestion);
-      sessionStorage.setItem('practiceQuestions', JSON.stringify(remapped));
-      navigate('/practice/session/handpick', { state: { questions: remapped } });
+      const run = crypto.randomUUID();
+      tabStore.setItem('practice:handpick:' + run, JSON.stringify(remapped));
+      navigate('/practice/session/handpick?run=' + run, { state: { owner: accountId(), questions: remapped } });
     } catch (err) {
       alert(err.message || 'Failed to load practice questions.');
       setLoadingPractice(false);

@@ -1,3 +1,4 @@
+import { tabStore, preferences } from '../lib/accountStorage';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -16,7 +17,7 @@ export function CompanionHubPage() {
 
   const [day,setDay]=useState(()=>{
     try {
-      const saved=sessionStorage.getItem('companion.home.day.v1')
+      const saved=tabStore.getItem('companion.home.day.v1')
       if(saved && /^\d{4}-\d{2}-\d{2}$/.test(saved) && Number.isFinite(Date.parse(saved)))return saved
     }catch{}
     return dayIso()
@@ -56,7 +57,7 @@ export function CompanionHubPage() {
       .then((res) => {
         invalidateCompanion(queryClient);
         if (res.plan?.plan_id) {
-          localStorage.setItem('companion_last_plan', res.plan.plan_id);
+          preferences.setItem('companion_last_plan', res.plan.plan_id);
           navigate(`/companion/plan/${encodeURIComponent(res.plan.plan_id)}`, { replace: true });
         } else {
           navigate('/companion', { replace: true });
@@ -70,8 +71,9 @@ export function CompanionHubPage() {
   // Handle /companion?last=1 (fallback when quick-jump clicked before any plan was cached)
   useEffect(() => {
     if (searchParams.get('last') === '1' && plans.length > 0) {
-      const targetId = localStorage.getItem('companion_last_plan') || plans[0].plan_id;
-      localStorage.setItem('companion_last_plan', targetId);
+      const saved = preferences.getItem('companion_last_plan');
+      const targetId = plans.find(p => p.plan_id === saved)?.plan_id || plans[0].plan_id;
+      preferences.setItem('companion_last_plan', targetId);
       navigate(`/companion/plan/${encodeURIComponent(targetId)}`, { replace: true });
     }
   }, [searchParams, plans, navigate]);
@@ -84,7 +86,7 @@ export function CompanionHubPage() {
   });
 
   function openPlan(planId) {
-    localStorage.setItem('companion_last_plan', planId);
+    preferences.setItem('companion_last_plan', planId);
     navigate(`/companion/plan/${encodeURIComponent(planId)}`);
   }
 
@@ -134,8 +136,8 @@ export function CompanionHubPage() {
     if (!window.confirm(`Delete "${plan.title}" and all its study blocks?`)) return;
     try {
       await apiFetch(`/api/companion/plans/${plan.plan_id}`, { method: 'DELETE' });
-      if (localStorage.getItem('companion_last_plan') === plan.plan_id) {
-        localStorage.removeItem('companion_last_plan');
+      if (preferences.getItem('companion_last_plan') === plan.plan_id) {
+        preferences.removeItem('companion_last_plan');
       }
       invalidateCompanion(queryClient);
     } catch (err) {

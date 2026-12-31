@@ -7,6 +7,11 @@ import '../styles/reports.css';
 
 export function ReportsPage() {
   const queryClient = useQueryClient();
+  const { data: account, isPending } = useQuery({
+    queryKey: ['auth-me'], queryFn: () => apiFetch('/api/auth/me'),
+  });
+  const role = account?.user?.role;
+  const canReview = role === 'moderator' || role === 'admin';
   const [tab, setTab] = useState('pending');
   const [editing, setEditing] = useState(null);
   const [jsonMode, setJsonMode] = useState(false);
@@ -22,10 +27,13 @@ export function ReportsPage() {
   const [saving, setSaving] = useState(false);
 
   const { data: reports = [], isLoading, isError } = useQuery({
-    queryKey: ['reports', tab],
+    queryKey: ['reports', tab], enabled: canReview,
     queryFn: () => apiFetch(`/api/reports?status=${encodeURIComponent(tab)}`),
     staleTime: 5 * 60_000,
   });
+
+  if (isPending) return <p>Checking access…</p>;
+  if (!canReview) return <p>Moderator access required. <Link to="/">Return home</Link></p>;
 
   let hasE = false;
   if (jsonMode) {
@@ -110,9 +118,6 @@ export function ReportsPage() {
     }
     try {
       await apiFetch(`/api/questions/${encodeURIComponent(report.question_id)}`, { method: 'DELETE' });
-      if (report.report_id) {
-        await apiFetch(`/api/reports/${encodeURIComponent(report.report_id)}/solve`, { method: 'PATCH' });
-      }
       queryClient.invalidateQueries({ queryKey: ['reports'] });
     } catch (err) {
       alert(err.message || 'Failed to delete question.');
@@ -200,9 +205,9 @@ export function ReportsPage() {
                     <button type="button" className="rep-btn rep-btn-primary" onClick={() => openEditModal(r)}>
                       Edit Question
                     </button>
-                    <button type="button" className="rep-btn rep-btn-danger" onClick={() => handleDelete(r)}>
+                    {role === 'admin' && <button type="button" className="rep-btn rep-btn-danger" onClick={() => handleDelete(r)}>
                       Delete Question
-                    </button>
+                    </button>}
                     {tab === 'pending' && (
                       <button
                         type="button"

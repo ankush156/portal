@@ -1,3 +1,4 @@
+import { tabStore, accountId } from '../lib/accountStorage';
 import {useCheckpoint,restoreDraft} from '../lib/checkpoint';
 import {TestSkeleton,ExamSetup} from './PyqSetup';
 import {MemberMenu,Votes} from '../components/PlanComparison';
@@ -97,7 +98,7 @@ export default function TestRunnerPage() {
   const [leaving,setLeaving]=useState(false);
   const draftKey=runId=>'portal.pending.'+runId;
   function forgetDraft(runId) {
-    try {sessionStorage.removeItem(draftKey(runId))} catch {}
+    try {tabStore.removeItem(draftKey(runId))} catch {}
   }
 
   // Modals & Popovers
@@ -145,10 +146,10 @@ export default function TestRunnerPage() {
       try {
         if (testId.startsWith('pyq-') && !isAnalysisRoute) {
           let frozen;
-          try { frozen=sessionStorage.getItem('pyq.submit.'+testId); } catch {}
+          try { frozen=tabStore.getItem('pyq.submit.'+testId); } catch {}
           if (frozen) {
             const result=await apiFetch('/api/attempts',{method:'POST',body:frozen});
-            sessionStorage.removeItem('pyq.submit.'+testId);
+            tabStore.removeItem('pyq.submit.'+testId);
             forgetDraft(testId);
             navigate(result.practice ? result.returnPath : '/analysis/'+result.attemptId,{replace:true});
             return;
@@ -252,7 +253,7 @@ export default function TestRunnerPage() {
 
         if (cp && !isAnalysisRoute) {
           let pending;
-          try { pending=JSON.parse(sessionStorage.getItem(draftKey(cp.runId))) } catch {}
+          try { pending=JSON.parse(tabStore.getItem(draftKey(cp.runId))) } catch {}
           const restored=new Map((pending?.answers||[]).map(a=>[a.question_id,a]));
           if(pending) cp.currentIndex=pending.current_index;
           loadedQuestions.forEach((q, i) => {
@@ -356,7 +357,7 @@ export default function TestRunnerPage() {
           setStartedAt(cp?.startedAt || new Date().toISOString());
           if(cp) setTotalTimerSeconds(Math.max(0,Math.floor(cp.durationSeconds-(deadlineRef.current-Date.now())/1000)));
           if(!cp){
-          const saved=restoreDraft(location.state,loadedQuestions);
+          const saved=restoreDraft(location.state?.owner === accountId() ? location.state : null,loadedQuestions);
           if(saved){
             setNeedsSetup(false);
             setUserAnswers(saved.userAnswers);setReviewStatus(saved.reviewStatus);setEverMarked(saved.everMarked);
@@ -387,7 +388,7 @@ export default function TestRunnerPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [testId, modeParam, attemptParam, sectionParam]);
 
-  const clearCheckpoint=useCheckpoint(!loading&&!needsSetup&&!loadError&&!submitted&&questions.length>0&&!companion&&!isAnalysisRoute,{
+  const {clearCheckpoint,status:saveStatus}=useCheckpoint(!loading&&!needsSetup&&!loadError&&!submitted&&questions.length>0&&!companion&&!isAnalysisRoute,{
     userAnswers,reviewStatus,everMarked,questionTimeSpent,visitedStatus,currentIdx,isWatchOut,mode,isPaused,totalTimerSeconds,
     ids:questions.map(q=>q.questionId),language:currentLang,startedAt
   });
@@ -419,7 +420,7 @@ export default function TestRunnerPage() {
   }));
   latestDraft.current = {session:companion?.runId,answers:makeAnswers(),current_index:currentIdx,...(companion?.pyq?{language:currentLang}:{})};
   function cacheDraft(runId,payload) {
-    try { sessionStorage.setItem(draftKey(runId),JSON.stringify(payload)); } catch {}
+    try { tabStore.setItem(draftKey(runId),JSON.stringify(payload)); } catch {}
   }
   function queueDraft(release=false,advance=null) {
     if(!companion?.runId || submitted || activeMode==='analysis' || loadError || leaving) return draftQueue.current;
@@ -432,7 +433,7 @@ export default function TestRunnerPage() {
       });
       setDraftError('');
       try {
-        if(sessionStorage.getItem(draftKey(runId))===JSON.stringify(payload)) forgetDraft(runId);
+        if(tabStore.getItem(draftKey(runId))===JSON.stringify(payload)) forgetDraft(runId);
       } catch {}
       if(res.parts && res.expiresAt!==companion.expiresAt && latestDraft.current?.session===runId) {
         const left=Math.max(0,(Date.parse(res.expiresAt)-Date.parse(res.serverNow))/1000);
@@ -659,7 +660,7 @@ export default function TestRunnerPage() {
         return next;
       });
     } else {
-      if (submitted || (companion?.pyq && Date.now()>=deadlineRef.current)) return;
+      if (submitting || submitted || (companion?.pyq && Date.now()>=deadlineRef.current)) return;
       setUserAnswers((prev) => {
         const next = [...prev];
         next[currentIdx] = key;
@@ -678,7 +679,7 @@ export default function TestRunnerPage() {
         return next;
       });
     } else {
-      if (submitted) return;
+      if (submitted || submitting) return;
       setUserAnswers((prev) => {
         const next = [...prev];
         next[currentIdx] = null;
@@ -882,7 +883,8 @@ export default function TestRunnerPage() {
 
   async function confirmAndSubmitTest() {
     setSubmitting(true);
-    setSubmitted(true);
+    setDraftError('');
+    if (companion || isPracticeRevision) setSubmitted(true);
     setSubmitStats(null);
 
     if (isPracticeRevision && !companion) {
@@ -917,14 +919,14 @@ export default function TestRunnerPage() {
       let data;
       if(companion?.pyq) {
         // Freeze the submission before any network I/O. Retry this same payload, never a later edit.
-        try {sessionStorage.setItem('pyq.submit.'+testId,body)} catch {}
+        try {tabStore.setItem('pyq.submit.'+testId,body)} catch {}
         for (;;) {
           try {
             data=await apiFetch('/api/attempts',{method:'POST',body,signal:AbortSignal.timeout(15000)});
             break;
           } catch(err) {
             if(err.status && err.status<500) {
-              sessionStorage.removeItem('pyq.submit.'+testId);
+              tabStore.removeItem('pyq.submit.'+testId);
               setLoadError(err.message);
               return;
             }
@@ -932,7 +934,7 @@ export default function TestRunnerPage() {
             await new Promise(resolve=>setTimeout(resolve,3500));
           }
         }
-        try {sessionStorage.removeItem('pyq.submit.'+testId)} catch {}
+        try {tabStore.removeItem('pyq.submit.'+testId)} catch {}
         if(data.practice) {
           forgetDraft(testId);
           queryClient.invalidateQueries({queryKey:['pyq-tests']});
@@ -940,11 +942,14 @@ export default function TestRunnerPage() {
           return;
         }
       } else {
-        data=await apiFetch('/api/attempts',{method:'POST',body});
+        data=await apiFetch('/api/attempts',{method:'POST',body,signal:AbortSignal.timeout(30000)});
       }
-      if(!companion)await clearCheckpoint();
       const savedAttemptId = data?.attemptId;
       if (savedAttemptId) {
+        if (!companion) {
+          setSubmitted(true);
+          await clearCheckpoint();
+        }
         if(companion)forgetDraft(companion.runId);
         queryClient.invalidateQueries({ queryKey: ['dashboard-stats'] });
         queryClient.invalidateQueries({ queryKey: ['dashboard-insights'] });
@@ -958,23 +963,17 @@ export default function TestRunnerPage() {
         navigate(`/analysis/${encodeURIComponent(savedAttemptId)}`);
         return;
       }
-      if(companion) throw new Error('Submission was not confirmed. Please retry.');
-      setFallbackReview(true);
-      setReviewFilter('all');
-      setCurrentIdx(0);
+      throw new Error('Submission was not confirmed. Please retry.');
     } catch (err) {
-      console.error('Failed to persist attempt:', err);
-      if(companion){setSubmitted(false);setDraftError(err.message||'Submission failed. Retry.');return;}
-      setFallbackReview(true);
-      setReviewFilter('all');
-      setCurrentIdx(0);
+      setSubmitted(false);
+      setDraftError(err.message || 'Submission failed. Retry.');
     } finally {
       setSubmitting(false);
     }
   }
 
   async function handleGenerateMoreQuestions() {
-    const payloadStr = sessionStorage.getItem('revisionPracticePayload');
+    const payloadStr = tabStore.getItem('revisionPracticePayload:' + testId);
     if (!payloadStr) {
       window.alert('Could not find revision filters. Please start a new revision session.');
       return;
@@ -1256,6 +1255,7 @@ export default function TestRunnerPage() {
       {companion?.practice && <div role="status" style={{padding:6,textAlign:'center'}}>
         Practice only · Answer key or marking information incomplete. No score or report will be saved.
       </div>}
+      {saveStatus && <small role="status">{saveStatus}</small>}
       {draftError && <div role="alert" style={{padding:8,color:"#b45309",textAlign:"center"}}>{draftError}</div>}
 
       {(sectionNames.length > 1 || companion?.pyq) && (

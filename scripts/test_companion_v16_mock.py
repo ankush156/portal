@@ -26,6 +26,9 @@ def run(raw,require_disposable_name=True):
     c.execute("SELECT count(*) FROM information_schema.tables WHERE table_schema='public'");assert c.fetchone()[0]==0
     _create_tables_postgres(c);raw.commit()
 
+    collections = (Path(__file__).resolve().parents[1]/"database/mock_collections.sql").read_text()
+    # Plain PostgreSQL fixtures do not have Supabase client roles.
+    c.execute("\n".join(line for line in collections.splitlines() if not line.startswith("REVOKE ALL ON ")))
     for migration in sorted((Path(__file__).resolve().parents[1]/"database/migrations").glob("[0-9][0-9][0-9]_*.sql")):
         c.execute(migration.read_text())
     raw.commit()

@@ -5,6 +5,7 @@ session cookie management.
 
 import functools
 import hashlib
+import re
 import json
 import os
 import urllib.error
@@ -15,7 +16,7 @@ from fastapi import HTTPException, Request, status
 from itsdangerous import BadSignature, SignatureExpired, URLSafeTimedSerializer
 
 from database.database import is_postgres, get_db_connection
-from database.portal_sessions import active, REPLACED
+from database.portal_sessions import login_status, REPLACED
 
 COOKIE_NAME = "portal_session"
 SESSION_MAX_AGE_SECONDS = 60 * 60 * 24 * 30  # 30 days
@@ -23,11 +24,9 @@ SESSION_MAX_AGE_SECONDS = 60 * 60 * 24 * 30  # 30 days
 
 @functools.lru_cache(maxsize=1)
 def _get_serializer() -> URLSafeTimedSerializer:
-    raw_secret = (
-        os.getenv("SESSION_SECRET", "").strip()
-        or os.getenv("DATABASE_URL", "").strip()
-        or "local-dev-portal-session-secret"
-    )
+    raw_secret = os.getenv("SESSION_SECRET", "").strip()
+    if not raw_secret or raw_secret == "change-this-to-a-random-long-string":
+        raise RuntimeError("Configure SESSION_SECRET with a stable random value before starting the portal.")
     key = hashlib.sha256(raw_secret.encode("utf-8")).hexdigest()
     return URLSafeTimedSerializer(key, salt="portal-auth-session")
 
@@ -62,12 +61,14 @@ def get_optional_user(request: Request) -> Optional[dict]:
     if not user:
         return None
     sid=user.pop("sid",None)
-    legacy=not sid
-    sid=sid or hashlib.sha256(token.encode()).hexdigest()
+    if not sid:
+        return None
     with get_db_connection() as conn:
-        if not active(conn,user["user_id"],sid,legacy):
-            request.state.displaced=True
-            return None
+        state = login_status(conn, user["user_id"], sid)
+    if state != "active":
+        request.state.displaced = state == "replaced"
+        request.state.expired = state == "expired"
+        return None
     request.state.portal_sid=sid
     return user
 
@@ -116,15 +117,13 @@ def verify_supabase_token(access_token: str) -> dict:
         with urllib.request.urlopen(req, timeout=10) as resp:
             data = json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail=f"Invalid or expired Supabase session ({exc.code}).",
-        ) from exc
-    except Exception as exc:
-        raise HTTPException(
-            status_code=status.HTTP_502_BAD_GATEWAY,
-            detail=f"Could not verify session with Supabase Auth: {exc}",
-        ) from exc
+        if exc.code in (401, 403):
+            raise HTTPException(401, "Your session expired. Please sign in again.") from exc
+        if exc.code == 429:
+            raise HTTPException(429, "Too many sign-in attempts. Please wait before retrying.") from exc
+        raise HTTPException(503, "Sign-in service unavailable. Please retry shortly.") from exc
+    except (OSError, ValueError) as exc:
+        raise HTTPException(502, "Could not reach the sign-in service. Please try again.") from exc
 
     if not data or not data.get("id"):
         raise HTTPException(
@@ -134,7 +133,7 @@ def verify_supabase_token(access_token: str) -> dict:
     return data
 
 
-def get_or_create_user_from_supabase(conn, supa_user: dict) -> dict:
+def get_or_create_user_from_supabase(conn, supa_user: dict, chosen_username=None) -> dict:
     """
     Finds an existing portal user by supabase_uid or email, or creates a new one.
     If PRIMARY_USER_EMAIL matches the incoming email and user_id=1 has not been
@@ -144,6 +143,7 @@ def get_or_create_user_from_supabase(conn, supa_user: dict) -> dict:
     email = (supa_user.get("email") or "").strip().lower()
     meta = supa_user.get("user_metadata") or {}
     requested_username = (meta.get("username") or "").strip().lower()[:100]
+    requested_username = chosen_username or requested_username
     full_name = (
         meta.get("full_name")
         or meta.get("name")
@@ -161,45 +161,41 @@ def get_or_create_user_from_supabase(conn, supa_user: dict) -> dict:
         )
         row = cursor.fetchone()
         if row:
+            if email and email != row["email"] and supa_user.get("email_confirmed_at"):
+                cursor.execute("UPDATE users SET email = %s WHERE user_id = %s", (email, row["user_id"]))
+                row["email"] = email
             if avatar_url and row.get("avatar_url") != avatar_url:
-                cursor.execute(
-                    "UPDATE users SET avatar_url = %s WHERE user_id = %s",
-                    (avatar_url, row["user_id"]),
-                )
+                cursor.execute("UPDATE users SET avatar_url = %s WHERE user_id = %s", (avatar_url, row["user_id"]))
                 row["avatar_url"] = avatar_url
             return row
 
-        # 2. Match by email (e.g. if user_id=1 was pre-linked or user switched login method)
+        if email and not supa_user.get("email_confirmed_at"):
+            raise HTTPException(403, "Confirm your email before signing in.")
         if email:
             cursor.execute(
-                "SELECT user_id, username, name, email, avatar_url FROM users WHERE LOWER(email) = %s",
+                "SELECT user_id, username, name, email, avatar_url, supabase_uid FROM users WHERE LOWER(email) = %s FOR UPDATE",
                 (email,),
             )
             row = cursor.fetchone()
             if row:
-                new_uname = row["username"]
-                if requested_username and requested_username != row["username"]:
-                    cursor.execute(
-                        "SELECT 1 FROM users WHERE LOWER(username) = %s AND user_id != %s",
-                        (requested_username, row["user_id"]),
-                    )
-                    if not cursor.fetchone():
-                        new_uname = requested_username
-                new_name = full_name or row["name"]
-                cursor.execute(
-                    "UPDATE users SET supabase_uid = %s, username = %s, name = %s, avatar_url = COALESCE(%s, avatar_url) WHERE user_id = %s",
-                    (supa_uid, new_uname, new_name, avatar_url, row["user_id"]),
-                )
-                row["username"] = new_uname
-                row["name"] = new_name
-                row["avatar_url"] = avatar_url or row.get("avatar_url")
+                if row["supabase_uid"] and row["supabase_uid"] != supa_uid:
+                    raise HTTPException(409, "This email is linked to another account. Contact support.")
+                cursor.execute("UPDATE users SET supabase_uid = %s WHERE user_id = %s", (supa_uid, row["user_id"]))
+                row.pop("supabase_uid")
                 return row
+
+        if requested_username:
+            if not re.fullmatch(r"[a-z0-9_.-]{3,30}", requested_username):
+                raise HTTPException(409, "Choose a different username.")
+            cursor.execute("SELECT 1 FROM users WHERE LOWER(username) = %s", (requested_username,))
+            if cursor.fetchone():
+                raise HTTPException(409, "Choose a different username.")
 
         # 3. Auto-claim user_id=1 if PRIMARY_USER_EMAIL is configured and matches
         primary_email = os.getenv("PRIMARY_USER_EMAIL", "").strip().lower()
         if primary_email and email == primary_email:
             cursor.execute(
-                "SELECT user_id, username, name, email, supabase_uid FROM users WHERE user_id = 1"
+                "SELECT user_id, username, name, email, supabase_uid FROM users WHERE user_id = 1 FOR UPDATE"
             )
             u1 = cursor.fetchone()
             if u1 and not u1.get("supabase_uid"):
@@ -225,6 +221,8 @@ def get_or_create_user_from_supabase(conn, supa_user: dict) -> dict:
         username = base_username
         cursor.execute("SELECT 1 FROM users WHERE LOWER(username) = LOWER(%s)", (username,))
         if cursor.fetchone():
+            if requested_username:
+                raise HTTPException(409, "Choose a different username.")
             username = f"{base_username[:80]}_{supa_uid[:6]}"
 
         if is_postgres(conn):
@@ -255,3 +253,26 @@ def get_or_create_user_from_supabase(conn, supa_user: dict) -> dict:
         }
     finally:
         cursor.close()
+
+
+def portal_role(user):
+    """Role assignments are server-managed, independent of editable profile fields."""
+    for role in ("admin", "moderator"):
+        ids = os.getenv(f"PORTAL_{role.upper()}_USER_IDS", "")
+        if str(user["user_id"]) in {value.strip() for value in ids.split(",")}:
+            return role
+    return "student"
+
+
+def require_moderator(request: Request):
+    user = get_current_user(request)
+    if portal_role(user) not in {"admin", "moderator"}:
+        raise HTTPException(403, "Moderator access required.")
+    return user
+
+
+def require_admin(request: Request):
+    user = get_current_user(request)
+    if portal_role(user) != "admin":
+        raise HTTPException(403, "Administrator access required.")
+    return user

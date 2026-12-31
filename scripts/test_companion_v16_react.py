@@ -36,7 +36,7 @@ def response(route):
     elif path.endswith('/members'):data={'members':plan['members'],'invite_code':'example-invite'}
     elif path=="/api/auth/config":data={"supabaseUrl":"http://portal.test/api/fake","supabaseAnonKey":"fake"}
     elif path=="/api/fake/auth/v1/token":data={"access_token":"fake.login.token","refresh_token":"sample","expires_in":3600,"token_type":"bearer","user":{"id":"qa"}}
-    elif path=="/api/auth/session":data={"resume":"/tests/std1?attemptNo=1"}
+    elif path=="/api/auth/session":data={"user":{"user_id":101},"resume":"/tests/std1?attemptNo=1"}
     elif path=="/api/auth/checkpoint" and req.method=="GET":
         data={"checkpoint":next(body for method,url,body in reversed(calls) if method=="PUT" and url==path and body["path"].startswith("/tests/std1")),"elapsed":12}
     elif path=="/api/companion/join/example-invite":data={"plan":{"plan_id":"p1"}}
@@ -283,5 +283,24 @@ with sync_playwright() as p:
     page.get_by_text("Begin Test",exact=True).evaluate("(b)=>{b.click();b.click()}")
     page.get_by_text("Submit Practice",exact=True).wait_for()
     assert sum(path=="/api/practice/generate" for _,path,_ in calls)==1
+    page.locator(".option-btn").first.click()
+    page.wait_for_function("Object.keys(sessionStorage).some(k=>k.includes('checkpoint:/practice/session/pqa') && JSON.parse(sessionStorage[k]).handoff.userAnswers[0] === 'a')")
+    page.reload()
+    page.locator(".option-btn.selected").first.wait_for()
+    page.route("**/api/practice/submit",lambda route:route.fulfill(status=503,json={"detail":"Temporary failure"}))
+    page.get_by_text("Submit Practice",exact=True).click()
+    page.get_by_text("Submit Now",exact=True).click()
+    page.get_by_text("Temporary failure",exact=False).wait_for()
+    page.locator(".option-btn.selected").first.wait_for()
+    page.route("**/api/practice/submit",lambda route:route.fulfill(json={"success":True}))
+    page.get_by_text("Submit Practice",exact=True).click()
+    page.get_by_text("Submit Now",exact=True).click()
+    page.wait_for_function("!Object.keys(sessionStorage).some(k=>k.includes('checkpoint:/practice/session/pqa'))")
+    page.evaluate("sessionStorage.setItem('practiceQuestions',JSON.stringify([{questionId:'old',question:'Old practice question'}]))")
+    page.goto("http://portal.test/practice/session/different-session")
+    page.get_by_text("No active practice session",exact=False).wait_for()
+    assert not any(path=="/api/auth/checkpoint" and body and "different-session" in body.get("path","") for _,path,body in calls)
+    assert not errors,errors
+    print("PASS: recovery on refresh, failed submission, successful retry, and practice isolation.")
     print("PASS: React homepage, nested progress, mock launch/countdown/draft, calendar settings, draft-safe editor collapse, regular non-Companion test and result routes.")
     browser.close()

@@ -1,3 +1,4 @@
+from pydantic import Field
 from schemas import CamelModel
 from schemas.tests import QuestionOut
 
@@ -20,12 +21,12 @@ class GenerateMorePracticeResponse(CamelModel):
 
 class PracticeAnswerItem(CamelModel):
     question_id: str
-    selected_answer: str | None
+    selected_answer: str | None = Field(default=None, min_length=1, max_length=1)
     # None = question was left unanswered; False = answered incorrectly.
     # Keeping this Optional prevents unanswered questions from being
     # counted as incorrect in practice history.
     is_correct: bool | None = None
-    time_spent_seconds: int
+    time_spent_seconds: int = Field(ge=0, le=2147483647)
 
 class SubmitPracticeRequest(CamelModel):
     session_id: str

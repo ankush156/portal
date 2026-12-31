@@ -1,11 +1,11 @@
-from pydantic import BaseModel, Json
+from pydantic import BaseModel, Json, Field
 from typing import Optional, Literal
 from datetime import datetime
 
 class SubmitReportRequest(BaseModel):
-    question_id: str
-    reason: str
-    comments: Optional[str] = ""
+    question_id: str = Field(min_length=1, max_length=100)
+    reason: str = Field(min_length=1, max_length=255)
+    comments: Optional[str] = Field(default="", max_length=5000)
 
 class ReportResponse(BaseModel):
     report_id: str

@@ -1,3 +1,4 @@
+import { preferences } from '../lib/accountStorage';
 import {CompanionAgenda} from '../components/CompanionV16Agenda'
 import {dragDraft} from '../components/companionDraft'
 import {MoveResizeDialog,adjustedSections} from '../components/CompanionV16Move'
@@ -271,7 +272,7 @@ export function CompanionCalendarPage({globalMode=false}={}) {
 
   useEffect(() => {
     if (planId && !globalMode) {
-      localStorage.setItem('companion_last_plan', planId);
+      preferences.setItem('companion_last_plan', planId);
     }
   }, [planId]);
 

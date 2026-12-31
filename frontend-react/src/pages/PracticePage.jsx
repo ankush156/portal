@@ -1,3 +1,4 @@
+import { tabStore, accountId, inPeriod } from '../lib/accountStorage';
 import {Instructions} from './PyqSetup';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -14,15 +15,6 @@ function getTier(acc) {
   if (acc >= 70) return { key: 'high', cls: '' };
   if (acc >= 40) return { key: 'mid', cls: 'tier-mid' };
   return { key: 'low', cls: 'tier-low' };
-}
-
-function getDaysAgo(startedAt) {
-  if (!startedAt) return 999;
-  const d = new Date(startedAt);
-  const now = new Date();
-  const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const startOfItem = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-  return Math.max(0, Math.round((startOfToday - startOfItem) / 86400000));
 }
 
 function fmtTime(sec) {
@@ -89,15 +81,14 @@ export function PracticePage() {
       if (!data.questions?.length) {
         throw new Error('No questions found for this selection.');
       }
-      sessionStorage.setItem('practiceQuestions', JSON.stringify(data.questions));
-      navigate(`/practice/session/${data.sessionId}`, { state: { questions: data.questions, begun:true } });
+      tabStore.setItem('practice:' + data.sessionId, JSON.stringify(data.questions));
+      navigate(`/practice/session/${data.sessionId}`, { state: { owner: accountId(), questions: data.questions, begun:true } });
     } finally {
       setGenerating(false);
     }
   }
 
-  const maxSnapDays = snapshotPeriod === 'day' ? 0 : snapshotPeriod === 'week' ? 7 : 30;
-  const snapItems = allSessions.filter((s) => getDaysAgo(s.startedAt) <= maxSnapDays);
+  const snapItems = allSessions.filter(s => inPeriod(s.startedAt, snapshotPeriod));
   const snapQs = snapItems.reduce((a, b) => a + (Number(b.totalQuestions) || 0), 0);
   const snapTimeMin = Math.round(snapItems.reduce((a, b) => a + (Number(b.totalTimeSeconds) || 0), 0) / 60);
   const snapAcc = snapItems.length

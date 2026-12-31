@@ -9,7 +9,11 @@ database/hierarchy.py, and hands the raw rows to the Pydantic
 schema for serialization.
 """
 
-from fastapi import APIRouter, Response
+from fastapi import APIRouter, Response, Depends
+from auth import get_current_user, require_admin, require_moderator
+import logging
+
+audit = logging.getLogger("portal.audit")
 
 from database.database import get_db_connection
 from database.hierarchy import (
@@ -50,7 +54,7 @@ from schemas.questions import UpdateQuestionNoteRequest, UpdateQuestionRatingReq
 from database.questions import update_user_explanation, update_user_rating
 
 @router.put("/questions/{question_id}/notes")
-def update_question_notes(question_id: str, request: UpdateQuestionNoteRequest):
+def update_question_notes(question_id: str, request: UpdateQuestionNoteRequest, user=Depends(get_current_user)):
     """
     Updates the user_added_explanation for a specific question.
     """
@@ -60,7 +64,7 @@ def update_question_notes(question_id: str, request: UpdateQuestionNoteRequest):
         return {"success": True}
 
 @router.put("/questions/{question_id}/rating")
-def update_question_rating(question_id: str, request: UpdateQuestionRatingRequest):
+def update_question_rating(question_id: str, request: UpdateQuestionRatingRequest, user=Depends(get_current_user)):
     """
     Updates the user_given_rating for a specific question.
     """
@@ -74,7 +78,7 @@ from database.choice_options import validate_choices
 from database.questions import edit_question, soft_delete_question
 
 @router.patch("/questions/{question_id}/edit")
-def edit_question_route(question_id: str, request: EditQuestionRequest):
+def edit_question_route(question_id: str, request: EditQuestionRequest, user=Depends(require_moderator)):
     """
     Edits a question's core fields.
     """
@@ -99,14 +103,24 @@ def edit_question_route(question_id: str, request: EditQuestionRequest):
             request.explanation_json
         )
         conn.commit()
+        audit.warning("question edited actor=%s question=%r", user["user_id"], question_id)
         return {"success": True}
 
 @router.delete("/questions/{question_id}")
-def delete_question_route(question_id: str):
+def delete_question_route(question_id: str, user=Depends(require_admin)):
     """
     Soft-deletes a question.
     """
     with get_db_connection() as conn:
         soft_delete_question(conn, question_id)
+        with_report = conn.cursor()
+        try:
+            with_report.execute(
+                "UPDATE reported_questions SET status='solved', solved_at=NOW() WHERE question_id=%s AND status='pending'",
+                (question_id,),
+            )
+        finally:
+            with_report.close()
         conn.commit()
+        audit.warning("question deleted actor=%s question=%r", user["user_id"], question_id)
         return {"success": True}

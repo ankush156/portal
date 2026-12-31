@@ -260,6 +260,7 @@ export function BookmarksPage() {
       body: JSON.stringify(payload),
     });
     queryClient.invalidateQueries({ queryKey: ['bookmarked-questions'] });
+    queryClient.invalidateQueries({ queryKey: ['bookmarks'] });
   }
 
   async function removeBookmark(questionId) {
@@ -270,6 +271,7 @@ export function BookmarksPage() {
     queryClient.invalidateQueries({ queryKey: ['bookmarked-questions'] });
     queryClient.invalidateQueries({ queryKey: ['bookmarks'] });
     queryClient.invalidateQueries({ queryKey: ['dashboard-insights'] });
+    queryClient.invalidateQueries({ queryKey: ['dashboard-stats'] });
   }
 
   const fcCurrent = filteredBookmarks[fcIndex] || null;

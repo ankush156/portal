@@ -7,12 +7,7 @@ export function Sidebar({ isOpen = false, onClose }) {
     e.preventDefault();
     e.stopPropagation();
     onClose?.();
-    const lastId = localStorage.getItem('companion_last_plan');
-    if (lastId) {
-      navigate(`/companion/plan/${encodeURIComponent(lastId)}`);
-    } else {
-      navigate('/companion?last=1');
-    }
+    navigate('/companion?last=1');
   }
 
   return (

@@ -1,8 +1,9 @@
+import { selectAccount } from '../lib/accountStorage';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import { Eye, EyeOff } from 'lucide-react';
-import { clearSupabaseLocalTokens, getSupabaseClient } from '../lib/supabase';
+import { validRecoverySession, announceSession, clearSupabaseLocalTokens, getSupabaseClient } from '../lib/supabase';
 import '../styles/login.css';
 
 function PasswordField({ id, value, onChange, autoComplete, minLength = 6, required = true }) {
@@ -41,13 +42,21 @@ async function saveBrowserCredential(email, password, name) {
   }
 }
 
+function takeInvite(key) {
+  try {
+    const value = sessionStorage.getItem(key);
+    sessionStorage.removeItem(key);
+    return value;
+  } catch { return null; }
+}
+
 export function LoginPage() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
 
   const [mode, setMode] = useState('signin'); // 'signin' | 'signup' | 'forgot' | 'recovery'
   const [msg, setMsg] = useState({ text: '', type: '' });
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(true);
 
   const [signinEmail, setSigninEmail] = useState('');
   const [signinPassword, setSigninPassword] = useState('');
@@ -68,7 +77,9 @@ export function LoginPage() {
   const [recoveryConfirm, setRecoveryConfirm] = useState('');
 
   const supaRef = useRef(null);
-  const inRecoveryRef = useRef(false);
+  const recoveryUser = useRef(null);
+  const pendingToken = useRef(null);
+  const [initFailed, setInitFailed] = useState(false);
   const usernameTimerRef = useRef(null);
 
   function showMessage(text, type = 'error') {
@@ -80,30 +91,38 @@ export function LoginPage() {
     setMode(next);
   }
 
-  async function exchangeSession(accessToken) {
+  async function exchangeSession(accessToken, chosenUsername) {
     const res = await fetch('/api/auth/session', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
-      body: JSON.stringify({ access_token: accessToken }),
+      body: JSON.stringify({ access_token: accessToken, username: chosenUsername }),
     });
     if (!res.ok) {
       const err = await res.json().catch(() => ({}));
+      if (res.status === 409 && err.detail === 'Choose a different username.') {
+        pendingToken.current = accessToken;
+        setUsername('');
+        switchMode('username');
+        showMessage('That username is unavailable. Choose a new one to finish signing in.');
+        setBusy(false);
+        return;
+      }
       throw new Error(err.detail || 'Failed to establish server session.');
     }
     try {
       sessionStorage.removeItem('portal_rq_cache_v1');
     } catch (_) {}
     queryClient.clear();
-    const {resume}=await res.json();
-    const mockInvite=sessionStorage.getItem('portal.mockInvite');
-    sessionStorage.removeItem('portal.mockInvite');
+    const { resume, user } = await res.json();
+    selectAccount(user.user_id);
+    announceSession(user.user_id);
+    const mockInvite = takeInvite('portal.mockInvite');
     if(mockInvite){
       navigate('/mock-tests#mockInvite='+encodeURIComponent(mockInvite),{replace:true});
       return;
     }
-    const invite=sessionStorage.getItem('portal.pendingInvite');
-    sessionStorage.removeItem('portal.pendingInvite');
+    const invite = takeInvite('portal.pendingInvite');
     if(invite){
       navigate('/companion/join/'+encodeURIComponent(invite),{replace:true});
       return;
@@ -112,7 +131,7 @@ export function LoginPage() {
       let state;
       try{
         const saved=await fetch('/api/auth/checkpoint',{cache:'no-store'}).then(r=>r.json());
-        if(saved.checkpoint?.path===resume)state={handoff:saved.checkpoint,elapsed:saved.elapsed,questions:saved.checkpoint.questions,begun:true};
+        if(saved.checkpoint?.path===resume)state={owner:String(user.user_id),handoff:saved.checkpoint,elapsed:saved.elapsed,questions:saved.checkpoint.questions,begun:true};
       }catch{}
       navigate(resume,{replace:true,state});
     }else navigate('/',{replace:true});
@@ -147,8 +166,10 @@ export function LoginPage() {
     const searchParams = new URLSearchParams(window.location.search);
     const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
     if(searchParams.has('replaced'))showMessage('You have been logged out because your account was accessed from another device.');
-    if(hashParams.get('mockInvite'))sessionStorage.setItem('portal.mockInvite',hashParams.get('mockInvite'));
-    if(hashParams.get('invite'))sessionStorage.setItem('portal.pendingInvite',hashParams.get('invite'));
+    try {
+      if (hashParams.get('mockInvite')) sessionStorage.setItem('portal.mockInvite', hashParams.get('mockInvite'));
+      if (hashParams.get('invite')) sessionStorage.setItem('portal.pendingInvite', hashParams.get('invite'));
+    } catch { /* Storage may be unavailable in private browsing. */ }
     const wasLoggedOut = searchParams.get('logged_out') === '1';
     const urlError =
       hashParams.get('error_description') ||
@@ -157,60 +178,60 @@ export function LoginPage() {
       searchParams.get('error');
     const isRecoveryInUrl =
       hashParams.get('type') === 'recovery' || searchParams.get('type') === 'recovery';
-    const hasPkceCode = searchParams.has('code');
-    inRecoveryRef.current = isRecoveryInUrl;
-
-    if (wasLoggedOut) {
-      clearSupabaseLocalTokens();
-      searchParams.delete('logged_out');
-      const cleanQuery = searchParams.toString();
-      window.history.replaceState({}, document.title, cleanQuery ? `/login?${cleanQuery}` : '/login');
-    }
+    if (searchParams.has('expired')) showMessage('Your session expired. Please sign in again.');
 
     (async () => {
       try {
         const supa = await getSupabaseClient();
         if (!mounted) return;
+        if (wasLoggedOut) {
+          // Logout was already handled server-side. Do not revoke a newer tab's session.
+          await supa.auth.initialize();
+          clearSupabaseLocalTokens();
+          if (!mounted) return;
+          searchParams.delete('logged_out');
+          searchParams.delete('replaced');
+          searchParams.delete('expired');
+          const cleanQuery = searchParams.toString();
+          window.history.replaceState(window.history.state, document.title, cleanQuery ? `/login?${cleanQuery}` : '/login');
+        }
         supaRef.current = supa;
 
-        if (wasLoggedOut) {
-          await supa.auth.signOut({ scope: 'local' }).catch(() => {});
-          clearSupabaseLocalTokens();
+        if (wasLoggedOut) return;
+        const initialized = await supa.auth.initialize();
+        if (!mounted) return;
+        if (urlError || initialized.error) {
+          if (isRecoveryInUrl) switchMode('forgot');
+          showMessage(urlError || initialized.error.message);
+          return;
         }
-
-        if (urlError) {
-          showMessage(decodeURIComponent(urlError.replace(/\+/g, ' ')), 'error');
-        }
-
-        const { data: sub } = supa.auth.onAuthStateChange((event) => {
-          if (event === 'PASSWORD_RECOVERY') {
-            inRecoveryRef.current = true;
-            if (mounted) switchMode('recovery');
+        const { data, error } = await supa.auth.getSession();
+        if (!mounted) return;
+        if (error) throw error;
+        const session = data?.session;
+        if (isRecoveryInUrl) {
+          if (!validRecoverySession(hashParams, session)) {
+            switchMode('forgot');
+            showMessage('This reset link is invalid or expired. Request a new link.');
+            return;
           }
-        });
-
-        if (inRecoveryRef.current) {
+          recoveryUser.current = session.user.id;
           switchMode('recovery');
-          await supa.auth.getSession();
-        } else if (!wasLoggedOut) {
-          const { data: sessionData, error: sessionErr } = await supa.auth.getSession();
-          if (sessionErr) {
-            showMessage(sessionErr.message, 'error');
-          } else if (inRecoveryRef.current) {
-            switchMode('recovery');
-          } else if (sessionData?.session?.access_token && (!wasLoggedOut || hasPkceCode)) {
-            setBusy(true);
-            showMessage('Signing you in...', 'success');
-            await exchangeSession(sessionData.session.access_token);
-          }
+        } else if (searchParams.has('code') && new URLSearchParams(location.search).has('code')) {
+          showMessage('The sign-in link could not be verified. Please sign in again.');
+        } else if (hashParams.has('access_token') && hashParams.get('access_token') !== session?.access_token) {
+          showMessage('The sign-in link could not be verified. Please sign in again.');
+        } else if (session?.access_token) {
+          showMessage('Signing you in...', 'success');
+          await exchangeSession(session.access_token);
         }
-
-        return () => sub?.subscription?.unsubscribe?.();
       } catch (err) {
         if (mounted) {
-          showMessage(err.message || 'Could not initialize authentication.', 'error');
-          clearSupabaseLocalTokens();setBusy(false);
+          setInitFailed(!supaRef.current);
+          showMessage(supaRef.current ? err.message : 'Could not load sign-in. Refresh the page to retry.', 'error');
         }
+      } finally {
+        if (mounted && supaRef.current) setBusy(false);
       }
     })();
 
@@ -225,12 +246,14 @@ export function LoginPage() {
     if (!supa) return;
     setMsg({ text: '', type: '' });
     setBusy(true);
-    const { error } = await supa.auth.signInWithOAuth({
-      provider: 'google',
-      options: { redirectTo: `${window.location.origin}/login` },
-    });
-    if (error) {
-      showMessage(error.message, 'error');
+    try {
+      const { error } = await supa.auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo: `${window.location.origin}/login` },
+      });
+      if (error) throw error;
+    } catch (error) {
+      showMessage(error.message || 'Google sign-in failed.', 'error');
       setBusy(false);
     }
   }
@@ -323,6 +346,8 @@ export function LoginPage() {
         await exchangeSession(data.session.access_token);
       } else {
         setPendingConfirmEmail(email);
+        setSigninEmail(email);
+        switchMode('signin');
         showMessage('Account created! Please confirm your email if required, then sign in.', 'success');
         setShowResend(true);
         setBusy(false);
@@ -368,8 +393,14 @@ export function LoginPage() {
     }
     setBusy(true);
     try {
+      const { data: current, error: sessionError } = await supa.auth.getSession();
+      if (sessionError || !recoveryUser.current || current.session?.user?.id !== recoveryUser.current) {
+        switchMode('forgot');
+        throw new Error('Your reset link expired. Please request another one.');
+      }
       const { data, error } = await supa.auth.updateUser({ password: recoveryPassword });
       if (error) throw error;
+      clearSupabaseLocalTokens();
       showMessage('Password updated! Signing you in...', 'success');
       const { data: sess } = await supa.auth.getSession();
       if (sess?.session?.access_token) {
@@ -406,6 +437,30 @@ export function LoginPage() {
           </div>
 
           {msg.text && <div className={`login-auth-message ${msg.type}`}>{msg.text}</div>}
+
+          {initFailed && (
+            <button className="login-primary-btn" onClick={() => window.location.reload()}>Retry connection</button>
+          )}
+
+          {mode === 'username' && (
+            <form onSubmit={async event => {
+              event.preventDefault();
+              setBusy(true);
+              try {
+                await exchangeSession(pendingToken.current, username.trim().toLowerCase());
+              } catch (error) {
+                showMessage(error.message);
+                setBusy(false);
+              }
+            }}>
+              <div className="login-form-group">
+                <label htmlFor="alternate-username">Choose a username</label>
+                <input id="alternate-username" value={username} required pattern="[a-zA-Z0-9_.\-]{3,30}"
+                  onChange={event => setUsername(event.target.value)} />
+              </div>
+              <button className="login-primary-btn" disabled={busy}>Finish signing in</button>
+            </form>
+          )}
 
           {showAuthTabs && (
             <>
@@ -450,7 +505,7 @@ export function LoginPage() {
                   id="signin-email"
                   type="email"
                   value={signinEmail}
-                  onChange={(e) => setSigninEmail(e.target.value)}
+                  onChange={(e) => { setSigninEmail(e.target.value); setPendingConfirmEmail(''); setShowResend(false); }}
                   placeholder="you@example.com"
                   required
                   autoComplete="username"

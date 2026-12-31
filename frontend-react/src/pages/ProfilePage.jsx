@@ -78,7 +78,7 @@ export function ProfilePage() {
       try {
         const supa = await getSupabaseClient();
         const { data: userData } = await supa.auth.getUser();
-        if (active && userData?.user) {
+        if (active && userData?.user?.id && userData.user.id === user?.supabase_uid) {
           const u = userData.user;
           const appProviders = u.app_metadata?.providers || [];
           const idProviders = (u.identities || []).map((i) => i.provider);
@@ -96,11 +96,13 @@ export function ProfilePage() {
       }
     }
 
-    loadSupa();
+    setHasSupaSession(false);
+    setSupaReady(false);
+    if (user) loadSupa();
     return () => {
       active = false;
     };
-  }, []);
+  }, [user?.supabase_uid]);
 
   async function handleProfileSave(e) {
     e.preventDefault();
@@ -146,20 +148,13 @@ export function ProfilePage() {
     try {
       const supa = await getSupabaseClient();
 
-      if (hasPasswordProvider) {
-        if (!user?.email) {
-          throw new Error('Account email is missing; cannot verify current password.');
-        }
-        const { error: verifyErr } = await supa.auth.signInWithPassword({
-          email: user.email,
-          password: currentPassword,
-        });
-        if (verifyErr) {
-          throw new Error('Current password is incorrect.');
-        }
+      const {data: current} = await supa.auth.getUser();
+      if (!current?.user?.id || current.user.id !== user?.supabase_uid) {
+        setHasSupaSession(false);
+        return;
       }
-
       const { error: updateErr } = await supa.auth.updateUser({
+        ...(hasPasswordProvider ? {current_password: currentPassword} : {}),
         password: newPassword,
       });
       if (updateErr) {
@@ -197,7 +192,7 @@ export function ProfilePage() {
             <span>{isDark ? '☀️' : '🌙'}</span>
             <span>{isDark ? 'Light Mode' : 'Dark Mode'}</span>
           </button>
-          <button type="button" className="profile-logout-btn" onClick={() => logoutUser()}>
+          <button type="button" className="profile-logout-btn" onClick={() => logoutUser().catch(() => window.alert('Could not confirm sign-out. Please retry.'))}>
             &#8618; Logout
           </button>
         </div>
@@ -319,7 +314,7 @@ export function ProfilePage() {
                   <button
                     type="button"
                     className="profile-submit-btn"
-                    onClick={() => logoutUser()}
+                    onClick={() => logoutUser().catch(() => window.alert('Could not confirm sign-out. Please retry.'))}
                   >
                     Sign Out &amp; Re-authenticate
                   </button>
